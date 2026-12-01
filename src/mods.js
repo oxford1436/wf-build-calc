@@ -381,6 +381,9 @@
       if (!line) continue;
       // Syndicate weapon augments: "+1 'Truth'" etc. only feeds the Syndicate proc meter (no weapon stat) — not a blocker
       if (/^\+\d+ '(Truth|Justice|Purity|Entropy|Sequence|Blight)'$/i.test(line)) continue;
+      // v2.24: orb drops on kill (Photon Overcharge "On Kill or Assist: Slain enemies have a 2% chance to drop an Energy Orb per
+      // Cold Status affecting them", game data Mods.json) are utility — no kill-speed effect, so not a blocker for the mod's stat line
+      if (/chance to drop an? (Energy|Health) Orb/i.test(line)) continue;
       const head = line.match(/^(On (?:Melee )?Kill|On Headshot(?: Kill)?|On Weak Point (?:Hit|Kill)|On Ability Cast|When Aiming|While Aiming)\s*:\s*(.*)$/i);
       if (head) {
         const h = head[1].toLowerCase();

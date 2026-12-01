@@ -950,6 +950,23 @@ const { chromium } = require("playwright");
     await p5.close();
   }
 
+  // v2.24: Photon Overcharge (Glaxion family, +90% crit damage; game data Mods.json — the 2nd line is an Energy Orb drop on kill) was
+  // left out of every search because its orb line counted as an unparsed effect. Community Tenet Glaxion builds keep it in the core.
+  {
+    const p6 = await ctx.newPage();
+    p6.on("pageerror", (e) => errs.push(e.message));
+    await p6.goto("file://" + path.resolve(__dirname, "..", "index.html"));
+    await p6.waitForFunction(() => window.WFEngine && window.WF_APP);
+    const r = await p6.evaluate(() => {
+      const A = window.WF_APP, W = window.WF_WEAPONS;
+      const inC = (wid) => { const w = W.find((x) => x.id === wid); A.st.base = w; A.st.weapon = w; A.st.atk = A.defaultAttack(w); return A.candidateMods(w, w.attacks[A.st.atk], { aim: false, cast: false, boss: true }).some((c) => c.id === "photon_overcharge"); };
+      const m = window.WF_MODS.find((x) => x.id === "photon_overcharge");
+      return { cd: m && m.eff.cd, tg: inC("tenet_glaxion"), braton: inC("braton_prime") };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.24 포톤 오버차지(글랙시온 계열, 치명타 피해 +90%)가 테넷 글랙시온 후보에 있음 — 처치 시 에너지 오브 줄은 처치 속도와 무관, 다른 무기에는 없음", ok: !r.err && r.cd === 0.9 && r.tg && !r.braton, detail: r.err || JSON.stringify(r) });
+    await p6.close();
+  }
+
   // v2.05: Galariak Prime (wiki): "Gains a flat +10% Critical Chance bonus per unique Status Effect type on the target hit"
   // (Blast is not in the wiki's list of valid types) — every attack carries ccType 0.1 and it must raise a crit build's score
   {
