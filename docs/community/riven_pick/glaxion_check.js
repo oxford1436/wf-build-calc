@@ -19,8 +19,8 @@ const args = JSON.parse(process.argv[2] || "{}");
     const ko = (id) => id === "__riven" ? "리벤" : (A.MOD_BY_ID[id] || { ko: id }).ko;
     const rivMax = (k) => A.rivPlanVal("rifle", k, "3+1");
     const rivEff = (riv, neg) => A.effFromStats(riv.map((k) => Array.isArray(k) ? k : [k, rivMax(k)]).concat(neg ? [neg] : []));   // riv item: key (3+1 max) or [key, value]
-    const V = (t) => t ? { type: t, pct: 0.6 } : null;
-    const run = (bd, patch, ids) => { const o = Object.assign({}, o0, patch || {}); o.targets = E.targetsFor(o); return A.evalBuild(ids || bd.ids, V(bd.val), bd.arcane, o, rivEff(bd.riv, bd.neg), null, w); };
+    const V = (t, pc) => t ? { type: t, pct: pc || 0.6 } : null;   // build.pct = valence bonus (default 60%)
+    const run = (bd, patch, ids) => { const o = Object.assign({}, o0, patch || {}); o.targets = E.targetsFor(o); return A.evalBuild(ids || bd.ids, V(bd.val, bd.pct), bd.arcane, o, rivEff(bd.riv, bd.neg), null, w); };
     const R = (x) => +x.toFixed(4);
     const metrics = (bd, ids) => {
       const x = run(bd, null, ids);

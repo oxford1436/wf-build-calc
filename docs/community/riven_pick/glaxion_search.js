@@ -21,7 +21,7 @@ const ARCS = ["primary_merciless", "primary_debilitate", "primary_plated_round",
     const o0 = Object.assign(A.readOpts(), { targets: null }, args.o || {}); o0.targets = E.targetsFor(o0); A.st.results = { o: o0 };
     const cands = A.candidateMods(w, atk, { aim: false, cast: false, boss: true });
     const ko = (id) => id === "__riven" ? "리벤" : (A.MOD_BY_ID[id] || { ko: id }).ko;
-    const V = (t) => ({ type: t, pct: 0.6 });
+    const V = (t) => ({ type: t, pct: args.pct || 0.6 });   // args.pct: valence bonus (default 60%)
     const rivMax = (k) => A.rivPlanVal("rifle", k, "3+1");
     const rivEff = (stats) => A.effFromStats(stats.map((k) => [k, rivMax(k)]));
     const t0 = performance.now();
