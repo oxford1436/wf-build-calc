@@ -27,7 +27,7 @@ const args = JSON.parse(process.argv[2] || "{}");
       return { crowd: R(x.score), kept: R(run(bd, { killRamp: false }, ids).score), single: R(run(bd, { scenario: "single", tier: "heavy", killRamp: false }, ids).score),
         boss: R(run(bd, { scenario: "boss", tier: "heavy", kills: false }, ids).score),
         g: R(run(bd, { factions: ["grineer"] }, ids).score), c: R(run(bd, { factions: ["corpus"] }, ids).score), i: R(run(bd, { factions: ["infested"] }, ids).score),
-        L150: R(run(bd, { level: 150, levelSteps: [0, 0, 0] }, ids).score), L400: R(run(bd, { level: 400, levelSteps: [0, 0, 0] }, ids).score),
+        L150: R(run(bd, { level: 150, levelSteps: [0, 0, 0] }, ids).score), ammo: R(run(bd, { ammoLimit: true }, ids).score), L400: R(run(bd, { level: 400, levelSteps: [0, 0, 0] }, ids).score),
         rate: +x.rate.toFixed(2), cc: +x.cc.toFixed(3), cd: +x.cd.toFixed(3) };
     };
     const res = { rivVals: {}, builds: [], detail: null, swaps: [] };
