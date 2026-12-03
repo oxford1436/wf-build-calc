@@ -19,7 +19,7 @@ const ARCS = ["primary_merciless", "primary_debilitate", "primary_plated_round",
     const w = window.WF_WEAPONS.find((x) => x.id === "tenet_glaxion");
     A.st.base = w; A.st.weapon = w; A.st.atk = A.defaultAttack(w); const atk = w.attacks[A.st.atk];
     const o0 = Object.assign(A.readOpts(), { targets: null }, args.o || {}); o0.targets = E.targetsFor(o0); A.st.results = { o: o0 };
-    const cands = A.candidateMods(w, atk, { aim: false, cast: false, boss: true });
+    const cands = A.candidateMods(w, atk, { aim: false, cast: false, boss: true }).filter((c) => !(args.exclude || []).includes(c.id));   // args.exclude: mod ids the user does not own
     const ko = (id) => id === "__riven" ? "리벤" : (A.MOD_BY_ID[id] || { ko: id }).ko;
     const V = (t) => ({ type: t, pct: args.pct || 0.6 });   // args.pct: valence bonus (default 60%)
     const rivMax = (k) => A.rivPlanVal("rifle", k, "3+1");
