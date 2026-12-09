@@ -7,6 +7,7 @@
 // stage 1: no riven — E.optimize per (evo, scenario) over the secondary arcanes
 // stage 2: riven scan — every slot of given builds, 3 stats (≤1 splice), pistol 3+1 max values
 // stage 3: riven locked — E.optimize per (evo, scenario) with the given rivens
+// stage 6: Incarnon charge-cycle inputs (score with/without retarget time, fire rate) · stage 7: exilus mods + riven roll levels for one build
 // stage 4: evaluate given builds under many conditions (crowd/kept/single/boss/factions/levels) + slot removal / swaps / negatives
 const p = require("playwright");
 const repo = process.env.WFREPO || "/home/claude/wf-build-calc";
@@ -84,6 +85,39 @@ const args = JSON.parse(process.argv[3] || "{}");
         if (arc === "secondary_deadhead" && sc !== "B" && !args.patches) continue;
         const row = { k: bd.k, arcane: arc, evo, sc, s: {} };
         for (const [pn, pt] of Object.entries(args.patches || { base: {} })) row.s[pn] = R(evalB(Object.assign({}, bd, { arcane: arc, evo, sc }), pt).score);
+        res.push(row);
+      }
+      return res;
+    }
+    if (stage === 7) {
+      // extras for the final build: exilus mods (9th mod), riven roll levels, scenario scores
+      const bd = args.build, base = (pt) => evalB(bd, pt).score;
+      const P = args.patches || { A: {} }, res = { exilus: [], rolls: [] };
+      const ex = Object.values(A.MOD_BY_ID).filter((m) => m.exilus && (m.compat || []).includes("pistol") && !(m.weapons && !m.weapons.includes(w0.en)));
+      for (const m of ex) {
+        const row = { id: m.id, ko: m.ko, c: {} };
+        for (const [pn, pt] of Object.entries(P)) { try { row.c[pn] = R(evalB(bd, pt, bd.ids.concat([m.id])).score / base(pt)); } catch (e) { row.c[pn] = String(e).slice(0, 60); } }
+        res.exilus.push(row);
+      }
+      for (const f of args.rollF || [1, 0.9545, 0.9091, 0.8636, 0.8182]) {
+        const riv = bd.riv.map((k) => [k, rivMax(k) * f]);
+        const row = { f, c: {} };
+        for (const [pn, pt] of Object.entries(P)) row.c[pn] = R(evalB(Object.assign({}, bd, { riv }), pt).score / base(pt));
+        res.rolls.push(row);
+      }
+      res.vals = bd.riv.map((k) => [k, R(rivMax(k))]);
+      return res;
+    }
+    if (stage === 6) {
+      // Incarnon charge cycle (review 2026-12-09): kills per Incarnon round = score with no retarget time (tAcq 0) ÷ fire rate;
+      // the form holds 270 rounds (wiki), so kills per charge = 270 × that; the cycle model is worked out outside
+      const res = [];
+      for (const bd of args.builds) {
+        const row = { k: bd.k, c: {} };
+        for (const [pn, pt] of Object.entries(args.patches || { base: {} })) {
+          const x = evalB(bd, pt), x0 = evalB(bd, Object.assign({}, pt, { tAcq: 0 }));
+          row.c[pn] = { s: R(x.score), s0: R(x0.score), rate: R(x.rate), kpr: R(x0.score / x.rate) };
+        }
         res.push(row);
       }
       return res;
