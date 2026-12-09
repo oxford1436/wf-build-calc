@@ -967,6 +967,32 @@ const { chromium } = require("playwright");
     await p6.close();
   }
 
+  // v2.25 Dual Toxocyst (wiki Dual_Toxocyst_Incarnon_Genesis / Dual_Toxocyst): Fevered Frenzy "On Ability Cast: +5% Multishot. Stacks
+  // up to 20x", notes "stacks additively with multishot mods", "remains active until the end of the mission" → +100% (was left out
+  // as conditional); Frenzy on headshot: fire rate × 2.5 after mods and +100% Toxin that combines like an elemental mod ("having
+  // Heated Charge … equipped will make the Dual Toxocyst deal Gas") — o.frenzy; Ready Retaliation "Currently does not work."
+  {
+    const p7 = await ctx.newPage();
+    p7.on("pageerror", (e) => errs.push(e.message));
+    await p7.goto("file://" + path.resolve(__dirname, "..", "index.html"));
+    await p7.waitForFunction(() => window.WFEngine && window.WF_APP);
+    const r = await p7.evaluate(() => {
+      const A = window.WF_APP, E = window.WFEngine, w0 = window.WF_WEAPONS.find((x) => x.id === "dual_toxocyst");
+      const ff = A.applyEvos(w0, { 2: 1, 3: 0, 4: 0 }), cr = A.applyEvos(w0, { 2: 0, 3: 0, 4: 0 });
+      A.st.base = w0; A.st.weapon = ff; A.st.atk = 1;
+      const o = Object.assign(A.readOpts(), { targets: null, aim: false, hs: 0, frenzy: false }); o.targets = E.targetsFor(o); A.st.results = { o };
+      const xf = A.evalBuild([], null, null, o, null, null, ff), xc = A.evalBuild([], null, null, o, null, null, cr);
+      const of = Object.assign({}, o, { frenzy: true });
+      const xF = A.evalBuild([], null, null, of, null, null, ff), xH = A.evalBuild(["heated_charge"], null, null, of, null, null, ff);
+      const rr = (w0.evos.find((t) => t.tier === 3).perks.find((p) => p.name === "Ready Retaliation").items || []).some((it) => it.key);
+      return { msFF: xf.ms, msCR: xc.ms, rate: xf.rate, rateF: xF.rate, gas: xH.share && xH.share.gas || 0, heat: xH.share && xH.share.heat || 0, rr };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.25 듀얼 톡소시스트 진화 II 피버드 프렌지 = 멀티샷 +100%(어빌리티 20번, 임무 끝까지) — 카니지 레인은 그대로", ok: !r.err && Math.abs(r.msFF - 2 * r.msCR) < 1e-9, detail: r.err || JSON.stringify(r) });
+    results.push({ name: "v2.25 듀얼 톡소시스트 프렌지(헤드샷): 연사 × 2.5(모드 뒤 곱연산), 독 +100%가 히티드 차지 화염과 합쳐져 가스", ok: !r.err && Math.abs(r.rateF / r.rate - 2.5) < 1e-6 && r.gas > 0.5 && r.heat === 0, detail: r.err || JSON.stringify(r) });
+    results.push({ name: "v2.25 위키가 '작동 안 함'으로 적은 진화(듀얼 톡소시스트 레디 리탤리에이션)는 효과 없음", ok: !r.err && r.rr === false, detail: r.err || JSON.stringify(r) });
+    await p7.close();
+  }
+
   // v2.05: Galariak Prime (wiki): "Gains a flat +10% Critical Chance bonus per unique Status Effect type on the target hit"
   // (Blast is not in the wiki's list of valid types) — every attack carries ccType 0.1 and it must raise a crit build's score
   {

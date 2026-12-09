@@ -1,0 +1,143 @@
+// Dual Toxocyst (Incarnon form, general use) best build + riven — 2026-12-09, calculator v2.25.
+//   node toxo_search.js <stage> '<json>'
+// Scenarios: "A" = app default (no headshots, no Frenzy), "B" = headshot play (aim mods allowed, o.hs 0.5, Frenzy kept up — the
+// app's "aim/headshot" option). Evolutions: II 0 Carnage Reign / 1 Fevered Frenzy (+100% multishot, v2.25), III 2 Marksman's Hand
+// (no damage effect — Ready Retaliation does nothing per wiki, Autoloader is holster reload), IV 0 Commodore's Fortune /
+// 1 Neurotoxin (On Headshot +70% Toxin 3 s — only in B, as an extra toxin "mod" like Frenzy's) / 2 Ripper Rounds.
+// stage 1: no riven — E.optimize per (evo, scenario) over the secondary arcanes
+// stage 2: riven scan — every slot of given builds, 3 stats (≤1 splice), pistol 3+1 max values
+// stage 3: riven locked — E.optimize per (evo, scenario) with the given rivens
+// stage 4: evaluate given builds under many conditions (crowd/kept/single/boss/factions/levels) + slot removal / swaps / negatives
+const p = require("playwright");
+const repo = process.env.WFREPO || "/home/claude/wf-build-calc";
+const stage = +process.argv[2];
+const args = JSON.parse(process.argv[3] || "{}");
+(async () => {
+  const b = await p.chromium.launch(); const pg = await b.newPage();
+  await pg.goto("file://" + repo + "/index.html"); await pg.waitForFunction(() => window.WFEngine && window.WF_APP && window.WF_WEAPONS);
+  const t0 = Date.now();
+  const out = await pg.evaluate(({ stage, args }) => {
+    const A = window.WF_APP, E = window.WFEngine;
+    const w0 = window.WF_WEAPONS.find((x) => x.id === "dual_toxocyst");
+    const ARCS = args.arcs || ["secondary_merciless", "secondary_deadhead", "secondary_shiver", "cascadia_flare", "conjunction_voltage", "secondary_enervate", "secondary_encumber", "cascadia_empowered", "secondary_cryogenic", "secondary_irradiate", "secondary_fortifier", null];
+    const ko = (id) => id === "__riven" ? "리벤" : (A.MOD_BY_ID[id] || { ko: id }).ko;
+    const rivMax = (k) => A.rivPlanVal("pistol", k, "3+1");
+    const rivEff = (riv) => A.effFromStats(riv.map((k) => Array.isArray(k) ? k : [k, rivMax(k)]));
+    const R = (x) => +(+x).toFixed(4);
+    const setup = (evo, sc, patch) => {
+      const ww = A.applyEvos(w0, evo); A.st.base = w0; A.st.weapon = ww; A.st.atk = 1;
+      const o = Object.assign(A.readOpts(), { targets: null });
+      if (sc === "B") Object.assign(o, { aim: true, hs: 0.5, frenzy: true }); else Object.assign(o, { aim: false, hs: 0, frenzy: false });
+      if (sc === "B" && evo[4] === 1) { const ex = o.ext || {}; o.ext = Object.assign({}, ex, { elem: Object.assign({}, ex.elem || {}, { toxmod: ((ex.elem || {}).toxmod || 0) + 0.7 }) }); }
+      Object.assign(o, args.patch || {}, patch || {});   // args.patch: for every evaluation (e.g. {"blastKillShot": false})
+      o.targets = E.targetsFor(o); A.st.results = { o };
+      const atk = ww.attacks[1];
+      const cands = A.candidateMods(ww, atk, { aim: sc === "B", cast: false, boss: true }).filter((c) => !(args.exclude || []).includes(c.id));
+      return { ww, atk, o, cands };
+    };
+    const opt = (evo, sc, locked, beam) => {
+      const { ww, atk, o, cands } = setup(evo, sc);
+      const cfg = { slots: 8, beam: beam || args.beam || 12, valOptions: [null], arcOptions: ARCS };
+      if (locked) cfg.locked = locked;
+      return E.optimize(ww, atk, cands, o, cfg).slice(0, 4).map((t) => ({ score: R(t.score), arcane: t.arcane, ids: t.mods.filter(Boolean).map((m) => m.id), mods: t.mods.filter(Boolean).map((m) => ko(m.id)) }));
+    };
+    const evalB = (bd, patch, ids) => { const { ww, o } = setup(bd.evo, bd.sc, patch); return A.evalBuild(ids || bd.ids, null, bd.arcane, o, bd.riv ? rivEff(bd.riv) : null, null, ww); };
+    if (stage === 1) {
+      const res = [];
+      for (const evo of args.evos) for (const sc of args.scs) {
+        if (evo[4] === 1 && sc !== "B") continue;
+        res.push({ evo, sc, top: opt(evo, sc, null) });
+      }
+      return res;
+    }
+    if (stage === 2) {
+      const NS = ["cd", "cc", "ms", "dmg", "fr", "sc", "tox", "cold", "elec", "heat"], SP = ["corrm", "viralm", "radm", "magm", "gasm", "blastm", "sd"];
+      const all = NS.concat(SP), res = [];
+      for (const bd of args.builds) {
+        const base = evalB(bd).score, seen = {};
+        for (let j = 0; j < bd.ids.length; j++) {
+          const ids = bd.ids.slice(); ids[j] = "__riven";
+          for (let a = 0; a < all.length; a++) for (let c = a + 1; c < all.length; c++) for (let d = c + 1; d < all.length; d++) {
+            const st = [all[a], all[c], all[d]]; if (st.filter((k) => SP.includes(k)).length > 1) continue;
+            const s = evalB(Object.assign({}, bd, { riv: st }), null, ids).score / base, key = st.join("+");
+            if (!seen[key] || seen[key][0] < s) seen[key] = [s, ko(bd.ids[j])];
+          }
+        }
+        res.push({ evo: bd.evo, sc: bd.sc, arcane: bd.arcane, top: Object.entries(seen).sort((x, y) => y[1][0] - x[1][0]).slice(0, 15).map(([k, v]) => [k, R(v[0]), v[1]]) });
+      }
+      return res;
+    }
+    if (stage === 3) {
+      const res = [];
+      for (const riv of args.rivens) for (const evo of args.evos) for (const sc of args.scs) {
+        if (evo[4] === 1 && sc !== "B") continue;
+        res.push({ riv, evo, sc, top: opt(evo, sc, [{ id: "__riven", eff: rivEff(riv) }]) });
+      }
+      return res;
+    }
+    if (stage === 5) {
+      // matrix: every build × evo × scenario × named patch (e.g. {"noBlast": {"blastKillShot": false}}), arcane from the build
+      // (or each of args.arcList), riven optional
+      const res = [];
+      for (const bd of args.builds) for (const arc of (args.arcList || [bd.arcane])) for (const evo of args.evos) for (const sc of args.scs) {
+        if (evo[4] === 1 && sc !== "B") continue;
+        if (arc === "secondary_deadhead" && sc !== "B" && !args.patches) continue;
+        const row = { k: bd.k, arcane: arc, evo, sc, s: {} };
+        for (const [pn, pt] of Object.entries(args.patches || { base: {} })) row.s[pn] = R(evalB(Object.assign({}, bd, { arcane: arc, evo, sc }), pt).score);
+        res.push(row);
+      }
+      return res;
+    }
+    if (stage === 4) {
+      const metrics = (bd, ids) => {
+        const x = evalB(bd, null, ids);
+        const s = (patch) => R(evalB(bd, patch, ids).score);
+        return { crowd: R(x.score), kept: s({ killRamp: false }), single: s({ scenario: "single", tier: "heavy", killRamp: false }), boss: s({ scenario: "boss", tier: "heavy", kills: false }),
+          g: s({ factions: ["grineer"] }), c: s({ factions: ["corpus"] }), i: s({ factions: ["infested"] }), L150: s({ level: 150, levelSteps: [0, 0, 0] }), L400: s({ level: 400, levelSteps: [0, 0, 0] }),
+          hs50: s({ aim: true, hs: 0.5, frenzy: true }), hs10: s({ aim: true, hs: 0.1, frenzy: true }),
+          rate: R(x.rate), ms: R(x.ms), cc: R(x.cc), cd: R(x.cd), sc: R(x.sc), share: x.share };
+      };
+      const res = { rivVals: {}, builds: [], swaps: [], detail: null };
+      for (const k of ["cd", "cc", "ms", "dmg", "fr", "sc", "tox", "viralm", "corrm", "heat", "cold", "elec"]) res.rivVals[k] = R(rivMax(k));
+      const byK = {};
+      for (const bd of args.builds || []) { byK[bd.k] = bd; res.builds.push({ k: bd.k, sc: bd.sc, evo: bd.evo, arcane: bd.arcane, riv: bd.riv, mods: bd.ids.map(ko), m: metrics(bd) }); }
+      for (const s of args.swaps || []) {
+        const bd = Object.assign({}, byK[s.base]); for (const f of ["arcane", "evo", "riv", "sc"]) if (s[f] !== undefined) bd[f] = s[f];
+        let ids = bd.ids.slice(); (s.from || []).forEach((f, j) => { ids[ids.indexOf(f)] = s.to[j]; }); ids = ids.filter(Boolean);
+        res.swaps.push({ k: s.k, base: s.base, mods: ids.map(ko), m: metrics(bd, ids) });
+      }
+      if (args.detail) {
+        const bd = byK[args.detail], base = evalB(bd).score, baseK = evalB(bd, { killRamp: false }).score;
+        const { cands } = setup(bd.evo, bd.sc);
+        const slots = [];
+        for (let j = 0; j < bd.ids.length; j++) {
+          if (bd.ids[j] === "__riven") continue;
+          const rest = bd.ids.filter((_, q) => q !== j);
+          const alt = [];
+          for (const c of cands) { if (bd.ids.includes(c.id)) continue; const ids = bd.ids.slice(); ids[j] = c.id; alt.push([c.id, evalB(bd, null, ids).score]); }
+          alt.sort((x, y) => y[1] - x[1]);
+          slots.push({ mod: ko(bd.ids[j]), without: R(evalB(bd, null, rest).score / base), withoutKept: R(evalB(bd, { killRamp: false }, rest).score / baseK), alt: alt.slice(0, 4).map(([id, s]) => [ko(id), R(s / base)]) });
+        }
+        const negs = [];
+        for (const k of ["x_recoil", "x_zoom", "impact", "punct", "slash", "x_ammo", "reload", "mag", "dur", "x_speed", "fac_g", "fac_c", "fac_i", "sc", "fr", "dmg", "cc", "cd", "ms"]) {
+          // worst roll of a 3+1 negative: base × 1.2 × 0.75 × 1.1 = the positive max ÷ 0.9375 × 0.75 (app RIV_FORM)
+          const pv = rivMax(k), neg = isFinite(pv) && pv ? -Math.abs(pv) / 0.9375 * 0.75 : -0.6;
+          const bx = Object.assign({}, bd, { riv: (bd.riv || []).concat([[k, neg]]) });
+          negs.push([k, R(neg), R(evalB(bx).score / base), R(evalB(bx, { scenario: "boss", tier: "heavy", kills: false }).score / evalB(bd, { scenario: "boss", tier: "heavy", kills: false }).score)]);
+        }
+        const NS = ["cd", "cc", "ms", "dmg", "fr", "sc", "tox", "cold", "elec", "heat"], SP = ["corrm", "viralm", "radm", "magm", "gasm", "blastm", "sd"];
+        const all = NS.concat(SP), combos = [];
+        const bH = evalB(bd, { aim: true, hs: 0.5, frenzy: true }).score;
+        for (let a = 0; a < all.length; a++) for (let c = a + 1; c < all.length; c++) for (let d = c + 1; d < all.length; d++) {
+          const st = [all[a], all[c], all[d]]; if (st.filter((k) => SP.includes(k)).length > 1) continue;
+          const bx = Object.assign({}, bd, { riv: st });
+          combos.push([st.join("+"), R(evalB(bx).score / base), R(evalB(bx, { aim: true, hs: 0.5, frenzy: true }).score / bH)]);
+        }
+        combos.sort((x, y) => Math.min(y[1], y[2]) - Math.min(x[1], x[2]));
+        res.detail = { k: bd.k, slots, negs, rivCombos: combos.slice(0, 16) };
+      }
+      return res;
+    }
+  }, { stage, args });
+  console.log(JSON.stringify({ ms: Date.now() - t0, out })); await b.close();
+})();

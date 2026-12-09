@@ -500,6 +500,14 @@
   // Element arrangement: o.elemOrder fixes it (slot order as typed). Otherwise every possible arrangement is a
   // candidate; o.layoutTTK picks the one with the best time-to-kill score (exact), else steady-state damage (fast).
   function evaluate(weapon, atk, mods, o, riven) {
+    // v2.25 Dual Toxocyst Frenzy (convert.py FRENZY, wiki Dual_Toxocyst): on headshot, fire rate × 2.5 after the fire rate mods and
+    // +100% Toxin that behaves like an elemental mod (combines with the mods' elements). Headshot-only → only with o.frenzy (the buff
+    // kept up the whole time); off by default like every headshot effect.
+    if (weapon.frenzy && o.frenzy && !o._frenzyOn) {
+      const ex = o.ext || {}, el = Object.assign({}, ex.elem || {});
+      el.toxmod = (el.toxmod || 0) + weapon.frenzy.tox;
+      o = Object.assign({}, o, { _frenzyOn: true, ext: Object.assign({}, ex, { elem: el, frMult: (ex.frMult || 1) * weapon.frenzy.frMult }) });
+    }
     // v2.12 Primary Debilitate (game data Arcanes.json: "On hitting an enemy with 10 stacks of a combined Status Effect,
     // inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects"): only the hits
     // that find 10 stacks on the target count. Pass 1 without it gives each target's time to kill; the k-th hit carries
@@ -1196,7 +1204,7 @@
     } else if (kind === "melee") {
       rate = (atk.fr || 1) * Math.max(0.2, 1 + a.fr + (ext.asAdd || 0)) * 1.5;
     } else {
-      let fr = a.lock > 0 && atk.semi ? atk.fr : atk.fr * Math.max(0.05, 1 + a.fr + a.frneg + (ext.frAdd || 0));
+      let fr = (a.lock > 0 && atk.semi ? atk.fr : atk.fr * Math.max(0.05, 1 + a.fr + a.frneg + (ext.frAdd || 0))) * (ext.frMult || 1);   // frMult: Frenzy, after the mods
       // burst weapons (atk.burst = [shots, delay, arsenal bursts/s]; atk.fr is already shots/s): positive fire rate scales
       // "both the speed of the burst as well as the time between bursts", but "Burst Delay is not affected by net negative
       // Fire Rate bonuses" (wiki Fire Rate)
@@ -1351,7 +1359,7 @@
     // evaluate()), so the bonus is the partial one: rounds used / magazine, for min(1, 10 s / pack time) of the pack
     let platedB = 0;
     if (arc && arc.plated && atk.mag) {
-      const magN = magCap(atk.mag), frM = Math.max(0.05, (atk.fr || 1) * Math.max(0.05, 1 + a.fr + a.frneg + (ext.frAdd || 0)));
+      const magN = magCap(atk.mag), frM = Math.max(0.05, (atk.fr || 1) * Math.max(0.05, 1 + a.fr + a.frneg + (ext.frAdd || 0)) * (ext.frMult || 1));
       const fireT = magShots(magN) / frM, full = 0.335 * Math.sqrt(magN);
       if (o._platedT != null) { const T = Math.max(0.05, o._platedT); platedB = full * Math.min(1, T / fireT) * Math.min(1, 10 / T); }
       else platedB = full * Math.min(1, 10 / fireT);

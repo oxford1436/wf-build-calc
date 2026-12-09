@@ -577,7 +577,7 @@
   },
   "quote": "Landing a successful headshot grants the Frenzy buff. | Frenzy buffs lasts for 3 seconds, and can be refreshed on subsequent headshots. | Bonus is multiplicative to other sources of fire rate. | The fire rate bonus from Frenzy stacks multiplicatively after any equipped fire rate mods or fire rate bonuses. | The +100% Toxin from Frenzy is additive with elemental mods, and will combine with elemental mods equipped on the weapon, ex. having Heated Charge or Scorch equipped will make the Dual Toxocyst deal Gas upon activating the buff.",
   "url": "https://wiki.warframe.com/w/Dual_Toxocyst",
-  "handled": null,
+  "handled": "v2.25",
   "variants": null
  },
  {
@@ -2279,7 +2279,7 @@
   },
   "quote": "On Ability Cast: +5% Multishot. Stacks up to 20x. | The multishot bonus stacks additively with multishot mods such as Barrel Diffusion. | This effect remains active until the end of the mission.",
   "url": "https://wiki.warframe.com/w/Dual_Toxocyst_Incarnon_Genesis",
-  "handled": null,
+  "handled": "v2.25",
   "variants": [
    "Dual Toxocyst"
   ]

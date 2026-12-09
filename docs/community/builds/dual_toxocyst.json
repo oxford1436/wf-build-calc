@@ -3,14 +3,56 @@
  "attack": 1,
  "riven": null,
  "notes": "2026-11-17 사용자 질문(레이텀·쿠바 뉴코어·듀얼 톡소시스트 중 리벤을 맞출 보조무기). 아카라이브 글 4개를 직접 읽음(본문·댓글 글자만, 모딩 그림은 못 읽음) — 모드 8칸을 글자로 적은 세팅이 없어 kind: read 없음, 주장만 기록.",
- "builds": [],
+ "builds": [
+  {
+   "name": "Overframe 472561 (ninjase) Raw Damage Headshot — 2026-09-19 수정, 43.0",
+   "kind": "read",
+   "url": "https://overframe.gg/build/472561/dual-toxocyst/dual-toxocyst-incarnon-raw-damage-headshot-variants/",
+   "attack": 1,
+   "mods": [
+    "Galvanized Diffusion",
+    "Galvanized Shot",
+    "Primed Pistol Gambit",
+    "Galvanized Crosshairs",
+    "Primed Target Cracker",
+    "Primed Convulsion",
+    "Lethal Torrent",
+    "Merciless Gunfight"
+   ],
+   "arcane": "secondary_deadhead",
+   "evo": "II 피버드 프렌지 · III 마크스맨즈 핸드 · IV 커모도어즈 포춘",
+   "note": "아케인은 데드헤드·포티파이어·아웃버스트 중 고르라고 함(데드헤드로 기록). '인카논 형태 도탄이 몸샷이어도 머리를 잘 맞힌다'는 주장으로 헤드샷 버프(프렌지·크로스헤어·데드헤드) 전제. 리벤 이상: 멀티샷·피해·치명타 피해·치명타 확률·관통·연사."
+  },
+  {
+   "name": "최종 추천 (v2.25, 2026-12-09)",
+   "kind": "session",
+   "attack": 1,
+   "date": "2026-12-09",
+   "mods": [
+    "Riven",
+    "Primed Convulsion",
+    "Primed Heated Charge",
+    "Galvanized Diffusion",
+    "Primed Pistol Gambit",
+    "Primed Target Cracker",
+    "Merciless Gunfight",
+    "Galvanized Shot"
+   ],
+   "arcane": "cascadia_flare",
+   "evo": "II 피버드 프렌지 · III 마크스맨즈 핸드 · IV 커모도어즈 포춘",
+   "riven": "3+1 최대치: 연사 +92.4% · 독 +111.4% · 바이러스(접합, 냉기+독) +111.4% + 무해 부정",
+   "verdict": "앱 기본(헤드샷 없음) 7.6081 = 100, 헤드샷 10~50% + 프렌지에서도 최선의 96~97%. 헤드샷 치명타 세팅(Overframe 472561 방향)은 헤드샷이 있으면 100, 없으면 39~57. README 후속 20."
+  }
+ ],
  "meta": {
-  "checked": "2026-11-17",
+  "checked": "2026-12-09",
   "claims": [
    "리벤은 치명타 확률 + 치명타 피해('쌍치')가 대세(183487945, 2026-09-19) — 상태이상 확률·독·멀티샷 조합보다 낫다는 답",
    "접합: 바이러스 + 쌍치에 전기 모드로 바이러스+부식, '상태이상 피해보다 깡딜로 쓰는 무기라 화염까지는 칸이 모자람'(187799321, 2026-11-02)",
    "아케인: 캐스케디아 플레어 또는 에너베이트, 반동·헤드샷 기믹은 데드헤드(179366938, 2026-08-08)",
-   "헤드샷을 맞히면 강하고, 변신 전 헤드샷을 못 맞히면 사용감이 나쁨(187036910, 2026-10-25)"
+   "헤드샷을 맞히면 강하고, 변신 전 헤드샷을 못 맞히면 사용감이 나쁨(187036910, 2026-10-25)",
+   "진화 II 피버드 프렌지가 카니지 레인보다 낫다(Overframe 472561·495641·604074, 포럼 1402331), III 마크스맨즈 핸드, IV 커모도어즈 포춘(Overframe) — 디시 오디스 갤 5주차는 '1 1 2'(카니지·레디 리탤리에이션·뉴로톡신) 또는 '2 1 2'(바불)",
+   "인카논 형태 도탄이 머리를 잘 맞힌다(아카라이브 76853332 2023, Overframe 472561)"
   ]
  }
 }

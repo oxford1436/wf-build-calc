@@ -98,6 +98,14 @@ FORCED_SCALE = {"Sancti Castanas": ["elec"]}
 # the "Gale Force" buff, granting Infinite Ammo. The buff lasts 4 seconds and can be refreshed on subsequent chained headshots."
 # Notes: "Multishot, Xata's Whisper, and Punch Through hitting multiple heads all count as separate headshot hits".
 GALE_FORCE = {"Perigale": {"hits": 4, "dur": 4}, "Perigale Prime": {"hits": 4, "dur": 4}}
+# v2.25 Dual Toxocyst "Frenzy" (wiki Dual_Toxocyst): "Landing a successful headshot grants the Frenzy buff", "lasts for 3 seconds,
+# and can be refreshed on subsequent headshots", "+150%" fire rate that "stacks multiplicatively after any equipped fire rate mods",
+# "The +100% Toxin from Frenzy is additive with elemental mods, and will combine with elemental mods equipped on the weapon, ex.
+# having Heated Charge or Scorch equipped will make the Dual Toxocyst deal Gas". Incarnon Form keeps it except the ammo part
+# (Overframe 472561 "retains part of the Frenzy Buff … Note the infinite ammo buff does NOT work on the Incarnon ammo"; Sportskeeda
+# "While the Incarnon form does not gain the ammo efficiency, the other buffs of Frenzy do work with it"). Headshot-only, so the
+# engine applies it only with o.frenzy (default off, like every headshot effect).
+FRENZY = {"Dual Toxocyst": {"frMult": 2.5, "tox": 1.0, "dur": 3}}
 # v2.10 (묶음 24) innate Ammo Efficiency: wiki AX-52 "When hip-firing, the weapon has +75% ammo efficiency" (Hotfix 44.1.3:
 # "AX-52: Now: Hip-fired shots have +75% Ammo Efficiency"); wiki Velox "innate 20% Ammo Efficiency" (Velox Prime's page states
 # only the Protea 40% — not assumed). hip: only when not aiming.
@@ -449,6 +457,8 @@ def conv(w, typ):
                 W["forcedScale"] = FORCED_SCALE[name]
             if name in GALE_FORCE:
                 W["galeForce"] = GALE_FORCE[name]
+            if name in FRENZY:
+                W["frenzy"] = FRENZY[name]
             if name in AMMO_EFF_INNATE:
                 W["ammoEffInnate"] = AMMO_EFF_INNATE[name]
             if name in CHAMBER_CASCADE:
@@ -871,7 +881,12 @@ EVO_WHEN = [(r"^With Armor (?:Over|over|above) 450:\s*", "armor450", "방어력 
             (r"^On Kill: (?=.*for \d+s)", "kill", "처치 시"),
             (r"^On Reload [Ff]rom Empty(?: Magazine)?: (?=Increase Base Damage)", "always", "빈 탄창 재장전 후(계산 기준상 항상)"),
             (r"^On Punch Through Hit: (?=.*for \d+s)", "ptHit", "관통 명중 시"),
-            (r"^With Sprint Speed 1\.2 or Higher:\s*", "sprint12", "질주 속도 1.2 이상일 때")]
+            (r"^With Sprint Speed 1\.2 or Higher:\s*", "sprint12", "질주 속도 1.2 이상일 때"),
+            # v2.25 Dual Toxocyst Fevered Frenzy (wiki Dual_Toxocyst_Incarnon_Genesis): "On Ability Cast: +5% Multishot. Stacks up to 20x."
+            # notes "The multishot bonus stacks additively with multishot mods such as Barrel Diffusion." and "This effect remains
+            # active until the end of the mission." — any Warframe casts 20 abilities in a mission, so the full +100% (only weapon with
+            # this line in data/raw/incarnon_evos.json)
+            (r"^On Ability Cast: (?=.*Stacks up to \d+x)", "always", "어빌리티 20번 사용 뒤 최대 중첩(위키: 임무 끝까지 유지)")]
 EVO_NONE = [(r"Recoil", "반동"), (r"Accuracy", "정확도"), (r"Projectile Speed", "투사체 속도"), (r"Zoom", "확대율"), (r"Movement Speed", "이동 속도"),
             (r"^[+-]?\d+(?:\.\d+)? Range", "근접 사거리"), (r"Parry Angle", "막기 각도"), (r"Combo Duration", "연속기 지속시간"), (r"Slam Radius", "슬램 반경"),
             (r"Incarnon Transmutation", "인카논 충전"), (r"Magazine Reloaded", "보관 중 재장전")]
@@ -978,6 +993,10 @@ for W in weapons:
                     items.append(dict(it, form="normal"))
                     it = dict(it, v=round(it["v"] * 2, 4), form="inc")
                 items.append(it)
+            # v2.25 a perk the wiki marks "Currently does not work." (Dual Toxocyst Ready Retaliation) does nothing in game
+            if any(re.match(r"^Currently does not work\.?$", n_.strip()) for n_ in notes):
+                for it in items:
+                    if it.get("key"): it["key"] = None; it["cond"] = True; it["ko"] = it["ko"] + " — 게임에서 작동 안 함(위키)"
             # a condition line ("On Equip from Primary:") makes the following lines conditional too
             cond_on = False
             for it, l in zip(items, lines):

@@ -1037,6 +1037,7 @@ self.onmessage = function (ev) {
     o.kills = sc !== "boss";
     const aim = $("#aimmods").checked && st.weapon.cls !== "melee";
     o.aim = aim; o.hs = aim ? 0.5 : 0;
+    o.frenzy = aim;   // v2.25 Dual Toxocyst Frenzy: a headshot effect, on with the aim/headshot option
     o.casting = $("#castmods").checked;
     o.energy = true;
     o.mercy = $("#mercy").checked && !!st.weapon.mercyBuff;
