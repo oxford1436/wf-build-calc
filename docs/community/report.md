@@ -2,7 +2,7 @@
 
 계산기 기본 조건(강철의 길 150·250·400, 3팩션 평균, 12명 무리, 처치 중첩은 무리마다 0부터)에서 계산기 1위 = 100%. '중첩 유지'·'처치 없음'은 같은 조건에서 처치 중첩만 바꾼 비교입니다. 이 파일은 scripts/community_check.js가 만듭니다.
 
-표시 27건
+표시 28건
 
 ## 액셀트라 프라임 (acceltra_prime.json)
 
@@ -110,6 +110,8 @@
 
 | 세팅 | 커뮤니티 | 속성 | 기본 | 중첩 유지 | 처치 없음 | 확인 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [Overframe 472561 (ninjase) Raw Damage Headshot — 2026-09-19 수정, 43.0](https://overframe.gg/build/472561/dual-toxocyst/dual-toxocyst-incarnon-raw-damage-headshot-variants/) |  | 전기 | 21% | 23% | 24% | — |
+| 최종 추천 (v2.25, 2026-12-09) |  | 방사능 | 16% | 19% | 9% | 인식 못 함: 리벤 수치 없음 |
 
 ## 에피타프 (epitaph.json)
 
