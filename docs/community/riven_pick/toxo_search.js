@@ -27,6 +27,8 @@ const args = JSON.parse(process.argv[3] || "{}");
     const R = (x) => +(+x).toFixed(4);
     const setup = (evo, sc, patch) => {
       const ww = A.applyEvos(w0, evo); A.st.base = w0; A.st.weapon = ww; A.st.atk = 1;
+      // noPst: Carnage Reign's per-status-type bonus off (wiki note: unlisted requirement "With Energy Max ≥ 200")
+      if ((args.patch || {}).noPst || (patch || {}).noPst) for (const at of ww.attacks) if (at.evoEff && at.evoEff.evoPst) at.evoEff = Object.assign({}, at.evoEff, { evoPst: 0 });
       const o = Object.assign(A.readOpts(), { targets: null });
       if (sc === "B") Object.assign(o, { aim: true, hs: 0.5, frenzy: true }); else Object.assign(o, { aim: false, hs: 0, frenzy: false });
       if (sc === "B" && evo[4] === 1) { const ex = o.ext || {}; o.ext = Object.assign({}, ex, { elem: Object.assign({}, ex.elem || {}, { toxmod: ((ex.elem || {}).toxmod || 0) + 0.7 }) }); }
@@ -42,7 +44,8 @@ const args = JSON.parse(process.argv[3] || "{}");
       if (locked) cfg.locked = locked;
       return E.optimize(ww, atk, cands, o, cfg).slice(0, 4).map((t) => ({ score: R(t.score), arcane: t.arcane, ids: t.mods.filter(Boolean).map((m) => m.id), mods: t.mods.filter(Boolean).map((m) => ko(m.id)) }));
     };
-    const evalB = (bd, patch, ids) => { const { ww, o } = setup(bd.evo, bd.sc, patch); return A.evalBuild(ids || bd.ids, null, bd.arcane, o, bd.riv ? rivEff(bd.riv) : null, null, ww); };
+    const evalB = (bd, patch, ids) => { const { ww, o } = setup(bd.evo, bd.sc, Object.assign({}, bd.patch || {}, patch || {}));   // bd.patch: per-build options (e.g. elemOrder)
+      return A.evalBuild(ids || bd.ids, null, bd.arcane, o, bd.riv ? rivEff(bd.riv) : null, (bd.patch || {}).elemOrder || null, ww); };   // elemOrder: fixed slot order (app evalBuild arg), else best layout
     if (stage === 1) {
       const res = [];
       for (const evo of args.evos) for (const sc of args.scs) {
