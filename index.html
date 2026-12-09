@@ -437,7 +437,7 @@ header.top p{flex-basis:100%}
 </style>
 <header class="top">
   <h1>워프레임 <span>세팅 계산기</span></h1>
-  <span class="ver" id="ver" data-built="2026-12-09"></span>
+  <span class="ver" id="ver" data-built="2026-12-10"></span>
   <nav class="viewtabs" role="tablist" aria-label="화면">
     <a href="#" class="on" data-view="calc" role="tab">계산기</a>
     <a href="#frames" data-view="frames" role="tab">워프레임 계산기·가이드</a>
@@ -622,6 +622,11 @@ header.top p{flex-basis:100%}
  * Add an entry for every change: { v, date, title, items: [...] }. */
 (function (root) {
   root.WF_CHANGELOG = [
+    { v: "2.26", date: "2026-12-10", title: "듀얼 톡소시스트: 프렌지를 항상 켜진 것으로 계산",
+      items: [
+        "헤드샷 프렌지(연사 × 2.5, 독 +100%)를 인카논 형태처럼 항상 켜진 것으로 계산합니다(사용자 결정). 헤드샷 한 번(도탄도 인정)이 3초 동안 유지·갱신합니다.",
+        "프렌지 독은 리벤·모드에 독이 없으면 모드 원소 뒤에 붙어 남은 원소와 합쳐집니다(예: 프라임드 컨벌션 전기 → 부식). 리벤 접합 바이러스는 이미 합쳐진 원소라 따로 남는다고 봅니다 — 게임에서 확인 전.",
+      ] },
     { v: "2.25", date: "2026-12-09", title: "듀얼 톡소시스트: 피버드 프렌지·프렌지 버프 반영, 작동 안 하는 진화 정리",
       items: [
         "인카논 진화 II 피버드 프렌지(어빌리티 사용 시 멀티샷 +5%, 20중첩)를 조건부로 빼고 계산하던 것을 멀티샷 +100%로 계산합니다. 위키: 멀티샷 모드와 합연산이고 임무가 끝날 때까지 유지됩니다.",
@@ -4123,6 +4128,11 @@ header.top p{flex-basis:100%}
  * Add an entry for every change: { v, date, title, items: [...] }. */
 (function (root) {
   root.WF_CHANGELOG = [
+    { v: "2.26", date: "2026-12-10", title: "듀얼 톡소시스트: 프렌지를 항상 켜진 것으로 계산",
+      items: [
+        "헤드샷 프렌지(연사 × 2.5, 독 +100%)를 인카논 형태처럼 항상 켜진 것으로 계산합니다(사용자 결정). 헤드샷 한 번(도탄도 인정)이 3초 동안 유지·갱신합니다.",
+        "프렌지 독은 리벤·모드에 독이 없으면 모드 원소 뒤에 붙어 남은 원소와 합쳐집니다(예: 프라임드 컨벌션 전기 → 부식). 리벤 접합 바이러스는 이미 합쳐진 원소라 따로 남는다고 봅니다 — 게임에서 확인 전.",
+      ] },
     { v: "2.25", date: "2026-12-09", title: "듀얼 톡소시스트: 피버드 프렌지·프렌지 버프 반영, 작동 안 하는 진화 정리",
       items: [
         "인카논 진화 II 피버드 프렌지(어빌리티 사용 시 멀티샷 +5%, 20중첩)를 조건부로 빼고 계산하던 것을 멀티샷 +100%로 계산합니다. 위키: 멀티샷 모드와 합연산이고 임무가 끝날 때까지 유지됩니다.",
@@ -9891,7 +9901,9 @@ self.onmessage = function (ev) {
     o.kills = sc !== "boss";
     const aim = $("#aimmods").checked && st.weapon.cls !== "melee";
     o.aim = aim; o.hs = aim ? 0.5 : 0;
-    o.frenzy = aim;   // v2.25 Dual Toxocyst Frenzy: a headshot effect, on with the aim/headshot option
+    // v2.26 Dual Toxocyst Frenzy kept up like the Incarnon form (user decision 2026-12-10: "프렌지도 인카논처럼 항상 켜져있다는 전제로"):
+    // one headshot (ricochets count, wiki) every 3 s keeps it — on by default; only weapons with weapon.frenzy are affected
+    o.frenzy = true;
     o.casting = $("#castmods").checked;
     o.energy = true;
     o.mercy = $("#mercy").checked && !!st.weapon.mercyBuff;

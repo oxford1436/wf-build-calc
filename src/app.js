@@ -1037,7 +1037,9 @@ self.onmessage = function (ev) {
     o.kills = sc !== "boss";
     const aim = $("#aimmods").checked && st.weapon.cls !== "melee";
     o.aim = aim; o.hs = aim ? 0.5 : 0;
-    o.frenzy = aim;   // v2.25 Dual Toxocyst Frenzy: a headshot effect, on with the aim/headshot option
+    // v2.26 Dual Toxocyst Frenzy kept up like the Incarnon form (user decision 2026-12-10: "프렌지도 인카논처럼 항상 켜져있다는 전제로"):
+    // one headshot (ricochets count, wiki) every 3 s keeps it — on by default; only weapons with weapon.frenzy are affected
+    o.frenzy = true;
     o.casting = $("#castmods").checked;
     o.energy = true;
     o.mercy = $("#mercy").checked && !!st.weapon.mercyBuff;

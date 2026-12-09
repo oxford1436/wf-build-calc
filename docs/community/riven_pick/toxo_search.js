@@ -33,8 +33,9 @@ const args = JSON.parse(process.argv[3] || "{}");
       if ((args.patch || {}).noChain || (patch || {}).noChain) for (const at of ww.attacks) if (at.chain) delete at.chain;
       const o = Object.assign(A.readOpts(), { targets: null });
       if (sc === "B") Object.assign(o, { aim: true, hs: 0.5, frenzy: true }); else Object.assign(o, { aim: false, hs: 0, frenzy: false });
-      if (sc === "B" && evo[4] === 1) { const ex = o.ext || {}; o.ext = Object.assign({}, ex, { elem: Object.assign({}, ex.elem || {}, { toxmod: ((ex.elem || {}).toxmod || 0) + 0.7 }) }); }
       Object.assign(o, args.patch || {}, patch || {});   // args.patch: for every evaluation (e.g. {"blastKillShot": false})
+      // Neurotoxin (On Headshot: +70% Toxin for 3s) has the same trigger and duration as Frenzy: on whenever Frenzy is assumed kept up
+      if (o.frenzy && evo[4] === 1) { const ex = o.ext || {}; o.ext = Object.assign({}, ex, { elem: Object.assign({}, ex.elem || {}, { toxmod: ((ex.elem || {}).toxmod || 0) + 0.7 }) }); }
       o.targets = E.targetsFor(o); A.st.results = { o };
       const atk = ww.attacks[1];
       const cands = A.candidateMods(ww, atk, { aim: sc === "B", cast: false, boss: true }).filter((c) => !(args.exclude || []).includes(c.id));
@@ -51,7 +52,7 @@ const args = JSON.parse(process.argv[3] || "{}");
     if (stage === 1) {
       const res = [];
       for (const evo of args.evos) for (const sc of args.scs) {
-        if (evo[4] === 1 && sc !== "B") continue;
+        if (evo[4] === 1 && sc !== "B" && !(args.patch || {}).frenzy) continue;
         res.push({ evo, sc, top: opt(evo, sc, null) });
       }
       return res;
@@ -76,7 +77,7 @@ const args = JSON.parse(process.argv[3] || "{}");
     if (stage === 3) {
       const res = [];
       for (const riv of args.rivens) for (const evo of args.evos) for (const sc of args.scs) {
-        if (evo[4] === 1 && sc !== "B") continue;
+        if (evo[4] === 1 && sc !== "B" && !(args.patch || {}).frenzy) continue;
         res.push({ riv, evo, sc, top: opt(evo, sc, [{ id: "__riven", eff: rivEff(riv) }]) });
       }
       return res;
@@ -86,7 +87,7 @@ const args = JSON.parse(process.argv[3] || "{}");
       // (or each of args.arcList), riven optional
       const res = [];
       for (const bd of args.builds) for (const arc of (args.arcList || [bd.arcane])) for (const evo of args.evos) for (const sc of args.scs) {
-        if (evo[4] === 1 && sc !== "B") continue;
+        if (evo[4] === 1 && sc !== "B" && !(args.patch || {}).frenzy) continue;
         if (arc === "secondary_deadhead" && sc !== "B" && !args.patches) continue;
         const row = { k: bd.k, arcane: arc, evo, sc, s: {} };
         for (const [pn, pt] of Object.entries(args.patches || { base: {} })) row.s[pn] = R(evalB(Object.assign({}, bd, { arcane: arc, evo, sc }), pt).score);
@@ -122,6 +123,52 @@ const args = JSON.parse(process.argv[3] || "{}");
         res.push(row);
       }
       return res;
+    }
+    if (stage === 9) {
+      // riven scan scored on several situations at once (crowd · single heavy · boss, geometric mean vs the base riven) — for
+      // weapons whose crowd score sits on the retarget-time floor, where a crowd-only scan cannot tell rivens apart
+      const NS = ["cd", "cc", "ms", "dmg", "fr", "sc", "tox", "cold", "elec", "heat"], SP = ["corrm", "viralm", "radm", "magm", "gasm", "blastm", "sd"];
+      const all = NS.concat(SP), res = [];
+      const P = { crowd: {}, single: { scenario: "single", tier: "heavy", killRamp: false }, boss: { scenario: "boss", tier: "heavy", kills: false } };
+      const bd = args.build, base = {};
+      for (const [pn, pt] of Object.entries(P)) base[pn] = evalB(bd, pt).score;
+      for (let a = 0; a < all.length; a++) for (let c = a + 1; c < all.length; c++) for (let d = c + 1; d < all.length; d++) {
+        const st = [all[a], all[c], all[d]]; if (st.filter((k) => SP.includes(k)).length > 1) continue;
+        const bx = Object.assign({}, bd, { riv: st }), row = { riv: st.join("+") };
+        let lg = 0; for (const [pn, pt] of Object.entries(P)) { row[pn] = R(evalB(bx, pt).score / base[pn]); lg += Math.log(row[pn]); }
+        row.gm = R(Math.exp(lg / 3)); res.push(row);
+      }
+      res.sort((x, y) => y.gm - x.gm);
+      return res.slice(0, 25);
+    }
+    if (stage === 10) {
+      // coordinate search on the geometric mean over situations (crowd · kept · single heavy · boss) with the riven and evolutions fixed:
+      // for a weapon that sits on the crowd retarget-time floor, the crowd-only optimizer cannot rank mods that matter for tougher targets
+      const P = args.sits || { crowd: {}, kept: { killRamp: false }, single: { scenario: "single", tier: "heavy", killRamp: false }, boss: { scenario: "boss", tier: "heavy", kills: false } };
+      const out = [];
+      for (const st of args.starts) {
+        const { ww, cands } = setup(st.evo, st.sc || "A");
+        const byId = Object.fromEntries(cands.map((c) => [c.id, c])), riv = { id: "__riven" };
+        const ref = {}; for (const [pn, pt] of Object.entries(P)) ref[pn] = evalB(args.ref, pt).score;
+        const gmOf = (ids, arc) => { const bd = Object.assign({}, st, { ids, arcane: arc }); let lg = 0; const row = {}; for (const [pn, pt] of Object.entries(P)) { const v = evalB(bd, pt).score / ref[pn]; row[pn] = R(v); lg += Math.log(Math.max(1e-9, v)); } row.gm = R(Math.exp(lg / Object.keys(P).length)); return row; };
+        const capOk = (ids) => E.capacityPlan(ww, ids.map((id) => id === "__riven" ? riv : byId[id] || A.MOD_BY_ID[id]).filter(Boolean), null).drain <= 60 && E.capacityPlan(ww, ids.map((id) => id === "__riven" ? riv : byId[id] || A.MOD_BY_ID[id]).filter(Boolean), null).fits;
+        const okIds = (ids) => { const ms = ids.filter((x) => x !== "__riven").map((id) => byId[id] || A.MOD_BY_ID[id]); for (let i = 0; i < ms.length; i++) for (let j = i + 1; j < ms.length; j++) if (ms[i].id === ms[j].id || E.clash(ms[i], ms[j])) return false; return capOk(ids); };
+        let ids = st.ids.slice(), arc = st.arcane, cur = gmOf(ids, arc), pass = 0, improved = true;
+        while (improved && pass++ < 4) {
+          improved = false;
+          for (let j = 0; j < ids.length; j++) {
+            if (ids[j] === "__riven") continue;
+            for (const c of cands) {
+              if (ids.includes(c.id)) continue;
+              const nx = ids.slice(); nx[j] = c.id; if (!okIds(nx)) continue;
+              const r = gmOf(nx, arc); if (r.gm > cur.gm * 1.0005) { ids = nx; cur = r; improved = true; }
+            }
+          }
+          for (const a2 of ARCS) { if (a2 === arc) continue; const r = gmOf(ids, a2); if (r.gm > cur.gm * 1.0005) { arc = a2; cur = r; improved = true; } }
+        }
+        out.push({ k: st.k, evo: st.evo, riv: st.riv, arcane: arc, ids, mods: ids.map(ko), m: cur, drain: E.capacityPlan(ww, ids.map((id) => id === "__riven" ? riv : byId[id] || A.MOD_BY_ID[id]).filter(Boolean), null) });
+      }
+      return out;
     }
     if (stage === 6) {
       // Incarnon charge cycle (review 2026-12-09): kills per Incarnon round = score with no retarget time (tAcq 0) ÷ fire rate;

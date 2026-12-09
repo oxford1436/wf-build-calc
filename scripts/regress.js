@@ -990,6 +990,16 @@ const { chromium } = require("playwright");
     results.push({ name: "v2.25 듀얼 톡소시스트 진화 II 피버드 프렌지 = 멀티샷 +100%(어빌리티 20번, 임무 끝까지) — 카니지 레인은 그대로", ok: !r.err && Math.abs(r.msFF - 2 * r.msCR) < 1e-9, detail: r.err || JSON.stringify(r) });
     results.push({ name: "v2.25 듀얼 톡소시스트 프렌지(헤드샷): 연사 × 2.5(모드 뒤 곱연산), 독 +100%가 히티드 차지 화염과 합쳐져 가스", ok: !r.err && Math.abs(r.rateF / r.rate - 2.5) < 1e-6 && r.gas > 0.5 && r.heat === 0, detail: r.err || JSON.stringify(r) });
     results.push({ name: "v2.25 위키가 '작동 안 함'으로 적은 진화(듀얼 톡소시스트 레디 리탤리에이션)는 효과 없음", ok: !r.err && r.rr === false, detail: r.err || JSON.stringify(r) });
+    // v2.26 (user 2026-12-10): Frenzy is on by default like the Incarnon form; with only Primed Convulsion and a riven whose Viral is
+    // spliced, the Frenzy Toxin goes after the mods and pairs with the Electricity (Corrosive); the spliced Viral stays apart
+    const r2 = await p7.evaluate(() => {
+      const A = window.WF_APP, E = window.WFEngine, w0 = window.WF_WEAPONS.find((x) => x.id === "dual_toxocyst");
+      const ff = A.applyEvos(w0, { 2: 1, 3: 2, 4: 0 }); A.st.base = w0; A.st.weapon = ff; A.st.atk = 1;
+      const o = Object.assign(A.readOpts(), { targets: null }); o.targets = E.targetsFor(o); A.st.results = { o };
+      const x = A.evalBuild(["primed_convulsion", "__riven"], null, null, o, A.effFromStats([["viralm", 1.1138]]), null, ff);
+      return { frenzy: o.frenzy, aim: o.aim, corr: x.share.corr || 0, elec: x.share.elec || 0, viral: x.share.viral || 0 };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.26 듀얼 톡소시스트 프렌지 기본 켬(인카논 형태처럼) — 컨벌션 하나 + 접합 바이러스 리벤이면 프렌지 독이 전기와 부식, 바이러스는 따로", ok: !r2.err && r2.frenzy === true && r2.corr > 0.3 && r2.elec === 0 && r2.viral > 0.1, detail: r2.err || JSON.stringify(r2) });
     await p7.close();
   }
 
