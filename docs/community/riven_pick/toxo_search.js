@@ -29,6 +29,8 @@ const args = JSON.parse(process.argv[3] || "{}");
       const ww = A.applyEvos(w0, evo); A.st.base = w0; A.st.weapon = ww; A.st.atk = 1;
       // noPst: Carnage Reign's per-status-type bonus off (wiki note: unlisted requirement "With Energy Max ≥ 200")
       if ((args.patch || {}).noPst || (patch || {}).noPst) for (const at of ww.attacks) if (at.evoEff && at.evoEff.evoPst) at.evoEff = Object.assign({}, at.evoEff, { evoPst: 0 });
+      // noChain: the Incarnon ricochet (convert.py CHAIN — 1 jump within 5 m at the full hit) off, to see what it is worth
+      if ((args.patch || {}).noChain || (patch || {}).noChain) for (const at of ww.attacks) if (at.chain) delete at.chain;
       const o = Object.assign(A.readOpts(), { targets: null });
       if (sc === "B") Object.assign(o, { aim: true, hs: 0.5, frenzy: true }); else Object.assign(o, { aim: false, hs: 0, frenzy: false });
       if (sc === "B" && evo[4] === 1) { const ex = o.ext || {}; o.ext = Object.assign({}, ex, { elem: Object.assign({}, ex.elem || {}, { toxmod: ((ex.elem || {}).toxmod || 0) + 0.7 }) }); }
@@ -109,6 +111,16 @@ const args = JSON.parse(process.argv[3] || "{}");
         res.rolls.push(row);
       }
       res.vals = bd.riv.map((k) => [k, R(rivMax(k))]);
+      return res;
+    }
+    if (stage === 8) {
+      // per-build crowd detail: shots to kill the main target (normal / heavy) per faction and level step
+      const res = [];
+      for (const bd of args.builds) for (const [pn, pt] of Object.entries(args.patches || { base: {} })) {
+        const x = evalB(bd, pt), row = { k: bd.k, p: pn, score: R(x.score), rate: R(x.rate), f: {} };
+        for (const f of Object.keys(x.perF || {})) { const y = x.perF[f]; row.f[f] = [y, y.hi, y.top].filter(Boolean).map((z) => ({ ttk: z.ttk != null ? R(z.ttk) : null, clear: z.clear != null ? R(z.clear) : null, shots: z.ttk != null ? R(1 + z.ttk * x.rate) : null, K: z.Keff != null ? R(z.Keff) : null })); }
+        res.push(row);
+      }
       return res;
     }
     if (stage === 6) {
