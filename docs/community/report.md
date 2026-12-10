@@ -106,12 +106,12 @@
 
 ## 듀얼 톡소시스트 (dual_toxocyst.json)
 
-계산기 1위: 갈바나이즈드 샷, 갈바나이즈드 디퓨젼, 딥 프리즈, 피스톨 페스틸런스, 마그네틱 마이트, 리썰 토렌트, 프라임드 히티드 차지, 머시리스 건파이트 · secondary_enervate
+계산기 1위: 갈바나이즈드 샷, 갈바나이즈드 디퓨젼, 프로스트바이트, 마그네틱 마이트, 리썰 토렌트, 머시리스 건파이트, 액셀러레이티드 아이소토프, 프라임드 타겟 크래커 · secondary_enervate
 
 | 세팅 | 커뮤니티 | 속성 | 기본 | 중첩 유지 | 처치 없음 | 확인 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Overframe 472561 (ninjase) Raw Damage Headshot — 2026-09-19 수정, 43.0](https://overframe.gg/build/472561/dual-toxocyst/dual-toxocyst-incarnon-raw-damage-headshot-variants/) |  | 전기 | 21% | 23% | 24% | — |
-| 최종 추천 (v2.25, 2026-12-09) |  | 방사능 | 16% | 19% | 9% | 인식 못 함: 리벤 수치 없음 |
+| [Overframe 472561 (ninjase) Raw Damage Headshot — 2026-09-19 수정, 43.0](https://overframe.gg/build/472561/dual-toxocyst/dual-toxocyst-incarnon-raw-damage-headshot-variants/) |  | 부식 | 44% | 47% | 26% | — |
+| 최종 추천 (v2.25, 2026-12-09) |  | 방사능+독 | 27% | 31% | 13% | 인식 못 함: 리벤 수치 없음 |
 
 ## 에피타프 (epitaph.json)
 
