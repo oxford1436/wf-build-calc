@@ -1267,6 +1267,47 @@ const { chromium } = require("playwright");
     const inFull = [...new Set(unrel)].filter((n) => full.includes('{"en":"' + n + '"'));
     results.push({ name: "v2.17 출시되지 않은 모드(게임 데이터에 출시 버전·획득처가 없음)는 후보에 없음 — 프라임드 블런더버스", ok: ens.length > 150 && bad.length === 0 && unrel.length >= 5 && inFull.length === 0, detail: bad.concat(inFull).join(", ") });
   }
+  // v2.27 Update 45 (2026-12-09, Hotfix 45.0.2): IPS Mod Rework values, riven IPS ×1.5, new Caustic / Sensate / Kinbound mods, Tau
+  // as a mod element (status vulnerability) and Bind/Marrow/Rend, Puncture max stacks +1. Before v2.27 none of these existed.
+  {
+    const pU = await ctx.newPage();
+    pU.on("pageerror", (e) => errs.push(e.message));
+    await pU.goto("file://" + path.resolve(__dirname, "..", "index.html"));
+    await pU.waitForFunction(() => window.WFEngine && window.WF_APP);
+    const r = await pU.evaluate(() => {
+      const A = window.WF_APP, E = window.WFEngine, M = (id) => A.MOD_BY_ID[id] || null;
+      const W = window.WF_WEAPONS.find((x) => x.id === "lex_prime");
+      const run = (ids, patch) => {
+        A.st.base = W; A.st.weapon = W; A.st.atk = 0;
+        const o = Object.assign(A.readOpts(), { targets: null, aim: false, hs: 0, frenzy: false }, patch || {}); o.targets = E.targetsFor(o); A.st.results = { o };
+        return A.evalBuild(ids, null, null, o, null, null, W);
+      };
+      const out = {};
+      out.ips = !!(M("pummel") && M("pummel").eff.impact === 1.8 && M("pummel").eff.dmg === 0.6 && M("primed_heavy_trauma").eff.impact === 2.75 && M("bore").eff.punct === 1.8 && M("bore").eff.punctMax === 1 && M("maim").eff.dur === 0.45);
+      out.riv = A.rivPlanVal("pistol", "impact", "3+1");
+      out.newMods = ["caustic_induction", "caustic_ruinate", "caustic_fortuity", "caustic_span", "sensate_shot", "kinbound_hornet_strike", "kinbound_gunslinger", "overkill"].every((id) => M(id));
+      out.group = M("kinbound_hornet_strike") && M("kinbound_hornet_strike").group === M("hornet_strike").group && M("kinbound_gunslinger").group === M("gunslinger").group;
+      out.cand = A.candidateMods(W, W.attacks[0], {}).some((m) => m.id === "caustic_fortuity");
+      if (!out.newMods) return out;
+      const t1 = run(["sensate_shot"]), t2 = run(["sensate_shot", "pummel"]);
+      out.tau = { share: t1.share.tau || 0, G: t1.tauG || 1, bind: t2.share.bind || 0, tau2: t2.share.tau || 0, imp2: t2.share.impact || 0 };
+      out.kin = run(["kinbound_hornet_strike", "kinbound_gunslinger"], { scenario: "boss" }).score / run(["hornet_strike", "gunslinger"], { scenario: "boss" }).score;
+      const bore = M("bore"), keep = bore.eff;
+      const pids = ["bore", "jugulus_spines", "sure_shot", "primed_target_cracker", "pistol_gambit"];   // enough Puncture procs to pass 5 stacks
+      const s1 = run(pids, { scenario: "boss" }).score;
+      bore.eff = { punct: 1.8 };
+      const s0 = run(pids, { scenario: "boss" }).score;
+      bore.eff = keep; out.punctMax = s1 / s0;
+      return out;
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.27 U45 충격·관통·베기 모드 개편 수치 (퍼멜 +180% 충격·+60% 피해, 프라임드 헤비 트라우마 +275%, 보어 관통 최대 중첩 +1, 메임 지속 +45%)", ok: r.ips === true, detail: JSON.stringify(r).slice(0, 160) });
+    results.push({ name: "v2.27 U45 리벤 충격·관통·베기 ×1.5 (권총 3+1 최대 > 2.0, 이전 1.48)", ok: r.riv > 2.0 && r.riv < 2.4, detail: r.riv });
+    results.push({ name: "v2.27 U45 신규 모드(코스틱 4종·센세이트·킨바운드·오버킬)가 있고 코스틱 포튜이티는 권총 후보, 킨바운드는 호넷 스트라이크·건슬링어와 같이 못 낌", ok: r.newMods === true && r.group === true && r.cand === true });
+    results.push({ name: "v2.27 U45 타우: 센세이트만이면 타우 피해 + 상태이상 취약(G > 1), 충격 모드를 같이 끼면 충격 전체 + 타우 = 속박(타우·충격 0)", ok: !!(r.tau && r.tau.share > 0.2 && r.tau.G > 1.01 && r.tau.bind > 0.3 && r.tau.tau2 === 0 && r.tau.imp2 === 0), detail: JSON.stringify(r.tau) });
+    results.push({ name: "v2.27 U45 킨바운드 세트 2개 = 피해 +275%·연사 +165% (호넷 스트라이크 + 건슬링어보다 빠름)", ok: r.kin > 1.15, detail: r.kin && r.kin.toFixed(3) });
+    results.push({ name: "v2.27 U45 관통 최대 중첩 +1(치명타 확률 +30%까지)이 보스 처치를 빠르게 함", ok: r.punctMax > 1.01, detail: r.punctMax && r.punctMax.toFixed(4) });
+    await pU.close();
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) fail++; }
   if (errs.length) { console.log("PAGE ERRORS", errs); fail++; }

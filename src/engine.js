@@ -113,10 +113,15 @@
   const NUM_KEYS = ["dmg", "heavy", "ms", "cc", "ccHeavyNoDouble", "cd", "sc", "sd", "dur", "fr", "frneg", "lock", "mag", "reload", "wind",
     "ic", "hae", "ccc", "br", "ww", "co", "gco", "radius", "pt", "cdFlat", "ccFlat", "hsMult", "msLock", "hm", "ib", "welt",
     "ammoMax", "ammoEff", "ammoConv", "throwSpd", "projSpd", "volatile", "blastR", "firstShot", "evoPst", "wpcc",
-    "scFlat", "nc", "cdFew", "evoMult", "cdBase", "ccBase", "baseAdd", "napalm", "hata", "burstDmg", "burstCap", "finalBurstMs", "spreadAdd", "spreadPct", "slamDmg", "oaDmg", "oaMax", "oaDur"];
-  const EXTRA = ["radm", "magm", "gasm", "blastm", "viralm", "corrm", "heatx", "coldx", "elecx", "toxx", "voidx"];
+    "scFlat", "nc", "cdFew", "evoMult", "cdBase", "ccBase", "baseAdd", "napalm", "hata", "burstDmg", "burstCap", "finalBurstMs", "spreadAdd", "spreadPct", "slamDmg", "oaDmg", "oaMax", "oaDur", "punctMax"];
+  // taum (Update 45 Sensate mods): Tau as a mod element — it doesn't pair with Heat/Cold/Electricity/Toxin (patch notes "Tau Damage
+  // Expansion"), so it rides the standalone-element path; with an Impact/Puncture/Slash stat it becomes Bind/Marrow/Rend (elementLayouts)
+  const EXTRA = ["radm", "magm", "gasm", "blastm", "viralm", "corrm", "heatx", "coldx", "elecx", "toxx", "voidx", "taum"];
+  // Update 45 combined Tau types (patch notes: Bind = Tau + Impact, Marrow = Tau + Puncture, Rend = Tau + Slash; their statuses pull,
+  // redirect damage taken and drop orbs — nothing that kills faster, and no faction weakness among Grineer/Corpus/Infested/Orokin)
+  const TAU_COMBO = { impact: "bind", punct: "marrow", slash: "rend" };
   function newAgg() {
-    const a = { elem: { heat: 0, cold: 0, elec: 0, tox: 0 }, phys: { impact: 0, punct: 0, slash: 0 }, extra: {} };
+    const a = { elem: { heat: 0, cold: 0, elec: 0, tox: 0 }, phys: { impact: 0, punct: 0, slash: 0 }, extra: {}, ips: {} };
     for (const k of EXTRA) a.extra[k] = 0;
     for (const k of NUM_KEYS) a[k] = 0;
     return a;
@@ -127,7 +132,7 @@
       const v = typeof eff[k] === "number" ? eff[k] * sc : eff[k];
       if (k === "tenno" || k === "bane") { a[k] = a[k] || {}; for (const t in v) a[k][t] = (a[k][t] || 0) + v[t] * sc; continue; }
       if (k in a.elem) a.elem[k] += v;
-      else if (k in a.phys) a.phys[k] += v;
+      else if (k in a.phys) { a.phys[k] += v; if (v) a.ips[k] = true; }
       else if (k in a.extra) a.extra[k] += v;
       else if (k in a) a[k] += v;
     }
@@ -267,6 +272,17 @@
         const tt = t.slice(0, -1) === "voi" ? "void" : t.slice(0, -1);
         coef[tt] = (coef[tt] || 0) + a.extra[t];
       }
+      // Update 45 Bind/Marrow/Rend: "You will need to equip both an IPS Mod and a Tau Damage Mod together to create the new combined
+      // damage type. However, a weapon must have base physical damage" (patch notes). In game (arca.live 191817533, 191826788,
+      // 191836330, 2026-12-10): a riven's Impact/Puncture/Slash stat — negative too — counts as the IPS mod; the type has to be in the
+      // weapon's base and still above 0 after mods; the whole remaining physical value joins Tau (Vastilok-type arsenal: Bind 271.9 =
+      // Tau 270 + the 1.9 Impact a −98.7% riven left; the Impact line is gone). Parts without that physical (blast radii) keep plain
+      // Tau (arca.live 191823763). Which type wins when several qualify isn't documented — the biggest one here.
+      if ((coef.tau || 0) > 0) {
+        let tb = null;
+        for (const t of PHYS) if (a.ips[t] && (atk.dmg[t] || 0) > 0 && (coef[t] || 0) > 1e-6 && (!tb || coef[t] > coef[tb])) tb = t;
+        if (tb) { const c = TAU_COMBO[tb]; coef[c] = (coef[c] || 0) + coef.tau + coef[tb]; delete coef.tau; delete coef[tb]; }
+      }
       res.push({ coef, mp, pairs: pr.pairs, singles: pr.singles, partner });
     }
     return res;
@@ -380,7 +396,9 @@
       // Cold (wiki): +0.1 crit multiplier on the first stack, +0.05 per stack to +0.5 at 9, +1.0 while frozen at 10.
       // Puncture (wiki): +5% weapon crit chance per stack, +25% at 5, added after mods. Neither applies to area damage.
       const cdb = p.aoeOnly || nk <= 0 ? 0 : nk < 1 ? 0.1 * nk : nk >= 10 ? 1.0 : Math.min(0.5, 0.1 + 0.05 * (nk - 1));
-      const ccp = p.aoeOnly ? 0 : Math.min(0.25, 0.05 * Math.min(5, (p.pp || 0) * live(shots, 10)));
+      // Update 45: Piercing Caliber / Breach Loader / Bore / Auger Strike "Increase max stacks of Puncture Status by +1" (6 → +30%)
+      const pMax = 5 + (p.punctMax || 0);
+      const ccp = p.aoeOnly ? 0 : Math.min(0.05 * pMax, 0.05 * Math.min(pMax, (p.pp || 0) * live(shots, 10)));
       const ccT = p.cc + ccp;
       // Devouring Attrition (p.nc): non-critical hits get 1 + chance x bonus on average
       const critf = 1 + ccT * (p.cd + cdb - 1) + (p.nc ? Math.max(0, 1 - ccT) * p.nc : 0);
@@ -514,6 +532,29 @@
     // (k − 1) shots' worth of that combined status (Poisson, stacks expire after 6 s — Corrosive 8 s — × status duration);
     // the share u is averaged over the main target of every faction and level, then pass 2 uses it. Before: the target was
     // assumed to be hit for 6 seconds, so a target that dies in a few shots still got the full bonus.
+    // Update 45 Tau status vulnerability: pass 1 without it gives the Tau procs per shot and each target's time to kill; the j-th shot
+    // on a target meets E[min(10, Poisson(λ·min(j − 1, 8 s × status duration × fire rate)))] stacks (each stack its own 8 s), i.e. a
+    // status chance × (1 + 0.1 × stacks). Averaged over the shots a target lives, over factions and levels (as Debilitate, v2.12);
+    // Tau procs grow with it too (λ × G, three fixed-point steps). A target that dies in one or two shots gets almost nothing.
+    if (o._tauG == null) {
+      const r0 = evaluate(weapon, atk, mods, Object.assign({}, o, { _tauG: 1 }), riven);
+      const lam0 = r0 ? r0.tauLam || 0 : 0;
+      if (!(lam0 > 0)) return r0;
+      const rate = r0.rate || 1, win = 8 * (r0.dur || 1) * rate;
+      const eMin10 = (m) => { if (!(m > 0)) return 0; let pmf = Math.exp(-m), cdf = 0, s = 0; for (let k = 0; k < 10; k++) { s += k * pmf; cdf += pmf; pmf *= m / (k + 1); } return s + 10 * Math.max(0, 1 - cdf); };
+      const gOf = (t, lam) => {
+        const n = isFinite(t) ? 1 + Math.round(Math.max(0, t) * rate) : 400, nn = Math.min(n, 400);
+        let sum = 0; for (let j = 1; j <= nn; j++) sum += 1 + 0.1 * eMin10(lam * Math.min(j - 1, win));
+        if (n > nn) sum += (n - nn) * (1 + 0.1 * eMin10(lam * Math.min(nn, win)));
+        return sum / n;
+      };
+      const ts = []; for (const f of o.factions || []) { const x = r0.perF && r0.perF[f]; if (!x) continue; for (const y of [x, x.hi, x.top]) if (y && y.ttk != null) ts.push(y.ttk); }
+      let G = 1;
+      for (let it = 0; it < 3 && ts.length; it++) G = ts.reduce((q, t) => q + gOf(t, lam0 * G), 0) / ts.length;
+      const r = evaluate(weapon, atk, mods, Object.assign({}, o, { _tauG: G }), riven);
+      if (r) r.tauG = G;
+      return r;
+    }
     const arcD = o.arcane ? (root.WF_ARCANES || {})[o.arcane] : null;
     if (arcD && arcD.debilitate && o._debilU == null) {
       const r0 = evaluate(weapon, atk, mods, Object.assign({}, o, { _debilU: 0 }), riven);
@@ -669,7 +710,7 @@
         acc.pv += pr.pv * k; acc.ph += pr.ph * k; acc.pc += pr.pc * k; acc.pk += pr.pk * k;
         if (primX) { const m = 1 / Math.max(0.05, main.rate); acc.pv += (primX.viral || 0) * m; acc.ph += (primX.heat || 0) * m; acc.pc += (primX.corr || 0) * m; acc.pk += (primX.cold || 0) * m; }
       }
-      const base = { field: !!o.napField, strip: o.ext.armorStrip || 0, r: main.rate, cc: main.cc, cd: main.cd, nc: main.nc || 0, corrMax: 10 + (o.ext.corrMax || 0), stCap: o.stCap || 0, dt: o.dt, tmax: o.tmax, Tdur: main.Tdur, dotN: main.dotN,
+      const base = { field: !!o.napField, strip: o.ext.armorStrip || 0, r: main.rate, cc: main.cc, cd: main.cd, nc: main.nc || 0, corrMax: 10 + (o.ext.corrMax || 0), punctMax: main.punctMax || 0, stCap: o.stCap || 0, dt: o.dt, tmax: o.tmax, Tdur: main.Tdur, dotN: main.dotN,
         ogM: main.ogM || 1, frozenM: main.frozenM || 0, coldVuln: main.coldVuln || 0 };
       const hitP = { D: acc.D, D0: acc.D0, blast: acc.blast, F: acc.F, dot: acc.dot, napH: acc.napH, pv: acc.pv, ph: acc.ph, pc: acc.pc, pk: acc.pk, pm: acc.pm, pp: acc.pp, aoeOnly: main && parts.every((q) => q.kind === "radial") };
       const nonP = { D: acc.Dnon, blast: 0, dot: acc.dotNon, pv: acc.pvN, ph: acc.phN, pc: acc.pcN, pk: acc.pkN };
@@ -1392,7 +1433,10 @@
           if (ps.dmg) dmgArc = ps.dmg * fArc;
         }
         procs = {};
-        for (const k in share) procs[k] = sc * ms * share[k];
+        // Update 45 Tau status (patch notes: "10% more likely to receive a Status Effect per stack … capping the Status Chance Multiplier
+        // at 100%"; wikiwiki: multiplies the final status chance, 8 s per stack): o._tauG = average multiplier over the shots a target
+        // takes (evaluate, second pass). Forced procs below are not status-chance rolls, so they stay as they are.
+        for (const k in share) procs[k] = sc * (o._tauG || 1) * ms * share[k];
         // Cedo glaive explosion (wiki): "applies two separate guaranteed procs. The number of procs cannot be increased with status
         // chance bonuses" — one by normal status weighting, one "an even chance" of Heat/Cold/Electricity/Toxin, per glaive
         if (atk.explProcs) {
@@ -1684,7 +1728,7 @@
       const cD = conceptDist(shareC, procs, o);
       scoreSS -= 50 * cD;      // a layout that breaks the element concept is used only when no layout keeps it
       if (!best || scoreSS > best.scoreSS) {
-        best = { debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
+        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
           fallM, ogM: (arc && arc.ogMult ? arc.ogMult : 1) * (1 + 0.5 * (share.void || 0)), frozenM: arc && arc.frozenMult && isMelee ? arc.frozenMult : 0, coldVuln: arc && arc.coldVuln ? arc.coldVuln : 0 };
       }
     }

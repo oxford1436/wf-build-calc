@@ -15,7 +15,7 @@
   const sec = (t) => !isFinite(t) ? "못 잡음" : t >= 60 ? "60초 이상" : t.toFixed(t < 10 ? 2 : 1) + "초";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  const TYPE_KO = { impact: "충격", punct: "관통", slash: "베기", heat: "화염", cold: "냉기", elec: "전기", tox: "독", blast: "폭발", rad: "방사능", gas: "가스", mag: "자성", viral: "바이러스", corr: "부식", void: "보이드", tau: "타우", true: "고정" };
+  const TYPE_KO = { impact: "충격", punct: "관통", slash: "베기", heat: "화염", cold: "냉기", elec: "전기", tox: "독", blast: "폭발", rad: "방사능", gas: "가스", mag: "자성", viral: "바이러스", corr: "부식", void: "보이드", tau: "타우", bind: "속박", marrow: "골수", rend: "파열", true: "고정" };
   const VAL_TYPES = ["heat", "cold", "elec", "tox", "impact", "mag", "rad"];
   const CLS_KO = { rifle: "소총·활·저격·런처", shotgun: "샷건", pistol: "보조무기", melee: "근접" };
   const TYPE_LABEL = { Rifle: "소총", Bow: "활", Sniper: "저격총", Launcher: "런처", Shotgun: "샷건", Pistol: "권총", "Dual Pistols": "쌍권총", Throwing: "투척", Melee: "근접" };
@@ -29,6 +29,7 @@
   // none = no effect on kill speed, splice = Riven Splicer result (Update 44.1, one per riven, made from `need`).
   // eff: engine key (defaults to the stat key), {bane: faction}, a function value → effect, or null (no effect).
   const RB = (r, s, p, m) => ({ rifle: r, shotgun: s, pistol: p, melee: m });
+  // Update 45: riven Impact/Puncture/Slash ×1.5 (patch notes "IPS Mod Rework"), negatives included (arca.live 191826788: −156…−168%)
   const RIV_DEF = [
     { k: "dmg", ko: "피해", cls: "all", grp: "dmg", base: RB(1.65, 1.647, 2.196, 1.647) },
     { k: "ms", ko: "멀티샷", cls: "gun", grp: "dmg", base: RB(0.9, 1.197, 1.197, 0) },
@@ -36,9 +37,9 @@
     { k: "cd", ko: "치명타 피해", cls: "all", grp: "dmg", base: RB(1.19997, 0.9, 0.9, 0.9) },
     { k: "heat", ko: "화염", cls: "all", grp: "dmg", base: 0.9 }, { k: "cold", ko: "냉기", cls: "all", grp: "dmg", base: 0.9 },
     { k: "elec", ko: "전기", cls: "all", grp: "dmg", base: 0.9 }, { k: "tox", ko: "독", cls: "all", grp: "dmg", base: 0.9 },
-    { k: "impact", ko: "충격", cls: "all", grp: "dmg", base: RB(1.1997, 1.1997, 1.1997, 1.197) },
-    { k: "punct", ko: "관통", cls: "all", grp: "dmg", base: RB(1.1997, 1.1997, 1.1997, 1.197) },
-    { k: "slash", ko: "베기", cls: "all", grp: "dmg", base: RB(1.1997, 1.1997, 1.1997, 1.197) },
+    { k: "impact", ko: "충격", cls: "all", grp: "dmg", base: RB(1.79955, 1.79955, 1.79955, 1.7955) },
+    { k: "punct", ko: "관통", cls: "all", grp: "dmg", base: RB(1.79955, 1.79955, 1.79955, 1.7955) },
+    { k: "slash", ko: "베기", cls: "all", grp: "dmg", base: RB(1.79955, 1.79955, 1.79955, 1.7955) },
     { k: "sc", ko: "상태이상 확률", cls: "all", grp: "dmg", base: 0.9 },
     { k: "dur", ko: "상태이상 지속시간", cls: "all", grp: "dmg", base: 0.9999 },
     { k: "fr", ko: "연사력/공격 속도", cls: "all", grp: "dmg", base: RB(0.6003, 0.9, 0.747, 0.549) },

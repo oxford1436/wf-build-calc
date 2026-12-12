@@ -75,7 +75,7 @@
   add("chilling_reload", "칠링 리로드", "Chilling Reload", ["shotgun"], { cold: 0.6, reload: 0.4 });
 
   /* ---------------- PISTOL ---------------- */
-  add("hornet_strike", "호넷 스트라이크", "Hornet Strike", ["pistol"], { dmg: 2.2 });
+  add("hornet_strike", "호넷 스트라이크", "Hornet Strike", ["pistol"], { dmg: 2.2 }, { group: "p_hornet" });
   add("magnum_force", "매그넘 포스", "Magnum Force", ["pistol"], { dmg: 1.65, spreadAdd: 5.5 });   // wiki: "+5.5" spread at rank 10 (flat)
   add("augur_pact", "어거 팩트", "Augur Pact", ["pistol"], { dmg: 0.9 });
   add("semi_pistol_cannonade", "세미 피스톨 캐노네이드", "Semi-Pistol Cannonade", ["pistol"], { dmg: 3.0, pt: 1.5, lock: 1 }, { req: "semi" });
@@ -94,7 +94,7 @@
   add("sure_shot", "슈어 샷", "Sure Shot", ["pistol"], { sc: 0.9 }, { group: "p_sc" });
   add("galvanized_shot", "갈바나이즈드 샷", "Galvanized Shot", ["pistol"], { sc: 0.8 }, { group: "p_sc", cond: [{ when: "kill", eff: { gco: 1.2 }, stk: 3 }] });
   add("pistol_elementalist", "피스톨 엘리멘탈리스트", "Pistol Elementalist", ["pistol"], { sd: 0.9, reload: 0.6 });
-  add("gunslinger", "건슬링어", "Gunslinger", ["pistol"], { fr: 0.72 });
+  add("gunslinger", "건슬링어", "Gunslinger", ["pistol"], { fr: 0.72 }, { group: "p_gunsl" });
   add("anemic_agility", "애너믹 어질리티", "Anemic Agility", ["pistol"], { fr: 0.9, dmg: -0.15 });
   add("heated_charge", "히티드 차지", "Heated Charge", ["pistol"], { heat: 0.9 }, { group: "p_heat" });
   add("primed_heated_charge", "프라임드 히티드 차지", "Primed Heated Charge", ["pistol"], { heat: 1.65 }, { group: "p_heat" });
@@ -215,6 +215,36 @@
   add("quickening", "퀴크닝", "Quickening", ["melee"], { fr: 0.4 });
   add("gladiator_vice", "글래디에이터 바이스", "Gladiator Vice", ["melee"], { fr: 0.3 });
   add("reflex_coil", "리플렉스 코일", "Reflex Coil", ["melee"], { hae: 0.6 }, { req: "heavy", group: "m_reflex" });
+
+  /* ---------------- Update 45: Tau (2026-12-09, hotfix 45.0.2 2026-12-10) ---------------- */
+  // New mods the game data (WFCD Mods.json) doesn't have yet — numbers from the patch notes and the wiki mod pages (read 2026-12-12).
+  // Caustic (patch notes "New Corrosive Mods", renamed in Hotfix 45.0.2 "to prevent confusion, as they shared terms with unrelated
+  // Mods"; wiki Caustic Fortuity: rank 0–3, cost 4→7, Madurai). They are not variants of Speed Trigger / Reach etc. — arca.live
+  // 191835394 (2026-12-10): equipped together with the same-word mods in game.
+  const U45 = { drain: 7, pol: "madurai", maxRank: 3, rarity: "r", u45: true };
+  add("caustic_induction", "코스틱 인덕션", "Caustic Induction", ["rifle"], { corrm: 0.6, fr: 0.4 }, Object.assign({ note: "U45 신규 (이전 이름 코스틱 트리거)" }, U45));
+  add("caustic_ruinate", "코스틱 루이네이트", "Caustic Ruinate", ["shotgun"], { corrm: 0.6, cd: 0.4 }, Object.assign({ note: "U45 신규 (이전 이름 코스틱 래비지)" }, U45));
+  add("caustic_fortuity", "코스틱 포튜이티", "Caustic Fortuity", ["pistol"], { corrm: 0.6, cc: 0.4 }, Object.assign({ note: "U45 신규 (이전 이름 코스틱 스코프)" }, U45));
+  add("caustic_span", "코스틱 스팬", "Caustic Span", ["melee"], { corrm: 0.6 }, Object.assign({ note: "U45 신규 (이전 이름 코스틱 리치) — 사거리 +1은 계산에 없음 (근접 사거리 미구현)" }, U45));
+  // Sensate (patch notes "New Tau Damage Mods": +90% Tau at max rank; wiki Sensate pages: rank 0–5, cost 6→11, Naramon). Tau doesn't
+  // combine with Heat/Cold/Electricity/Toxin; with an Impact/Puncture/Slash mod it becomes Bind/Marrow/Rend (engine elementLayouts).
+  const SEN = { drain: 11, pol: "naramon", maxRank: 5, rarity: "r", u45: true, note: "U45 신규 — 타우 피해. 충격·관통·베기 모드(리벤 포함)와 같이 끼면 속박·골수·파열로 합쳐짐" };
+  add("sensate_rounds", "센세이트 라운즈", "Sensate Rounds", ["rifle"], { taum: 0.9 }, SEN);
+  add("sensate_shell", "센세이트 셸", "Sensate Shell", ["shotgun"], { taum: 0.9 }, SEN);
+  add("sensate_shot", "센세이트 샷", "Sensate Shot", ["pistol"], { taum: 0.9 }, SEN);
+  add("sensate_strike", "센세이트 스트라이크", "Sensate Strike", ["melee"], { taum: 0.9 }, SEN);
+  // Kinbound (patch notes "New Pistol Mods"; wiki Kinbound Hornet Strike: "the Kinbound Set variant of Hornet Strike", rank 0–10,
+  // cost 6→16, Umbra polarity; set level 2 = primary stat +25%: +275% Damage / +165% Fire Rate — in-game card arca.live 191723541).
+  // Sentient faction damage (×1.33, set ×1.7) has no target in the calculator. Variant of Hornet Strike / Gunslinger → same group.
+  const KIN = { drain: 16, pol: "umbra", maxRank: 10, set: "kinbound", setMul: 1.25, u45: true };
+  add("kinbound_hornet_strike", "킨바운드 호넷 스트라이크", "Kinbound Hornet Strike", ["pistol"], { dmg: 2.2 }, Object.assign({ group: "p_hornet", note: "킨바운드 세트 2개: 피해 +275% (센티언트 피해 배율은 계산 밖)" }, KIN));
+  add("kinbound_gunslinger", "킨바운드 건슬링어", "Kinbound Gunslinger", ["pistol"], { fr: 1.32 }, Object.assign({ group: "p_gunsl", note: "킨바운드 세트 2개: 연사 +165%" }, KIN));
+  // Weak point mods (patch notes "New Weakpoint Damage Mods"): weak point damage adds to the body-part multiplier like hsMult
+  // (wikiwiki ダメージの仕組み: (部位倍率 + 弱点ダメージMOD) × 1.5 on headshots). Overkill: wiki rank 0–5, cost 6→11, Madurai.
+  // Focus Fire / Crack Shot have no wiki page yet (2026-12-12): cost unknown → opt-in only.
+  add("overkill", "오버킬", "Overkill", ["shotgun"], { tox: 0.6, hsMult: 1.8 }, { drain: 11, pol: "madurai", maxRank: 5, rarity: "r", u45: true, note: "U45 신규 — 약점 피해 +180%는 헤드샷 비율을 넣었을 때만" });
+  add("focus_fire", "포커스 파이어", "Focus Fire", ["rifle"], { elec: 0.6, hsMult: 1.8 }, { u45: true, manual: "수용량·극성이 위키에 아직 없음 — 직접 골랐을 때만", note: "U45 신규 — 약점 피해 +180%는 헤드샷 비율을 넣었을 때만" });
+  add("crack_shot", "크랙 샷", "Crack Shot", ["pistol"], { cold: 0.6, hsMult: 1.8 }, { u45: true, manual: "수용량·극성이 위키에 아직 없음 — 직접 골랐을 때만", note: "U45 신규 — 약점 피해 +180%는 헤드샷 비율을 넣었을 때만" });
 
   /* ---------------- magazine / reload (ammo-supplement candidates) ---------------- */
   add("primed_magazine_warp", "프라임드 매거진 워프", "Primed Magazine Warp", ["rifle"], { mag: 0.55 }, { group: "r_mag", ammo: true });
@@ -457,6 +487,33 @@
   // capacity drain at max rank and polarity (game data); riven: 18 at rank 8, polarity treated as matching any slot
   const DR = {}; for (const e of root.WF_MODS_ALL || []) if (e.d != null && !(e.en in DR)) DR[e.en] = [e.d, e.p, e.f, e.r];
   for (const m of M) if (DR[m.en]) { m.drain = DR[m.en][0]; m.pol = DR[m.en][1]; m.maxRank = DR[m.en][2]; m.rarity = DR[m.en][3]; }
+  // Update 45 "IPS Mod Rework" (patch notes, max rank; wiki pages confirm Piercing Caliber/Breach Loader/Bore/Auger Strike are
+  // +180% Puncture — the notes' "+180% Impact" on those four is a typo). The game data (WFCD) still has the old values, so the
+  // effect and the card text are set here. punctMax: "Increase max stacks of Puncture Status by +1".
+  const IPS45 = {
+    "Rupture": [{ impact: 1.5 }, ["+150% 충격"]], "Crash Course": [{ impact: 1.8, dmg: 0.6 }, ["+180% 충격", "+60% 피해"]],
+    "Disruptor": [{ impact: 1.5 }, ["+150% 충격"]], "Full Contact": [{ impact: 1.8, dmg: 0.6 }, ["+180% 충격", "+60% 피해"]],
+    "Concussion Rounds": [{ impact: 1.5 }, ["+150% 충격"]], "Pummel": [{ impact: 1.8, dmg: 0.6 }, ["+180% 충격", "+60% 피해"]],
+    "Saxum Spittle": [{ impact: 1.2, sc: 0.6 }, ["+120% 충격", "+60% 상태 이상 확률"]],
+    "Heavy Trauma": [{ impact: 1.5 }, ["+150% 충격"]], "Primed Heavy Trauma": [{ impact: 2.75 }, ["+275% 충격"]],
+    "Collision Force": [{ impact: 1.8, dmg: 0.6 }, ["+180% 충격", "+60% 근접 피해"]],
+    "Saxum Thorax": [{ impact: 1.2, sc: 0.6 }, ["+120% 충격", "+60% 상태 이상 확률"]],
+    "Piercing Hit": [{ punct: 1.5 }, ["+150% 관통"]], "Piercing Caliber": [{ punct: 1.8, punctMax: 1 }, ["+180% 관통", "관통 상태 이상 최대 중첩 +1"]],
+    "Flechette": [{ punct: 1.5 }, ["+150% 관통"]], "Breach Loader": [{ punct: 1.8, punctMax: 1 }, ["+180% 관통", "관통 상태 이상 최대 중첩 +1"]],
+    "Accelerated Blast": [{ fr: 0.6, punct: 0.9 }, ["+90% 관통", "+60% 연사력"]], "No Return": [{ punct: 1.5 }, ["+150% 관통"]],
+    "Bore": [{ punct: 1.8, punctMax: 1 }, ["+180% 관통", "관통 상태 이상 최대 중첩 +1"]],
+    "Jugulus Spines": [{ punct: 1.2, sc: 0.6 }, ["+120% 관통", "+60% 상태 이상 확률"]], "Sundering Strike": [{ punct: 1.5 }, ["+150% 관통"]],
+    "Auger Strike": [{ punct: 1.8, punctMax: 1 }, ["+180% 관통", "관통 상태 이상 최대 중첩 +1"]],
+    "Jugulus Barbs": [{ punct: 1.2, sc: 0.6 }, ["+120% 관통", "+60% 상태 이상 확률"]],
+    "Rending Strike": [{ slash: 0.9, punct: 1.1 }, ["+110% 관통", "+90% 베기"]],
+    "Sawtooth Clip": [{ slash: 1.5 }, ["+150% 베기"]], "Fanged Fusillade": [{ slash: 1.8, dur: 0.45 }, ["+180% 베기", "+45% 상태 이상 지속 시간"]],
+    "Shredder": [{ slash: 1.5 }, ["+150% 베기"]], "Sweeping Serration": [{ slash: 1.8, dur: 0.45 }, ["+180% 베기", "+45% 상태 이상 지속 시간"]],
+    "Razor Shot": [{ slash: 1.5 }, ["+150% 베기"]], "Maim": [{ slash: 1.8, dur: 0.45 }, ["+180% 베기", "+45% 상태 이상 지속 시간"]],
+    "Carnis Stinger": [{ slash: 1.2, sc: 0.6 }, ["+120% 베기", "+60% 상태 이상 확률"]], "Jagged Edge": [{ slash: 1.5 }, ["+150% 베기"]],
+    "Buzz Kill": [{ slash: 1.8, dur: 0.45 }, ["+180% 베기", "+45% 상태 이상 지속 시간"]],
+    "Carnis Mandible": [{ slash: 1.2, sc: 0.6 }, ["+120% 베기", "+60% 상태 이상 확률"]],
+  };
+  for (const m of M) if (IPS45[m.en]) { m.eff = Object.assign({}, IPS45[m.en][0]); m.kd = IPS45[m.en][1]; m.unparsed = []; m.noCalc = false; m.u45 = true; }
   // the game's "Incompatible Mods" (wiki): e.g. Critical Delay can't go with Point Strike
   const EXCL = root.WF_MOD_EXCL || {};
   for (const m of M) if (EXCL[m.en]) m.excl = EXCL[m.en];
@@ -481,11 +538,13 @@
   for (const k in root.WF_FRAME_ARCANES) { const A = root.WF_FRAME_ARCANES[k]; if (FA_IND[A.en]) Object.assign(A, { ind: true, note: FA_IND[A.en] }); }
   root.WF_ARCANES = ARC;
   /* riven base values before disposition (now 1.2 for every weapon, Hotfix 44.1.3) and the stat-count multiplier.
+   * Update 45: Impact/Puncture/Slash ×1.5 (patch notes "IPS Mod Rework"; negatives too — arca.live 191826788 rivens at −156…−168%,
+   * past the old −118.8% cap).
    * wikiwiki "Riven Mod" stat tables (2026-10). Damage-relevant stats only; the rest live in app.js RIV_OTHER. */
   root.WF_RIVEN = {
-    rifle: { dmg: 1.65, ms: 0.9, cc: 1.4999, cd: 1.19997, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.1997, punct: 1.1997, slash: 1.1997, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.6003, reload: 0.49995, mag: 0.49995 },
-    shotgun: { dmg: 1.647, ms: 1.197, cc: 0.9, cd: 0.9, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.1997, punct: 1.1997, slash: 1.1997, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.9, reload: 0.49995, mag: 0.49995 },
-    pistol: { dmg: 2.196, ms: 1.197, cc: 1.4999, cd: 0.9, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.1997, punct: 1.1997, slash: 1.1997, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.747, reload: 0.49995, mag: 0.49995 },
-    melee: { dmg: 1.647, cc: 1.8, cd: 0.9, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.197, punct: 1.197, slash: 1.197, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.549, ic: 24.5 },
+    rifle: { dmg: 1.65, ms: 0.9, cc: 1.4999, cd: 1.19997, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.79955, punct: 1.79955, slash: 1.79955, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.6003, reload: 0.49995, mag: 0.49995 },
+    shotgun: { dmg: 1.647, ms: 1.197, cc: 0.9, cd: 0.9, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.79955, punct: 1.79955, slash: 1.79955, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.9, reload: 0.49995, mag: 0.49995 },
+    pistol: { dmg: 2.196, ms: 1.197, cc: 1.4999, cd: 0.9, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.79955, punct: 1.79955, slash: 1.79955, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.747, reload: 0.49995, mag: 0.49995 },
+    melee: { dmg: 1.647, cc: 1.8, cd: 0.9, heat: 0.9, cold: 0.9, elec: 0.9, tox: 0.9, impact: 1.7955, punct: 1.7955, slash: 1.7955, sc: 0.9, sd: 0.9, dur: 0.9999, fr: 0.549, ic: 24.5 },
   };
 })(typeof self !== "undefined" ? self : globalThis);
