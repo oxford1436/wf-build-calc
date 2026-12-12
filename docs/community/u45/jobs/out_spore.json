@@ -1,0 +1,523 @@
+{
+ "atk": "한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}"
+ ],
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 3.244248816390709,
+   "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 3.244248816390709
+  },
+  "lay": "impact1.00+viral1.20+heat1.65",
+  "stat": {
+   "cc": 1.004,
+   "cd": 8.13,
+   "sc": 0.286,
+   "rate": 1.84,
+   "ms": 3.75
+  },
+  "mods": [
+   "피스톨 페스틸런스",
+   "프로스트바이트",
+   "프라임드 히티드 차지",
+   "갈바나이즈드 디퓨젼",
+   "프라임드 피스톨 갬빗",
+   "리썰 토렌트",
+   "프라임드 타겟 크래커",
+   "프라임드 펄미네이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "피스톨 페스틸런스",
+   "best": [
+    {
+     "ko": "패서전 라운즈",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    },
+    {
+     "ko": "프라임드 컨벌션",
+     "u45": false,
+     "geo": 0.2989,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.295,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.303
+     }
+    },
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 0.293,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.278,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.309
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.293
+   }
+  },
+  {
+   "slot": "프로스트바이트",
+   "best": [
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.0821,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.082,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.082
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    },
+    {
+     "ko": "프라임드 컨벌션",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.3315
+   }
+  },
+  {
+   "slot": "프라임드 히티드 차지",
+   "best": [
+    {
+     "ko": "스코치",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    },
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 0.5442,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.544,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.544
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 0.5442,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.544,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.544
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.5442
+   }
+  },
+  {
+   "slot": "갈바나이즈드 디퓨젼",
+   "best": [
+    {
+     "ko": "배럴 디퓨젼",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    },
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 0.8851,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.885,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.885
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.8174,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.817,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.817
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 0.8851
+   }
+  },
+  {
+   "slot": "프라임드 피스톨 갬빗",
+   "best": [
+    {
+     "ko": "코스틱 포튜이티",
+     "u45": true,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    },
+    {
+     "ko": "크리핑 불스아이",
+     "u45": false,
+     "geo": 0.9332,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.933,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.933
+     }
+    },
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 0.8225,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.823,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.823
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 1
+   }
+  },
+  {
+   "slot": "리썰 토렌트",
+   "best": [
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 1.2142,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.214,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.214
+     }
+    },
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.1193,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.119,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.119
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.1193,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.119,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.119
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 1.2142
+   }
+  },
+  {
+   "slot": "프라임드 타겟 크래커",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    },
+    {
+     "ko": "매그넘 포스",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    },
+    {
+     "ko": "어거 팩트",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 1
+   }
+  },
+  {
+   "slot": "프라임드 펄미네이션",
+   "best": [
+    {
+     "ko": "액셀러레이티드 아이소토프",
+     "u45": false,
+     "geo": 0.9922,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.992,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.992
+     }
+    },
+    {
+     "ko": "코스틱 포튜이티",
+     "u45": true,
+     "geo": 0.9575,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.957,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.957
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 0.9555,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.956,
+      "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.956
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.9575
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "킨바운드 세트 (리썰·프라임드 피스톨 갬빗 자리)",
+   "mods": [
+    "피스톨 페스틸런스",
+    "프로스트바이트",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "킨바운드 호넷 스트라이크",
+    "킨바운드 건슬링어",
+    "프라임드 타겟 크래커",
+    "프라임드 펄미네이션"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+viral1.20+heat1.65",
+   "stat": {
+    "cc": 0.35,
+    "cd": 8.13,
+    "sc": 0.286,
+    "rate": 2.4,
+    "ms": 3.15
+   },
+   "geo": 0.7828,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.783,
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.783
+   },
+   "clash": false
+  },
+  {
+   "n": "킨바운드 세트 (리썰·펄미네이션 자리)",
+   "mods": [
+    "피스톨 페스틸런스",
+    "프로스트바이트",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "킨바운드 건슬링어",
+    "프라임드 타겟 크래커",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+viral1.20+heat1.65",
+   "stat": {
+    "cc": 1.004,
+    "cd": 8.13,
+    "sc": 0.286,
+    "rate": 2.4,
+    "ms": 3.15
+   },
+   "geo": 1.1485,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.148,
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.148
+   },
+   "clash": false
+  },
+  {
+   "n": "코스틱 포튜이티 (피스톨 페스틸런스 자리)",
+   "mods": [
+    "코스틱 포튜이티",
+    "프로스트바이트",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "리썰 토렌트",
+    "프라임드 타겟 크래커",
+    "프라임드 펄미네이션"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+blast2.25+corr0.60",
+   "stat": {
+    "cc": 1.144,
+    "cd": 8.13,
+    "sc": 0.208,
+    "rate": 1.84,
+    "ms": 3.75
+   },
+   "geo": 0.2333,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 0.229,
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.238
+   },
+   "clash": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 세팅",
+   "mods": [
+    "피스톨 페스틸런스",
+    "아이스 스톰",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "킨바운드 건슬링어",
+    "프라임드 타겟 크래커",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+viral1.00+heat1.65",
+   "stat": {
+    "cc": 1.004,
+    "cd": 8.13,
+    "sc": 0.208,
+    "rate": 2.66,
+    "ms": 3.15
+   },
+   "geo": 1.2742,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.274,
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.274
+   },
+   "ids": [
+    "pistol_pestilence",
+    "ice_storm",
+    "primed_heated_charge",
+    "galvanized_diffusion",
+    "primed_pistol_gambit",
+    "kinbound_gunslinger",
+    "primed_target_cracker",
+    "kinbound_hornet_strike"
+   ]
+  },
+  {
+   "n": "found from 킨바운드 세트 (리썰·프라임드 피스톨 갬빗 자리)",
+   "mods": [
+    "패서전 라운즈",
+    "아이스 스톰",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "킨바운드 건슬링어",
+    "프라임드 타겟 크래커",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+viral1.30+heat1.65",
+   "stat": {
+    "cc": 1.004,
+    "cd": 8.13,
+    "sc": 0.13,
+    "rate": 2.66,
+    "ms": 3.15
+   },
+   "geo": 1.2742,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.274,
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.274
+   },
+   "ids": [
+    "pathogen_rounds",
+    "ice_storm",
+    "primed_heated_charge",
+    "galvanized_diffusion",
+    "primed_pistol_gambit",
+    "kinbound_gunslinger",
+    "primed_target_cracker",
+    "kinbound_hornet_strike"
+   ]
+  },
+  {
+   "n": "found from 킨바운드 세트 (리썰·펄미네이션 자리)",
+   "mods": [
+    "피스톨 페스틸런스",
+    "아이스 스톰",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "킨바운드 건슬링어",
+    "프라임드 타겟 크래커",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+viral1.00+heat1.65",
+   "stat": {
+    "cc": 1.004,
+    "cd": 8.13,
+    "sc": 0.208,
+    "rate": 2.66,
+    "ms": 3.15
+   },
+   "geo": 1.2742,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0]}": 1.274,
+    "crowd+{\"factions\":[\"corrupted\"],\"level\":150,\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1.274
+   },
+   "ids": [
+    "pistol_pestilence",
+    "ice_storm",
+    "primed_heated_charge",
+    "galvanized_diffusion",
+    "primed_pistol_gambit",
+    "kinbound_gunslinger",
+    "primed_target_cracker",
+    "kinbound_hornet_strike"
+   ]
+  }
+ ],
+ "nEval": 6064,
+ "errs": []
+}

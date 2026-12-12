@@ -1,0 +1,416 @@
+{
+ "atk": "로켓 한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"infested\"]}"
+ ],
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"infested\"]}": 55.79999999999998
+  },
+  "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+  "stat": {
+   "cc": 0.09,
+   "cd": 3.2,
+   "sc": 0.752,
+   "rate": 4.65,
+   "ms": 4.02
+  },
+  "mods": [
+   "멀리그난트 포스",
+   "리벤",
+   "프라임드 파이어스톰",
+   "갈바나이즈드 체임버",
+   "나이트워치 네이팜",
+   "스피드 트리거",
+   "프라임드 베인 오브 인페스티드",
+   "바일 액셀러레이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "멀리그난트 포스",
+   "best": [
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.0753,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1.075
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 1.0753,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1.075
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.0753,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1.075
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.0753
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "파이어스톰",
+     "u45": false,
+     "geo": 0.6229,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.623
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.4119,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.412
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.4113,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.411
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.4109
+   }
+  },
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "스플릿 체임버",
+     "u45": false,
+     "geo": 0.9942,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.994
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.8662,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.866
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.8623,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.862
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.8603
+   }
+  },
+  {
+   "slot": "나이트워치 네이팜",
+   "best": [
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.0753,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1.075
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 1.0753,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1.075
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.0753,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1.075
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.0753
+   }
+  },
+  {
+   "slot": "스피드 트리거",
+   "best": [
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9839,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.984
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.9516,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.952
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 0.9355,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.935
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9355
+   }
+  },
+  {
+   "slot": "프라임드 베인 오브 인페스티드",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1
+     }
+    },
+    {
+     "ko": "포인트 스트라이크",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.8603
+   }
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.8871,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.887
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.8548,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.855
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 0.8387,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"]}": 0.839
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.8387
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "코스틱 인덕션 (스피드 트리거 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "코스틱 인덕션",
+    "프라임드 베인 오브 인페스티드",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45+corr0.60",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 4.35,
+    "ms": 4.02
+   },
+   "geo": 0.9355,
+   "per": {
+    "crowd+{\"factions\":[\"infested\"]}": 0.935
+   },
+   "clash": false
+  },
+  {
+   "n": "코스틱 인덕션 (바일 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "스피드 트리거",
+    "프라임드 베인 오브 인페스티드",
+    "코스틱 인덕션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45+corr0.60",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 3.9,
+    "ms": 4.02
+   },
+   "geo": 0.8387,
+   "per": {
+    "crowd+{\"factions\":[\"infested\"]}": 0.839
+   },
+   "clash": false
+  },
+  {
+   "n": "팽드 퓨질레이드 (스피드 트리거 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "팽드 퓨설레이드",
+    "프라임드 베인 오브 인페스티드",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 3.75,
+    "ms": 4.02
+   },
+   "geo": 0.8065,
+   "per": {
+    "crowd+{\"factions\":[\"infested\"]}": 0.806
+   },
+   "clash": false
+  },
+  {
+   "n": "피어싱 칼리버 (스피드 트리거 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "피어싱 칼리버",
+    "프라임드 베인 오브 인페스티드",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.65+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 3.75,
+    "ms": 4.02
+   },
+   "geo": 0.8065,
+   "per": {
+    "crowd+{\"factions\":[\"infested\"]}": 0.806
+   },
+   "clash": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 사이트-09 인페스티드",
+   "mods": [
+    "프라임드 슈레드",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "스피드 트리거",
+    "프라임드 베인 오브 인페스티드",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+rad4.42+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.47,
+    "rate": 5.47,
+    "ms": 4.02
+   },
+   "geo": 1.0753,
+   "per": {
+    "crowd+{\"factions\":[\"infested\"]}": 1.075
+   },
+   "ids": [
+    "primed_shred",
+    "__riven",
+    "primed_firestorm",
+    "galvanized_chamber",
+    "nightwatch_napalm",
+    "speed_trigger",
+    "primed_bane_of_infested",
+    "vile_acceleration"
+   ]
+  }
+ ],
+ "nEval": 551,
+ "errs": []
+}

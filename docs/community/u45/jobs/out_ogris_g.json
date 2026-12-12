@@ -1,0 +1,416 @@
+{
+ "atk": "로켓 한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"grineer\"]}"
+ ],
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"grineer\"]}": 22.499999999999996
+  },
+  "lay": "impact0.54+punct0.23+corr5.40+heat0.22+viral1.45",
+  "stat": {
+   "cc": 0.09,
+   "cd": 3.2,
+   "sc": 1.034,
+   "rate": 3.75,
+   "ms": 4.02
+  },
+  "mods": [
+   "멀리그난트 포스",
+   "리벤",
+   "프라임드 파이어스톰",
+   "갈바나이즈드 체임버",
+   "나이트워치 네이팜",
+   "하이 볼티지",
+   "프라임드 베인 오브 그리니어",
+   "바일 액셀러레이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "멀리그난트 포스",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 1.24,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.24
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.22,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.22
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 1.18,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.18
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.16
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "파이어스톰",
+     "u45": false,
+     "geo": 0.7203,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.72
+     }
+    },
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 0.6081,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.608
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.5983,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.598
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.5973
+   }
+  },
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 1.029,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.029
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.0124,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.012
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9626
+   }
+  },
+  {
+   "slot": "나이트워치 네이팜",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 1.24,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.24
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.22,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.22
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 1.18,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.18
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.16
+   }
+  },
+  {
+   "slot": "하이 볼티지",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 1.24,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.24
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.22,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.22
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 1.18,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.18
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.16
+   }
+  },
+  {
+   "slot": "프라임드 베인 오브 그리니어",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 1.029,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.029
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.0124,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.012
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9626
+   }
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 0.88,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.88
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.86,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.86
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.82,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.82
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.8
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "코스틱 인덕션 (하이 볼티지 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "코스틱 인덕션",
+    "프라임드 베인 오브 그리니어",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45+corr0.60",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 4.35,
+    "ms": 4.02
+   },
+   "geo": 1.16,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.16
+   },
+   "clash": false
+  },
+  {
+   "n": "코스틱 인덕션 (바일 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "하이 볼티지",
+    "프라임드 베인 오브 그리니어",
+    "코스틱 인덕션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+corr6.00+heat0.22+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 1.034,
+    "rate": 3,
+    "ms": 4.02
+   },
+   "geo": 0.8,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.8
+   },
+   "clash": false
+  },
+  {
+   "n": "팽드 퓨질레이드 (하이 볼티지 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "팽드 퓨설레이드",
+    "프라임드 베인 오브 그리니어",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 3.75,
+    "ms": 4.02
+   },
+   "geo": 1,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1
+   },
+   "clash": false
+  },
+  {
+   "n": "피어싱 칼리버 (하이 볼티지 자리)",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "피어싱 칼리버",
+    "프라임드 베인 오브 그리니어",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.65+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 3.75,
+    "ms": 4.02
+   },
+   "geo": 1,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1
+   },
+   "clash": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 사이트-09 그리니어",
+   "mods": [
+    "스피드 트리거",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "프라임드 슈레드",
+    "비질란티 퍼버",
+    "프라임드 베인 오브 그리니어",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+rad4.42+viral1.45",
+   "stat": {
+    "cc": 0.095,
+    "cd": 3.2,
+    "sc": 0.47,
+    "rate": 6.15,
+    "ms": 4.02
+   },
+   "geo": 1.4709,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.471
+   },
+   "ids": [
+    "speed_trigger",
+    "__riven",
+    "primed_firestorm",
+    "galvanized_chamber",
+    "primed_shred",
+    "vigilante_fervor",
+    "primed_bane_of_grineer",
+    "vile_acceleration"
+   ]
+  }
+ ],
+ "nEval": 771,
+ "errs": []
+}

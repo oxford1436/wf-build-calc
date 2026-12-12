@@ -25,7 +25,7 @@ const jobs = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
         // (candidateMods, boss: true so plain mods are allowed — P6), conflicts removed with the engine's own clash(); meta carries magazine and the swapped slot
         if (nb && !nb.done) {
           nb.done = true; const MODS = window.WF_MODS, byEn = (n) => MODS.find((m) => m.en === n), atk = st.weapon.attacks[st.atk];
-          const cands = A.candidateMods(st.weapon, atk, { boss: true }).filter((m) => !m.manual), baseM = nb.base.map((n) => /^riven/i.test(n) ? null : byEn(n));
+          const cands = A.candidateMods(st.weapon, atk, { boss: true }).filter((m) => !m.manual && (!nb.onlyU45 || m.u45)), baseM = nb.base.map((n) => /^riven/i.test(n) ? null : byEn(n));
           const magOf = (ms) => Math.round(nb.mag0 * (1 + ms.reduce((q, m) => q + (m && m.eff && m.eff.mag || 0), 0)));
           const mk = (ms, label) => ({ n: nb.tag + " " + label, mods: ms.map((m, i) => m ? m.en : nb.base[i]), arcane: nb.arcane, rivStats: nb.rivStats, meta: { mag: magOf(ms), fac: ms.some((m) => m && /^Primed Cleanse/.test(m.en)) ? 1.55 : 1 } });
           builds = [mk(baseM, "base")];

@@ -1,0 +1,285 @@
+{
+ "atk": "인카논 형태",
+ "evo": {
+  "2": 1,
+  "3": 2,
+  "4": 0
+ },
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single",
+  "boss"
+ ],
+ "nCands": 52,
+ "seeds": [
+  {
+   "n": "킨바운드(호넷·리썰)",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "킨바운드 건슬링어",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "ids": [
+    "__riven",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "merciless_gunfight",
+    "primed_convulsion",
+    "primed_target_cracker",
+    "kinbound_gunslinger",
+    "kinbound_hornet_strike"
+   ],
+   "arcane": "secondary_enervate",
+   "riv": [
+    "fr",
+    "dmg",
+    "viralm"
+   ],
+   "neg": null,
+   "per": {
+    "crowd": 9.602707027992546,
+    "crowd+{\"killRamp\":false}": 9.805256072861692,
+    "single": 30.545223184896216,
+    "boss": 3.1487487355145647
+   },
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 46.96,
+    "ms": 4.05
+   },
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "lays": {
+    "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11": {
+     "crowd": 9.6027,
+     "crowd+{\"killRamp\":false}": 9.8053,
+     "single": 30.5452,
+     "boss": 3.1487
+    }
+   }
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 킨바운드(호넷·리썰)",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "킨바운드 건슬링어",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "ids": [
+    "__riven",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "merciless_gunfight",
+    "primed_convulsion",
+    "primed_target_cracker",
+    "kinbound_gunslinger",
+    "kinbound_hornet_strike"
+   ],
+   "arcane": "secondary_enervate",
+   "riv": [
+    "ms",
+    "fr",
+    "viralm"
+   ],
+   "neg": null,
+   "per": {
+    "crowd": 9.680560247307659,
+    "crowd+{\"killRamp\":false}": 9.758976876094312,
+    "single": 34.510938953829815,
+    "boss": 3.1203931156555935
+   },
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 46.96,
+    "ms": 5.53
+   },
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "lays": {
+    "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11": {
+     "crowd": 9.6806,
+     "crowd+{\"killRamp\":false}": 9.759,
+     "single": 34.5109,
+     "boss": 3.1204
+    }
+   },
+   "g": 9.227542680460964
+  }
+ ],
+ "evals": [
+  {
+   "n": "12-10 추천",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "호넷 스트라이크"
+   ],
+   "ids": [
+    "__riven",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "merciless_gunfight",
+    "primed_convulsion",
+    "primed_target_cracker",
+    "lethal_torrent",
+    "hornet_strike"
+   ],
+   "arcane": "secondary_enervate",
+   "riv": [
+    "fr",
+    "dmg",
+    "viralm"
+   ],
+   "neg": null,
+   "per": {
+    "crowd": 9.513560823840448,
+    "crowd+{\"killRamp\":false}": 9.619258760753505,
+    "single": 25.830319608827065,
+    "boss": 2.67742923656365
+   },
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 35.15,
+    "ms": 4.65
+   },
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "lays": {
+    "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11": {
+     "crowd": 9.5136,
+     "crowd+{\"killRamp\":false}": 9.6193,
+     "single": 25.8303,
+     "boss": 2.6774
+    }
+   }
+  },
+  {
+   "n": "킨바운드 리벤 cd",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "킨바운드 건슬링어",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "ids": [
+    "__riven",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "merciless_gunfight",
+    "primed_convulsion",
+    "primed_target_cracker",
+    "kinbound_gunslinger",
+    "kinbound_hornet_strike"
+   ],
+   "arcane": "secondary_enervate",
+   "riv": [
+    "cd",
+    "dmg",
+    "viralm"
+   ],
+   "neg": null,
+   "per": {
+    "crowd": 9.700318494761103,
+    "crowd+{\"killRamp\":false}": 9.810128601564143,
+    "single": 29.019675481293653,
+    "boss": 3.083110477175379
+   },
+   "stat": {
+    "cc": 1.21,
+    "cd": 12.19,
+    "sc": 0.774,
+    "rate": 36.56,
+    "ms": 4.05
+   },
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "lays": {
+    "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11": {
+     "crowd": 9.7003,
+     "crowd+{\"killRamp\":false}": 9.8101,
+     "single": 29.0197,
+     "boss": 3.0831
+    }
+   }
+  },
+  {
+   "n": "킨바운드 리벤 ms",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "킨바운드 건슬링어",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "ids": [
+    "__riven",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "merciless_gunfight",
+    "primed_convulsion",
+    "primed_target_cracker",
+    "kinbound_gunslinger",
+    "kinbound_hornet_strike"
+   ],
+   "arcane": "secondary_enervate",
+   "riv": [
+    "ms",
+    "dmg",
+    "viralm"
+   ],
+   "neg": null,
+   "per": {
+    "crowd": 9.723184229445994,
+    "crowd+{\"killRamp\":false}": 9.810128601564143,
+    "single": 29.019675481293653,
+    "boss": 3.5847252183210534
+   },
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 36.56,
+    "ms": 5.53
+   },
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "lays": {
+    "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11": {
+     "crowd": 9.7232,
+     "crowd+{\"killRamp\":false}": 9.8101,
+     "single": 29.0197,
+     "boss": 3.5847
+    }
+   }
+  }
+ ],
+ "nStarts": 1,
+ "nEval": 3264,
+ "errs": []
+}

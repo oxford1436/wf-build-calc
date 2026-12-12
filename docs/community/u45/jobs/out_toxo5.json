@@ -1,0 +1,523 @@
+{
+ "atk": "인카논 형태",
+ "evo": {
+  "2": 1,
+  "3": 2,
+  "4": 0
+ },
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single",
+  "boss"
+ ],
+ "base": {
+  "per": {
+   "crowd": 9.513560823840448,
+   "crowd+{\"killRamp\":false}": 9.619258760753505,
+   "single": 25.830319608827065,
+   "boss": 2.67742923656365
+  },
+  "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+  "stat": {
+   "cc": 1.21,
+   "cd": 8.85,
+   "sc": 0.774,
+   "rate": 35.15,
+   "ms": 4.65
+  },
+  "mods": [
+   "리벤",
+   "갈바나이즈드 샷",
+   "갈바나이즈드 디퓨젼",
+   "머시리스 건파이트",
+   "프라임드 컨벌션",
+   "프라임드 타겟 크래커",
+   "리썰 토렌트",
+   "호넷 스트라이크"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "갈바나이즈드 샷",
+   "best": [
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 1.0052,
+     "per": {
+      "crowd": 0.99,
+      "crowd+{\"killRamp\":false}": 0.984,
+      "single": 0.891,
+      "boss": 1.177
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9475,
+     "per": {
+      "crowd": 0.976,
+      "crowd+{\"killRamp\":false}": 0.972,
+      "single": 0.807,
+      "boss": 1.053
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.9269,
+     "per": {
+      "crowd": 0.973,
+      "crowd+{\"killRamp\":false}": 0.968,
+      "single": 0.771,
+      "boss": 1.018
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 1.0052
+   }
+  },
+  {
+   "slot": "갈바나이즈드 디퓨젼",
+   "best": [
+    {
+     "ko": "배럴 디퓨젼",
+     "u45": false,
+     "geo": 0.943,
+     "per": {
+      "crowd": 0.971,
+      "crowd+{\"killRamp\":false}": 0.962,
+      "single": 0.846,
+      "boss": 1
+     }
+    },
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 0.9276,
+     "per": {
+      "crowd": 0.963,
+      "crowd+{\"killRamp\":false}": 0.953,
+      "single": 0.825,
+      "boss": 0.978
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.8722,
+     "per": {
+      "crowd": 0.949,
+      "crowd+{\"killRamp\":false}": 0.94,
+      "single": 0.747,
+      "boss": 0.869
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 0.9276
+   }
+  },
+  {
+   "slot": "머시리스 건파이트",
+   "best": [
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 1.0521,
+     "per": {
+      "crowd": 0.886,
+      "crowd+{\"killRamp\":false}": 0.887,
+      "single": 1.259,
+      "boss": 1.237
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9896,
+     "per": {
+      "crowd": 0.878,
+      "crowd+{\"killRamp\":false}": 0.88,
+      "single": 1.14,
+      "boss": 1.089
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.9721,
+     "per": {
+      "crowd": 0.874,
+      "crowd+{\"killRamp\":false}": 0.876,
+      "single": 1.089,
+      "boss": 1.07
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 1.0521
+   }
+  },
+  {
+   "slot": "프라임드 컨벌션",
+   "best": [
+    {
+     "ko": "졸트",
+     "u45": false,
+     "geo": 0.9393,
+     "per": {
+      "crowd": 0.975,
+      "crowd+{\"killRamp\":false}": 0.975,
+      "single": 0.885,
+      "boss": 0.925
+     }
+    },
+    {
+     "ko": "코스틱 포튜이티",
+     "u45": true,
+     "geo": 0.9127,
+     "per": {
+      "crowd": 0.963,
+      "crowd+{\"killRamp\":false}": 0.972,
+      "single": 0.914,
+      "boss": 0.811
+     }
+    },
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 0.8592,
+     "per": {
+      "crowd": 0.947,
+      "crowd+{\"killRamp\":false}": 0.961,
+      "single": 0.916,
+      "boss": 0.653
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.9127
+   }
+  },
+  {
+   "slot": "프라임드 타겟 크래커",
+   "best": [
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 1.0016,
+     "per": {
+      "crowd": 0.981,
+      "crowd+{\"killRamp\":false}": 0.984,
+      "single": 1.065,
+      "boss": 0.978
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9463,
+     "per": {
+      "crowd": 0.969,
+      "crowd+{\"killRamp\":false}": 0.973,
+      "single": 0.965,
+      "boss": 0.882
+     }
+    },
+    {
+     "ko": "액셀러레이티드 아이소토프",
+     "u45": false,
+     "geo": 0.9401,
+     "per": {
+      "crowd": 0.976,
+      "crowd+{\"killRamp\":false}": 0.978,
+      "single": 0.998,
+      "boss": 0.82
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 1.0016
+   }
+  },
+  {
+   "slot": "리썰 토렌트",
+   "best": [
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 1.0248,
+     "per": {
+      "crowd": 0.997,
+      "crowd+{\"killRamp\":false}": 1.001,
+      "single": 1.089,
+      "boss": 1.015
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9565,
+     "per": {
+      "crowd": 0.984,
+      "crowd+{\"killRamp\":false}": 0.99,
+      "single": 0.97,
+      "boss": 0.886
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.9327,
+     "per": {
+      "crowd": 0.977,
+      "crowd+{\"killRamp\":false}": 0.984,
+      "single": 0.919,
+      "boss": 0.856
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 1.0248
+   }
+  },
+  {
+   "slot": "호넷 스트라이크",
+   "best": [
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 1.057,
+     "per": {
+      "crowd": 0.997,
+      "crowd+{\"killRamp\":false}": 0.995,
+      "single": 1.259,
+      "boss": 1
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1,
+     "per": {
+      "crowd": 1,
+      "crowd+{\"killRamp\":false}": 1,
+      "single": 1,
+      "boss": 1
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9933,
+     "per": {
+      "crowd": 0.984,
+      "crowd+{\"killRamp\":false}": 0.984,
+      "single": 1.14,
+      "boss": 0.882
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 1.057
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "KHS@호넷 + KGS@리썰 (61/60 초과)",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "킨바운드 건슬링어",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 46.96,
+    "ms": 4.05
+   },
+   "geo": 1.0937,
+   "per": {
+    "crowd": 1.009,
+    "crowd+{\"killRamp\":false}": 1.019,
+    "single": 1.183,
+    "boss": 1.176
+   },
+   "clash": false
+  },
+  {
+   "n": "KHS@호넷 + KGS@프타크",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "킨바운드 건슬링어",
+    "리썰 토렌트",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 5.55,
+    "sc": 0.774,
+    "rate": 53.71,
+    "ms": 4.65
+   },
+   "geo": 1.0963,
+   "per": {
+    "crowd": 1.006,
+    "crowd+{\"killRamp\":false}": 1.006,
+    "single": 1.236,
+    "boss": 1.155
+   },
+   "clash": false
+  },
+  {
+   "n": "KHS@호넷 + KGS@머시리스",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "킨바운드 건슬링어",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 7.5,
+    "sc": 0.774,
+    "rate": 53.71,
+    "ms": 4.65
+   },
+   "geo": 1.1182,
+   "per": {
+    "crowd": 0.892,
+    "crowd+{\"killRamp\":false}": 0.9,
+    "single": 1.353,
+    "boss": 1.44
+   },
+   "clash": false
+  },
+  {
+   "n": "KHS@호넷 + KGS@갈바샷",
+   "mods": [
+    "리벤",
+    "킨바운드 건슬링어",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.43,
+    "rate": 53.71,
+    "ms": 4.65
+   },
+   "geo": 1.0985,
+   "per": {
+    "crowd": 1.008,
+    "crowd+{\"killRamp\":false}": 1.002,
+    "single": 1.06,
+    "boss": 1.361
+   },
+   "clash": false
+  },
+  {
+   "n": "KHS@호넷 + KGS@갈바디퓨전",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "킨바운드 건슬링어",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "킨바운드 호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 53.71,
+    "ms": 2.6
+   },
+   "geo": 0.9992,
+   "per": {
+    "crowd": 0.972,
+    "crowd+{\"killRamp\":false}": 0.967,
+    "single": 0.938,
+    "boss": 1.131
+   },
+   "clash": false
+  },
+  {
+   "n": "KHS@리썰 + KGS@호넷 (같은 칸 반대)",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "킨바운드 호넷 스트라이크",
+    "킨바운드 건슬링어"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 46.96,
+    "ms": 4.05
+   },
+   "geo": 1.0937,
+   "per": {
+    "crowd": 1.009,
+    "crowd+{\"killRamp\":false}": 1.019,
+    "single": 1.183,
+    "boss": 1.176
+   },
+   "clash": false
+  }
+ ],
+ "nEval": 1216,
+ "errs": []
+}

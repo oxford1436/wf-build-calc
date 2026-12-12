@@ -1,0 +1,6 @@
+{"w":"dual_toxocyst","a":1,"evo":{"2":1,"3":2,"4":0},"search":true,"fixArc":true,
+ "weights":{"crowd":1,"crowd+{\"killRamp\":false}":1,"single":1,"boss":1},
+ "seeds":[{"n":"킨바운드(호넷·리썰)","mods":["Riven","Galvanized Shot","Galvanized Diffusion","Merciless Gunfight","Primed Convulsion","Primed Target Cracker","Kinbound Gunslinger","Kinbound Hornet Strike"],"arcane":"secondary_enervate","riv":["fr","dmg","viralm"]}],
+ "eval":[{"n":"12-10 추천","mods":["Riven","Galvanized Shot","Galvanized Diffusion","Merciless Gunfight","Primed Convulsion","Primed Target Cracker","Lethal Torrent","Hornet Strike"],"arcane":"secondary_enervate","riv":["fr","dmg","viralm"]},
+         {"n":"킨바운드 리벤 cd","mods":["Riven","Galvanized Shot","Galvanized Diffusion","Merciless Gunfight","Primed Convulsion","Primed Target Cracker","Kinbound Gunslinger","Kinbound Hornet Strike"],"arcane":"secondary_enervate","riv":["cd","dmg","viralm"]},
+         {"n":"킨바운드 리벤 ms","mods":["Riven","Galvanized Shot","Galvanized Diffusion","Merciless Gunfight","Primed Convulsion","Primed Target Cracker","Kinbound Gunslinger","Kinbound Hornet Strike"],"arcane":"secondary_enervate","riv":["ms","dmg","viralm"]}]}
