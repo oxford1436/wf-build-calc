@@ -21,7 +21,7 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
     const A = window.WF_APP, E = window.WFEngine, st = A.st, w = st.weapon, atk = w.attacks[st.atk], cls = w.cls === "pistol" ? "pistol" : w.cls;
     const wt = job.weights || { crowd: 1, boss: 1 }, scen = Object.keys(wt);
     const O = {}; for (const s of scen) { const i = s.indexOf("+"); const sc = i < 0 ? s : s.slice(0, i), extra = i < 0 ? null : s.slice(i + 1);
-      O[s] = Object.assign(A.readOpts(), { scenario: sc }, job.o || {}, extra ? JSON.parse(extra) : {}); O[s].targets = E.targetsFor(O[s]);
+      O[s] = Object.assign(A.readOpts(), { scenario: sc, handPenalty: false }, job.o || {}, extra ? JSON.parse(extra) : {}); O[s].targets = E.targetsFor(O[s]);
       if (O[s].hpMult) for (const k of ["lo", "hi", "top"]) for (const fa of Object.keys(O[s].targets[k])) for (const t of Object.values(O[s].targets[k][fa])) { if (t && t.hp) { t.hp *= O[s].hpMult; t.sh *= O[s].hpMult; } } }
     const exRe = job.exclude ? new RegExp(job.exclude, "i") : null;   // v2.28 e.g. "Kinbound" (Umbra-polarity mods — user: no Umbra Forma on weapons)
     const cands = [...new Map([].concat(A.candidateMods(w, atk, { boss: false }), A.candidateMods(w, atk, { boss: true })).filter((m) => !m.exilus && !m.manual && !(exRe && exRe.test(m.en + " " + m.id))).map((m) => [m.id, m])).values()];
@@ -36,7 +36,7 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
       const tab = {}; let n = 1;
       const layStr = (x) => x.layout ? Object.entries(x.layout.coef).filter(([, q]) => q > 0.005).map(([t, q]) => t + q.toFixed(2)).join("+") : "";
       for (let i = 0; i < n; i++) for (const s of scen) { nEval++; const x = A.evalBuild(bd.ids, job.val || null, bd.arcane || null, Object.assign({}, O[s], { layoutIdx: i }), eff, job.elemOrder || null, w);
-        n = Math.max(n, x.nLayouts || 1); const k = layStr(x); (tab[k] = tab[k] || {})[s] = x; if (!out.stat) out.stat = { cc: +x.cc.toFixed(3), cd: +x.cd.toFixed(2), sc: +x.sc.toFixed(3), rate: +x.rate.toFixed(2), fr: x.frRaw != null ? +x.frRaw.toFixed(2) : null, ms: +x.ms.toFixed(2), tauG: x.tauG }; }
+        n = Math.max(n, x.nLayouts || 1); const k = layStr(x); (tab[k] = tab[k] || {})[s] = x; if (!out.stat) out.stat = { cc: +x.cc.toFixed(3), cd: +x.cd.toFixed(2), sc: +x.sc.toFixed(3), rate: +x.rate.toFixed(2), fr: x.frRaw != null ? +x.frRaw.toFixed(2) : null, ms: +x.ms.toFixed(2), tauG: x.tauG, mag: x.magS != null ? +x.magS.toFixed(1) : null, tMag: x.tMag != null ? +x.tMag.toFixed(2) : null, frHand: x.frHand != null ? +x.frHand.toFixed(2) : null, handOver: !!x.handOver }; }
       for (const k in tab) { if (scen.some((s) => !tab[k][s])) continue; const o_ = scen.reduce((t, s) => t + wt[s] * Math.log(Math.max(1e-12, tab[k][s].score)), 0);
         if (o_ > out.obj) { out.obj = o_; out.lay = k; for (const s of scen) out.per[s] = tab[k][s].score; } }
       memo.set(key, out); return out;
@@ -47,10 +47,13 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
     const g0 = score(rec);
     // v2.28 job.frCap: "base" = the recorded build's modded fire rate (no change may fire faster), or a number (shots/s)
     const cap = job.frCap === "base" ? g0.stat.fr : job.frCap || null;
-    const ok = (bd) => !cap || !(score(bd).stat.fr > cap * 1.0005);
+    // v2.29: a build over the handling range (magazine empties in under o.tMagMin s, engine handOver) is not a candidate either;
+    // job.hand: false lets over-range builds through (to show what the range costs)
+    const ok = (bd) => { const t = score(bd).stat; return !(cap && t.fr > cap * 1.0005) && !(job.hand !== false && t.handOver); };
     const rel = (s) => ({ geo: +Math.exp((s.obj - g0.obj) / W).toFixed(4), per: Object.fromEntries(scen.map((k) => [k, +(s.per[k] / g0.per[k]).toFixed(3)])) });
     const show = (bd) => { const s = score(bd); return Object.assign({ n: bd.n, mods: bd.ids.map(ko), arcane: bd.arcane, lay: s.lay, stat: s.stat }, rel(s)); };
     const out = { atk: atk.name, evo: st.evoSel, scen, frCap: cap, base: { per: g0.per, lay: g0.lay, stat: g0.stat, mods: rec.ids.map(ko) } };
+    if (job.statOnly) { out.baseHand = { ok: ok(rec) }; return out; }
     const legal = (ids, i, m) => !ids.includes(m.id) && !ids.some((x, j) => j !== i && x !== "__riven" && E.clash(m, A.MOD_BY_ID[x]));
     // every slot: top 3 replacements
     out.slots = rec.ids.map((id, i) => { if (id === "__riven") return { slot: "리벤" };

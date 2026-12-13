@@ -1352,6 +1352,29 @@ const { chromium } = require("playwright");
       return { r0: x0.rate, f0: x0.frRaw, r1: x1.rate, f1: x1.frRaw, s0: x0.score, s1: x1.score }; }).catch((e) => ({ err: e.message }));
     await pg.close();
     results.push({ name: "v2.28 연사 상한(o.frCap): 상한 위의 연사는 처치 속도에 안 들어가고 모드 연사(frRaw)는 그대로", ok: !fc.err && fc.f0 > 10 && fc.r1 <= 10 + 1e-9 && fc.r1 < fc.r0 && Math.abs(fc.f1 - fc.f0) < 1e-6 && fc.s1 < fc.s0, detail: JSON.stringify(fc) });
+    // v2.29 handling range (user 2026-12-13: Boar Prime 15–20 shots/s on 32 rounds, Kuva Zarr ~5 clicks/s "already fast"):
+    // a held-trigger magazine must last o.tMagMin s (else handOver, score x1e-3), semi-automatic fire stops at o.semiCap clicks/s,
+    // an Incarnon Form's pool is its magazine
+    pg = await open({ w: "soma_prime", a: 0, f: { rivmode: "none" }, ab: [], mb: [], s: [] });
+    const hd = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon, ids = ["speed_trigger", "vile_acceleration", "serration"].filter((i) => A.MOD_BY_ID[i]);
+      const o = A.readOpts(); o.targets = E.targetsFor(o); A.st.results = { o };
+      const ev = (x, oo) => A.evalBuild(x, null, null, Object.assign({}, o, oo), null, null, w);
+      const a = ev(ids, { tMagMin: 6 }), b = ev(ids, { tMagMin: 0 }), c = ev(["serration"], { tMagMin: 6 }), d = ev(ids, { tMagMin: 1.6 });
+      return { def: o.tMagMin, semiDef: o.semiCap, tA: a.tMag, overA: a.handOver, overB: b.handOver, overC: c.handOver, overD: d.handOver, ratio: a.score / b.score }; }).catch((e) => ({ err: e.message }));
+    await pg.close();
+    results.push({ name: "v2.29 연사 범위: 계속 누르는 무기는 탄창이 tMagMin초(기본 1.6 = 보어 프라임 32발 ÷ 20)보다 빨리 비면 추천 밖, 맨 무기는 항상 안", ok: !hd.err && hd.def === 1.6 && hd.overA === true && hd.overB === false && hd.overC === false && hd.overD === false && hd.ratio < 0.01 && Math.abs(hd.tA - 200 / 37.5) < 0.05, detail: JSON.stringify(hd) });
+    pg = await open({ w: "kuva_zarr", a: 0, f: { rivmode: "none" }, ab: [], mb: [], s: [] });
+    const sc5 = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon, ids = ["speed_trigger", "vile_acceleration"].filter((i) => A.MOD_BY_ID[i]);
+      const o = A.readOpts(); o.targets = E.targetsFor(o); A.st.results = { o };
+      const a = A.evalBuild(ids, null, null, o, null, null, w), b = A.evalBuild(ids, null, null, Object.assign({}, o, { semiCap: 0 }), null, null, w);
+      return { raw: a.frRaw, ra: a.rate, rb: b.rate, over: a.handOver, reload5: w.attacks[A.st.atk].reload }; }).catch((e) => ({ err: e.message }));
+    await pg.close();
+    results.push({ name: "v2.29 반자동 클릭 한계(semiCap 기본 5): 쿠바 자르 + 스피드 트리거 + 바일 = 5.43발/초 → 5에서 끊고 추천 밖으로는 안 뺌", ok: !sc5.err && Math.abs(sc5.raw - 2.17 * 2.5) < 0.01 && sc5.ra < sc5.rb && Math.abs(sc5.ra - 5 / (1 + sc5.reload5)) < 0.01 && sc5.over === false, detail: JSON.stringify(sc5) });
+    pg = await open({ w: "laetum", a: 1, f: { rivmode: "none" }, ab: [], mb: [], s: [] });
+    const ip = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon; const o = A.readOpts(); o.targets = E.targetsFor(o); A.st.results = { o };
+      const x = A.evalBuild([], null, null, o, null, null, w); return { mag: x.magS, t: x.tMag, fr: x.frRaw, atk: w.attacks[A.st.atk].en }; }).catch((e) => ({ err: e.message }));
+    await pg.close();
+    results.push({ name: "v2.29 인카논 형태는 충전량이 탄창 (레이텀 216발)", ok: !ip.err && ip.mag === 216 && Math.abs(ip.t - 216 / ip.fr) < 1e-6, detail: JSON.stringify(ip) });
     // v2.28 frame calculator data: WFCD keeps unreleased 10-rank "/Expert/" copies under the plain names (Intensify +55%, Stretch
     // +82.5%); the wiki tables end at +30% / +45% (rank 5)
     const FM = {}; require("vm").runInNewContext(require("fs").readFileSync(path.resolve(__dirname, "..", "data", "frame_mods.js"), "utf8"), { self: FM, globalThis: FM });

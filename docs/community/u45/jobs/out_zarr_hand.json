@@ -1,0 +1,440 @@
+{
+ "atk": "Cannon Mode 투사체 한 발 전체 피해 (직격 + 폭발 + 집속탄 3개)",
+ "evo": {},
+ "scen": [
+  "crowd"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 38.51545807427166
+  },
+  "lay": "impact0.73+corr4.47+viral1.45",
+  "stat": {
+   "cc": 1.205,
+   "cd": 10.27,
+   "sc": 0.31,
+   "rate": 6.29,
+   "fr": 6.29,
+   "ms": 3.95,
+   "mag": 5,
+   "tMag": 0.79,
+   "frHand": 3.47,
+   "handOver": true
+  },
+  "mods": [
+   "프라임드 파이어스톰",
+   "갈바나이즈드 체임버",
+   "크리티컬 딜레이",
+   "바이탈 센스",
+   "리벤",
+   "스피드 트리거",
+   "바일 액셀러레이션",
+   "아말감 서레이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.2135,
+     "per": {
+      "crowd": 0.213
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.3973,
+     "per": {
+      "crowd": 0.397
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "크리티컬 딜레이",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4255,
+     "per": {
+      "crowd": 0.425
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "바이탈 센스",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4255,
+     "per": {
+      "crowd": 0.425
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "스피드 트리거",
+   "best": [
+    {
+     "ko": "프라임드 매거진 워프",
+     "u45": false,
+     "geo": 0.9786,
+     "per": {
+      "crowd": 0.979
+     }
+    },
+    {
+     "ko": "테인티드 매그",
+     "u45": false,
+     "geo": 0.9786,
+     "per": {
+      "crowd": 0.979
+     }
+    },
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4516,
+     "per": {
+      "crowd": 0.452
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "마그네틱 캐퍼시티",
+     "u45": false,
+     "geo": 0.851,
+     "per": {
+      "crowd": 0.851
+     }
+    },
+    {
+     "ko": "프라임드 매거진 워프",
+     "u45": false,
+     "geo": 0.851,
+     "per": {
+      "crowd": 0.851
+     }
+    },
+    {
+     "ko": "테인티드 매그",
+     "u45": false,
+     "geo": 0.851,
+     "per": {
+      "crowd": 0.851
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "아말감 서레이션",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4255,
+     "per": {
+      "crowd": 0.425
+     }
+    }
+   ],
+   "u45best": null
+  }
+ ],
+ "variants": [
+  {
+   "n": "시드1",
+   "mods": [
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "크리티컬 딜레이",
+    "바이탈 센스",
+    "리벤",
+    "해머 샷",
+    "비질란티 아마먼츠",
+    "아말감 서레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.73+corr4.47+viral1.45",
+   "stat": {
+    "cc": 1.255,
+    "cd": 11.78,
+    "sc": 0.558,
+    "rate": 3.04,
+    "fr": 3.04,
+    "ms": 4.55,
+    "mag": 5,
+    "tMag": 1.65,
+    "frHand": 3.47,
+    "handOver": false
+   },
+   "geo": 0.6322,
+   "per": {
+    "crowd": 0.632
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "시드2",
+   "mods": [
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "크리티컬 딜레이",
+    "바이탈 센스",
+    "리벤",
+    "해머 샷",
+    "헤비 칼리버",
+    "아말감 서레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.73+corr4.47+viral1.45",
+   "stat": {
+    "cc": 1.205,
+    "cd": 11.78,
+    "sc": 0.558,
+    "rate": 3.04,
+    "fr": 3.04,
+    "ms": 3.65,
+    "mag": 5,
+    "tMag": 1.65,
+    "frHand": 3.47,
+    "handOver": false
+   },
+   "geo": 0.6322,
+   "per": {
+    "crowd": 0.632
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "시드3",
+   "mods": [
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "크리티컬 딜레이",
+    "바이탈 센스",
+    "리벤",
+    "헤비 칼리버",
+    "비질란티 아마먼츠",
+    "아말감 서레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.73+corr4.47+viral1.45",
+   "stat": {
+    "cc": 1.255,
+    "cd": 10.27,
+    "sc": 0.31,
+    "rate": 3.04,
+    "fr": 3.04,
+    "ms": 4.21,
+    "mag": 5,
+    "tMag": 1.65,
+    "frHand": 3.47,
+    "handOver": false
+   },
+   "geo": 0.6322,
+   "per": {
+    "crowd": 0.632
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 사용자 세팅",
+   "mods": [
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "크리티컬 딜레이",
+    "바이탈 센스",
+    "리벤",
+    "스피드 트리거",
+    "바일 액셀러레이션",
+    "아말감 서레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.73+corr4.47+viral1.45",
+   "stat": {
+    "cc": 1.205,
+    "cd": 10.27,
+    "sc": 0.31,
+    "rate": 6.29,
+    "fr": 6.29,
+    "ms": 3.95,
+    "mag": 5,
+    "tMag": 0.79,
+    "frHand": 3.47,
+    "handOver": true
+   },
+   "geo": 1,
+   "per": {
+    "crowd": 1
+   },
+   "ids": [
+    "primed_firestorm",
+    "galvanized_chamber",
+    "critical_delay",
+    "vital_sense",
+    "__riven",
+    "speed_trigger",
+    "vile_acceleration",
+    "amalgam_serration"
+   ]
+  },
+  {
+   "n": "found from 시드1",
+   "mods": [
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "포인트 스트라이크",
+    "바이탈 센스",
+    "리벤",
+    "해머 샷",
+    "비질란티 아마먼츠",
+    "아말감 서레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.73+corr4.47+viral1.45",
+   "stat": {
+    "cc": 1.13,
+    "cd": 11.78,
+    "sc": 0.558,
+    "rate": 3.47,
+    "fr": 3.47,
+    "ms": 4.55,
+    "mag": 5,
+    "tMag": 1.44,
+    "frHand": 3.47,
+    "handOver": false
+   },
+   "geo": 0.7226,
+   "per": {
+    "crowd": 0.723
+   },
+   "ids": [
+    "primed_firestorm",
+    "galvanized_chamber",
+    "point_strike",
+    "vital_sense",
+    "__riven",
+    "hammer_shot",
+    "vigilante_armaments",
+    "amalgam_serration"
+   ]
+  },
+  {
+   "n": "found from 시드2",
+   "mods": [
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "포인트 스트라이크",
+    "바이탈 센스",
+    "리벤",
+    "해머 샷",
+    "헤비 칼리버",
+    "아말감 서레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.73+corr4.47+viral1.45",
+   "stat": {
+    "cc": 1.08,
+    "cd": 11.78,
+    "sc": 0.558,
+    "rate": 3.47,
+    "fr": 3.47,
+    "ms": 3.65,
+    "mag": 5,
+    "tMag": 1.44,
+    "frHand": 3.47,
+    "handOver": false
+   },
+   "geo": 0.7226,
+   "per": {
+    "crowd": 0.723
+   },
+   "ids": [
+    "primed_firestorm",
+    "galvanized_chamber",
+    "point_strike",
+    "vital_sense",
+    "__riven",
+    "hammer_shot",
+    "heavy_caliber",
+    "amalgam_serration"
+   ]
+  },
+  {
+   "n": "found from 시드3",
+   "mods": [
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "포인트 스트라이크",
+    "바이탈 센스",
+    "리벤",
+    "헤비 칼리버",
+    "비질란티 아마먼츠",
+    "아말감 서레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.73+corr4.47+viral1.45",
+   "stat": {
+    "cc": 1.13,
+    "cd": 10.27,
+    "sc": 0.31,
+    "rate": 3.47,
+    "fr": 3.47,
+    "ms": 4.21,
+    "mag": 5,
+    "tMag": 1.44,
+    "frHand": 3.47,
+    "handOver": false
+   },
+   "geo": 0.7226,
+   "per": {
+    "crowd": 0.723
+   },
+   "ids": [
+    "primed_firestorm",
+    "galvanized_chamber",
+    "point_strike",
+    "vital_sense",
+    "__riven",
+    "heavy_caliber",
+    "vigilante_armaments",
+    "amalgam_serration"
+   ]
+  }
+ ],
+ "nEval": 1200,
+ "errs": []
+}

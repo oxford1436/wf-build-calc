@@ -1,0 +1,427 @@
+{
+ "atk": "로켓 한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"grineer\"]}"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"grineer\"]}": 22.499999999999996
+  },
+  "lay": "impact0.54+punct0.23+corr5.40+heat0.22+viral1.45",
+  "stat": {
+   "cc": 0.09,
+   "cd": 3.2,
+   "sc": 1.034,
+   "rate": 3.75,
+   "fr": 3.75,
+   "ms": 4.02,
+   "mag": 3,
+   "tMag": 0.8,
+   "frHand": 2.4,
+   "handOver": true
+  },
+  "mods": [
+   "멀리그난트 포스",
+   "리벤",
+   "프라임드 파이어스톰",
+   "갈바나이즈드 체임버",
+   "나이트워치 네이팜",
+   "하이 볼티지",
+   "프라임드 베인 오브 그리니어",
+   "바일 액셀러레이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "멀리그난트 포스",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.4
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.2461,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.246
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.4
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "나이트워치 네이팜",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.4
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "하이 볼티지",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4932,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.493
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "프라임드 베인 오브 그리니어",
+   "best": [
+    {
+     "ko": "세미-라이플 캐노네이드",
+     "u45": false,
+     "geo": 0.4,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.4
+     }
+    }
+   ],
+   "u45best": null
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "써마이트 라운즈",
+     "u45": false,
+     "geo": 0.7441,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.744
+     }
+    },
+    {
+     "ko": "헬파이어",
+     "u45": false,
+     "geo": 0.7065,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.707
+     }
+    },
+    {
+     "ko": "와일드파이어",
+     "u45": false,
+     "geo": 0.7044,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.704
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크래쉬 코스",
+    "geo": 0.64
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "시드1",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "하이 볼티지",
+    "프라임드 베인 오브 그리니어",
+    "해머 샷"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+corr5.40+heat0.22+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 4.4,
+    "sc": 1.41,
+    "rate": 2.4,
+    "fr": 2.4,
+    "ms": 4.02,
+    "mag": 3,
+    "tMag": 1.25,
+    "frHand": 2.4,
+    "handOver": false
+   },
+   "geo": 0.64,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.64
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "시드2",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "하이 볼티지",
+    "프라임드 베인 오브 그리니어",
+    "해머 샷"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+corr5.40+heat0.22+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 4.4,
+    "sc": 1.41,
+    "rate": 2.4,
+    "fr": 2.4,
+    "ms": 4.02,
+    "mag": 3,
+    "tMag": 1.25,
+    "frHand": 2.4,
+    "handOver": false
+   },
+   "geo": 0.64,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.64
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "시드3",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "하이 볼티지",
+    "프라임드 베인 오브 그리니어",
+    "비질란티 아마먼츠"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+corr5.40+heat0.22+viral1.45",
+   "stat": {
+    "cc": 0.095,
+    "cd": 3.2,
+    "sc": 1.034,
+    "rate": 2.4,
+    "fr": 2.4,
+    "ms": 4.62,
+    "mag": 3,
+    "tMag": 1.25,
+    "frHand": 2.4,
+    "handOver": false
+   },
+   "geo": 0.64,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.64
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 사이트-09 그리니어",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "하이 볼티지",
+    "프라임드 베인 오브 그리니어",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+corr5.40+heat0.22+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 1.034,
+    "rate": 3.75,
+    "fr": 3.75,
+    "ms": 4.02,
+    "mag": 3,
+    "tMag": 0.8,
+    "frHand": 2.4,
+    "handOver": true
+   },
+   "geo": 1,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1
+   },
+   "ids": [
+    "malignant_force",
+    "__riven",
+    "primed_firestorm",
+    "galvanized_chamber",
+    "nightwatch_napalm",
+    "high_voltage",
+    "primed_bane_of_grineer",
+    "vile_acceleration"
+   ]
+  },
+  {
+   "n": "found from 시드1",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "해머 샷",
+    "포인트 스트라이크",
+    "프라임드 베인 오브 그리니어",
+    "바이탈 센스"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.225,
+    "cd": 6.8,
+    "sc": 1.128,
+    "rate": 2.4,
+    "fr": 2.4,
+    "ms": 4.02,
+    "mag": 3,
+    "tMag": 1.25,
+    "frHand": 2.4,
+    "handOver": false
+   },
+   "geo": 0.9133,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.913
+   },
+   "ids": [
+    "malignant_force",
+    "__riven",
+    "primed_firestorm",
+    "galvanized_chamber",
+    "hammer_shot",
+    "point_strike",
+    "primed_bane_of_grineer",
+    "vital_sense"
+   ]
+  },
+  {
+   "n": "found from 시드2",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "해머 샷",
+    "포인트 스트라이크",
+    "프라임드 베인 오브 그리니어",
+    "바이탈 센스"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.225,
+    "cd": 6.8,
+    "sc": 1.128,
+    "rate": 2.4,
+    "fr": 2.4,
+    "ms": 4.02,
+    "mag": 3,
+    "tMag": 1.25,
+    "frHand": 2.4,
+    "handOver": false
+   },
+   "geo": 0.9133,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.913
+   },
+   "ids": [
+    "malignant_force",
+    "__riven",
+    "primed_firestorm",
+    "galvanized_chamber",
+    "hammer_shot",
+    "point_strike",
+    "primed_bane_of_grineer",
+    "vital_sense"
+   ]
+  },
+  {
+   "n": "found from 시드3",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "해머 샷",
+    "갈바나이즈드 체임버",
+    "바이탈 센스",
+    "프라임드 베인 오브 그리니어",
+    "포인트 스트라이크"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.225,
+    "cd": 6.8,
+    "sc": 1.128,
+    "rate": 2.4,
+    "fr": 2.4,
+    "ms": 4.02,
+    "mag": 3,
+    "tMag": 1.25,
+    "frHand": 2.4,
+    "handOver": false
+   },
+   "geo": 0.9133,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.913
+   },
+   "ids": [
+    "malignant_force",
+    "__riven",
+    "primed_firestorm",
+    "hammer_shot",
+    "galvanized_chamber",
+    "vital_sense",
+    "primed_bane_of_grineer",
+    "point_strike"
+   ]
+  }
+ ],
+ "nEval": 2013,
+ "errs": []
+}

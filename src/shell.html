@@ -555,6 +555,8 @@ header.top p{flex-basis:100%}
         <option value="0">0개 — 기본 극성 그대로</option><option value="1">1개</option><option value="2">2개</option><option value="3">3개</option><option value="4">4개</option>
         <option value="5">5개</option><option value="6">6개</option><option value="7">7개</option><option value="8">8개</option>
       </select></label>
+      <label id="tmagrow">탄창 최소 지속(초) <small>탄창 하나(인카논 형태는 충전량)를 다 쏘는 데 걸리는 시간이 이보다 짧아지는 세팅은 추천하지 않습니다 — 손으로 다룰 수 있는 연사 한계. 기본 1.6초 = 보어 프라임 32발 ÷ 초당 20발(15~20발이 적당, 20 초과는 사이트-09 리서플라이로도 감당이 안 됨). 0 = 끔. 3발 미만 탄창·충전 사격은 제외</small><input type="number" id="tmagmin" value="1.6" min="0" max="5" step="0.1"></label>
+      <label id="semirow">반자동 클릭 한계(발/초) <small>반자동 무기는 한 발에 한 번 눌러야 해서 이보다 빠른 연사는 계산에 넣지 않습니다. 기본 5 = 쿠바 자르 사이트-09 세팅(탄창 안 0.20초 간격, "지금도 빠르다"). 0 = 끔(설정의 반자동 연속 사격을 켜 둔 경우)</small><input type="number" id="semicap" value="5" min="0" max="20" step="0.5"></label>
       <label id="comborow">근접 연속기 <small>휘두르기·텐노카이 세팅의 블러드 러시·위핑 운즈·글래디에이터 배율</small><select id="combowin">
         <option value="120">2분 연속 교전 평균 — 0부터 쌓는 시간 포함</option>
         <option value="60">1분 연속 교전 평균</option><option value="300">5분 연속 교전 평균</option>

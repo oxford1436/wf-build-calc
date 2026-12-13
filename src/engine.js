@@ -334,6 +334,8 @@
       kills: true, hs: 0, aim: false, casting: false, energy: false,
       ext: {}, val: null, arcane: null, mercy: false, throwOverhead: 0.5, comboHits: 0, meleeCombo: 220, comboWindow: 120, comboPts: 1.5, og: false, frameArcs: [], armor: 0,
       targets: null, dt: 0.2, tmax: 60,
+      tMagMin: 1.6,   // v2.29 handling range: a held-trigger magazine lasts at least 1.6 s (user's Boar Prime 32 rounds / 20 shots/s); 0 = off
+      semiCap: 5,     // v2.29 semi-automatic clicks per second (user's Kuva Zarr ~5/s "already fast"); 0 = off
     };
   }
   function targetsAt(o, level) {
@@ -954,6 +956,9 @@
     const vals = o.factions.map((f) => perF[f].kps);
     let score = o.metric === "min" ? Math.min(...vals) : Math.exp(vals.reduce((s, x) => s + Math.log(Math.max(x, 1e-9)), 0) / vals.length);
     if (main.conceptD > 0 && o.conceptPenalty !== false) score *= Math.pow(0.01, main.conceptD);   // outside the element concept: ranks below builds inside it
+    // v2.29 o.tMagMin: a build whose magazine empties faster than the player can handle ranks below every playable one
+    // (o.handPenalty: false keeps the plain score and only flags it — analysis scripts filter on handOver themselves)
+    if (main.handOver && o.handPenalty !== false) score *= 1e-3;
     return Object.assign({}, main, { score, perF, kills, tenno: tn, parts: res.map((x, i) => ({ kind: parts[i].kind, radius: parts[i].radius || 0, share: x.share, bounce: !!parts[i].bounceOnly })) });
   }
 
@@ -1214,7 +1219,7 @@
       if (def.cdFinalAdd) cdFinalAdd += def.cdFinalAdd;
     }
 
-    let rate, M = 1, frRaw = null;
+    let rate, M = 1, frRaw = null, magS = null, tMag = null, frHand = null;
     // combo built by swinging (shared by normal swings and Tennokai heavies)
     const swingTier = (fr) => {
       if (!(o.comboWindow > 0)) return comboTier(o.meleeCombo);
@@ -1260,16 +1265,31 @@
       // Semi-auto: the game's Accessibility option "Fire Manual Trigger Weapons Continuously" fires semi-automatic weapons for as
       // long as the trigger is held (overframe news 11, wiki Trigger_Type), so the modded fire rate counts in full. o.semiCap (shots
       // per second) caps it for someone clicking by hand.
+      frRaw = fr;   // v2.29: the modded fire rate before any cap (semi clicks, frCap)
       if (atk.semi && o.semiCap > 0) fr = Math.min(fr, o.semiCap);
       // v2.28 o.frCap: the fastest fire rate the player can handle (user 2026-12-13: Boar Prime 15–20 is right, past 20 — e.g. Wisp's
       // reservoirs — "the magazine empties so fast it is hard to play"). Fire rate above it counts for nothing; frRaw keeps the
       // modded value so a search can drop builds over the cap (docs/community/u45/recheck.js job.frCap).
-      frRaw = fr;
       if (o.frCap > 0) fr = Math.min(fr, o.frCap);
       // spool-down while the trigger is held (Phenmor Incarnon Form: 100% → 60% over 51 shots, reset on release):
       // short bursts, so the average rate over one 51-shot burst
       if (atk.spoolDown) { const to = atk.spoolDown[1]; fr *= (1 - to) / Math.log(1 / to); }
       const mag = Math.max(1, magShots(magCap(atk.mag || 30)));   // shots between reloads
+      // v2.29 handling range (user 2026-12-13: "무기별로 적절하면서 강력한 연사 범위를 계산해서, 세팅에 적용"), two limits from the
+      // user's own examples:
+      //  - held trigger (automatic, beam, Incarnon Form): how quickly one magazine empties — Boar Prime (32 rounds) is right at 15–20
+      //    shots/s and past 20 "the magazine fires off so fast it is hard to play". A magazine must last at least o.tMagMin s
+      //    (1.6 = 32 / 20; comfortable 1.6–2.13 s = 32 / 20 … 32 / 15); a build that empties it faster is not playable (handOver).
+      //  - semi-automatic (a click per shot): Kuva Zarr at about 5 shots/s (video 2026-11-07: 0.20 s apart in the magazine) "already
+      //    feels fast" → o.semiCap (default 5) above; clicks past it count for nothing.
+      // Only magazines of 3+ rounds (single-shot weapons reload every shot anyway); charged shots are paced by the charge. The bare
+      // weapon (no fire rate mods, with the always-on companion/Frenzy buffs) is never over the limit.
+      // An Incarnon Form's pool (charges, untouched by mods — see best.inc) is its magazine: the form ends when it runs dry.
+      const incPool = !atk.mag && atk.inc && atk.incAmmo >= 3 ? atk.incAmmo / (atk.ammoCost != null ? atk.ammoCost : 1) : 0;
+      if ((atk.mag && atk.mag >= 3 && !(atk.charge > 0)) || incPool) {
+        magS = incPool || mag; tMag = magS / Math.max(1e-6, frRaw);
+        if (o.tMagMin > 0 && !atk.semi) frHand = Math.max(magS / o.tMagMin, (atk.fr || 1) * (1 + (ext.frAdd || 0)) * (ext.frMult || 1));
+      }
       let reload = (atk.reload || 2) * (atk.byRound ? Math.max(0.1, magCap(atk.mag || 30) / (atk.mag || 30)) : 1) / Math.max(0.1, 1 + a.reload);
       // Cyte-09 Resupply (wiki): casting instantly reloads the held firearm → a reload costs only the cast
       if (ext.reloadCast != null) reload = Math.min(reload, ext.reloadCast);
@@ -1737,7 +1757,7 @@
       const cD = conceptDist(shareC, procs, o);
       scoreSS -= 50 * cD;      // a layout that breaks the element concept is used only when no layout keeps it
       if (!best || scoreSS > best.scoreSS) {
-        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
+        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, magS, tMag, frHand, handOver: frHand != null && frRaw > frHand * 1.0005, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
           fallM, ogM: (arc && arc.ogMult ? arc.ogMult : 1) * (1 + 0.5 * (share.void || 0)), frozenM: arc && arc.frozenMult && isMelee ? arc.frozenMult : 0, coldVuln: arc && arc.coldVuln ? arc.coldVuln : 0 };
       }
     }

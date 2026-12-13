@@ -1056,6 +1056,9 @@ self.onmessage = function (ev) {
     o.exStr = frameStats().str;
     o.formaMax = $("#forma").value === "" ? null : +$("#forma").value;
     o.comboWindow = +$("#combowin").value;
+    // v2.29 handling range: shortest time one magazine (an Incarnon Form: its pool) may last — builds that empty it faster rank last
+    o.tMagMin = Math.max(0, +$("#tmagmin").value || 0);
+    o.semiCap = Math.max(0, +$("#semicap").value || 0);
     o.frameSet = { gladiator: Math.max(0, Math.min(3, +$("#setglad").value || 0)), vigilante: Math.max(0, Math.min(2, +$("#setvig").value || 0)) };
     o.ext = buffExt(o.scenario);
     o.maxEnergy = o.ext.maxEnergy;
@@ -1650,7 +1653,7 @@ self.onmessage = function (ev) {
     h5 += `<section class="card"><h3>수치</h3><div class="kv">
       ${kv("치명타 확률", pct(r.cc))}${kv("치명타 피해", r.cd.toFixed(2) + "배")}
       ${kv("상태이상 확률", pct(r.sc) + (atk.kind === "gun" ? " /발" : ""))}${atk.kind === "gun" || atk.kind === "radial" ? kv("멀티샷", r.ms.toFixed(2)) : ""}
-      ${r.M > 1 ? kv("연속기 배율 (강공 때)", (Number.isInteger(r.M) ? r.M : "평균 " + r.M.toFixed(1)) + "배") : kv(atk.kind === "melee" ? "초당 타격" : "초당 발사", r.rate.toFixed(2))}${atk.kind === "melee" ? kv(o.comboWindow > 0 ? `연속기 배율 (${o.comboWindow / 60}분 평균)` : "연속기 배율", (r.tierNow >= 11.995 ? "12" : r.tierNow.toFixed(1)) + "배") : ""}${kv("기본 피해 보너스", "+" + pct(r.dmgb))}
+      ${r.M > 1 ? kv("연속기 배율 (강공 때)", (Number.isInteger(r.M) ? r.M : "평균 " + r.M.toFixed(1)) + "배") : kv(atk.kind === "melee" ? "초당 타격" : "초당 발사", r.rate.toFixed(2))}${r.tMag != null ? kv("탄창을 다 쏘는 시간", `${r.tMag.toFixed(2)}초 (${Math.round(r.magS)}발 ÷ 연사 ${r.frRaw.toFixed(2)})${r.handOver ? " — 손으로 다룰 범위(" + o.tMagMin + "초)보다 빠름" : atk.semi && o.semiCap > 0 && r.frRaw > o.semiCap ? " — 반자동 클릭 한계 " + o.semiCap + "발/초에서 끊음" : ""}`) : ""}${atk.kind === "melee" ? kv(o.comboWindow > 0 ? `연속기 배율 (${o.comboWindow / 60}분 평균)` : "연속기 배율", (r.tierNow >= 11.995 ? "12" : r.tierNow.toFixed(1)) + "배") : ""}${kv("기본 피해 보너스", "+" + pct(r.dmgb))}
       ${kv("상태이상 피해", "+" + pct(r.sd))}${kv("상태이상 지속", pct(r.dur))}
       ${r.u ? kv("인플루언스 가동률", pct(r.u)) : ""}${kv(o.scenario === "crowd" && r.perF[o.factions[0]].Keff > r.K + 0.05 ? "한 발에 같이 잡히는 적 (폭발 포함)" : "한 번에 맞는 적", Math.max(r.K, o.scenario === "crowd" ? r.perF[o.factions[0]].Keff || 0 : 0).toFixed(1) + "명")}
       ${r.fallM && r.fallM < 0.995 ? kv("거리·폭발 가장자리 감쇠", pct(r.fallM)) : ""}${r.tenno ? kv("텐노카이 강공", `${Math.round(r.tenno.f * 100)}% 타격마다 1회`) : ""}
