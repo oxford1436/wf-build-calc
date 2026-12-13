@@ -334,8 +334,9 @@
       kills: true, hs: 0, aim: false, casting: false, energy: false,
       ext: {}, val: null, arcane: null, mercy: false, throwOverhead: 0.5, comboHits: 0, meleeCombo: 220, comboWindow: 120, comboPts: 1.5, og: false, frameArcs: [], armor: 0,
       targets: null, dt: 0.2, tmax: 60,
-      tMagMin: 1.6,   // v2.29 handling range: a held-trigger magazine lasts at least 1.6 s (user's Boar Prime 32 rounds / 20 shots/s); 0 = off
-      semiCap: 5,     // v2.29 semi-automatic clicks per second (user's Kuva Zarr ~5/s "already fast"); 0 = off
+      // v2.29 handling range, off by default since v2.30 (user 2026-12-13 20:49: "일단 연사의 상한은 없애줘" — testing the first
+      // recommendations in game first). tMagMin 1.6 = Boar Prime 32 rounds / 20 shots/s; semiCap 5 = Kuva Zarr clicks/s.
+      tMagMin: 0, semiCap: 0,
     };
   }
   function targetsAt(o, level) {
