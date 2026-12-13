@@ -1,0 +1,2 @@
+vitrica_prime 198s 최종=1
+vitrica_prime 259s 최종=1

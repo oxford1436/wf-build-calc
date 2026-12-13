@@ -1,0 +1,165 @@
+{
+ "weapons": [
+  {
+   "w": "vitrica_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "amalgam_organ_shatter",
+     "melee_elementalist",
+     "north_wind",
+     "volcanic_edge",
+     "melee_prowess",
+     "killing_blow",
+     "vicious_frost",
+     "berserker_fury"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 196,
+   "v": [
+    {
+     "n": "최종",
+     "ids": [
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "virulent_scourge",
+      "volcanic_edge",
+      "corrupt_charge",
+      "killing_blow",
+      "vicious_frost",
+      "primed_fury"
+     ],
+     "mods": [
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지",
+      "볼캐닉 엣지",
+      "커럽트 차지",
+      "킬링 블로우",
+      "비셔스 프로스트",
+      "프라임드 퓨리"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.144720882626558,
+     "per": {
+      "crowd": 4.273807832994354,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 2.3305582806408727
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 18,
+      "rate": 2.33
+     },
+     "objStart": 2.8965792269871278,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 198,
+   "errs": []
+  },
+  {
+   "w": "vitrica_prime",
+   "a": 0,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "mentors_legacy",
+     "berserker_fury",
+     "weeping_wounds",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "galvanized_elementalist"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": null,
+    "atk": 0
+   },
+   "sec0": 255,
+   "v": [
+    {
+     "n": "최종",
+     "ids": [
+      "molten_impact",
+      "virulent_scourge",
+      "mentors_legacy",
+      "primed_fury",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "비럴런트 스커지",
+      "멘토즈 레거시",
+      "프라임드 퓨리",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.386658863813321,
+     "per": {
+      "crowd": 16.2485928479291,
+      "single+{\"tier\":\"heavy\"}": 3.8107821358788434,
+      "boss": 3.528306813646371
+     },
+     "stat": {
+      "cc": 6.72,
+      "cd": 16.2,
+      "rate": 3.81
+     },
+     "objStart": 4.800831811829076,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 259,
+   "errs": []
+  }
+ ],
+ "summary": [
+  {
+   "n": "최종",
+   "geo": 1,
+   "min": 1,
+   "max": 1
+  }
+ ]
+}

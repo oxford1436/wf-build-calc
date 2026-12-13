@@ -14,6 +14,12 @@
 
   add("Roar", { ko: "로어", helminth: true, note: "팩션 피해형 (도트에는 두 번 적용). 위력 비례. 본체 50%, 헬민스 30%",
     fx: (s, h) => ({ faction: (h ? 0.3 : 0.5) * s.str }), time: (s) => 30 * s.dur });
+  // v2.28 Kullervo's 1 (wiki Wrathful Advance, read 2026-12-13): "+50% / +100% / +150% / +200% melee final critical chance" lasting
+  // 7/8/9/10 s, "The final critical chance applied to melee weapons is a flat value applied after mods (e.g. a melee weapon with 25%
+  // critical chance becomes 225% when a rank 3 Wrathful Advance is active)" → ccFlat (added after mods, not doubled on heavy attacks);
+  // subsumed: "melee critical chance bonus reduced to 25% / 50% / 75% / 100%", which "also applies to Exalted Weapons"
+  add("Wrathful Advance", { ko: "라스풀 어드밴스 (근접 치명타 확률)", helminth: true, note: "근접 최종 치명타 확률 +200%×위력 (헬민스 +100%×위력) — 모드 뒤에 더하는 고정값이라 강공에서도 두 배가 아님 (위키)",
+    fx: (s, h, w) => (w && w.cls === "melee" ? { ccFlat: (h ? 1.0 : 2.0) * s.str } : {}), time: (s) => 10 * s.dur });
   add("Eclipse", { ko: "이클립스 (빛)", helminth: true, note: "별도 배율. 위력 비례. 본체 200%, 헬민스 30%",
     fx: (s, h) => ({ final: 1 + (h ? 0.3 : 2.0) * s.str }), time: (s) => 25 * s.dur });
   add("Vex Armor", { ko: "벡스 아머 (퓨리 최대)", note: "기본 피해 모드와 합연산. 위력 비례 (최대 275%)",
@@ -232,5 +238,12 @@
       ["shepherd", "Shepherd", "셰퍼드", "동반자 체력·방어력"], ["summoner_s_wrath", "Summoner's Wrath", "서머너스 래스", "동반자·소환체 피해 (무기 아님)"],
       ["toxin_resistance", "Toxin Resistance", "톡신 레지스턴스", "독성 저항"]].map(([id, en, ko, note]) => ({ id, en, ko, none: true, note })),
   ];
-  root.WF_BUFFS = { abilities: A, augments: AUG, misc: MISC, shards: SHARDS, auras: AURAS, merge, scale, resupplyElem: RESUPPLY_ELEM };
+  /* Warframe passives that change weapon numbers, keyed by the frame's base name (always on while that frame is picked).
+   * v2.28 Kullervo (wiki Kullervo/Abilities/Passive, read 2026-12-13): "All melee weapons equipped by Kullervo gain +75% Heavy Attack
+   * Efficiency and +100% Heavy Attack Wind Up Speed" (Kullervo Prime has the same passive — wiki Kullervo/Prime lists only health,
+   * armor, energy and a Naramon polarity as differences). */
+  const PASSIVES = {
+    Kullervo: { ko: "쿨레르보 패시브 — 근접 강공 효율 +75%, 강공 준비 속도 +100%", fx: (w) => (w && w.cls === "melee" ? { haeAdd: 0.75, windAdd: 1.0 } : {}) },
+  };
+  root.WF_BUFFS = { abilities: A, augments: AUG, misc: MISC, shards: SHARDS, auras: AURAS, passives: PASSIVES, merge, scale, resupplyElem: RESUPPLY_ELEM };
 })(typeof self !== "undefined" ? self : globalThis);

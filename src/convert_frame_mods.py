@@ -30,13 +30,21 @@ for m in mods:
          "pol": m.get("polarity"), "fam": re.sub(r"^(Primed|Umbral|Archon|Galvanized) ", "", name), "umbral": name.startswith("Umbral "),
          "stats": stats, "text": [re.sub(r"<[^>]+>", "", x).replace("\\n", " ") for x in (kl or lines)]}
     if compat == "AURA": e["drain"] = -abs(m.get("baseDrain") or 0) - (m.get("fusionLimit") or 0)
-    # keep one entry per name: the highest rank variant (e.g. Aviator exilus 3 ranks vs 10 ranks)
+    # keep one entry per name: the highest rank variant (e.g. Aviator exilus 3 ranks vs 10 ranks) — v2.28: but never an "/Expert/"
+    # (Primed) game entry that kept the plain name: Intensify / Stretch / Rush / Aviator ... have an unreleased 10-rank Expert copy
+    # (+55% strength, +82.5% range) that WFCD lists under the same name with the released mod's drops; the wiki tables stop at
+    # +30% Intensify / +45% Stretch (rank 5). Released Primed mods are named "Primed ..." and are kept.
+    e["_xp"] = "/Expert/" in m.get("uniqueName", "") and not name.startswith("Primed ")
     if name in seen:
         prev = out[seen[name]]
-        if abs(e["drain"]) > abs(prev["drain"]): e["ex"] = e["ex"] or prev["ex"]; out[seen[name]] = e
+        if prev.get("_xp") != e["_xp"]:
+            if prev.get("_xp"): e["ex"] = e["ex"] or prev["ex"]; out[seen[name]] = e
+            else: prev["ex"] = prev["ex"] or e["ex"]
+        elif abs(e["drain"]) > abs(prev["drain"]): e["ex"] = e["ex"] or prev["ex"]; out[seen[name]] = e
         else: prev["ex"] = prev["ex"] or e["ex"]
         continue
     seen[name] = len(out); out.append(e)
+for e in out: e.pop("_xp", None)
 pol = {}
 for f in wf:
     if f.get("productCategory") != "Suits": continue

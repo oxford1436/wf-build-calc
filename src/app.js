@@ -960,7 +960,8 @@ self.onmessage = function (ev) {
     for (const id of faIds || pickedFA()) {
       const A = FRAME_ARC[id]; if (!A) continue;
       if (A.stat) for (const k in A.stat) st_[k] += A.stat[k];
-      if (A.bellicose) st_.str += Math.min(0.72, 0.06 * Math.floor((+$("#health").value || 0) / 250));
+      // v2.28 wiki Arcane Bellicose: "round(Max Health ÷ 250 × Strength Increase)" (2,980 health reaches the 72% cap), not per whole 250
+      if (A.bellicose) st_.str += Math.min(72, Math.round((+$("#health").value || 0) / 250 * 6)) / 100;
       if (A.battery) st_.energy += Math.min(1000, 0.3 * (+$("#armor").value || 0));
     }
     for (const M of pickedMisc()) if (M.stat) for (const k in M.stat) st_[k] += M.stat[k];
@@ -999,6 +1000,9 @@ self.onmessage = function (ev) {
     if (au && au.fx && auraOk(au, st.weapon)) list.push(au.fx);
     const gear = [];   // companion Bond mods: always-on gear, kept in the "without buffs" comparison too
     for (const M of pickedMisc()) if (M.fx) { let e = M.fx(st.weapon); if (M.area && scenario === "crowd") e = BUFFS.scale(e, Math.min(1, (M.area / 20) ** 2)); (M.gear ? gear : list).push(e); }
+    // v2.28 the picked frame's own passive (e.g. Kullervo: heavy attack efficiency / wind-up) is always on → gear
+    const fr = FRAMES.find((x) => x.id === $("#frame").value), pas = fr && (BUFFS.passives || {})[fr.base];
+    if (pas) gear.push(pas.fx(st.weapon));
     const xs = Math.max(0, Math.min(10, +$("#extstatus").value || 0));
     if (xs) list.push({ statusExtra: xs });
     const ext = BUFFS.merge(list.concat(gear));

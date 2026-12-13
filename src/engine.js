@@ -1190,7 +1190,7 @@
     const dur = Math.max(0.05, 1 + a.dur + (ext.durAdd || 0));
 
     // warframe arcanes that buff the weapon (uptime from how often their trigger fires, using pre-buff numbers)
-    let cdFinal = 1;
+    let cdFinal = 1, cdFinalAdd = 0;
     const FA = root.WF_FRAME_ARCANES || {};
     for (const id of o.frameArcs || []) {
       const def = FA[id]; if (!def || def.kind !== "weapon") continue;
@@ -1200,7 +1200,7 @@
       if (def.trig) {
         const fr0 = (atk.fr || 1) * Math.max(0.05, 1 + a.fr), ms0e = (atk.pellets || 1) * Math.max(1, 1 + a.ms);
         const hits = (isMelee ? fr0 * 1.5 : fr0) * (isMelee ? 1 : ms0e);
-        const cc0 = Math.min(1, (atk.cc || 0) * (1 + a.cc * (isHeavy ? 2 : 1)) + a.ccFlat);
+        const cc0 = Math.min(1, (atk.cc || 0) * (1 + a.cc * (isHeavy ? 2 : 1)) + a.ccFlat + (ext.ccFlat || 0));   // v2.28: flat crit chance from abilities (Wrathful Advance) also triggers on-crit arcanes
         const lam = def.trig === "crit" ? hits * cc0 * def.p : def.trig === "hit" ? hits * def.p
           : def.trig === "hs" ? hits * Math.max(o.hs || 0, (ext.weakFrac || 0)) * def.p
           : def.trig === "reload" ? (atk.mag ? fr0 / Math.max(1, magShots(magCap(atk.mag))) : 0) * def.p : 0;
@@ -1208,6 +1208,10 @@
       }
       for (const k in def.eff || {}) a[k] = (a[k] || 0) + def.eff[k] * up;
       if (def.cdFinal) cdFinal *= def.cdFinal;
+      // v2.28 Arcane Crepuscular: wiki "Critical damage multiplier is a flat bonus to final critical damage, following the formula:
+      // 1 + (tier * (critical multiplier - 1 + bonus))" (Skana 1.5x -> 4.5x yellow crits) — a flat +3 after every multiplier, like
+      // Tenacious Bond, not x3 (the old cdFinal: 3)
+      if (def.cdFinalAdd) cdFinalAdd += def.cdFinalAdd;
     }
 
     let rate, M = 1;
@@ -1241,7 +1245,7 @@
       // A variation, the Heavy Slam attack, additionally benefits from the Heavy Attack combo multiplier and applies the Lifted status,
       // but consumes melee combo." (o.slamNoCombo: the other reading of that sentence — the heavy slam gains none either)
       const gain = kind === "glaive" ? (o.scenario === "crowd" ? Math.min(3, K) : 1) : atk.slam ? (o.slamNoCombo ? 0 : K) : 0;
-      M = kind === "tennokai" ? swingTier(atk.swingFr) : atk.bounceOnly ? 1 : comboMult(a.ic + (ext.icAdd || 0), a.hae, gain, o.comboHits, 1 / rate, a.ccc);
+      M = kind === "tennokai" ? swingTier(atk.swingFr) : atk.bounceOnly ? 1 : comboMult(a.ic + (ext.icAdd || 0), a.hae + (ext.haeAdd || 0), gain, o.comboHits, 1 / rate, a.ccc);   // haeAdd (v2.28): Kullervo's passive +75% Heavy Attack Efficiency
     } else if (kind === "melee") {
       rate = (atk.fr || 1) * Math.max(0.2, 1 + a.fr + (ext.asAdd || 0)) * 1.5;
     } else {
@@ -1330,7 +1334,7 @@
     // Vigilante set: a crit has a chance to go one tier higher = same average as that much more crit chance on crits
     if (a.vigil && weapon.slot === "primary") ccBase += a.vigil * Math.min(1, ccBase);
     const preludeAdd = sp.prelude && ccBase < sp.prelude.below ? sp.prelude.v : 0;   // Prelude of Might: low crit chance → higher base crit multiplier
-    const cdBase = (((atk.cd || 1.5) + a.cdBase + preludeAdd) * (1 + a.cd + (ext.cdAdd || 0) + (tenno ? tenno.cd || 0 : 0)) + a.cdFlat) * (ext.cdMult && !isMelee ? ext.cdMult : 1) * cdFinal + (ext.cdFinalAdd || 0);   // Tenacious Bond: flat, after every multiplier
+    const cdBase = (((atk.cd || 1.5) + a.cdBase + preludeAdd) * (1 + a.cd + (ext.cdAdd || 0) + (tenno ? tenno.cd || 0 : 0)) + a.cdFlat) * (ext.cdMult && !isMelee ? ext.cdMult : 1) * cdFinal + (ext.cdFinalAdd || 0) + cdFinalAdd;   // Tenacious Bond: flat, after every multiplier
     // v2.23: Tenacious Bond is not gun-only. Wiki: "If the Companion's Critical Chance is over 50% then you gain +1.2x Final Critical Damage
     // Multiplier" (only note: "Does not affect Amp damage"); the user's Sancti Magistar Arsenal (2026-11-28) shows 8.4x with / 3.4x without the
     // three Tauforged Violet shards = 2.2 × (1 + 2.25) + 1.2 and 2.2 + 1.2.

@@ -1308,6 +1308,50 @@ const { chromium } = require("playwright");
     results.push({ name: "v2.27 U45 관통 최대 중첩 +1(치명타 확률 +30%까지)이 보스 처치를 빠르게 함", ok: r.punctMax > 1.01, detail: r.punctMax && r.punctMax.toFixed(4) });
     await pU.close();
   }
+  // v2.28 Kullervo (wiki Wrathful Advance / Kullervo passive / Arcane Crepuscular / Attack Speed / Arcane Bellicose, read 2026-12-13):
+  // the 1 adds +200% x strength final melee crit chance after mods (helminth 100%), the passive +75% heavy attack efficiency and
+  // +100% wind-up speed; Crepuscular is a flat +3 to the final crit multiplier (was x3), Arcane Strike does not speed up the wind-up
+  // (was +60%), Bellicose uses round(health / 250 x 6) (was per whole 250). Before v2.28 none of the Kullervo effects existed.
+  {
+    const mk = (S) => Buffer.from(JSON.stringify(S), "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const open = async (S) => {
+      const pg = await ctx.newPage(); pg.on("pageerror", (e) => errs.push(e.message));
+      await pg.goto("file://" + path.resolve(__dirname, "..", "index.html") + "#s=" + mk(S));
+      await pg.waitForFunction((w) => window.WF_APP && window.WF_APP.st.weapon && window.WF_APP.st.weapon.id === w, S.w);
+      return pg;
+    };
+    const f = { rivmode: "none", frame: "kullervo", strength: "250", duration: "150", range: "150", efficiency: "45", energy: "712", health: "1205", armor: "725" };
+    const read = (pg) => pg.evaluate(() => {
+      const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon, o = A.readOpts(); o.targets = E.targetsFor(o); A.st.results = { o };
+      const ids = ["primed_pressure_point", "blood_rush", "organ_shatter", "killing_blow"].filter((id) => A.MOD_BY_ID[id]);
+      const x0 = A.evalBuild(ids, null, null, o, null, null, w);
+      const oc = Object.assign({}, o, { frameArcs: ["arcane_crepuscular"] }), xc = A.evalBuild(ids, null, null, oc, null, null, w);
+      const FA = window.WF_FRAME_ARCANES;
+      return { ccFlat: o.ext.ccFlat || 0, wind: o.ext.windAdd || 0, hae: o.ext.haeAdd || 0, exStr: o.exStr, cc: x0.cc, cd0: x0.cd, cdC: xc.cd,
+        strikeWind: !!(FA.arcane_strike.eff && FA.arcane_strike.eff.wind), crepMul: FA.arcane_crepuscular.cdFinal || null };
+    }).catch((e) => ({ err: e.message }));
+    let pg = await open({ w: "syam", a: 1, f, ab: ["Wrathful Advance"], mb: [], s: [] });
+    const k1 = await read(pg); await pg.close();
+    pg = await open({ w: "syam", a: 1, f: Object.assign({}, f, { frame: "" }), ab: [], mb: [], s: [] });
+    const k0 = await read(pg); await pg.close();
+    pg = await open({ w: "syam", a: 1, f: Object.assign({}, f, { helminth: "Wrathful Advance", frame: "" }), ab: [], mb: [], s: [] });
+    const kh = await read(pg); await pg.close();
+    pg = await open({ w: "syam", a: 1, f: Object.assign({}, f, { fa0: "아케인 벨리코스" }), ab: [], mb: [], s: [] });
+    const kb = await read(pg); await pg.close();
+    results.push({ name: "v2.28 쿨레르보 1번: 근접 최종 치명타 확률 +200%×위력(위력 250% → +5.0, 강공에서도 두 배 아님), 헬민스 +100%×위력",
+      ok: !k1.err && Math.abs(k1.ccFlat - 5) < 1e-9 && Math.abs(kh.ccFlat - 2.5) < 1e-9 && k0.ccFlat === 0 && Math.abs(k1.cc - k0.cc - 5) < 0.02, detail: JSON.stringify({ c1: k1.ccFlat, ch: kh.ccFlat, dcc: k1.cc - k0.cc }) });
+    results.push({ name: "v2.28 쿨레르보 패시브: 근접 강공 준비 속도 +100%·강공 효율 +75% (쿨레르보를 고르지 않으면 없음)", ok: k1.wind === 1 && k1.hae === 0.75 && k0.wind === 0 && k0.hae === 0, detail: JSON.stringify([k1.wind, k1.hae, k0.wind, k0.hae]) });
+    results.push({ name: "v2.28 아케인 크리퍼스큘러는 최종 치명타 배율 +3 (×3 아님)", ok: !k1.err && k1.crepMul === null && Math.abs(k1.cdC - k1.cd0 - 3) < 1e-6, detail: JSON.stringify([k1.cd0, k1.cdC]) });
+    results.push({ name: "v2.28 아케인 스트라이크는 공격 속도만 (강공 준비 속도는 안 오름)", ok: k1.strikeWind === false });
+    results.push({ name: "v2.28 아케인 벨리코스 = round(체력 ÷ 250 × 6)% (체력 1,205 → +29%, 이전 +24%)", ok: Math.abs(kb.exStr - k1.exStr - 0.29) < 1e-9, detail: (kb.exStr - k1.exStr).toFixed(3) });
+    // v2.28 frame calculator data: WFCD keeps unreleased 10-rank "/Expert/" copies under the plain names (Intensify +55%, Stretch
+    // +82.5%); the wiki tables end at +30% / +45% (rank 5)
+    const FM = {}; require("vm").runInNewContext(require("fs").readFileSync(path.resolve(__dirname, "..", "data", "frame_mods.js"), "utf8"), { self: FM, globalThis: FM });
+    const fm = (en) => (FM.WF_FRAME_MODS || []).find((m) => m.en === en) || {};
+    results.push({ name: "v2.28 워프레임 모드 데이터: 인텐시파이 +30%·스트레치 +45% (출시 안 된 10랭크 복사본 +55%·+82.5%가 아님), 프라임드 플로우 +185%는 유지",
+      ok: fm("Intensify").stats && fm("Intensify").stats.str === 0.3 && fm("Stretch").stats.rng === 0.45 && fm("Primed Flow").stats.energy === 1.85 && fm("Intensify").drain === 11,
+      detail: JSON.stringify([fm("Intensify").stats, fm("Stretch").stats, fm("Primed Flow").stats]) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) fail++; }
   if (errs.length) { console.log("PAGE ERRORS", errs); fail++; }
