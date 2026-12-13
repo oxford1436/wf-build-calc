@@ -630,6 +630,7 @@ header.top p{flex-basis:100%}
         "아케인 스트라이크가 강공 준비 속도까지 +60% 올리던 것을 공격 속도만 올리도록 고쳤습니다(위키 Attack Speed: 준비 시간은 강공 준비 속도로만 바뀜).",
         "아케인 벨리코스를 체력 250마다 계단식으로 계산하던 것을 위키 공식 round(최대 체력 ÷ 250 × 6)%로 고쳤습니다(체력 1,205 → +29%, 이전 +24%).",
         "워프레임 계산기의 모드 수치 수정: 게임 데이터에 같은 이름으로 들어 있는 출시 안 된 10랭크 복사본을 쓰고 있어 인텐시파이 +55%·스트레치 +82.5% 등 19개 모드의 수치·용량이 틀렸습니다(위키: 인텐시파이 +30%, 스트레치 +45%).",
+        "엔진에 연사 상한 옵션(frCap)을 넣었습니다: 손으로 다루기 어려운 연사(예: 보어 프라임 초당 20발 초과)는 처치 속도에 더하지 않고, 분석 스크립트는 지금 세팅보다 연사가 빨라지는 교체를 후보에서 뺍니다. 업데이트 45 재확인의 킨바운드 세트 추천(연사 상승·움브라 포르마 필요)은 취소 — 레이텀·듀얼 톡소시스트·스포어레이서는 지금 세팅 그대로.",
         "아케인 퓨리처럼 치명타로 발동하는 워프레임 아케인이 어빌리티가 더해 주는 고정 치명타 확률(라스풀 어드밴스 등)도 발동 확률에 넣습니다.",
         "게임 데이터가 업데이트 45로 갱신되어 신규 무기(비트리카 프라임·라우타 프라임·레인 앤 샤인·본다르·다보르무)와 워프레임(쿨레르보 프라임·브리스코)을 고를 수 있습니다. 게임 데이터의 신규 모드 수치는 v2.27에 넣은 패치 노트 값과 같습니다.",
       ] },
@@ -2614,7 +2615,7 @@ header.top p{flex-basis:100%}
       if (def.cdFinalAdd) cdFinalAdd += def.cdFinalAdd;
     }
 
-    let rate, M = 1;
+    let rate, M = 1, frRaw = null;
     // combo built by swinging (shared by normal swings and Tennokai heavies)
     const swingTier = (fr) => {
       if (!(o.comboWindow > 0)) return comboTier(o.meleeCombo);
@@ -2661,6 +2662,11 @@ header.top p{flex-basis:100%}
       // long as the trigger is held (overframe news 11, wiki Trigger_Type), so the modded fire rate counts in full. o.semiCap (shots
       // per second) caps it for someone clicking by hand.
       if (atk.semi && o.semiCap > 0) fr = Math.min(fr, o.semiCap);
+      // v2.28 o.frCap: the fastest fire rate the player can handle (user 2026-12-13: Boar Prime 15–20 is right, past 20 — e.g. Wisp's
+      // reservoirs — "the magazine empties so fast it is hard to play"). Fire rate above it counts for nothing; frRaw keeps the
+      // modded value so a search can drop builds over the cap (docs/community/u45/recheck.js job.frCap).
+      frRaw = fr;
+      if (o.frCap > 0) fr = Math.min(fr, o.frCap);
       // spool-down while the trigger is held (Phenmor Incarnon Form: 100% → 60% over 51 shots, reset on release):
       // short bursts, so the average rate over one 51-shot burst
       if (atk.spoolDown) { const to = atk.spoolDown[1]; fr *= (1 - to) / Math.log(1 / to); }
@@ -3132,7 +3138,7 @@ header.top p{flex-basis:100%}
       const cD = conceptDist(shareC, procs, o);
       scoreSS -= 50 * cD;      // a layout that breaks the element concept is used only when no layout keeps it
       if (!best || scoreSS > best.scoreSS) {
-        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
+        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
           fallM, ogM: (arc && arc.ogMult ? arc.ogMult : 1) * (1 + 0.5 * (share.void || 0)), frozenM: arc && arc.frozenMult && isMelee ? arc.frozenMult : 0, coldVuln: arc && arc.coldVuln ? arc.coldVuln : 0 };
       }
     }
@@ -4278,6 +4284,7 @@ header.top p{flex-basis:100%}
         "아케인 스트라이크가 강공 준비 속도까지 +60% 올리던 것을 공격 속도만 올리도록 고쳤습니다(위키 Attack Speed: 준비 시간은 강공 준비 속도로만 바뀜).",
         "아케인 벨리코스를 체력 250마다 계단식으로 계산하던 것을 위키 공식 round(최대 체력 ÷ 250 × 6)%로 고쳤습니다(체력 1,205 → +29%, 이전 +24%).",
         "워프레임 계산기의 모드 수치 수정: 게임 데이터에 같은 이름으로 들어 있는 출시 안 된 10랭크 복사본을 쓰고 있어 인텐시파이 +55%·스트레치 +82.5% 등 19개 모드의 수치·용량이 틀렸습니다(위키: 인텐시파이 +30%, 스트레치 +45%).",
+        "엔진에 연사 상한 옵션(frCap)을 넣었습니다: 손으로 다루기 어려운 연사(예: 보어 프라임 초당 20발 초과)는 처치 속도에 더하지 않고, 분석 스크립트는 지금 세팅보다 연사가 빨라지는 교체를 후보에서 뺍니다. 업데이트 45 재확인의 킨바운드 세트 추천(연사 상승·움브라 포르마 필요)은 취소 — 레이텀·듀얼 톡소시스트·스포어레이서는 지금 세팅 그대로.",
         "아케인 퓨리처럼 치명타로 발동하는 워프레임 아케인이 어빌리티가 더해 주는 고정 치명타 확률(라스풀 어드밴스 등)도 발동 확률에 넣습니다.",
         "게임 데이터가 업데이트 45로 갱신되어 신규 무기(비트리카 프라임·라우타 프라임·레인 앤 샤인·본다르·다보르무)와 워프레임(쿨레르보 프라임·브리스코)을 고를 수 있습니다. 게임 데이터의 신규 모드 수치는 v2.27에 넣은 패치 노트 값과 같습니다.",
       ] },
@@ -6262,7 +6269,7 @@ header.top p{flex-basis:100%}
       if (def.cdFinalAdd) cdFinalAdd += def.cdFinalAdd;
     }
 
-    let rate, M = 1;
+    let rate, M = 1, frRaw = null;
     // combo built by swinging (shared by normal swings and Tennokai heavies)
     const swingTier = (fr) => {
       if (!(o.comboWindow > 0)) return comboTier(o.meleeCombo);
@@ -6309,6 +6316,11 @@ header.top p{flex-basis:100%}
       // long as the trigger is held (overframe news 11, wiki Trigger_Type), so the modded fire rate counts in full. o.semiCap (shots
       // per second) caps it for someone clicking by hand.
       if (atk.semi && o.semiCap > 0) fr = Math.min(fr, o.semiCap);
+      // v2.28 o.frCap: the fastest fire rate the player can handle (user 2026-12-13: Boar Prime 15–20 is right, past 20 — e.g. Wisp's
+      // reservoirs — "the magazine empties so fast it is hard to play"). Fire rate above it counts for nothing; frRaw keeps the
+      // modded value so a search can drop builds over the cap (docs/community/u45/recheck.js job.frCap).
+      frRaw = fr;
+      if (o.frCap > 0) fr = Math.min(fr, o.frCap);
       // spool-down while the trigger is held (Phenmor Incarnon Form: 100% → 60% over 51 shots, reset on release):
       // short bursts, so the average rate over one 51-shot burst
       if (atk.spoolDown) { const to = atk.spoolDown[1]; fr *= (1 - to) / Math.log(1 / to); }
@@ -6780,7 +6792,7 @@ header.top p{flex-basis:100%}
       const cD = conceptDist(shareC, procs, o);
       scoreSS -= 50 * cD;      // a layout that breaks the element concept is used only when no layout keeps it
       if (!best || scoreSS > best.scoreSS) {
-        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
+        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
           fallM, ogM: (arc && arc.ogMult ? arc.ogMult : 1) * (1 + 0.5 * (share.void || 0)), frozenM: arc && arc.frozenMult && isMelee ? arc.frozenMult : 0, coldVuln: arc && arc.coldVuln ? arc.coldVuln : 0 };
       }
     }

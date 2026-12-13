@@ -23,7 +23,8 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
     const O = {}; for (const s of scen) { const i = s.indexOf("+"); const sc = i < 0 ? s : s.slice(0, i), extra = i < 0 ? null : s.slice(i + 1);
       O[s] = Object.assign(A.readOpts(), { scenario: sc }, job.o || {}, extra ? JSON.parse(extra) : {}); O[s].targets = E.targetsFor(O[s]);
       if (O[s].hpMult) for (const k of ["lo", "hi", "top"]) for (const fa of Object.keys(O[s].targets[k])) for (const t of Object.values(O[s].targets[k][fa])) { if (t && t.hp) { t.hp *= O[s].hpMult; t.sh *= O[s].hpMult; } } }
-    const cands = [...new Map([].concat(A.candidateMods(w, atk, { boss: false }), A.candidateMods(w, atk, { boss: true })).filter((m) => !m.exilus && !m.manual).map((m) => [m.id, m])).values()];
+    const exRe = job.exclude ? new RegExp(job.exclude, "i") : null;   // v2.28 e.g. "Kinbound" (Umbra-polarity mods — user: no Umbra Forma on weapons)
+    const cands = [...new Map([].concat(A.candidateMods(w, atk, { boss: false }), A.candidateMods(w, atk, { boss: true })).filter((m) => !m.exilus && !m.manual && !(exRe && exRe.test(m.en + " " + m.id))).map((m) => [m.id, m])).values()];
     const idOf = (n) => /^riven$/i.test(n) ? "__riven" : (window.WF_MODS.find((m) => m.en === n) || { id: "?" + n }).id;
     const ko = (id) => id === "__riven" ? "리벤" : (A.MOD_BY_ID[id] || { ko: id }).ko;
     const rivEff = (bd) => bd.rivStats ? A.effFromStats(bd.rivStats) : bd.riv ? A.effFromStats(bd.riv.map((k) => [k, A.rivPlanVal(cls, k, "3+1")])) : undefined;
@@ -35,7 +36,7 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
       const tab = {}; let n = 1;
       const layStr = (x) => x.layout ? Object.entries(x.layout.coef).filter(([, q]) => q > 0.005).map(([t, q]) => t + q.toFixed(2)).join("+") : "";
       for (let i = 0; i < n; i++) for (const s of scen) { nEval++; const x = A.evalBuild(bd.ids, job.val || null, bd.arcane || null, Object.assign({}, O[s], { layoutIdx: i }), eff, job.elemOrder || null, w);
-        n = Math.max(n, x.nLayouts || 1); const k = layStr(x); (tab[k] = tab[k] || {})[s] = x; if (!out.stat) out.stat = { cc: +x.cc.toFixed(3), cd: +x.cd.toFixed(2), sc: +x.sc.toFixed(3), rate: +x.rate.toFixed(2), ms: +x.ms.toFixed(2), tauG: x.tauG }; }
+        n = Math.max(n, x.nLayouts || 1); const k = layStr(x); (tab[k] = tab[k] || {})[s] = x; if (!out.stat) out.stat = { cc: +x.cc.toFixed(3), cd: +x.cd.toFixed(2), sc: +x.sc.toFixed(3), rate: +x.rate.toFixed(2), fr: x.frRaw != null ? +x.frRaw.toFixed(2) : null, ms: +x.ms.toFixed(2), tauG: x.tauG }; }
       for (const k in tab) { if (scen.some((s) => !tab[k][s])) continue; const o_ = scen.reduce((t, s) => t + wt[s] * Math.log(Math.max(1e-12, tab[k][s].score)), 0);
         if (o_ > out.obj) { out.obj = o_; out.lay = k; for (const s of scen) out.per[s] = tab[k][s].score; } }
       memo.set(key, out); return out;
@@ -44,27 +45,30 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
     const mk = (sd) => ({ n: sd.n, ids: sd.ids || sd.mods.map(idOf), arcane: sd.arcane === undefined ? null : sd.arcane, riv: sd.riv || null, rivStats: sd.rivStats || null });
     const rec = mk(job.build); const bad = rec.ids.filter((i) => i[0] === "?"); if (bad.length) return { bad };
     const g0 = score(rec);
+    // v2.28 job.frCap: "base" = the recorded build's modded fire rate (no change may fire faster), or a number (shots/s)
+    const cap = job.frCap === "base" ? g0.stat.fr : job.frCap || null;
+    const ok = (bd) => !cap || !(score(bd).stat.fr > cap * 1.0005);
     const rel = (s) => ({ geo: +Math.exp((s.obj - g0.obj) / W).toFixed(4), per: Object.fromEntries(scen.map((k) => [k, +(s.per[k] / g0.per[k]).toFixed(3)])) });
     const show = (bd) => { const s = score(bd); return Object.assign({ n: bd.n, mods: bd.ids.map(ko), arcane: bd.arcane, lay: s.lay, stat: s.stat }, rel(s)); };
-    const out = { atk: atk.name, evo: st.evoSel, scen, base: { per: g0.per, lay: g0.lay, stat: g0.stat, mods: rec.ids.map(ko) } };
+    const out = { atk: atk.name, evo: st.evoSel, scen, frCap: cap, base: { per: g0.per, lay: g0.lay, stat: g0.stat, mods: rec.ids.map(ko) } };
     const legal = (ids, i, m) => !ids.includes(m.id) && !ids.some((x, j) => j !== i && x !== "__riven" && E.clash(m, A.MOD_BY_ID[x]));
     // every slot: top 3 replacements
     out.slots = rec.ids.map((id, i) => { if (id === "__riven") return { slot: "리벤" };
-      const alts = []; for (const m of cands) { if (!legal(rec.ids, i, m)) continue; const ids = rec.ids.slice(); ids[i] = m.id; const s = score(Object.assign({}, rec, { ids })); alts.push({ ko: m.ko, u45: !!m.u45, o: s.obj, r: rel(s) }); }
+      const alts = []; for (const m of cands) { if (!legal(rec.ids, i, m)) continue; const ids = rec.ids.slice(); ids[i] = m.id; const bd_ = Object.assign({}, rec, { ids }); if (!ok(bd_)) continue; const s = score(bd_); alts.push({ ko: m.ko, u45: !!m.u45, o: s.obj, r: rel(s) }); }
       alts.sort((x, y) => y.o - x.o); return { slot: ko(id), best: alts.slice(0, 3).map((a) => ({ ko: a.ko, u45: a.u45, geo: a.r.geo, per: a.r.per })), u45best: (alts.find((a) => a.u45) || null) && (({ ko, geo }) => ({ ko, geo }))(Object.assign({}, alts.find((a) => a.u45), { geo: alts.find((a) => a.u45).r.geo })) }; });
     // variants: { n, swap: { "EN old": "EN new", ... } } or full builds
     out.variants = (job.variants || []).map((v) => { let ids = rec.ids.slice(); if (v.swap) for (const [a, c] of Object.entries(v.swap)) { const i = ids.indexOf(idOf(a)); if (i < 0) return { n: v.n, err: "no " + a }; ids[i] = idOf(c); }
       if (v.mods) ids = v.mods.map(idOf); const bd = Object.assign({}, rec, { n: v.n, ids, arcane: v.arcane !== undefined ? v.arcane : rec.arcane });
-      const clash = ids.some((x, i) => x !== "__riven" && ids.some((y, j) => j > i && y !== "__riven" && E.clash(A.MOD_BY_ID[x], A.MOD_BY_ID[y]))); return Object.assign(show(bd), { clash }); });
+      const clash = ids.some((x, i) => x !== "__riven" && ids.some((y, j) => j > i && y !== "__riven" && E.clash(A.MOD_BY_ID[x], A.MOD_BY_ID[y]))); return Object.assign(show(bd), { clash, overCap: !ok(bd) }); });
     // coordinate search from the recorded build (and from each variant), slots + arcane
     if (job.search) {
       const arcs = job.arcanes || Object.keys(window.WF_ARCANES).filter((k) => { const a = window.WF_ARCANES[k]; return a.slot === (w.slot === "primary" ? "primary" : w.slot === "melee" ? "melee" : "secondary") && !a.manual && !a.none && !(a.types && !a.types.includes(w.type)); });
       const starts = [rec].concat((job.variants || []).filter((v) => v.seed).map((v) => { let ids = rec.ids.slice(); for (const [a, c] of Object.entries(v.swap || {})) ids[ids.indexOf(idOf(a))] = idOf(c); return Object.assign({}, rec, { n: v.n, ids }); }));
       out.found = starts.map((st0) => { let cur = st0;
         for (let pass = 0; pass < 6; pass++) { const before = score(cur).obj;
-          if (!job.fixArc) { let ba = cur; for (const a of arcs) { const c = Object.assign({}, cur, { arcane: a }); if (score(c).obj > score(ba).obj + 1e-9) ba = c; } cur = ba; }
+          if (!job.fixArc) { let ba = cur; for (const a of arcs) { const c = Object.assign({}, cur, { arcane: a }); if (ok(c) && score(c).obj > score(ba).obj + 1e-9) ba = c; } cur = ba; }
           for (let i = 0; i < cur.ids.length; i++) { if (cur.ids[i] === "__riven" || (job.lock || []).includes(cur.ids[i])) continue; let bs = cur;
-            for (const m of cands) { if (!legal(cur.ids, i, m)) continue; const ids = cur.ids.slice(); ids[i] = m.id; const c = Object.assign({}, cur, { ids }); if (score(c).obj > score(bs).obj + 1e-9) bs = c; } cur = bs; }
+            for (const m of cands) { if (!legal(cur.ids, i, m)) continue; const ids = cur.ids.slice(); ids[i] = m.id; const c = Object.assign({}, cur, { ids }); if (ok(c) && score(c).obj > score(bs).obj + 1e-9) bs = c; } cur = bs; }
           if (score(cur).obj <= before + 1e-6) break; }
         return Object.assign(show(Object.assign({}, cur, { n: "found from " + (st0.n || "recorded") })), { ids: cur.ids }); });
     }

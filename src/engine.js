@@ -1214,7 +1214,7 @@
       if (def.cdFinalAdd) cdFinalAdd += def.cdFinalAdd;
     }
 
-    let rate, M = 1;
+    let rate, M = 1, frRaw = null;
     // combo built by swinging (shared by normal swings and Tennokai heavies)
     const swingTier = (fr) => {
       if (!(o.comboWindow > 0)) return comboTier(o.meleeCombo);
@@ -1261,6 +1261,11 @@
       // long as the trigger is held (overframe news 11, wiki Trigger_Type), so the modded fire rate counts in full. o.semiCap (shots
       // per second) caps it for someone clicking by hand.
       if (atk.semi && o.semiCap > 0) fr = Math.min(fr, o.semiCap);
+      // v2.28 o.frCap: the fastest fire rate the player can handle (user 2026-12-13: Boar Prime 15–20 is right, past 20 — e.g. Wisp's
+      // reservoirs — "the magazine empties so fast it is hard to play"). Fire rate above it counts for nothing; frRaw keeps the
+      // modded value so a search can drop builds over the cap (docs/community/u45/recheck.js job.frCap).
+      frRaw = fr;
+      if (o.frCap > 0) fr = Math.min(fr, o.frCap);
       // spool-down while the trigger is held (Phenmor Incarnon Form: 100% → 60% over 51 shots, reset on release):
       // short bursts, so the average rate over one 51-shot burst
       if (atk.spoolDown) { const to = atk.spoolDown[1]; fr *= (1 - to) / Math.log(1 / to); }
@@ -1732,7 +1737,7 @@
       const cD = conceptDist(shareC, procs, o);
       scoreSS -= 50 * cD;      // a layout that breaks the element concept is used only when no layout keeps it
       if (!best || scoreSS > best.scoreSS) {
-        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
+        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
           fallM, ogM: (arc && arc.ogMult ? arc.ogMult : 1) * (1 + 0.5 * (share.void || 0)), frozenM: arc && arc.frozenMult && isMelee ? arc.frozenMult : 0, coldVuln: arc && arc.coldVuln ? arc.coldVuln : 0 };
       }
     }

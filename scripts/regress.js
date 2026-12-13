@@ -1344,6 +1344,14 @@ const { chromium } = require("playwright");
     results.push({ name: "v2.28 아케인 크리퍼스큘러는 최종 치명타 배율 +3 (×3 아님)", ok: !k1.err && k1.crepMul === null && Math.abs(k1.cdC - k1.cd0 - 3) < 1e-6, detail: JSON.stringify([k1.cd0, k1.cdC]) });
     results.push({ name: "v2.28 아케인 스트라이크는 공격 속도만 (강공 준비 속도는 안 오름)", ok: k1.strikeWind === false });
     results.push({ name: "v2.28 아케인 벨리코스 = round(체력 ÷ 250 × 6)% (체력 1,205 → +29%, 이전 +24%)", ok: Math.abs(kb.exStr - k1.exStr - 0.29) < 1e-9, detail: (kb.exStr - k1.exStr).toFixed(3) });
+    // v2.28 o.frCap (user 2026-12-13: a fire rate past what the player can handle is no gain): rate stops at the cap, frRaw keeps the modded value
+    pg = await open({ w: "soma_prime", a: 0, f: { rivmode: "none" }, ab: [], mb: [], s: [] });
+    const fc = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon, ids = ["speed_trigger", "vile_acceleration", "serration"].filter((i) => A.MOD_BY_ID[i]);
+      const o = A.readOpts(); o.targets = E.targetsFor(o); A.st.results = { o };
+      const x0 = A.evalBuild(ids, null, null, o, null, null, w), x1 = A.evalBuild(ids, null, null, Object.assign({}, o, { frCap: 10 }), null, null, w);
+      return { r0: x0.rate, f0: x0.frRaw, r1: x1.rate, f1: x1.frRaw, s0: x0.score, s1: x1.score }; }).catch((e) => ({ err: e.message }));
+    await pg.close();
+    results.push({ name: "v2.28 연사 상한(o.frCap): 상한 위의 연사는 처치 속도에 안 들어가고 모드 연사(frRaw)는 그대로", ok: !fc.err && fc.f0 > 10 && fc.r1 <= 10 + 1e-9 && fc.r1 < fc.r0 && Math.abs(fc.f1 - fc.f0) < 1e-6 && fc.s1 < fc.s0, detail: JSON.stringify(fc) });
     // v2.28 frame calculator data: WFCD keeps unreleased 10-rank "/Expert/" copies under the plain names (Intensify +55%, Stretch
     // +82.5%); the wiki tables end at +30% / +45% (rank 5)
     const FM = {}; require("vm").runInNewContext(require("fs").readFileSync(path.resolve(__dirname, "..", "data", "frame_mods.js"), "utf8"), { self: FM, globalThis: FM });
