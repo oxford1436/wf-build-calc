@@ -117,7 +117,13 @@
   function capacity(frameEn, aura, mods) {
     const P = POL[frameEn] || POL[String(frameEn).replace(/ Prime$/, "")] || { slots: [], aura: null };
     const auraMatch = !!(aura && P.aura && P.aura === aura.pol);
-    let cap = 60 + (aura ? -aura.drain * (auraMatch ? 2 : 1) : 0);
+    // v2.31 wiki Polarity: aura and stance mods — "matching polarities will increase the bonus mod points by 100%" and
+    // "non-matching polarities reduce it by 20%" (no rounding rule given; rounded like the mismatched mod cost, v1.55). An aura slot
+    // with no polarity gives the card value. Kullervo Prime (Naramon aura slot): Corrosive Projection (Naramon, 7) → 14,
+    // Steel Charge (Madurai, 9) → 7.
+    const auraMis = !!(aura && P.aura && !auraMatch);
+    const auraBonus = aura ? (auraMatch ? -aura.drain * 2 : auraMis ? Math.round(-aura.drain * 0.8) : -aura.drain) : 0;
+    let cap = 60 + auraBonus;
     const slots = (P.slots || []).slice(0, 8), neutral = 8 - slots.length;
     const items = mods.filter(Boolean).map((m) => ({ m, cost: m.drain }));
     // matching polarities first (most expensive mods first), then neutral slots, then mismatched slots
@@ -127,7 +133,7 @@
     for (const it of items) { if (it.ok || it.m.ex) continue; if (free > 0) { free--; } else if (left.length) { left.pop(); it.cost = Math.round(it.m.drain * 1.25); it.mis = true; } }
     let drain = items.reduce((x, y) => x + y.cost, 0), forma = 0;
     const gains = items.filter((it) => !it.ok).map((it) => ({ g: it.cost - Math.ceil(it.m.drain / 2) }));
-    if (aura && !auraMatch) gains.push({ g: -aura.drain, aura: true });
+    if (aura && !auraMatch) gains.push({ g: -aura.drain * 2 - auraBonus, aura: true });   // forma on the aura slot → matching
     gains.sort((a, b) => b.g - a.g);
     for (const x of gains) { if (drain <= cap || x.g <= 0) break; if (x.aura) cap += x.g; else drain -= x.g; forma++; }
     return { drain, cap, forma, fits: drain <= cap };
@@ -466,6 +472,6 @@
         try { applyMine(card, g, P.reads, P.lead, undefined, go); } catch (e) { console.error(e); }
       }, 250);
     },
-    _run: run, _defaults: communityDefaults, _dir: dirDefault, _tiers: bpTiers, _shardGuess: shardGuess, _mineStats: mineStats,
+    _run: run, _defaults: communityDefaults, _dir: dirDefault, _tiers: bpTiers, _shardGuess: shardGuess, _mineStats: mineStats, _capacity: capacity,
   };
 })(typeof window !== "undefined" ? window : globalThis);

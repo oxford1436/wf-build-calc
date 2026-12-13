@@ -1,0 +1,7607 @@
+{
+ "weapons": [
+  {
+   "w": "syam",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "voltaic_strike",
+     "berserker_fury",
+     "melee_elementalist",
+     "amalgam_organ_shatter",
+     "quickening",
+     "melee_prowess"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 2,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "virulent_scourge",
+      "primed_fury",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.1690843720982524,
+     "per": {
+      "crowd": 6.266962633884635,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.7978350234273877
+     },
+     "stat": {
+      "cc": 6.48,
+      "cd": 13.76,
+      "rate": 3.69
+     },
+     "objStart": 3.304558504650029,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "condition_overload",
+      "primed_fury",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "컨디션 오버로드",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.9773663030318427,
+     "per": {
+      "crowd": 5.412036304725149,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.674585014389911
+     },
+     "stat": {
+      "cc": 6.48,
+      "cd": 13.23,
+      "rate": 3.69
+     },
+     "objStart": 3.2723307392637895,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9381
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "primed_fever_strike",
+      "melee_elementalist",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "primed_fury",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.36182133562383,
+     "per": {
+      "crowd": 6.30634783590559,
+      "single+{\"tier\":\"heavy\"}": 4.3719058314883705,
+      "boss": 2.843585015268063
+     },
+     "stat": {
+      "cc": 6.48,
+      "cd": 13.18,
+      "rate": 4.37
+     },
+     "objStart": 2.6921511277155727,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0664
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "virulent_scourge",
+      "primed_fury",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.1690843720982524,
+     "per": {
+      "crowd": 6.266962633884635,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.7978350234273877
+     },
+     "stat": {
+      "cc": 6.48,
+      "cd": 13.76,
+      "rate": 3.69
+     },
+     "objStart": 3.1824135728230822,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "north_wind",
+      "corrupt_charge",
+      "virulent_scourge",
+      "primed_fury",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "노스 윈드",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.1315501869744224,
+     "per": {
+      "crowd": 6.0360970767696465,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.7978350234273877
+     },
+     "stat": {
+      "cc": 6.48,
+      "cd": 13.37,
+      "rate": 3.69
+     },
+     "objStart": 3.0489900590360475,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9876
+    }
+   ],
+   "sec": 16,
+   "errs": []
+  },
+  {
+   "w": "corufell_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "voltaic_strike",
+     "melee_elementalist",
+     "shocking_touch",
+     "berserker_fury",
+     "killing_blow",
+     "melee_prowess",
+     "drifting_contact",
+     "quickening"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "voltaic_strike",
+      "melee_elementalist",
+      "shocking_touch",
+      "corrupt_charge",
+      "killing_blow",
+      "melee_prowess",
+      "amalgam_organ_shatter",
+      "focus_energy"
+     ],
+     "mods": [
+      "볼택 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "쇼킹 터치",
+      "커럽트 차지",
+      "킬링 블로우",
+      "밀리 프라워스",
+      "아말감 오르건 섀터",
+      "포커스 에너지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 1.180160546397233,
+     "per": {
+      "crowd": 3.5135898576170312,
+      "single+{\"tier\":\"heavy\"}": 1.768863040513533,
+      "boss": 0.5237112950812616
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 15.2,
+      "rate": 1.88
+     },
+     "objStart": 0.06714953235130539,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "primed_fever_strike",
+      "melee_elementalist",
+      "voltaic_strike",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "primed_pressure_point",
+      "primed_fury"
+     ],
+     "mods": [
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "볼택 스트라이크",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "프라임드 프레셔 포인트",
+      "프라임드 퓨리"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 0.7600789303317195,
+     "per": {
+      "crowd": 1.9869430608707355,
+      "single+{\"tier\":\"heavy\"}": 2.0759233926537406,
+      "boss": 0.5184433886508022
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.08
+     },
+     "objStart": -0.8692400951217425,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.8693
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "primed_fever_strike",
+      "primed_pressure_point",
+      "vicious_frost",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "프라임드 피버 스트라이크",
+      "프라임드 프레셔 포인트",
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 0.9900797064617779,
+     "per": {
+      "crowd": 2.4049875111269006,
+      "single+{\"tier\":\"heavy\"}": 2.00949248062398,
+      "boss": 0.5569124697969257
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.17
+     },
+     "objStart": -1.483412882773939,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9386
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "primed_fever_strike",
+      "melee_elementalist",
+      "vicious_frost",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "primed_fury"
+     ],
+     "mods": [
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "프라임드 퓨리"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 1.3180293977691797,
+     "per": {
+      "crowd": 2.5125494571433293,
+      "single+{\"tier\":\"heavy\"}": 2.0759233926537406,
+      "boss": 0.7162868075235002
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.08
+     },
+     "objStart": -0.5924665657243413,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.047
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "primed_fever_strike",
+      "primed_pressure_point",
+      "vicious_frost",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "프라임드 피버 스트라이크",
+      "프라임드 프레셔 포인트",
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 1.219112886512115,
+     "per": {
+      "crowd": 2.3506829980366595,
+      "single+{\"tier\":\"heavy\"}": 1.883812629845849,
+      "boss": 0.764226739255848
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 1.88
+     },
+     "objStart": -0.7705799058788227,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0131
+    }
+   ],
+   "sec": 20,
+   "errs": []
+  },
+  {
+   "w": "harmony",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "voltaic_strike",
+     "melee_elementalist",
+     "berserker_fury",
+     "melee_prowess",
+     "quickening",
+     "killing_blow"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "corrupt_charge",
+      "melee_elementalist",
+      "primed_fury",
+      "killing_blow"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "커럽트 차지",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "킬링 블로우"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.1227648386378783,
+     "per": {
+      "crowd": 4.297348623498449,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.12839239207863
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 16.02,
+      "rate": 2.48
+     },
+     "objStart": 2.3300365534806717,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_fury",
+      "melee_elementalist",
+      "virulent_scourge",
+      "killing_blow"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지",
+      "킬링 블로우"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.8761284086234946,
+     "per": {
+      "crowd": 3.794034009130907,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 1.8838148891878295
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 15.18,
+      "rate": 2.48
+     },
+     "objStart": 2.1885521995072894,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9211
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "corrupt_charge",
+      "melee_elementalist",
+      "north_wind",
+      "killing_blow"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "커럽트 차지",
+      "밀리 엘리멘탈리스트",
+      "노스 윈드",
+      "킬링 블로우"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.2078340734402606,
+     "per": {
+      "crowd": 4.969335578426268,
+      "single+{\"tier\":\"heavy\"}": 2.6191508786433824,
+      "boss": 1.8997033750291543
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 15.41,
+      "rate": 2.62
+     },
+     "objStart": 1.9222508842047525,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0288
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "corrupt_charge",
+      "melee_elementalist",
+      "primed_fury",
+      "killing_blow"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "커럽트 차지",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "킬링 블로우"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.1227648386378783,
+     "per": {
+      "crowd": 4.297348623498449,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.12839239207863
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 16.02,
+      "rate": 2.48
+     },
+     "objStart": 2.208451463699582,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "virulent_scourge",
+      "melee_elementalist",
+      "primed_fury",
+      "killing_blow"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "킬링 블로우"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.0777131599591936,
+     "per": {
+      "crowd": 4.297348623498449,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.0346326173376457
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 16.02,
+      "rate": 2.48
+     },
+     "objStart": 2.1779771822385197,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9851
+    }
+   ],
+   "sec": 16,
+   "errs": []
+  },
+  {
+   "w": "pennant",
+   "a": 1,
+   "start": {
+    "ids": [
+     "killing_blow",
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "melee_elementalist",
+     "quickening",
+     "volcanic_edge",
+     "melee_prowess",
+     "vicious_frost"
+    ],
+    "arcane": "melee_doughty",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "killing_blow",
+      "virulent_scourge",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_fury",
+      "volcanic_edge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.2481693013761266,
+     "per": {
+      "crowd": 3.842574819883882,
+      "single+{\"tier\":\"heavy\"}": 3.088148939997963,
+      "boss": 2.1694089791200004
+     },
+     "stat": {
+      "cc": 6.58,
+      "cd": 15.34,
+      "rate": 3.09
+     },
+     "objStart": 2.63169556948497,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "killing_blow",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_fever_strike",
+      "primed_pressure_point",
+      "melee_elementalist",
+      "shocking_touch"
+     ],
+     "mods": [
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 피버 스트라이크",
+      "프라임드 프레셔 포인트",
+      "밀리 엘리멘탈리스트",
+      "쇼킹 터치"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.1836312031223244,
+     "per": {
+      "crowd": 3.088148939997963,
+      "single+{\"tier\":\"heavy\"}": 3.088148939997963,
+      "boss": 2.530678572860657
+     },
+     "stat": {
+      "cc": 6.58,
+      "cd": 14.78,
+      "rate": 3.09
+     },
+     "objStart": 2.5003403975539427,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9787
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "killing_blow",
+      "primed_fever_strike",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_fury",
+      "molten_impact",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "킬링 블로우",
+      "프라임드 피버 스트라이크",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "몰튼 임팩트",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.3677325807652654,
+     "per": {
+      "crowd": 3.989745364440505,
+      "single+{\"tier\":\"heavy\"}": 3.554105179701551,
+      "boss": 2.046031056005666
+     },
+     "stat": {
+      "cc": 6.58,
+      "cd": 14.91,
+      "rate": 3.55
+     },
+     "objStart": 2.00750830718287,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0407
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "killing_blow",
+      "virulent_scourge",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_fury",
+      "volcanic_edge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.2481693013761266,
+     "per": {
+      "crowd": 3.842574819883882,
+      "single+{\"tier\":\"heavy\"}": 3.088148939997963,
+      "boss": 2.1694089791200004
+     },
+     "stat": {
+      "cc": 6.58,
+      "cd": 15.34,
+      "rate": 3.09
+     },
+     "objStart": 2.611754626394798,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "killing_blow",
+      "primed_fever_strike",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_fury",
+      "volcanic_edge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "킬링 블로우",
+      "프라임드 피버 스트라이크",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.241421679020187,
+     "per": {
+      "crowd": 3.5338173614502204,
+      "single+{\"tier\":\"heavy\"}": 3.088148939997963,
+      "boss": 2.3430912955389718
+     },
+     "stat": {
+      "cc": 6.58,
+      "cd": 15.04,
+      "rate": 3.09
+     },
+     "objStart": 2.45117274897776,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9978
+    }
+   ],
+   "sec": 15,
+   "errs": []
+  },
+  {
+   "w": "stropha",
+   "a": 1,
+   "start": {
+    "ids": [
+     "berserker_fury",
+     "vicious_frost",
+     "amalgam_organ_shatter",
+     "voltaic_strike",
+     "melee_prowess",
+     "quickening",
+     "melee_elementalist",
+     "volcanic_edge"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "primed_fury",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "virulent_scourge",
+      "quickening",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "프라임드 퓨리",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "퀴크닝",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 4.181750128847214,
+     "per": {
+      "crowd": 5.488513237541213,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 2.8950078288511243
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 14.64,
+      "rate": 4.12
+     },
+     "objStart": 3.2427794085934534,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "primed_fury",
+      "primed_pressure_point",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "quickening",
+      "shocking_touch",
+      "primed_fever_strike"
+     ],
+     "mods": [
+      "프라임드 퓨리",
+      "프라임드 프레셔 포인트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "퀴크닝",
+      "쇼킹 터치",
+      "프라임드 피버 스트라이크"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 4.049230337175863,
+     "per": {
+      "crowd": 4.121037316614645,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 3.3771107021550404
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 14.64,
+      "rate": 4.12
+     },
+     "objStart": 3.1034536540872324,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9568
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "primed_fever_strike",
+      "north_wind",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "melee_elementalist",
+      "primed_fury",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "프라임드 피버 스트라이크",
+      "노스 윈드",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 4.396237571622492,
+     "per": {
+      "crowd": 5.775312692783449,
+      "single+{\"tier\":\"heavy\"}": 4.94028649391237,
+      "boss": 2.8440293916565675
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 14.64,
+      "rate": 4.94
+     },
+     "objStart": 2.675684413190049,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0741
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "primed_fury",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "virulent_scourge",
+      "quickening",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "프라임드 퓨리",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "퀴크닝",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 4.181750128847214,
+     "per": {
+      "crowd": 5.488513237541213,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 2.8950078288511243
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 14.64,
+      "rate": 4.12
+     },
+     "objStart": 3.205169343342483,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "primed_fever_strike",
+      "north_wind",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "primed_fury",
+      "quickening",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "프라임드 피버 스트라이크",
+      "노스 윈드",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 4.128383060421555,
+     "per": {
+      "crowd": 4.817590872797867,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 3.1267813997201275
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 14.64,
+      "rate": 4.12
+     },
+     "objStart": 3.039690616899331,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9824
+    }
+   ],
+   "sec": 19,
+   "errs": []
+  },
+  {
+   "w": "hate",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "melee_elementalist",
+     "berserker_fury",
+     "voltaic_strike",
+     "melee_prowess",
+     "condition_overload",
+     "quickening"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "virulent_scourge",
+      "north_wind",
+      "melee_elementalist",
+      "corrupt_charge",
+      "volcanic_edge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "primed_fury"
+     ],
+     "mods": [
+      "비럴런트 스커지",
+      "노스 윈드",
+      "밀리 엘리멘탈리스트",
+      "커럽트 차지",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.8720299302636234,
+     "per": {
+      "crowd": 3.49843247413796,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.0346326173376457
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.48
+     },
+     "objStart": 1.9316888630362414,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "corrupt_charge",
+      "melee_elementalist",
+      "primed_fury",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.6824259535975266,
+     "per": {
+      "crowd": 3.269964272636437,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 1.8008292234236953
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.48
+     },
+     "objStart": 1.728333247400151,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9388
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "molten_impact",
+      "vicious_frost",
+      "corrupt_charge",
+      "melee_elementalist",
+      "virulent_scourge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "north_wind"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "노스 윈드"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.9354515261493237,
+     "per": {
+      "crowd": 3.907384686886005,
+      "single+{\"tier\":\"heavy\"}": 2.6191508786433824,
+      "boss": 1.8399402179749598
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.62
+     },
+     "objStart": 1.427552007359283,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0214
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "virulent_scourge",
+      "north_wind",
+      "melee_elementalist",
+      "corrupt_charge",
+      "volcanic_edge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "primed_fury"
+     ],
+     "mods": [
+      "비럴런트 스커지",
+      "노스 윈드",
+      "밀리 엘리멘탈리스트",
+      "커럽트 차지",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.8720299302636234,
+     "per": {
+      "crowd": 3.49843247413796,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.0346326173376457
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.48
+     },
+     "objStart": 1.7498428570623936,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "melee_elementalist",
+      "corrupt_charge",
+      "virulent_scourge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "primed_fury"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "밀리 엘리멘탈리스트",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.826145932645379,
+     "per": {
+      "crowd": 3.6090600317345545,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 1.8838148891878295
+     },
+     "stat": {
+      "cc": 6.75,
+      "cd": 15.2,
+      "rate": 2.48
+     },
+     "objStart": 1.6516405689039566,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9848
+    }
+   ],
+   "sec": 17,
+   "errs": []
+  },
+  {
+   "w": "ceramic_dagger",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "voltaic_strike",
+     "berserker_fury",
+     "galvanized_reflex",
+     "weeping_wounds",
+     "killing_blow",
+     "quickening"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 1
+    },
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "quickening"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "퀴크닝"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.050284466575838,
+     "per": {
+      "crowd": 7.58459273071371,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 1.8368656016832083
+     },
+     "stat": {
+      "cc": 6.36,
+      "cd": 12.81,
+      "rate": 4.12
+     },
+     "objStart": 2.5195492513605298,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "jugulus_barbs",
+      "primed_fury",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "quickening"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "저귤러스 밥스",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "퀴크닝"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.702716392047542,
+     "per": {
+      "crowd": 6.441738176348226,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 1.5277759915988411
+     },
+     "stat": {
+      "cc": 6.36,
+      "cd": 13.82,
+      "rate": 4.12
+     },
+     "objStart": 2.59926103484828,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.8906
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fever_strike",
+      "jugulus_barbs",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "primed_fury"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 피버 스트라이크",
+      "저귤러스 밥스",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "프라임드 퓨리"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.119400893892672,
+     "per": {
+      "crowd": 6.929629892598498,
+      "single+{\"tier\":\"heavy\"}": 4.501376792684798,
+      "boss": 1.9723213213277102
+     },
+     "stat": {
+      "cc": 6.36,
+      "cd": 13.62,
+      "rate": 4.5
+     },
+     "objStart": 2.2348644605829513,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0233
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "quickening"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "퀴크닝"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.050284466575838,
+     "per": {
+      "crowd": 7.58459273071371,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 1.8368656016832083
+     },
+     "stat": {
+      "cc": 6.36,
+      "cd": 12.81,
+      "rate": 4.12
+     },
+     "objStart": 2.3714767466374465,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "molten_impact",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "quickening"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "퀴크닝"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.995085418956261,
+     "per": {
+      "crowd": 7.3012657461996495,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 1.805671939917372
+     },
+     "stat": {
+      "cc": 6.36,
+      "cd": 12.5,
+      "rate": 4.12
+     },
+     "objStart": 2.2586241218457817,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9818
+    }
+   ],
+   "sec": 14,
+   "errs": []
+  },
+  {
+   "w": "tenet_agendus",
+   "a": 1,
+   "start": {
+    "ids": [
+     "vicious_frost",
+     "melee_prowess",
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "killing_blow",
+     "melee_elementalist",
+     "quickening",
+     "volcanic_edge"
+    ],
+    "arcane": "melee_influence",
+    "val": {
+     "type": "heat",
+     "pct": 0.6
+    },
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "primed_fever_strike",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "melee_elementalist",
+      "primed_fury",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "프라임드 피버 스트라이크",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.0383950740189922,
+     "per": {
+      "crowd": 3.6568865475622667,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.298790931248816
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 12.4,
+      "rate": 2.48
+     },
+     "objStart": 2.5827904063716316,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "melee_elementalist",
+      "primed_pressure_point",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "프라임드 프레셔 포인트",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.857209263378622,
+     "per": {
+      "crowd": 3.7229288737400417,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 1.8838148891878295
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 12.4,
+      "rate": 2.48
+     },
+     "objStart": 2.4504583748570705,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9414
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "north_wind",
+      "virulent_scourge",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "melee_elementalist",
+      "vicious_frost",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "노스 윈드",
+      "비럴런트 스커지",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.070145432045539,
+     "per": {
+      "crowd": 4.828706041470214,
+      "single+{\"tier\":\"heavy\"}": 2.6191508786433824,
+      "boss": 1.7035541199433806
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 12.4,
+      "rate": 2.62
+     },
+     "objStart": 2.060649731661164,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0106
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "primed_fever_strike",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "melee_elementalist",
+      "primed_fury",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "프라임드 피버 스트라이크",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.0383950740189922,
+     "per": {
+      "crowd": 3.6568865475622667,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.298790931248816
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 12.4,
+      "rate": 2.48
+     },
+     "objStart": 2.432442874729301,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "virulent_scourge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "melee_elementalist",
+      "primed_fury",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.007328748830507,
+     "per": {
+      "crowd": 4.3259431051407455,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 1.8838148891878295
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 12.4,
+      "rate": 2.48
+     },
+     "objStart": 2.2908528204160317,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9897
+    }
+   ],
+   "sec": 17,
+   "errs": []
+  },
+  {
+   "w": "quassus_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "voltaic_strike",
+     "melee_elementalist",
+     "amalgam_organ_shatter",
+     "quickening",
+     "melee_prowess"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fury",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.908299241703866,
+     "per": {
+      "crowd": 5.214916265567676,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.5904446973431368
+     },
+     "stat": {
+      "cc": 6.83,
+      "cd": 15.2,
+      "rate": 3.69
+     },
+     "objStart": 2.9188118414719604,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fury",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "quickening"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "퀴크닝"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.6938015842210357,
+     "per": {
+      "crowd": 5.023651769525747,
+      "single+{\"tier\":\"heavy\"}": 4.0122567127776,
+      "boss": 1.9942950241930246
+     },
+     "stat": {
+      "cc": 6.83,
+      "cd": 15.2,
+      "rate": 4.01
+     },
+     "objStart": 2.825986741032935,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.931
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "melee_elementalist",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "north_wind",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "밀리 엘리멘탈리스트",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "노스 윈드",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 4.033615046647799,
+     "per": {
+      "crowd": 6.018045256627196,
+      "single+{\"tier\":\"heavy\"}": 3.9964163122989964,
+      "boss": 2.3477431632172157
+     },
+     "stat": {
+      "cc": 6.83,
+      "cd": 15.2,
+      "rate": 4
+     },
+     "objStart": 2.410686052007908,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0427
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fury",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.908299241703866,
+     "per": {
+      "crowd": 5.214916265567676,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.5904446973431368
+     },
+     "stat": {
+      "cc": 6.83,
+      "cd": 15.2,
+      "rate": 3.69
+     },
+     "objStart": 2.8507260913857326,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fury",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "primed_fever_strike"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "프라임드 피버 스트라이크"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.8624656150855974,
+     "per": {
+      "crowd": 4.6120528051401415,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.7978350234273877
+     },
+     "stat": {
+      "cc": 6.83,
+      "cd": 15.2,
+      "rate": 3.69
+     },
+     "objStart": 2.8027946672203514,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9848
+    }
+   ],
+   "sec": 17,
+   "errs": []
+  },
+  {
+   "w": "dex_nikana",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "voltaic_strike",
+     "killing_blow",
+     "amalgam_organ_shatter",
+     "quickening",
+     "melee_elementalist"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fury",
+      "corrupt_charge",
+      "killing_blow",
+      "primed_fever_strike",
+      "amalgam_organ_shatter",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "킬링 블로우",
+      "프라임드 피버 스트라이크",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.7854492616900477,
+     "per": {
+      "crowd": 4.6120528051401415,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.5904446973431368
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.76,
+      "rate": 3.69
+     },
+     "objStart": 3.3902520916566794,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "primed_fury",
+      "quickening",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.609614284032423,
+     "per": {
+      "crowd": 5.023651769525747,
+      "single+{\"tier\":\"heavy\"}": 4.0122567127776,
+      "boss": 1.833273774435442
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 15.76,
+      "rate": 4.01
+     },
+     "objStart": 3.112361664820934,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9431
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "primed_fever_strike",
+      "primed_fury",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "프라임드 피버 스트라이크",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.9842957235559417,
+     "per": {
+      "crowd": 5.408161602660545,
+      "single+{\"tier\":\"heavy\"}": 4.3719058314883705,
+      "boss": 2.2731975940251337
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 15.76,
+      "rate": 4.37
+     },
+     "objStart": 2.8005251607932364,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0685
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fury",
+      "corrupt_charge",
+      "killing_blow",
+      "primed_fever_strike",
+      "amalgam_organ_shatter",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "킬링 블로우",
+      "프라임드 피버 스트라이크",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.7854492616900477,
+     "per": {
+      "crowd": 4.6120528051401415,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.5904446973431368
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.76,
+      "rate": 3.69
+     },
+     "objStart": 3.3176148836541737,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "virulent_scourge",
+      "primed_fury",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.729472806988966,
+     "per": {
+      "crowd": 5.214916265567676,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.166262048773127
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.76,
+      "rate": 3.69
+     },
+     "objStart": 3.1276836063947244,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9815
+    }
+   ],
+   "sec": 20,
+   "errs": []
+  },
+  {
+   "w": "vitrica",
+   "a": 1,
+   "start": {
+    "ids": [
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "north_wind",
+     "volcanic_edge",
+     "vicious_frost",
+     "killing_blow",
+     "melee_prowess",
+     "melee_elementalist"
+    ],
+    "arcane": "melee_doughty",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "volcanic_edge",
+      "vicious_frost",
+      "killing_blow",
+      "primed_fury",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.982202173977635,
+     "per": {
+      "crowd": 3.923573472869411,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 2.1578049775571295
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 15.07,
+      "rate": 2.33
+     },
+     "objStart": 2.6325137715064417,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "primed_fury",
+      "volcanic_edge",
+      "vicious_frost",
+      "killing_blow",
+      "north_wind",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "킬링 블로우",
+      "노스 윈드",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.8112676918224886,
+     "per": {
+      "crowd": 3.7364515913401717,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 1.9098476201166388
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 14.56,
+      "rate": 2.33
+     },
+     "objStart": 2.509112507868693,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9446
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "volcanic_edge",
+      "vicious_frost",
+      "killing_blow",
+      "north_wind",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "킬링 블로우",
+      "노스 윈드",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.101234015674848,
+     "per": {
+      "crowd": 4.517347743779238,
+      "single+{\"tier\":\"heavy\"}": 2.450266222595459,
+      "boss": 2.007945972751768
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 14.83,
+      "rate": 2.45
+     },
+     "objStart": 2.489686936267611,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0405
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "volcanic_edge",
+      "vicious_frost",
+      "killing_blow",
+      "primed_fury",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.982202173977635,
+     "per": {
+      "crowd": 3.923573472869411,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 2.1578049775571295
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 15.07,
+      "rate": 2.33
+     },
+     "objStart": 2.6182272262235684,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "condition_overload",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "volcanic_edge",
+      "vicious_frost",
+      "killing_blow",
+      "primed_fury",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "컨디션 오버로드",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.9051858205820853,
+     "per": {
+      "crowd": 3.923573472869411,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 1.9978570627677907
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 15.07,
+      "rate": 2.33
+     },
+     "objStart": 2.612255820751558,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9747
+    }
+   ],
+   "sec": 15,
+   "errs": []
+  },
+  {
+   "w": "gram_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "amalgam_organ_shatter",
+     "berserker_fury",
+     "killing_blow",
+     "melee_prowess",
+     "melee_elementalist",
+     "north_wind"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volcanic_edge",
+      "north_wind",
+      "amalgam_organ_shatter",
+      "primed_fury",
+      "killing_blow",
+      "virulent_scourge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "노스 윈드",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.9408536531127276,
+     "per": {
+      "crowd": 4.253415681767977,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 1.9098476201166388
+     },
+     "stat": {
+      "cc": 6.78,
+      "cd": 15.76,
+      "rate": 2.33
+     },
+     "objStart": 2.6223911278451673,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volcanic_edge",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "primed_fury",
+      "killing_blow",
+      "north_wind",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "노스 윈드",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.801988688163396,
+     "per": {
+      "crowd": 3.7019414010530776,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 1.9098476201166388
+     },
+     "stat": {
+      "cc": 6.78,
+      "cd": 15.76,
+      "rate": 2.33
+     },
+     "objStart": 2.4991044170579517,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9548
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volcanic_edge",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "north_wind",
+      "killing_blow",
+      "virulent_scourge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "노스 윈드",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.091120163018019,
+     "per": {
+      "crowd": 4.471890217149169,
+      "single+{\"tier\":\"heavy\"}": 2.450266222595459,
+      "boss": 2.007945972751768
+     },
+     "stat": {
+      "cc": 6.78,
+      "cd": 15.76,
+      "rate": 2.45
+     },
+     "objStart": 2.472688352807963,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0514
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volcanic_edge",
+      "north_wind",
+      "amalgam_organ_shatter",
+      "primed_fury",
+      "killing_blow",
+      "virulent_scourge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "노스 윈드",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.9408536531127276,
+     "per": {
+      "crowd": 4.253415681767977,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 1.9098476201166388
+     },
+     "stat": {
+      "cc": 6.78,
+      "cd": 15.76,
+      "rate": 2.33
+     },
+     "objStart": 2.612563500064569,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volcanic_edge",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "primed_fury",
+      "killing_blow",
+      "north_wind",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "노스 윈드",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.919840662919948,
+     "per": {
+      "crowd": 4.164971195654175,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 1.9098476201166388
+     },
+     "stat": {
+      "cc": 6.78,
+      "cd": 15.76,
+      "rate": 2.33
+     },
+     "objStart": 2.525116823694734,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.993
+    }
+   ],
+   "sec": 14,
+   "errs": []
+  },
+  {
+   "w": "okina_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "vicious_frost",
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "volcanic_edge",
+     "killing_blow",
+     "quickening",
+     "voltaic_strike",
+     "north_wind"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "corrupt_charge",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "killing_blow",
+      "melee_elementalist",
+      "virulent_scourge",
+      "vicious_frost"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.824537159738544,
+     "per": {
+      "crowd": 6.194140335698075,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.005687251146695
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 17.01,
+      "rate": 3.69
+     },
+     "objStart": 3.154540727868024,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "corrupt_charge",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "killing_blow",
+      "molten_impact",
+      "virulent_scourge",
+      "vicious_frost"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "몰튼 임팩트",
+      "비럴런트 스커지",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.5301094486379707,
+     "per": {
+      "crowd": 5.604536233026286,
+      "single+{\"tier\":\"heavy\"}": 3.3799992383644586,
+      "boss": 1.8015684615916534
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 16.45,
+      "rate": 3.38
+     },
+     "objStart": 2.9096951678376293,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9065
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "corrupt_charge",
+      "north_wind",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "killing_blow",
+      "melee_elementalist",
+      "virulent_scourge",
+      "vicious_frost"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "노스 윈드",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.8968448926755914,
+     "per": {
+      "crowd": 7.037274403404622,
+      "single+{\"tier\":\"heavy\"}": 3.9964163122989964,
+      "boss": 1.751068054213677
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 16.71,
+      "rate": 4
+     },
+     "objStart": 2.4591228181559757,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0244
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "corrupt_charge",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "killing_blow",
+      "melee_elementalist",
+      "virulent_scourge",
+      "vicious_frost"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.8190925556100552,
+     "per": {
+      "crowd": 6.194140335698075,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 1.9947967521893266
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 17.01,
+      "rate": 3.69
+     },
+     "objStart": 3.070692012707159,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9982
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "corrupt_charge",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "killing_blow",
+      "north_wind",
+      "virulent_scourge",
+      "vicious_frost"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "노스 윈드",
+      "비럴런트 스커지",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.7458090645304725,
+     "per": {
+      "crowd": 6.3091541799621895,
+      "single+{\"tier\":\"heavy\"}": 3.3799992383644586,
+      "boss": 1.9856214877134801
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 16.71,
+      "rate": 3.38
+     },
+     "objStart": 2.8255383800907703,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9741
+    }
+   ],
+   "sec": 19,
+   "errs": []
+  },
+  {
+   "w": "sancti_magistar",
+   "a": 2,
+   "start": {
+    "ids": [
+     "focus_energy",
+     "weeping_wounds",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "magnetic_rush",
+     "primed_pressure_point",
+     "condition_overload"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 2
+    },
+    "atk": 2
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "north_wind",
+      "primed_fury",
+      "volcanic_edge",
+      "gladiator_vice",
+      "quickening",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "노스 윈드",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "글래디에이터 바이스",
+      "퀴크닝",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1846496406667093,
+     "per": {
+      "crowd": 10.857118850396724,
+      "single+{\"tier\":\"heavy\"}": 0.9047599041997272,
+      "boss": 0.9047599041997272
+     },
+     "stat": {
+      "cc": 7.07,
+      "cd": 11.65,
+      "rate": 0.9
+     },
+     "objStart": 1.1627522174085485,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "vicious_frost",
+      "primed_fury",
+      "volcanic_edge",
+      "magnetic_rush",
+      "quickening",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "마그네틱 러쉬",
+      "퀴크닝",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.174273967689571,
+     "per": {
+      "crowd": 10.8196337384173,
+      "single+{\"tier\":\"heavy\"}": 0.9016361448681082,
+      "boss": 0.9016361448681082
+     },
+     "stat": {
+      "cc": 6.94,
+      "cd": 11.65,
+      "rate": 0.9
+     },
+     "objStart": 1.0144281902498402,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9965
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "vicious_frost",
+      "quickening",
+      "volcanic_edge",
+      "primed_fever_strike",
+      "primed_fury",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "비셔스 프로스트",
+      "퀴크닝",
+      "볼캐닉 엣지",
+      "프라임드 피버 스트라이크",
+      "프라임드 퓨리",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.2374305574119955,
+     "per": {
+      "crowd": 11.049825312287037,
+      "single+{\"tier\":\"heavy\"}": 0.9208187760239197,
+      "boss": 0.9208187760239197
+     },
+     "stat": {
+      "cc": 6.94,
+      "cd": 11.65,
+      "rate": 0.92
+     },
+     "objStart": 0.523854030809281,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0177
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "north_wind",
+      "primed_fury",
+      "volcanic_edge",
+      "gladiator_vice",
+      "quickening",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "노스 윈드",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "글래디에이터 바이스",
+      "퀴크닝",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1846496406667093,
+     "per": {
+      "crowd": 10.857118850396724,
+      "single+{\"tier\":\"heavy\"}": 0.9047599041997272,
+      "boss": 0.9047599041997272
+     },
+     "stat": {
+      "cc": 7.07,
+      "cd": 11.65,
+      "rate": 0.9
+     },
+     "objStart": 1.1605087331737538,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "north_wind",
+      "primed_fury",
+      "volcanic_edge",
+      "gladiator_vice",
+      "quickening",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "노스 윈드",
+      "프라임드 퓨리",
+      "볼캐닉 엣지",
+      "글래디에이터 바이스",
+      "퀴크닝",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1846496406667093,
+     "per": {
+      "crowd": 10.857118850396724,
+      "single+{\"tier\":\"heavy\"}": 0.9047599041997272,
+      "boss": 0.9047599041997272
+     },
+     "stat": {
+      "cc": 7.07,
+      "cd": 11.65,
+      "rate": 0.9
+     },
+     "objStart": 1.117495847680424,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 13,
+   "errs": []
+  },
+  {
+   "w": "arca_titron",
+   "a": 2,
+   "start": {
+    "ids": [
+     "focus_energy",
+     "berserker_fury",
+     "quickening",
+     "north_wind",
+     "molten_impact",
+     "gladiator_vice",
+     "magnetic_rush",
+     "primed_pressure_point"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": null,
+    "atk": 2
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "primed_fury",
+      "north_wind",
+      "molten_impact",
+      "quickening",
+      "gladiator_vice",
+      "primed_fever_strike"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "프라임드 피버 스트라이크"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1846496406667093,
+     "per": {
+      "crowd": 10.857118850396724,
+      "single+{\"tier\":\"heavy\"}": 0.9047599041997272,
+      "boss": 0.9047599041997272
+     },
+     "stat": {
+      "cc": 6.68,
+      "cd": 10.7,
+      "rate": 0.9
+     },
+     "objStart": 1.600481757675107,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "primed_fury",
+      "vicious_frost",
+      "volcanic_edge",
+      "quickening",
+      "primed_fever_strike",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "비셔스 프로스트",
+      "볼캐닉 엣지",
+      "퀴크닝",
+      "프라임드 피버 스트라이크",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1512021257065537,
+     "per": {
+      "crowd": 10.736743259662758,
+      "single+{\"tier\":\"heavy\"}": 0.8947286049718963,
+      "boss": 0.8947286049718963
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 10.7,
+      "rate": 0.89
+     },
+     "objStart": 1.2770965773475689,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9889
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "primed_fever_strike",
+      "north_wind",
+      "molten_impact",
+      "primed_fury",
+      "shocking_touch",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "프라임드 피버 스트라이크",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "프라임드 퓨리",
+      "쇼킹 터치",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.206747302936681,
+     "per": {
+      "crowd": 10.937386423626357,
+      "single+{\"tier\":\"heavy\"}": 0.9114488686355298,
+      "boss": 0.9114488686355298
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 10.7,
+      "rate": 0.91
+     },
+     "objStart": 0.9899719829241234,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0074
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "primed_fury",
+      "north_wind",
+      "molten_impact",
+      "quickening",
+      "shocking_touch",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "퀴크닝",
+      "쇼킹 터치",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1512021257065537,
+     "per": {
+      "crowd": 10.736743259662758,
+      "single+{\"tier\":\"heavy\"}": 0.8947286049718963,
+      "boss": 0.8947286049718963
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 10.7,
+      "rate": 0.89
+     },
+     "objStart": 1.4570276854926782,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9889
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "primed_fury",
+      "north_wind",
+      "molten_impact",
+      "quickening",
+      "shocking_touch",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "퀴크닝",
+      "쇼킹 터치",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1512021257065537,
+     "per": {
+      "crowd": 10.736743259662758,
+      "single+{\"tier\":\"heavy\"}": 0.8947286049718963,
+      "boss": 0.8947286049718963
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 10.7,
+      "rate": 0.89
+     },
+     "objStart": 1.3983195055794297,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9889
+    }
+   ],
+   "sec": 15,
+   "errs": []
+  },
+  {
+   "w": "jat_kittag",
+   "a": 2,
+   "start": {
+    "ids": [
+     "shocking_touch",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "magnetic_rush",
+     "primed_pressure_point",
+     "condition_overload",
+     "blood_rush"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 2
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "seismic_wave",
+      "primed_fever_strike",
+      "north_wind",
+      "magnetic_rush",
+      "primed_fury",
+      "primed_pressure_point",
+      "corrupt_charge",
+      "caustic_span"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "프라임드 피버 스트라이크",
+      "노스 윈드",
+      "마그네틱 러쉬",
+      "프라임드 퓨리",
+      "프라임드 프레셔 포인트",
+      "커럽트 차지",
+      "코스틱 리치"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1244012531005785,
+     "per": {
+      "crowd": 10.641252405022763,
+      "single+{\"tier\":\"heavy\"}": 0.8867710337518968,
+      "boss": 0.8867710337518968
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 10.7,
+      "rate": 0.89
+     },
+     "objStart": 0.5264088225683106,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "seismic_wave",
+      "molten_impact",
+      "volcanic_edge",
+      "primed_fury",
+      "magnetic_rush",
+      "primed_pressure_point",
+      "corrupt_charge",
+      "killing_blow"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "몰튼 임팩트",
+      "볼캐닉 엣지",
+      "프라임드 퓨리",
+      "마그네틱 러쉬",
+      "프라임드 프레셔 포인트",
+      "커럽트 차지",
+      "킬링 블로우"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.047384899705029,
+     "per": {
+      "crowd": 10.641252405022763,
+      "single+{\"tier\":\"heavy\"}": 0.8867710337518968,
+      "boss": 0.8210388757397405
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 10.7,
+      "rate": 0.89
+     },
+     "objStart": 0.3756910167918228,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9747
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "seismic_wave",
+      "primed_fever_strike",
+      "vicious_frost",
+      "volcanic_edge",
+      "primed_fury",
+      "primed_pressure_point",
+      "corrupt_charge",
+      "caustic_span"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "프라임드 피버 스트라이크",
+      "비셔스 프로스트",
+      "볼캐닉 엣지",
+      "프라임드 퓨리",
+      "프라임드 프레셔 포인트",
+      "커럽트 차지",
+      "코스틱 리치"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1297309495411314,
+     "per": {
+      "crowd": 10.937386423626357,
+      "single+{\"tier\":\"heavy\"}": 0.9114488686355298,
+      "boss": 0.8438874590124975
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 10.7,
+      "rate": 0.91
+     },
+     "objStart": -0.6365240327288797,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.0018
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "seismic_wave",
+      "primed_fever_strike",
+      "north_wind",
+      "primed_fury",
+      "magnetic_rush",
+      "primed_pressure_point",
+      "corrupt_charge",
+      "caustic_span"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "프라임드 피버 스트라이크",
+      "노스 윈드",
+      "프라임드 퓨리",
+      "마그네틱 러쉬",
+      "프라임드 프레셔 포인트",
+      "커럽트 차지",
+      "코스틱 리치"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.1244012531005785,
+     "per": {
+      "crowd": 10.641252405022763,
+      "single+{\"tier\":\"heavy\"}": 0.8867710337518968,
+      "boss": 0.8867710337518968
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 10.7,
+      "rate": 0.89
+     },
+     "objStart": 0.2263612596476403,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "seismic_wave",
+      "molten_impact",
+      "volcanic_edge",
+      "primed_fury",
+      "killing_blow",
+      "primed_pressure_point",
+      "corrupt_charge",
+      "caustic_span"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "몰튼 임팩트",
+      "볼캐닉 엣지",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "프라임드 프레셔 포인트",
+      "커럽트 차지",
+      "코스틱 리치"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.015837121173097,
+     "per": {
+      "crowd": 10.529936103125419,
+      "single+{\"tier\":\"heavy\"}": 0.8774946752604516,
+      "boss": 0.8124501299904
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 10.7,
+      "rate": 0.88
+     },
+     "objStart": 0.12316404402833814,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9645
+    }
+   ],
+   "sec": 11,
+   "errs": []
+  },
+  {
+   "w": "coda_motovore",
+   "a": 2,
+   "start": {
+    "ids": [
+     "vicious_frost",
+     "seismic_wave",
+     "berserker_fury",
+     "melee_prowess",
+     "quickening",
+     "gladiator_vice",
+     "magnetic_rush",
+     "primed_pressure_point"
+    ],
+    "arcane": "melee_influence",
+    "val": {
+     "type": "heat",
+     "pct": 0.6
+    },
+    "evo": null,
+    "atk": 2
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "vicious_frost",
+      "seismic_wave",
+      "corrupt_charge",
+      "north_wind",
+      "primed_fury",
+      "quickening",
+      "molten_impact",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "노스 윈드",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.1512021257065537,
+     "per": {
+      "crowd": 10.736743259662758,
+      "single+{\"tier\":\"heavy\"}": 0.8947286049718963,
+      "boss": 0.8947286049718963
+     },
+     "stat": {
+      "cc": 6.51,
+      "cd": 12.22,
+      "rate": 0.89
+     },
+     "objStart": 1.714858972517638,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "vicious_frost",
+      "seismic_wave",
+      "corrupt_charge",
+      "volcanic_edge",
+      "primed_fury",
+      "quickening",
+      "molten_impact",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "볼캐닉 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.074185772311004,
+     "per": {
+      "crowd": 10.736743259662758,
+      "single+{\"tier\":\"heavy\"}": 0.8947286049718963,
+      "boss": 0.8284065897035633
+     },
+     "stat": {
+      "cc": 6.51,
+      "cd": 12.23,
+      "rate": 0.89
+     },
+     "objStart": 1.5170250847290303,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9747
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "vicious_frost",
+      "seismic_wave",
+      "corrupt_charge",
+      "north_wind",
+      "virulent_scourge",
+      "primed_fever_strike",
+      "molten_impact",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "노스 윈드",
+      "비럴런트 스커지",
+      "프라임드 피버 스트라이크",
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.1452900301644404,
+     "per": {
+      "crowd": 10.692330527869292,
+      "single+{\"tier\":\"heavy\"}": 0.8939384620254809,
+      "boss": 0.8939384620254809
+     },
+     "stat": {
+      "cc": 6.51,
+      "cd": 12.21,
+      "rate": 0.89
+     },
+     "objStart": 1.255855266078941,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.998
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "vicious_frost",
+      "seismic_wave",
+      "corrupt_charge",
+      "north_wind",
+      "primed_fury",
+      "quickening",
+      "molten_impact",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "노스 윈드",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.1512021257065537,
+     "per": {
+      "crowd": 10.736743259662758,
+      "single+{\"tier\":\"heavy\"}": 0.8947286049718963,
+      "boss": 0.8947286049718963
+     },
+     "stat": {
+      "cc": 6.51,
+      "cd": 12.22,
+      "rate": 0.89
+     },
+     "objStart": 1.7030422801277947,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "virulent_scourge",
+      "seismic_wave",
+      "corrupt_charge",
+      "north_wind",
+      "primed_fury",
+      "quickening",
+      "molten_impact",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "비럴런트 스커지",
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "노스 윈드",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.1283198172052202,
+     "per": {
+      "crowd": 10.493851349992351,
+      "single+{\"tier\":\"heavy\"}": 0.8947286049718963,
+      "boss": 0.8947286049718963
+     },
+     "stat": {
+      "cc": 6.51,
+      "cd": 12.22,
+      "rate": 0.89
+     },
+     "objStart": 1.6377326506942262,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9924
+    }
+   ],
+   "sec": 11,
+   "errs": []
+  },
+  {
+   "w": "galariak_prime",
+   "a": 2,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "voltaic_strike",
+     "melee_prowess",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "primed_pressure_point"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 2
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "volcanic_edge",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "north_wind",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "노스 윈드",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 1.9666455808528225,
+     "per": {
+      "crowd": 10.02448617713469,
+      "single+{\"tier\":\"heavy\"}": 0.8774946752604516,
+      "boss": 0.8124501299904
+     },
+     "stat": {
+      "cc": 6.59,
+      "cd": 13.07,
+      "rate": 0.88
+     },
+     "objStart": 0.7919135767332697,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "volcanic_edge",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "melee_prowess",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "밀리 프라워스",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 1.7459068465524528,
+     "per": {
+      "crowd": 9.082595642757907,
+      "single+{\"tier\":\"heavy\"}": 0.8774946752604516,
+      "boss": 0.7190899842034207
+     },
+     "stat": {
+      "cc": 6.64,
+      "cd": 13.07,
+      "rate": 0.88
+     },
+     "objStart": 0.4188962012759938,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9291
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "voltaic_strike",
+      "vicious_frost",
+      "virulent_scourge",
+      "north_wind",
+      "volcanic_edge",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "볼택 스트라이크",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "노스 윈드",
+      "볼캐닉 엣지",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 1.9256009484401675,
+     "per": {
+      "crowd": 10.474272529223358,
+      "single+{\"tier\":\"heavy\"}": 0.8939384620254809,
+      "boss": 0.7325653507195761
+     },
+     "stat": {
+      "cc": 6.62,
+      "cd": 13.07,
+      "rate": 0.89
+     },
+     "objStart": -0.13473123948918153,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9864
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "volcanic_edge",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "north_wind",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "노스 윈드",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 1.9666455808528225,
+     "per": {
+      "crowd": 10.02448617713469,
+      "single+{\"tier\":\"heavy\"}": 0.8774946752604516,
+      "boss": 0.8124501299904
+     },
+     "stat": {
+      "cc": 6.59,
+      "cd": 13.07,
+      "rate": 0.88
+     },
+     "objStart": 0.7407341640398515,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "seismic_wave",
+      "corrupt_charge",
+      "volcanic_edge",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "north_wind",
+      "primed_pressure_point"
+     ],
+     "mods": [
+      "사이즈믹 웨이브",
+      "커럽트 차지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "노스 윈드",
+      "프라임드 프레셔 포인트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 1.9666455808528225,
+     "per": {
+      "crowd": 10.02448617713469,
+      "single+{\"tier\":\"heavy\"}": 0.8774946752604516,
+      "boss": 0.8124501299904
+     },
+     "stat": {
+      "cc": 6.59,
+      "cd": 13.07,
+      "rate": 0.88
+     },
+     "objStart": 0.5980920754182633,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 15,
+   "errs": []
+  },
+  {
+   "w": "xoris",
+   "a": 0,
+   "start": {
+    "ids": [
+     "volatile_quick_return",
+     "whirlwind",
+     "killing_blow",
+     "amalgam_organ_shatter",
+     "melee_elementalist",
+     "primed_pressure_point",
+     "blood_rush",
+     "weeping_wounds",
+     "sacrificial_steel"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volatile_quick_return",
+      "whirlwind",
+      "primed_fever_strike",
+      "killing_blow",
+      "melee_elementalist",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_pressure_point",
+      "sacrificial_steel"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 프레셔 포인트",
+      "새크리피셜 스틸"
+     ],
+     "arcane": "melee_influence",
+     "obj": 2.872310846987794,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.118116855821774
+     },
+     "stat": {
+      "cc": 7.45,
+      "cd": 14.64,
+      "rate": 1.18
+     },
+     "objStart": 2.4044347595940168,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volatile_quick_return",
+      "whirlwind",
+      "primed_fever_strike",
+      "killing_blow",
+      "melee_elementalist",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_pressure_point",
+      "sacrificial_steel"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 프레셔 포인트",
+      "새크리피셜 스틸"
+     ],
+     "arcane": "melee_influence",
+     "obj": 2.795294493592244,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.0352361221875548
+     },
+     "stat": {
+      "cc": 7.45,
+      "cd": 14.64,
+      "rate": 1.18
+     },
+     "objStart": 2.271213032232446,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9747
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volatile_quick_return",
+      "whirlwind",
+      "primed_fever_strike",
+      "killing_blow",
+      "melee_elementalist",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_pressure_point",
+      "vicious_frost"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 프레셔 포인트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.6527287353181728,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 0.8976848487676037
+     },
+     "stat": {
+      "cc": 6.62,
+      "cd": 14.64,
+      "rate": 1.18
+     },
+     "objStart": 1.7080840812526192,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9294
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volatile_quick_return",
+      "whirlwind",
+      "primed_fever_strike",
+      "killing_blow",
+      "melee_elementalist",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_pressure_point",
+      "sacrificial_steel"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 프레셔 포인트",
+      "새크리피셜 스틸"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.872310846987794,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.118116855821774
+     },
+     "stat": {
+      "cc": 7.59,
+      "cd": 14.64,
+      "rate": 1.18
+     },
+     "objStart": 2.2041930734006017,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volatile_quick_return",
+      "whirlwind",
+      "primed_fever_strike",
+      "killing_blow",
+      "melee_elementalist",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_pressure_point",
+      "voltaic_strike"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 프레셔 포인트",
+      "볼택 스트라이크"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.8256622429103215,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.0671561296075496
+     },
+     "stat": {
+      "cc": 6.62,
+      "cd": 14.64,
+      "rate": 1.18
+     },
+     "objStart": 2.1617168009301757,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9846
+    }
+   ],
+   "sec": 10,
+   "errs": []
+  },
+  {
+   "w": "falcor",
+   "a": 0,
+   "start": {
+    "ids": [
+     "volatile_quick_return",
+     "north_wind",
+     "volcanic_edge",
+     "whirlwind",
+     "amalgam_organ_shatter",
+     "melee_elementalist",
+     "killing_blow",
+     "primed_pressure_point",
+     "blood_rush"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "volcanic_edge",
+      "whirlwind",
+      "primed_fever_strike",
+      "melee_elementalist",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "corrupt_charge"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "볼캐닉 엣지",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "커럽트 차지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 2.872310846987794,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.118116855821774
+     },
+     "stat": {
+      "cc": 6.42,
+      "cd": 12.4,
+      "rate": 1.18
+     },
+     "objStart": 2.61852502515793,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "volcanic_edge",
+      "whirlwind",
+      "virulent_scourge",
+      "melee_elementalist",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "corrupt_charge"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "볼캐닉 엣지",
+      "훨윈드",
+      "비럴런트 스커지",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "커럽트 차지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.795294493592244,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.0352361221875548
+     },
+     "stat": {
+      "cc": 6.52,
+      "cd": 12.4,
+      "rate": 1.18
+     },
+     "objStart": 2.483935417649555,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9747
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "volcanic_edge",
+      "whirlwind",
+      "primed_fever_strike",
+      "melee_elementalist",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "corrupt_charge"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "볼캐닉 엣지",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "커럽트 차지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.6711579288154335,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 0.914381840015246
+     },
+     "stat": {
+      "cc": 6.52,
+      "cd": 12.4,
+      "rate": 1.18
+     },
+     "objStart": 2.110615438921366,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9351
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "volcanic_edge",
+      "whirlwind",
+      "primed_fever_strike",
+      "melee_elementalist",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "corrupt_charge"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "볼캐닉 엣지",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "커럽트 차지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 2.872310846987794,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.118116855821774
+     },
+     "stat": {
+      "cc": 6.42,
+      "cd": 12.4,
+      "rate": 1.18
+     },
+     "objStart": 2.465114060387791,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "volcanic_edge",
+      "whirlwind",
+      "primed_fever_strike",
+      "melee_elementalist",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "corrupt_charge"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "볼캐닉 엣지",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "커럽트 차지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.810226607945332,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.050810375231233
+     },
+     "stat": {
+      "cc": 6.52,
+      "cd": 12.4,
+      "rate": 1.18
+     },
+     "objStart": 2.4421774013313615,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9795
+    }
+   ],
+   "sec": 14,
+   "errs": []
+  },
+  {
+   "w": "coda_pathocyst",
+   "a": 0,
+   "start": {
+    "ids": [
+     "volatile_quick_return",
+     "vicious_frost",
+     "whirlwind",
+     "volcanic_edge",
+     "amalgam_organ_shatter",
+     "melee_elementalist",
+     "killing_blow",
+     "primed_pressure_point",
+     "blood_rush"
+    ],
+    "arcane": "melee_influence",
+    "val": {
+     "type": "heat",
+     "pct": 0.6
+    },
+    "evo": null,
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "whirlwind",
+      "volcanic_edge",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "killing_blow",
+      "virulent_scourge",
+      "blood_rush"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "훨윈드",
+      "볼캐닉 엣지",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "블러드 러쉬"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.1169483662122053,
+     "per": {
+      "crowd": 15.289797221778702,
+      "single+{\"tier\":\"heavy\"}": 1.2151667428049338,
+      "boss": 1.2151667428049338
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.2,
+      "rate": 1.27
+     },
+     "objStart": 3.039932012816656,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "whirlwind",
+      "volcanic_edge",
+      "amalgam_organ_shatter",
+      "north_wind",
+      "killing_blow",
+      "melee_elementalist",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "훨윈드",
+      "볼캐닉 엣지",
+      "아말감 오르건 섀터",
+      "노스 윈드",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.0853194127592682,
+     "per": {
+      "crowd": 14.813764824615655,
+      "single+{\"tier\":\"heavy\"}": 1.2151667428049338,
+      "boss": 1.2151667428049338
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.2,
+      "rate": 1.27
+     },
+     "objStart": 2.790241947906717,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9895
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "whirlwind",
+      "volcanic_edge",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "killing_blow",
+      "virulent_scourge",
+      "corrupt_charge"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "훨윈드",
+      "볼캐닉 엣지",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "커럽트 차지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.1169483662122053,
+     "per": {
+      "crowd": 15.289797221778702,
+      "single+{\"tier\":\"heavy\"}": 1.2151667428049338,
+      "boss": 1.2151667428049338
+     },
+     "stat": {
+      "cc": 6.65,
+      "cd": 15.2,
+      "rate": 1.27
+     },
+     "objStart": 2.9178639807424216,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "whirlwind",
+      "volcanic_edge",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "killing_blow",
+      "virulent_scourge",
+      "blood_rush"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "훨윈드",
+      "볼캐닉 엣지",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "블러드 러쉬"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.1169483662122053,
+     "per": {
+      "crowd": 15.289797221778702,
+      "single+{\"tier\":\"heavy\"}": 1.2151667428049338,
+      "boss": 1.2151667428049338
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.2,
+      "rate": 1.27
+     },
+     "objStart": 3.039932012816656,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "volatile_quick_return",
+      "vicious_frost",
+      "whirlwind",
+      "volcanic_edge",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "killing_blow",
+      "virulent_scourge",
+      "blood_rush"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "비셔스 프로스트",
+      "훨윈드",
+      "볼캐닉 엣지",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "블러드 러쉬"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.1169483662122053,
+     "per": {
+      "crowd": 15.289797221778702,
+      "single+{\"tier\":\"heavy\"}": 1.2151667428049338,
+      "boss": 1.2151667428049338
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.2,
+      "rate": 1.27
+     },
+     "objStart": 3.039932012816656,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 14,
+   "errs": []
+  },
+  {
+   "w": "nami_solo",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "magnetic_rush",
+     "north_wind",
+     "volcanic_edge",
+     "weeping_wounds",
+     "vicious_frost"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 2
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "virulent_scourge",
+      "magnetic_rush",
+      "molten_impact",
+      "weeping_wounds",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "비럴런트 스커지",
+      "마그네틱 러쉬",
+      "몰튼 임팩트",
+      "위핑 운즈",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.888861015826812,
+     "per": {
+      "crowd": 21.046858426285095,
+      "single+{\"tier\":\"heavy\"}": 4.57495584747829,
+      "boss": 3.7490881948862596
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 11.07,
+      "rate": 4.57
+     },
+     "objStart": 5.486851485054706,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "condition_overload",
+      "magnetic_rush",
+      "molten_impact",
+      "weeping_wounds",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "컨디션 오버로드",
+      "마그네틱 러쉬",
+      "몰튼 임팩트",
+      "위핑 운즈",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.845970106865769,
+     "per": {
+      "crowd": 19.27499611598149,
+      "single+{\"tier\":\"heavy\"}": 4.57495584747829,
+      "boss": 3.921853372069245
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 11.01,
+      "rate": 4.57
+     },
+     "objStart": 5.530191709530232,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9858
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "primed_fever_strike",
+      "condition_overload",
+      "molten_impact",
+      "weeping_wounds",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "프라임드 피버 스트라이크",
+      "컨디션 오버로드",
+      "몰튼 임팩트",
+      "위핑 운즈",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 6.479606691399252,
+     "per": {
+      "crowd": 24.620797751989375,
+      "single+{\"tier\":\"heavy\"}": 5.683400749193815,
+      "boss": 4.6574374411405435
+     },
+     "stat": {
+      "cc": 6.57,
+      "cd": 11.04,
+      "rate": 5.68
+     },
+     "objStart": 5.792932596046528,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.2176
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "virulent_scourge",
+      "magnetic_rush",
+      "molten_impact",
+      "weeping_wounds",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "비럴런트 스커지",
+      "마그네틱 러쉬",
+      "몰튼 임팩트",
+      "위핑 운즈",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.888861015826812,
+     "per": {
+      "crowd": 21.046858426285095,
+      "single+{\"tier\":\"heavy\"}": 4.57495584747829,
+      "boss": 3.7490881948862596
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 11.07,
+      "rate": 4.57
+     },
+     "objStart": 5.486851485054706,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "virulent_scourge",
+      "magnetic_rush",
+      "molten_impact",
+      "weeping_wounds",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "비럴런트 스커지",
+      "마그네틱 러쉬",
+      "몰튼 임팩트",
+      "위핑 운즈",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.888861015826812,
+     "per": {
+      "crowd": 21.046858426285095,
+      "single+{\"tier\":\"heavy\"}": 4.57495584747829,
+      "boss": 3.7490881948862596
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 11.07,
+      "rate": 4.57
+     },
+     "objStart": 5.462057757130905,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 15,
+   "errs": []
+  },
+  {
+   "w": "okina_prime",
+   "a": 0,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "masters_edge",
+     "weeping_wounds",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "voltaic_strike"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "molten_impact",
+      "primed_pressure_point",
+      "primed_fury",
+      "masters_edge",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트",
+      "프라임드 퓨리",
+      "마스터즈 엣지",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.926722631554214,
+     "per": {
+      "crowd": 21.333399268691235,
+      "single+{\"tier\":\"heavy\"}": 5.001725331458924,
+      "boss": 3.513686695812706
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.58,
+      "rate": 5
+     },
+     "objStart": 5.296306763060216,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "molten_impact",
+      "condition_overload",
+      "primed_fury",
+      "masters_edge",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "컨디션 오버로드",
+      "프라임드 퓨리",
+      "마스터즈 엣지",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.676089957578398,
+     "per": {
+      "crowd": 17.933268528244216,
+      "single+{\"tier\":\"heavy\"}": 5.001725331458924,
+      "boss": 3.25323365855327
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.28,
+      "rate": 5
+     },
+     "objStart": 5.284665453879965,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9199
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "molten_impact",
+      "condition_overload",
+      "primed_fury",
+      "masters_edge",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "primed_fever_strike"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "컨디션 오버로드",
+      "프라임드 퓨리",
+      "마스터즈 엣지",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "프라임드 피버 스트라이크"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 6.437724475670839,
+     "per": {
+      "crowd": 23.30268918286328,
+      "single+{\"tier\":\"heavy\"}": 6.6496703314589265,
+      "boss": 4.033314227594398
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.34,
+      "rate": 6.65
+     },
+     "objStart": 5.580899436013927,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.1857
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "molten_impact",
+      "primed_pressure_point",
+      "primed_fury",
+      "masters_edge",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트",
+      "프라임드 퓨리",
+      "마스터즈 엣지",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.926722631554214,
+     "per": {
+      "crowd": 21.333399268691235,
+      "single+{\"tier\":\"heavy\"}": 5.001725331458924,
+      "boss": 3.513686695812706
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.58,
+      "rate": 5
+     },
+     "objStart": 5.288131099173576,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "molten_impact",
+      "primed_pressure_point",
+      "primed_fury",
+      "masters_edge",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트",
+      "프라임드 퓨리",
+      "마스터즈 엣지",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.849706278158665,
+     "per": {
+      "crowd": 21.333399268691235,
+      "single+{\"tier\":\"heavy\"}": 5.001725331458924,
+      "boss": 3.25323365855327
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.58,
+      "rate": 5
+     },
+     "objStart": 5.186956510055478,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9747
+    }
+   ],
+   "sec": 15,
+   "errs": []
+  },
+  {
+   "w": "dual_ichor",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "molten_impact",
+     "weeping_wounds",
+     "vicious_frost",
+     "volcanic_edge",
+     "magnetic_rush"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 0
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "virulent_scourge",
+      "weeping_wounds",
+      "north_wind",
+      "molten_impact",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "비럴런트 스커지",
+      "위핑 운즈",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_duplicate",
+     "obj": 6.37083851498542,
+     "per": {
+      "crowd": 24.219353606862885,
+      "single+{\"tier\":\"heavy\"}": 5.426994195629993,
+      "boss": 4.447317209360064
+     },
+     "stat": {
+      "cc": 6.77,
+      "cd": 15.45,
+      "rate": 5.43
+     },
+     "objStart": 5.988857426355585,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "condition_overload",
+      "gladiator_vice",
+      "weeping_wounds",
+      "north_wind",
+      "molten_impact",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "컨디션 오버로드",
+      "글래디에이터 바이스",
+      "위핑 운즈",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 6.279555163588272,
+     "per": {
+      "crowd": 22.106434013109595,
+      "single+{\"tier\":\"heavy\"}": 5.426994195629993,
+      "boss": 4.447317209360064
+     },
+     "stat": {
+      "cc": 6.77,
+      "cd": 15.45,
+      "rate": 5.43
+     },
+     "objStart": 6.025617444392453,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.97
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "condition_overload",
+      "quickening",
+      "primed_fever_strike",
+      "weeping_wounds",
+      "north_wind",
+      "molten_impact",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "컨디션 오버로드",
+      "퀴크닝",
+      "프라임드 피버 스트라이크",
+      "위핑 운즈",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_duplicate",
+     "obj": 6.835160460853146,
+     "per": {
+      "crowd": 25.978425258527956,
+      "single+{\"tier\":\"heavy\"}": 6.462158440617958,
+      "boss": 5.539646439462939
+     },
+     "stat": {
+      "cc": 6.51,
+      "cd": 15.45,
+      "rate": 6.46
+     },
+     "objStart": 6.202717036507273,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.1674
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "virulent_scourge",
+      "weeping_wounds",
+      "north_wind",
+      "molten_impact",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "비럴런트 스커지",
+      "위핑 운즈",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_duplicate",
+     "obj": 6.37083851498542,
+     "per": {
+      "crowd": 24.219353606862885,
+      "single+{\"tier\":\"heavy\"}": 5.426994195629993,
+      "boss": 4.447317209360064
+     },
+     "stat": {
+      "cc": 6.77,
+      "cd": 15.45,
+      "rate": 5.43
+     },
+     "objStart": 5.988857426355585,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "primed_fever_strike",
+      "weeping_wounds",
+      "north_wind",
+      "molten_impact",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "프라임드 피버 스트라이크",
+      "위핑 운즈",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 6.308685535080857,
+     "per": {
+      "crowd": 21.757257733769567,
+      "single+{\"tier\":\"heavy\"}": 5.426994195629993,
+      "boss": 4.652258119182363
+     },
+     "stat": {
+      "cc": 6.77,
+      "cd": 15.45,
+      "rate": 5.43
+     },
+     "objStart": 5.946935845117644,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9795
+    }
+   ],
+   "sec": 19,
+   "errs": []
+  },
+  {
+   "w": "innodem",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "volcanic_edge",
+     "weeping_wounds",
+     "molten_impact",
+     "vicious_frost"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "primed_fever_strike",
+      "gladiator_vice",
+      "condition_overload",
+      "weeping_wounds",
+      "molten_impact",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "프라임드 피버 스트라이크",
+      "글래디에이터 바이스",
+      "컨디션 오버로드",
+      "위핑 운즈",
+      "몰튼 임팩트",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.116947994924349,
+     "per": {
+      "crowd": 12.552751991785248,
+      "single+{\"tier\":\"heavy\"}": 3.9373991415579512,
+      "boss": 3.3753117221914084
+     },
+     "stat": {
+      "cc": 6.7,
+      "cd": 11.6,
+      "rate": 3.94
+     },
+     "objStart": 4.388706793019908,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "condition_overload",
+      "quickening",
+      "gladiator_vice",
+      "magnetic_rush",
+      "weeping_wounds",
+      "molten_impact",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "컨디션 오버로드",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "마그네틱 러쉬",
+      "위핑 운즈",
+      "몰튼 임팩트",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.933061105430577,
+     "per": {
+      "crowd": 12.317108582968196,
+      "single+{\"tier\":\"heavy\"}": 4.162445061302657,
+      "boss": 2.7073470608508625
+     },
+     "stat": {
+      "cc": 6.7,
+      "cd": 11.53,
+      "rate": 4.16
+     },
+     "objStart": 4.3682798647139265,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9405
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "masters_edge",
+      "condition_overload",
+      "primed_fury",
+      "primed_fever_strike",
+      "quickening",
+      "magnetic_rush",
+      "weeping_wounds",
+      "molten_impact",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "컨디션 오버로드",
+      "프라임드 퓨리",
+      "프라임드 피버 스트라이크",
+      "퀴크닝",
+      "마그네틱 러쉬",
+      "위핑 운즈",
+      "몰튼 임팩트",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.508377259497915,
+     "per": {
+      "crowd": 14.278169804208458,
+      "single+{\"tier\":\"heavy\"}": 4.881238343842757,
+      "boss": 3.5404241243722483
+     },
+     "stat": {
+      "cc": 6.48,
+      "cd": 11.49,
+      "rate": 4.88
+     },
+     "objStart": 4.365748232823609,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.1394
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "primed_fever_strike",
+      "gladiator_vice",
+      "condition_overload",
+      "weeping_wounds",
+      "molten_impact",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "프라임드 피버 스트라이크",
+      "글래디에이터 바이스",
+      "컨디션 오버로드",
+      "위핑 운즈",
+      "몰튼 임팩트",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.116947994924349,
+     "per": {
+      "crowd": 12.552751991785248,
+      "single+{\"tier\":\"heavy\"}": 3.9373991415579512,
+      "boss": 3.3753117221914084
+     },
+     "stat": {
+      "cc": 6.7,
+      "cd": 11.6,
+      "rate": 3.94
+     },
+     "objStart": 4.370427598620026,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "virulent_scourge",
+      "condition_overload",
+      "gladiator_vice",
+      "weeping_wounds",
+      "volcanic_edge",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "비럴런트 스커지",
+      "컨디션 오버로드",
+      "글래디에이터 바이스",
+      "위핑 운즈",
+      "볼캐닉 엣지",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.094737420730646,
+     "per": {
+      "crowd": 13.870959106303598,
+      "single+{\"tier\":\"heavy\"}": 3.9373991415579512,
+      "boss": 2.9874484148595313
+     },
+     "stat": {
+      "cc": 6.7,
+      "cd": 11.99,
+      "rate": 3.94
+     },
+     "objStart": 4.344954344347155,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9926
+    }
+   ],
+   "sec": 18,
+   "errs": []
+  },
+  {
+   "w": "furax_wraith",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "weeping_wounds",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "galvanized_elementalist"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 2
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "virulent_scourge",
+      "primed_fury",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 6.075118120838311,
+     "per": {
+      "crowd": 21.738301555695273,
+      "single+{\"tier\":\"heavy\"}": 4.9409784406179575,
+      "boss": 4.049036659691219
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.4,
+      "rate": 5.75
+     },
+     "objStart": 5.4209796837423125,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "primed_pressure_point",
+      "primed_fury",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트",
+      "프라임드 퓨리",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.900009555882772,
+     "per": {
+      "crowd": 19.707189960426582,
+      "single+{\"tier\":\"heavy\"}": 4.9409784406179575,
+      "boss": 3.7489006523322987
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.34,
+      "rate": 5.75
+     },
+     "objStart": 5.416009187478562,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9433
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "primed_fever_strike",
+      "primed_fury",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "condition_overload"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "프라임드 피버 스트라이크",
+      "프라임드 퓨리",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "컨디션 오버로드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 6.5515619876030655,
+     "per": {
+      "crowd": 24.498772443405326,
+      "single+{\"tier\":\"heavy\"}": 6.138128292073684,
+      "boss": 4.6572219318116295
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.36,
+      "rate": 6.95
+     },
+     "objStart": 5.696622761991763,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.1721
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "virulent_scourge",
+      "primed_fury",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 6.075118120838311,
+     "per": {
+      "crowd": 21.738301555695273,
+      "single+{\"tier\":\"heavy\"}": 4.9409784406179575,
+      "boss": 4.049036659691219
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.4,
+      "rate": 5.75
+     },
+     "objStart": 5.4209796837423125,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "primed_fever_strike",
+      "primed_fury",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "프라임드 피버 스트라이크",
+      "프라임드 퓨리",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 6.00592541484607,
+     "per": {
+      "crowd": 19.391432962363908,
+      "single+{\"tier\":\"heavy\"}": 4.9409784406179575,
+      "boss": 4.235624037626502
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.32,
+      "rate": 5.75
+     },
+     "objStart": 5.35392023686784,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9772
+    }
+   ],
+   "sec": 16,
+   "errs": []
+  },
+  {
+   "w": "praedos",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "north_wind",
+     "volcanic_edge",
+     "weeping_wounds",
+     "berserker_fury",
+     "quickening",
+     "vicious_frost",
+     "voltaic_strike",
+     "gladiator_vice"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "로어(최종)",
+     "ids": [
+      "masters_edge",
+      "condition_overload",
+      "primed_fever_strike",
+      "weeping_wounds",
+      "berserker_fury",
+      "quickening",
+      "north_wind",
+      "voltaic_strike",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "컨디션 오버로드",
+      "프라임드 피버 스트라이크",
+      "위핑 운즈",
+      "버서커 퓨리",
+      "퀴크닝",
+      "노스 윈드",
+      "볼택 스트라이크",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_influence",
+     "obj": 6.322340206110353,
+     "per": {
+      "crowd": 21.52164902952391,
+      "single+{\"tier\":\"heavy\"}": 6.1424988662805315,
+      "boss": 4.21247013122552
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 10.7,
+      "rate": 5.99
+     },
+     "objStart": 5.915627393674775,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    },
+    {
+     "n": "너리시",
+     "ids": [
+      "masters_edge",
+      "condition_overload",
+      "primed_fever_strike",
+      "weeping_wounds",
+      "berserker_fury",
+      "quickening",
+      "vicious_frost",
+      "voltaic_strike",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "컨디션 오버로드",
+      "프라임드 피버 스트라이크",
+      "위핑 운즈",
+      "버서커 퓨리",
+      "퀴크닝",
+      "비셔스 프로스트",
+      "볼택 스트라이크",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_influence",
+     "obj": 6.214737012797767,
+     "per": {
+      "crowd": 20.87333527406543,
+      "single+{\"tier\":\"heavy\"}": 6.1424988662805315,
+      "boss": 3.900219570767232
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 10.7,
+      "rate": 5.99
+     },
+     "objStart": 5.582396753957235,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9648
+    },
+    {
+     "n": "워크라이",
+     "ids": [
+      "masters_edge",
+      "condition_overload",
+      "primed_fever_strike",
+      "weeping_wounds",
+      "primed_fury",
+      "quickening",
+      "north_wind",
+      "molten_impact",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "컨디션 오버로드",
+      "프라임드 피버 스트라이크",
+      "위핑 운즈",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_influence",
+     "obj": 6.67679531167475,
+     "per": {
+      "crowd": 21.539413557316454,
+      "single+{\"tier\":\"heavy\"}": 7.52719269223669,
+      "boss": 4.895853929999373
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 10.7,
+      "rate": 7.53
+     },
+     "objStart": 5.815224169661353,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1.1254
+    },
+    {
+     "n": "이클립스",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "condition_overload",
+      "weeping_wounds",
+      "primed_fury",
+      "gladiator_vice",
+      "north_wind",
+      "virulent_scourge",
+      "quickening"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "컨디션 오버로드",
+      "위핑 운즈",
+      "프라임드 퓨리",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "비럴런트 스커지",
+      "퀴크닝"
+     ],
+     "arcane": "melee_influence",
+     "obj": 6.281448941224352,
+     "per": {
+      "crowd": 20.756933432113414,
+      "single+{\"tier\":\"heavy\"}": 6.054748563185097,
+      "boss": 4.253430179211607
+     },
+     "stat": {
+      "cc": 6.67,
+      "cd": 10.7,
+      "rate": 6.05
+     },
+     "objStart": 5.767451057471671,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1.939,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9865
+    },
+    {
+     "n": "자타의 속삭임",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "primed_pressure_point",
+      "weeping_wounds",
+      "primed_fury",
+      "quickening",
+      "north_wind",
+      "virulent_scourge",
+      "gladiator_vice"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트",
+      "위핑 운즈",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "노스 윈드",
+      "비럴런트 스커지",
+      "글래디에이터 바이스"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 6.233068712833407,
+     "per": {
+      "crowd": 21.35992402439256,
+      "single+{\"tier\":\"heavy\"}": 6.054748563185097,
+      "boss": 3.9381434434116236
+     },
+     "stat": {
+      "cc": 6.67,
+      "cd": 10.7,
+      "rate": 6.05
+     },
+     "objStart": 5.5666168545609835,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 0.9707
+    }
+   ],
+   "sec": 21,
+   "errs": []
+  }
+ ],
+ "summary": [
+  {
+   "n": "로어(최종)",
+   "geo": 1,
+   "min": 1,
+   "max": 1
+  },
+  {
+   "n": "너리시",
+   "geo": 0.9492,
+   "min": 0.8693,
+   "max": 0.9965
+  },
+  {
+   "n": "워크라이",
+   "geo": 1.0461,
+   "min": 0.9294,
+   "max": 1.2176
+  },
+  {
+   "n": "이클립스",
+   "geo": 1.0007,
+   "min": 0.9865,
+   "max": 1.047
+  },
+  {
+   "n": "자타의 속삭임",
+   "geo": 0.9864,
+   "min": 0.9645,
+   "max": 1.0131
+  }
+ ]
+}

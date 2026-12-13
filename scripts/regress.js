@@ -1383,6 +1383,17 @@ const { chromium } = require("playwright");
       ok: fm("Intensify").stats && fm("Intensify").stats.str === 0.3 && fm("Stretch").stats.rng === 0.45 && fm("Primed Flow").stats.energy === 1.85 && fm("Intensify").drain === 11,
       detail: JSON.stringify([fm("Intensify").stats, fm("Stretch").stats, fm("Primed Flow").stats]) });
   }
+  {
+    // v2.31 aura capacity (wiki Polarity: "matching polarities will increase the bonus mod points by 100%", "non-matching polarities
+    // reduce it by 20%"): Kullervo Prime has a Naramon aura slot — Corrosive Projection (Naramon, 7) gives 14, Steel Charge (Madurai,
+    // 9) gives 7, Ready Steel (Vazarin, 7) gives 6. The frame calculator used to give a mismatched aura its full card value.
+    const C = {}; C.window = C; C.globalThis = C; C.self = C; require("vm").createContext(C);
+    for (const f of ["data/frame_mods.js", "src/framecalc.js"]) require("vm").runInContext(require("fs").readFileSync(path.resolve(__dirname, "..", f), "utf8"), C);
+    const am = (en) => (C.WF_FRAME_MODS || []).find((m) => m.en === en);
+    const cp = (en) => C.WF_FrameCalc && C.WF_FrameCalc._capacity ? C.WF_FrameCalc._capacity("Kullervo Prime", am(en), []).cap : null;
+    const caps = [cp("Corrosive Projection"), cp("Steel Charge"), cp("Ready Steel")];
+    results.push({ name: "v2.31 오라 용량: 극성이 맞으면 2배, 안 맞으면 20% 덜 (쿨레르보 프라임 나라몬 칸: 코로시브 74 · 스틸 차지 67 · 레디 스틸 66)", ok: caps[0] === 74 && caps[1] === 67 && caps[2] === 66, detail: JSON.stringify(caps) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) fail++; }
   if (errs.length) { console.log("PAGE ERRORS", errs); fail++; }
