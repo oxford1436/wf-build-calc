@@ -1,0 +1,1326 @@
+{
+ "kept": {
+  "base": {
+   "M": 9,
+   "cc": 2.69,
+   "cd": 10.99,
+   "rate": 0.841,
+   "hit": 132527892
+  },
+  "rows": [
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 0,
+    "hit": 1.036,
+    "dps": 1.085,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 1,
+    "hit": 1.694,
+    "dps": 1.774,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 2,
+    "hit": 1.168,
+    "dps": 1.223,
+    "M": 6,
+    "cc": 4.03,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 3,
+    "hit": 1.868,
+    "dps": 1.956,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 4,
+    "hit": 1.548,
+    "dps": 1.621,
+    "M": 9,
+    "cc": 3.19,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 5,
+    "hit": 1.297,
+    "dps": 1.358,
+    "M": 9,
+    "cc": 3.61,
+    "cd": 8.35,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 6,
+    "hit": 1.454,
+    "dps": 1.522,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 7,
+    "hit": 1.569,
+    "dps": 1.644,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 0,
+    "hit": 1.278,
+    "dps": 1.278,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 1,
+    "hit": 2.089,
+    "dps": 2.089,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 2,
+    "hit": 1.442,
+    "dps": 1.442,
+    "M": 6,
+    "cc": 4.03,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 3,
+    "hit": 2.306,
+    "dps": 2.306,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 4,
+    "hit": 1.908,
+    "dps": 1.908,
+    "M": 9,
+    "cc": 3.19,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 5,
+    "hit": 1.706,
+    "dps": 1.706,
+    "M": 9,
+    "cc": 3.61,
+    "cd": 10.79,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 6,
+    "hit": 1.795,
+    "dps": 1.795,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 7,
+    "hit": 1.936,
+    "dps": 1.936,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 0,
+    "hit": 1.092,
+    "dps": 1.092,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 1,
+    "hit": 2.346,
+    "dps": 2.346,
+    "M": 11,
+    "cc": 4.9,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 2,
+    "hit": 1.24,
+    "dps": 1.24,
+    "M": 6,
+    "cc": 4.06,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 3,
+    "hit": 2.296,
+    "dps": 2.296,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 4,
+    "hit": 1.997,
+    "dps": 1.997,
+    "M": 11,
+    "cc": 3.22,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 5,
+    "hit": 1.82,
+    "dps": 1.82,
+    "M": 11,
+    "cc": 3.97,
+    "cd": 8.35,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 6,
+    "hit": 2.006,
+    "dps": 2.006,
+    "M": 11,
+    "cc": 4.9,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 7,
+    "hit": 2.101,
+    "dps": 2.101,
+    "M": 11,
+    "cc": 4.9,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 0,
+    "hit": 1.353,
+    "dps": 1.353,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 1,
+    "hit": 2.22,
+    "dps": 2.22,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 2,
+    "hit": 1.537,
+    "dps": 1.537,
+    "M": 6,
+    "cc": 4.06,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 3,
+    "hit": 2.439,
+    "dps": 2.439,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 4,
+    "hit": 2.022,
+    "dps": 2.022,
+    "M": 9,
+    "cc": 3.22,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 5,
+    "hit": 1.807,
+    "dps": 1.807,
+    "M": 9,
+    "cc": 3.64,
+    "cd": 10.8,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 6,
+    "hit": 1.898,
+    "dps": 1.898,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 7,
+    "hit": 1.988,
+    "dps": 1.988,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44,
+    "rate": 0.841
+   }
+  ]
+ },
+ "kept,noSlamCombo": {
+  "base": {
+   "M": 9,
+   "cc": 2.69,
+   "cd": 10.99,
+   "rate": 0.841,
+   "hit": 132527892
+  },
+  "rows": [
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 0,
+    "hit": 0.793,
+    "dps": 0.831,
+    "M": 4,
+    "cc": 3.69,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 1,
+    "hit": 1.694,
+    "dps": 1.774,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 2,
+    "hit": 0.934,
+    "dps": 0.978,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 3,
+    "hit": 1.573,
+    "dps": 1.647,
+    "M": 7,
+    "cc": 4.19,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 4,
+    "hit": 1.548,
+    "dps": 1.621,
+    "M": 9,
+    "cc": 3.19,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 5,
+    "hit": 1.297,
+    "dps": 1.358,
+    "M": 9,
+    "cc": 3.61,
+    "cd": 8.35,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 6,
+    "hit": 1.454,
+    "dps": 1.522,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 7,
+    "hit": 1.569,
+    "dps": 1.644,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99,
+    "rate": 0.881
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 0,
+    "hit": 0.979,
+    "dps": 0.979,
+    "M": 4,
+    "cc": 3.69,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 1,
+    "hit": 2.089,
+    "dps": 2.089,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 2,
+    "hit": 1.152,
+    "dps": 1.152,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 3,
+    "hit": 1.942,
+    "dps": 1.942,
+    "M": 7,
+    "cc": 4.19,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 4,
+    "hit": 1.908,
+    "dps": 1.908,
+    "M": 9,
+    "cc": 3.19,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 5,
+    "hit": 1.706,
+    "dps": 1.706,
+    "M": 9,
+    "cc": 3.61,
+    "cd": 10.79,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 6,
+    "hit": 1.795,
+    "dps": 1.795,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 7,
+    "hit": 1.936,
+    "dps": 1.936,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 0,
+    "hit": 0.836,
+    "dps": 0.836,
+    "M": 4,
+    "cc": 3.72,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 1,
+    "hit": 2.061,
+    "dps": 2.061,
+    "M": 10,
+    "cc": 4.73,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 2,
+    "hit": 0.992,
+    "dps": 0.992,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 3,
+    "hit": 2.296,
+    "dps": 2.296,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 4,
+    "hit": 1.815,
+    "dps": 1.815,
+    "M": 10,
+    "cc": 3.22,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 5,
+    "hit": 1.587,
+    "dps": 1.587,
+    "M": 10,
+    "cc": 3.8,
+    "cd": 8.35,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 6,
+    "hit": 1.762,
+    "dps": 1.762,
+    "M": 10,
+    "cc": 4.73,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 7,
+    "hit": 1.846,
+    "dps": 1.846,
+    "M": 10,
+    "cc": 4.73,
+    "cd": 10.99,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 0,
+    "hit": 1.036,
+    "dps": 1.036,
+    "M": 4,
+    "cc": 3.72,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 1,
+    "hit": 2.22,
+    "dps": 2.22,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 2,
+    "hit": 1.229,
+    "dps": 1.229,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 3,
+    "hit": 2.054,
+    "dps": 2.054,
+    "M": 7,
+    "cc": 4.22,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 4,
+    "hit": 2.022,
+    "dps": 2.022,
+    "M": 9,
+    "cc": 3.22,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 5,
+    "hit": 1.807,
+    "dps": 1.807,
+    "M": 9,
+    "cc": 3.64,
+    "cd": 10.8,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 6,
+    "hit": 1.898,
+    "dps": 1.898,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 7,
+    "hit": 1.988,
+    "dps": 1.988,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44,
+    "rate": 0.841
+   }
+  ]
+ },
+ "from0": {
+  "base": {
+   "M": 8,
+   "cc": 2.52,
+   "cd": 10.44,
+   "rate": 0.841,
+   "hit": 104842272
+  },
+  "rows": [
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 0,
+    "hit": 1.239,
+    "dps": 1.297,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 1,
+    "hit": 1.735,
+    "dps": 1.817,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 2,
+    "hit": 1.397,
+    "dps": 1.463,
+    "M": 6,
+    "cc": 4.03,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 3,
+    "hit": 1.881,
+    "dps": 1.97,
+    "M": 7,
+    "cc": 4.19,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 4,
+    "hit": 1.646,
+    "dps": 1.724,
+    "M": 8,
+    "cc": 3.19,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 5,
+    "hit": 1.392,
+    "dps": 1.457,
+    "M": 8,
+    "cc": 3.44,
+    "cd": 8.35,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 6,
+    "hit": 1.489,
+    "dps": 1.56,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 7,
+    "hit": 1.608,
+    "dps": 1.684,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 0,
+    "hit": 1.545,
+    "dps": 1.545,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 1,
+    "hit": 2.163,
+    "dps": 2.163,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 2,
+    "hit": 1.743,
+    "dps": 1.743,
+    "M": 6,
+    "cc": 4.03,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 3,
+    "hit": 2.348,
+    "dps": 2.348,
+    "M": 7,
+    "cc": 4.19,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 4,
+    "hit": 2.051,
+    "dps": 2.051,
+    "M": 8,
+    "cc": 3.19,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 5,
+    "hit": 1.83,
+    "dps": 1.83,
+    "M": 8,
+    "cc": 3.44,
+    "cd": 10.79,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 6,
+    "hit": 1.859,
+    "dps": 1.859,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 7,
+    "hit": 2.005,
+    "dps": 2.005,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 0,
+    "hit": 1.306,
+    "dps": 1.306,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 1,
+    "hit": 2.464,
+    "dps": 2.464,
+    "M": 10,
+    "cc": 4.73,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 2,
+    "hit": 1.483,
+    "dps": 1.483,
+    "M": 6,
+    "cc": 4.06,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 3,
+    "hit": 2.353,
+    "dps": 2.353,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 4,
+    "hit": 2.172,
+    "dps": 2.172,
+    "M": 10,
+    "cc": 3.22,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 5,
+    "hit": 2.006,
+    "dps": 2.006,
+    "M": 10,
+    "cc": 3.8,
+    "cd": 8.35,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 6,
+    "hit": 2.107,
+    "dps": 2.107,
+    "M": 10,
+    "cc": 4.73,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 7,
+    "hit": 2.207,
+    "dps": 2.207,
+    "M": 10,
+    "cc": 4.73,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 0,
+    "hit": 1.636,
+    "dps": 1.636,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 1,
+    "hit": 2.299,
+    "dps": 2.299,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 2,
+    "hit": 1.858,
+    "dps": 1.858,
+    "M": 6,
+    "cc": 4.06,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 3,
+    "hit": 2.484,
+    "dps": 2.484,
+    "M": 7,
+    "cc": 4.22,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 4,
+    "hit": 2.174,
+    "dps": 2.174,
+    "M": 8,
+    "cc": 3.22,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 5,
+    "hit": 1.939,
+    "dps": 1.939,
+    "M": 8,
+    "cc": 3.47,
+    "cd": 10.8,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 6,
+    "hit": 1.966,
+    "dps": 1.966,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 7,
+    "hit": 2.059,
+    "dps": 2.059,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89,
+    "rate": 0.841
+   }
+  ]
+ },
+ "from0,noSlamCombo": {
+  "base": {
+   "M": 8,
+   "cc": 2.52,
+   "cd": 10.44,
+   "rate": 0.841,
+   "hit": 104842272
+  },
+  "rows": [
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 0,
+    "hit": 0.949,
+    "dps": 0.994,
+    "M": 4,
+    "cc": 3.69,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 1,
+    "hit": 1.735,
+    "dps": 1.817,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 2,
+    "hit": 1.117,
+    "dps": 1.17,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 3,
+    "hit": 1.55,
+    "dps": 1.623,
+    "M": 6,
+    "cc": 4.03,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 4,
+    "hit": 1.646,
+    "dps": 1.724,
+    "M": 8,
+    "cc": 3.19,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 5,
+    "hit": 1.392,
+    "dps": 1.457,
+    "M": 8,
+    "cc": 3.44,
+    "cd": 8.35,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 6,
+    "hit": 1.489,
+    "dps": 1.56,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Crita-visidra (cc fr dmg -sc)",
+    "slot": 7,
+    "hit": 1.608,
+    "dps": 1.684,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44,
+    "rate": 0.881
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 0,
+    "hit": 1.184,
+    "dps": 1.184,
+    "M": 4,
+    "cc": 3.69,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 1,
+    "hit": 2.163,
+    "dps": 2.163,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 2,
+    "hit": 1.393,
+    "dps": 1.393,
+    "M": 5,
+    "cc": 3.86,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 3,
+    "hit": 1.933,
+    "dps": 1.933,
+    "M": 6,
+    "cc": 4.03,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 4,
+    "hit": 2.051,
+    "dps": 2.051,
+    "M": 8,
+    "cc": 3.19,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 5,
+    "hit": 1.83,
+    "dps": 1.83,
+    "M": 8,
+    "cc": 3.44,
+    "cd": 10.79,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 6,
+    "hit": 1.859,
+    "dps": 1.859,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "Acri-critaata (cc dmg cd -sc)",
+    "slot": 7,
+    "hit": 2.005,
+    "dps": 2.005,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 0,
+    "hit": 1.001,
+    "dps": 1.001,
+    "M": 4,
+    "cc": 3.72,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 1,
+    "hit": 2.141,
+    "dps": 2.141,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 2,
+    "hit": 1.186,
+    "dps": 1.186,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 3,
+    "hit": 2.353,
+    "dps": 2.353,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 4,
+    "hit": 1.955,
+    "dps": 1.955,
+    "M": 9,
+    "cc": 3.22,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 5,
+    "hit": 1.728,
+    "dps": 1.728,
+    "M": 9,
+    "cc": 3.64,
+    "cd": 8.35,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 6,
+    "hit": 1.831,
+    "dps": 1.831,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc ic",
+    "slot": 7,
+    "hit": 1.917,
+    "dps": 1.917,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 10.44,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 0,
+    "hit": 1.253,
+    "dps": 1.253,
+    "M": 4,
+    "cc": 3.72,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 1,
+    "hit": 2.299,
+    "dps": 2.299,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 2,
+    "hit": 1.486,
+    "dps": 1.486,
+    "M": 5,
+    "cc": 3.89,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 3,
+    "hit": 2.046,
+    "dps": 2.046,
+    "M": 6,
+    "cc": 4.06,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 4,
+    "hit": 2.174,
+    "dps": 2.174,
+    "M": 8,
+    "cc": 3.22,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 5,
+    "hit": 1.939,
+    "dps": 1.939,
+    "M": 8,
+    "cc": 3.47,
+    "cd": 10.8,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 6,
+    "hit": 1.966,
+    "dps": 1.966,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89,
+    "rate": 0.841
+   },
+   {
+    "riv": "plan max dmg cc cd",
+    "slot": 7,
+    "hit": 2.059,
+    "dps": 2.059,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89,
+    "rate": 0.841
+   }
+  ]
+ }
+}
