@@ -216,7 +216,7 @@
     { id: "worthy_comradery", en: "Worthy Comradery", ko: "워디 콤래더리", fx: { wpcc: 0.75 }, note: "약점 치명타 확률 +75% (헤드샷 계산을 켰을 때)" },
     { id: "empowered_blades", en: "Empowered Blades", ko: "임파워드 블레이드", cls: ["melee"], fx: { heavySc: 0.6, heavySd: 0.6 }, note: "강공 상태이상 확률·피해 +60%" },
     { id: "swift_momentum", en: "Swift Momentum", ko: "스위프트 모멘텀", cls: ["melee"], fx: { windAdd: 0.3 }, note: "강공 준비 속도 +30%" },
-    { id: "ready_steel", en: "Ready Steel", ko: "레디 스틸", cls: ["melee"], fx: { icAdd: 24 }, note: "초기 연속기 +24" },
+    { id: "ready_steel", en: "Ready Steel", ko: "레디 스틸", cls: ["melee"], fx: { icAdd: 24 }, note: "기본 연속기 +24" },
     { id: "growing_power", en: "Growing Power", ko: "그로잉 파워", stat: { str: 0.25 }, note: "무기 상태이상 시 위력 +25% (계속 유지 가정)" },
     { id: "power_donation", en: "Power Donation", ko: "파워 도네이션", stat: { str: -0.3 }, perm: true, note: "본인 위력 −30% (아군 +30%)" },
     // conditional weapon damage the calculator does not assume
