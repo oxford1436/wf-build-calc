@@ -1,0 +1,302 @@
+[
+ {
+  "k": "praedos0",
+  "sec": 139,
+  "weapon": "praedos",
+  "attack": "일반 공격 (휘두르기, 연속기 빌드)",
+  "fo": null,
+  "evo": {
+   "2": 1,
+   "3": 0,
+   "4": 1,
+   "5": 0
+  },
+  "evoNames": [
+   "2:Whirling Flurry",
+   "3:Shockwave Synergy",
+   "4:Evolved Ascension",
+   "5:Transfigured Momentum"
+  ],
+  "o": {
+   "level": 150,
+   "steel": true,
+   "factions": [
+    "grineer",
+    "corpus",
+    "infested"
+   ],
+   "scenario": "crowd",
+   "hits": null,
+   "abil": [],
+   "spread": null,
+   "extKeys": "elem,cdFinalAdd,final,cdMult,active,gearExt,maxEnergy",
+   "elem": {},
+   "cdFinalAdd": 1.2,
+   "levels": [
+    150,
+    250,
+    400
+   ]
+  },
+  "base": {
+   "score": 4.688022894169938,
+   "ids": [
+    "masters_edge",
+    "galvanized_steel",
+    "primed_pressure_point",
+    "primed_fever_strike",
+    "gladiator_might",
+    "shocking_touch",
+    "berserker_fury",
+    "gladiator_vice",
+    "buzz_kill"
+   ],
+   "mods": [
+    "마스터즈 엣지",
+    "갈바나이즈드 스틸",
+    "프라임드 프레셔 포인트",
+    "프라임드 피버 스트라이크",
+    "글래디에이터 마이트",
+    "쇼킹 터치",
+    "버서커 퓨리",
+    "글래디에이터 바이스",
+    "버즈 킬"
+   ],
+   "arcane": "melee_duplicate",
+   "val": null,
+   "pf": {
+    "grineer": {
+     "c": 2.58,
+     "cHi": 5.28,
+     "cTop": 6.97,
+     "one": 56
+    },
+    "corpus": {
+     "c": 1.67,
+     "cHi": 1.67,
+     "cTop": 2.13,
+     "one": 280
+    },
+    "infested": {
+     "c": 1.69,
+     "cHi": 2.12,
+     "cTop": 2.33,
+     "one": 91
+    }
+   },
+   "rate": 4.4094375,
+   "cc": 0.8267380098557546,
+   "cd": 6.3,
+   "ms": 1,
+   "sc": 0.2,
+   "layout": {
+    "impact": 0.1,
+    "slash": 2.24,
+    "punct": 0.1,
+    "corr": 2.55
+   }
+  },
+  "riv": null,
+  "alts": [],
+  "planTop": null,
+  "errs": []
+ },
+ {
+  "k": "praedos1",
+  "sec": 146,
+  "weapon": "praedos",
+  "attack": "강공 (헤비 어택)",
+  "fo": null,
+  "evo": {
+   "2": 1,
+   "3": 2,
+   "4": 1,
+   "5": 1
+  },
+  "evoNames": [
+   "2:Whirling Flurry",
+   "3:Adept Reflexes",
+   "4:Evolved Ascension",
+   "5:Kinetic Harmony"
+  ],
+  "o": {
+   "level": 150,
+   "steel": true,
+   "factions": [
+    "grineer",
+    "corpus",
+    "infested"
+   ],
+   "scenario": "crowd",
+   "hits": null,
+   "abil": [],
+   "spread": null,
+   "extKeys": "elem,cdFinalAdd,final,cdMult,active,gearExt,maxEnergy",
+   "elem": {},
+   "cdFinalAdd": 1.2,
+   "levels": [
+    150,
+    250,
+    400
+   ]
+  },
+  "base": {
+   "score": 3.074258343238971,
+   "ids": [
+    "primed_pressure_point",
+    "voltaic_strike",
+    "galvanized_steel",
+    "focus_energy",
+    "galvanized_reflex",
+    "galvanized_elementalist",
+    "amalgam_organ_shatter",
+    "shocking_touch"
+   ],
+   "mods": [
+    "프라임드 프레셔 포인트",
+    "볼택 스트라이크",
+    "갈바나이즈드 스틸",
+    "포커스 에너지",
+    "갈바나이즈드 리플렉스",
+    "갈바나이즈드 엘리멘탈리스트",
+    "아말감 오르건 섀터",
+    "쇼킹 터치"
+   ],
+   "arcane": "melee_influence",
+   "val": null,
+   "pf": {
+    "grineer": {
+     "c": 5.23,
+     "cHi": 7.4,
+     "cTop": 9.34,
+     "one": 49
+    },
+    "corpus": {
+     "c": 1.83,
+     "cHi": 3,
+     "cTop": 3.48,
+     "one": 90
+    },
+    "infested": {
+     "c": 2.32,
+     "cHi": 3.2,
+     "cTop": 4.11,
+     "one": 69
+    }
+   },
+   "rate": 2.1894737026482,
+   "cc": 0.6400000000000001,
+   "cd": 6.8,
+   "ms": 1,
+   "sc": 0.51,
+   "layout": {
+    "impact": 0.1,
+    "slash": 0.8,
+    "punct": 0.1,
+    "elec": 2.1
+   }
+  },
+  "riv": null,
+  "alts": [],
+  "planTop": null,
+  "errs": []
+ },
+ {
+  "k": "praedos2",
+  "sec": 203,
+  "weapon": "praedos",
+  "attack": "강한 내려찍기 (슬램)",
+  "fo": null,
+  "evo": {
+   "2": 1,
+   "3": 2,
+   "4": 1,
+   "5": 0
+  },
+  "evoNames": [
+   "2:Whirling Flurry",
+   "3:Adept Reflexes",
+   "4:Evolved Ascension",
+   "5:Transfigured Momentum"
+  ],
+  "o": {
+   "level": 150,
+   "steel": true,
+   "factions": [
+    "grineer",
+    "corpus",
+    "infested"
+   ],
+   "scenario": "crowd",
+   "hits": null,
+   "abil": [],
+   "spread": null,
+   "extKeys": "elem,cdFinalAdd,final,cdMult,active,gearExt,maxEnergy",
+   "elem": {},
+   "cdFinalAdd": 1.2,
+   "levels": [
+    150,
+    250,
+    400
+   ]
+  },
+  "base": {
+   "score": 5.1024235433425265,
+   "ids": [
+    "sacrificial_steel",
+    "seismic_wave",
+    "primed_pressure_point",
+    "galvanized_reflex",
+    "organ_shatter",
+    "molten_impact",
+    "weeping_wounds",
+    "killing_blow"
+   ],
+   "mods": [
+    "새크리피셜 스틸",
+    "사이즈믹 웨이브",
+    "프라임드 프레셔 포인트",
+    "갈바나이즈드 리플렉스",
+    "오르건 섀터",
+    "몰튼 임팩트",
+    "위핑 운즈",
+    "킬링 블로우"
+   ],
+   "arcane": "melee_duplicate",
+   "val": null,
+   "pf": {
+    "grineer": {
+     "c": 4.18,
+     "cHi": 6.2,
+     "cTop": 7.58,
+     "one": 62
+    },
+    "corpus": {
+     "c": 1.19,
+     "cHi": 1.19,
+     "cTop": 1.19,
+     "one": 608
+    },
+    "infested": {
+     "c": 1.19,
+     "cHi": 2.38,
+     "cTop": 2.38,
+     "one": 184
+    }
+   },
+   "rate": 0.8421052631578947,
+   "cc": 1.08,
+   "cd": 5,
+   "ms": 1,
+   "sc": 0.26,
+   "layout": {
+    "blast": 1,
+    "heat": 0.9
+   }
+  },
+  "riv": null,
+  "alts": [],
+  "planTop": null,
+  "errs": []
+ }
+]

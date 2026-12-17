@@ -1,0 +1,760 @@
+{
+ "듀플리케이트 앱 1위(마그네틱 러쉬)": {
+  "mods": [
+   "마스터즈 엣지",
+   "갈바나이즈드 스틸",
+   "프라임드 프레셔 포인트",
+   "프라임드 피버 스트라이크",
+   "글래디에이터 바이스",
+   "쇼킹 터치",
+   "버서커 퓨리",
+   "글래디에이터 마이트",
+   "마그네틱 러쉬"
+  ],
+  "arc": "melee_duplicate",
+  "obj": 1,
+  "rel": {
+   "기본·평균": 1,
+   "기본·따로": 1,
+   "중첩유지·평균": 1,
+   "중첩유지·따로": 1,
+   "그리니어·평균": 1,
+   "그리니어·따로": 1,
+   "코퍼스·평균": 1,
+   "코퍼스·따로": 1,
+   "인페스티드·평균": 1,
+   "인페스티드·따로": 1,
+   "커럽티드·평균": 1,
+   "커럽티드·따로": 1,
+   "보스·평균": 1,
+   "보스·따로": 1
+  },
+  "layout": "impact0.10+slash0.80+punct0.10+corr2.55+mag0.60",
+  "cap": {
+   "drain": 70,
+   "cap": 70,
+   "forma": 2,
+   "formaPols": [
+    "madurai",
+    "naramon"
+   ],
+   "asg": [
+    {
+     "id": "primed_fever_strike",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 8,
+     "how": "match"
+    },
+    {
+     "id": "primed_pressure_point",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "match"
+    },
+    {
+     "id": "galvanized_steel",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "shocking_touch",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "gladiator_vice",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "berserker_fury",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "gladiator_might",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "magnetic_rush",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    },
+    {
+     "id": "masters_edge",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    }
+   ],
+   "fits": true
+  }
+ },
+ "듀플리케이트 버즈 킬": {
+  "mods": [
+   "마스터즈 엣지",
+   "갈바나이즈드 스틸",
+   "프라임드 프레셔 포인트",
+   "프라임드 피버 스트라이크",
+   "글래디에이터 마이트",
+   "쇼킹 터치",
+   "버서커 퓨리",
+   "글래디에이터 바이스",
+   "버즈 킬"
+  ],
+  "arc": "melee_duplicate",
+  "obj": 0.971,
+  "rel": {
+   "기본·평균": 0.97,
+   "기본·따로": 0.967,
+   "중첩유지·평균": 0.983,
+   "중첩유지·따로": 0.965,
+   "그리니어·평균": 0.952,
+   "그리니어·따로": 0.963,
+   "코퍼스·평균": 0.966,
+   "코퍼스·따로": 0.909,
+   "인페스티드·평균": 0.993,
+   "인페스티드·따로": 1.034,
+   "커럽티드·평균": 0.973,
+   "커럽티드·따로": 0.967,
+   "보스·평균": 1.055,
+   "보스·따로": 1.098
+  },
+  "layout": "impact0.10+slash2.24+punct0.10+corr2.55",
+  "cap": {
+   "drain": 69,
+   "cap": 70,
+   "forma": 3,
+   "formaPols": [
+    "madurai",
+    "naramon",
+    "naramon"
+   ],
+   "asg": [
+    {
+     "id": "primed_fever_strike",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 8,
+     "how": "match"
+    },
+    {
+     "id": "primed_pressure_point",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "match"
+    },
+    {
+     "id": "galvanized_steel",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "shocking_touch",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "buzz_kill",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "gladiator_might",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "berserker_fury",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "gladiator_vice",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "masters_edge",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    }
+   ],
+   "fits": true
+  }
+ },
+ "인플루언스 앱 대안(디시플린즈 메리트)": {
+  "mods": [
+   "디시플린즈 메리트",
+   "위핑 운즈",
+   "쇼킹 터치",
+   "프라임드 프레셔 포인트",
+   "갈바나이즈드 스틸",
+   "블러드 러쉬",
+   "버서커 퓨리",
+   "갈바나이즈드 엘리멘탈리스트",
+   "볼택 스트라이크"
+  ],
+  "arc": "melee_influence",
+  "obj": 1.308,
+  "rel": {
+   "기본·평균": 0.841,
+   "기본·따로": 2.036,
+   "중첩유지·평균": 0.842,
+   "중첩유지·따로": 2.027,
+   "그리니어·평균": 0.876,
+   "그리니어·따로": 1.995,
+   "코퍼스·평균": 0.791,
+   "코퍼스·따로": 1.496,
+   "인페스티드·평균": 0.859,
+   "인페스티드·따로": 2.829,
+   "커럽티드·평균": 0.966,
+   "커럽티드·따로": 2.218,
+   "보스·평균": 0.526,
+   "보스·따로": 0.415
+  },
+  "layout": "impact0.10+slash0.80+punct0.10+elec1.50",
+  "cap": {
+   "drain": 70,
+   "cap": 70,
+   "forma": 2,
+   "formaPols": [
+    "madurai",
+    "madurai"
+   ],
+   "asg": [
+    {
+     "id": "primed_pressure_point",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "match"
+    },
+    {
+     "id": "shocking_touch",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 6,
+     "how": "match"
+    },
+    {
+     "id": "blood_rush",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "forma"
+    },
+    {
+     "id": "galvanized_steel",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "galvanized_elementalist",
+     "pol": "vazarin",
+     "slot": "",
+     "cost": 12,
+     "how": "neutral"
+    },
+    {
+     "id": "weeping_wounds",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "berserker_fury",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "voltaic_strike",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    },
+    {
+     "id": "disciplines_merit",
+     "pol": "naramon",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    }
+   ],
+   "fits": true
+  }
+ },
+ "인플루언스 견고 탐색": {
+  "mods": [
+   "디시플린즈 메리트",
+   "위핑 운즈",
+   "쇼킹 터치",
+   "프라임드 프레셔 포인트",
+   "갈바나이즈드 스틸",
+   "블러드 러쉬",
+   "버서커 퓨리",
+   "갈바나이즈드 엘리멘탈리스트",
+   "컨디션 오버로드"
+  ],
+  "arc": "melee_influence",
+  "obj": 1.311,
+  "rel": {
+   "기본·평균": 0.808,
+   "기본·따로": 2.155,
+   "중첩유지·평균": 0.799,
+   "중첩유지·따로": 2.12,
+   "그리니어·평균": 0.827,
+   "그리니어·따로": 1.959,
+   "코퍼스·평균": 0.73,
+   "코퍼스·따로": 1.667,
+   "인페스티드·평균": 0.876,
+   "인페스티드·따로": 3.067,
+   "커럽티드·평균": 0.927,
+   "커럽티드·따로": 2.153,
+   "보스·평균": 0.478,
+   "보스·따로": 0.405
+  },
+  "layout": "impact0.10+slash0.80+punct0.10+elec0.90",
+  "cap": {
+   "drain": 65,
+   "cap": 70,
+   "forma": 4,
+   "formaPols": [
+    "madurai",
+    "madurai",
+    "madurai",
+    "vazarin"
+   ],
+   "asg": [
+    {
+     "id": "condition_overload",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 8,
+     "how": "match"
+    },
+    {
+     "id": "shocking_touch",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 6,
+     "how": "match"
+    },
+    {
+     "id": "primed_pressure_point",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "forma"
+    },
+    {
+     "id": "blood_rush",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "forma"
+    },
+    {
+     "id": "galvanized_steel",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "galvanized_elementalist",
+     "pol": "vazarin",
+     "slot": "vazarin",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "weeping_wounds",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "berserker_fury",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "disciplines_merit",
+     "pol": "naramon",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    }
+   ],
+   "fits": true
+  }
+ },
+ "듀플리케이트 견고 탐색": {
+  "mods": [
+   "디시플린즈 메리트",
+   "갈바나이즈드 스틸",
+   "프라임드 프레셔 포인트",
+   "프라임드 피버 스트라이크",
+   "글래디에이터 바이스",
+   "비셔스 프로스트",
+   "버서커 퓨리",
+   "글래디에이터 마이트",
+   "마그네틱 러쉬"
+  ],
+  "arc": "melee_duplicate",
+  "obj": 1.061,
+  "rel": {
+   "기본·평균": 0.913,
+   "기본·따로": 1.21,
+   "중첩유지·평균": 0.918,
+   "중첩유지·따로": 1.25,
+   "그리니어·평균": 0.739,
+   "그리니어·따로": 0.917,
+   "코퍼스·평균": 1,
+   "코퍼스·따로": 1.262,
+   "인페스티드·평균": 1.031,
+   "인페스티드·따로": 1.531,
+   "커럽티드·평균": 1.051,
+   "커럽티드·따로": 1.302,
+   "보스·평균": 1.445,
+   "보스·따로": 1.274
+  },
+  "layout": "impact0.10+slash0.80+punct0.10+viral2.25+mag0.60",
+  "cap": {
+   "drain": 69,
+   "cap": 70,
+   "forma": 1,
+   "formaPols": [
+    "madurai"
+   ],
+   "asg": [
+    {
+     "id": "primed_fever_strike",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 8,
+     "how": "match"
+    },
+    {
+     "id": "primed_pressure_point",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "match"
+    },
+    {
+     "id": "galvanized_steel",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "gladiator_vice",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "berserker_fury",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "gladiator_might",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "vicious_frost",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    },
+    {
+     "id": "magnetic_rush",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    },
+    {
+     "id": "disciplines_merit",
+     "pol": "naramon",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    }
+   ],
+   "fits": true
+  }
+ },
+ "익스포저 견고 탐색": {
+  "mods": [
+   "디시플린즈 메리트",
+   "갈바나이즈드 스틸",
+   "프라임드 프레셔 포인트",
+   "프라임드 피버 스트라이크",
+   "글래디에이터 바이스",
+   "블러드 러쉬",
+   "버서커 퓨리",
+   "글래디에이터 마이트",
+   "퀴크닝"
+  ],
+  "arc": "melee_exposure",
+  "obj": 1.105,
+  "rel": {
+   "기본·평균": 0.964,
+   "기본·따로": 1.231,
+   "중첩유지·평균": 1.022,
+   "중첩유지·따로": 1.23,
+   "그리니어·평균": 0.778,
+   "그리니어·따로": 1.103,
+   "코퍼스·평균": 1.074,
+   "코퍼스·따로": 1.228,
+   "인페스티드·평균": 1.074,
+   "인페스티드·따로": 1.378,
+   "커럽티드·평균": 0.894,
+   "커럽티드·따로": 1.254,
+   "보스·평균": 0.936,
+   "보스·따로": 0.997
+  },
+  "layout": "impact0.10+slash0.80+punct0.10+tox1.65+corr2.40",
+  "cap": {
+   "drain": 67,
+   "cap": 70,
+   "forma": 3,
+   "formaPols": [
+    "madurai",
+    "madurai",
+    "madurai"
+   ],
+   "asg": [
+    {
+     "id": "primed_fever_strike",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 8,
+     "how": "match"
+    },
+    {
+     "id": "primed_pressure_point",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "match"
+    },
+    {
+     "id": "blood_rush",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "forma"
+    },
+    {
+     "id": "galvanized_steel",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "gladiator_vice",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 5,
+     "how": "forma"
+    },
+    {
+     "id": "berserker_fury",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "gladiator_might",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "quickening",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "disciplines_merit",
+     "pol": "naramon",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    }
+   ],
+   "fits": true
+  }
+ },
+ "듀플리케이트 랭크1 견고 탐색": {
+  "mods": [
+   "디시플린즈 메리트",
+   "갈바나이즈드 스틸",
+   "프라임드 프레셔 포인트",
+   "프라임드 피버 스트라이크",
+   "컨디션 오버로드",
+   "비셔스 프로스트",
+   "버서커 퓨리",
+   "블러드 러쉬",
+   "마그네틱 러쉬"
+  ],
+  "arc": "melee_duplicate1",
+  "obj": 0.944,
+  "rel": {
+   "기본·평균": 0.753,
+   "기본·따로": 1.172,
+   "중첩유지·평균": 0.757,
+   "중첩유지·따로": 1.19,
+   "그리니어·평균": 0.65,
+   "그리니어·따로": 0.868,
+   "코퍼스·평균": 0.852,
+   "코퍼스·따로": 1.249,
+   "인페스티드·평균": 0.77,
+   "인페스티드·따로": 1.485,
+   "커럽티드·평균": 0.918,
+   "커럽티드·따로": 1.224,
+   "보스·평균": 1.029,
+   "보스·따로": 0.983
+  },
+  "layout": "impact0.10+slash0.80+punct0.10+viral2.25+mag0.60",
+  "cap": {
+   "drain": 66,
+   "cap": 70,
+   "forma": 3,
+   "formaPols": [
+    "madurai",
+    "madurai",
+    "madurai"
+   ],
+   "asg": [
+    {
+     "id": "primed_fever_strike",
+     "pol": "naramon",
+     "slot": "naramon",
+     "cost": 8,
+     "how": "match"
+    },
+    {
+     "id": "condition_overload",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 8,
+     "how": "match"
+    },
+    {
+     "id": "primed_pressure_point",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "forma"
+    },
+    {
+     "id": "blood_rush",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 7,
+     "how": "forma"
+    },
+    {
+     "id": "galvanized_steel",
+     "pol": "madurai",
+     "slot": "madurai",
+     "cost": 6,
+     "how": "forma"
+    },
+    {
+     "id": "berserker_fury",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 9,
+     "how": "neutral"
+    },
+    {
+     "id": "vicious_frost",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    },
+    {
+     "id": "magnetic_rush",
+     "pol": "madurai",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    },
+    {
+     "id": "disciplines_merit",
+     "pol": "naramon",
+     "slot": "",
+     "cost": 7,
+     "how": "neutral"
+    }
+   ],
+   "fits": true
+  }
+ },
+ "spol": "madurai",
+ "pol": [
+  "madurai",
+  "naramon"
+ ]
+}
