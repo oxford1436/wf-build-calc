@@ -1,0 +1,194 @@
+{
+ "ids": [
+  "galvanized_reflex",
+  "primed_pressure_point",
+  "focus_energy",
+  "corrupt_charge",
+  "blood_rush",
+  "galvanized_steel",
+  "seismic_wave",
+  "primed_fever_strike"
+ ],
+ "rows": {
+  "user: cc dmg cd (PPP slot)": [
+   {
+    "v": "kept",
+    "r": 1,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43
+   },
+   {
+    "v": "kept,noSlamCombo",
+    "r": 1,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 13.43
+   },
+   {
+    "v": "from0",
+    "r": 1,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88
+   },
+   {
+    "v": "from0,noSlamCombo",
+    "r": 1,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 12.88
+   }
+  ],
+  "user: cc dmg cd (Corrupt Charge slot)": [
+   {
+    "v": "kept",
+    "r": 1.104,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 13.43
+   },
+   {
+    "v": "kept,noSlamCombo",
+    "r": 0.93,
+    "M": 7,
+    "cc": 4.19,
+    "cd": 13.43
+   },
+   {
+    "v": "from0",
+    "r": 1.085,
+    "M": 7,
+    "cc": 4.19,
+    "cd": 12.88
+   },
+   {
+    "v": "from0,noSlamCombo",
+    "r": 0.894,
+    "M": 6,
+    "cc": 4.03,
+    "cd": 12.88
+   }
+  ],
+  "same rolls, ic 24.8 (Corrupt Charge slot)": [
+   {
+    "v": "kept",
+    "r": 1.041,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99
+   },
+   {
+    "v": "kept,noSlamCombo",
+    "r": 1.041,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99
+   },
+   {
+    "v": "from0",
+    "r": 1.03,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44
+   },
+   {
+    "v": "from0,noSlamCombo",
+    "r": 1.03,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44
+   }
+  ],
+  "same rolls, ic 30.3 (Corrupt Charge slot)": [
+   {
+    "v": "kept",
+    "r": 1.041,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99
+   },
+   {
+    "v": "kept,noSlamCombo",
+    "r": 1.041,
+    "M": 9,
+    "cc": 4.53,
+    "cd": 10.99
+   },
+   {
+    "v": "from0",
+    "r": 1.03,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44
+   },
+   {
+    "v": "from0,noSlamCombo",
+    "r": 1.03,
+    "M": 8,
+    "cc": 4.36,
+    "cd": 10.44
+   }
+  ],
+  "plan max dmg cc ic (Corrupt Charge)": [
+   {
+    "v": "kept",
+    "r": 1.067,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 10.99
+   },
+   {
+    "v": "kept,noSlamCombo",
+    "r": 1.067,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 10.99
+   },
+   {
+    "v": "from0",
+    "r": 1.056,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 10.44
+   },
+   {
+    "v": "from0,noSlamCombo",
+    "r": 1.056,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 10.44
+   }
+  ],
+  "plan max dmg cc cd (PPP)": [
+   {
+    "v": "kept",
+    "r": 1.031,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44
+   },
+   {
+    "v": "kept,noSlamCombo",
+    "r": 1.031,
+    "M": 9,
+    "cc": 4.56,
+    "cd": 13.44
+   },
+   {
+    "v": "from0",
+    "r": 1.032,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89
+   },
+   {
+    "v": "from0,noSlamCombo",
+    "r": 1.032,
+    "M": 8,
+    "cc": 4.39,
+    "cd": 12.89
+   }
+  ]
+ }
+}
