@@ -39,6 +39,7 @@
   // crowd geometry: enemies lined up behind the one you shoot ~ Poisson(2); a humanoid body uses ~0.6 m of punch through
   // (wiki "Punch Through": 0.6 m passes a humanoid, 1.0 m a quadruped). Re-aiming to the next target takes ~0.2 s.
   const LINE_MEAN = 2, BODY_PT = 0.6, BODY_W = 0.6, T_ACQ = 0.2;
+  const RESUPPLY_CD = 0.35;   // v2.34 wiki "Resupply": "Resupply has a 0.35 second cooldown between casts"
   // Enemies lined up behind the target (punch-through extra hits). Was a flat LINE_MEAN = 2 with no basis; v1.91 (user 2026-11-07:
   // "how often are enemies lined up in a row in game?") derives it from the crowd model itself: a bullet past the target meets the
   // enemies whose centre lies within half a body width of its line, so the mean is density × body width (BODY_W) × the mean depth
@@ -1299,6 +1300,9 @@
       // keeps the trigger held, so it ramps once per magazine — the linear ramp costs (1 − start) × T / 2 of full-damage time
       const spoolT = (atk.spool && atk.mag ? 0.277 * atk.spool / fr : 0) + (atk.beamRamp && atk.mag ? (1 - atk.beamRamp[0]) * atk.beamRamp[1] / 2 : 0);
       rate = atk.mag ? mag / (mag / fr + spoolT + reload) : fr;
+      // v2.34 Resupply cooldown — wiki "Resupply" notes (read 2026-12-20): "Resupply has a 0.35 second cooldown between casts".
+      // Reloading by casting, one magazine + one cast can never take less than 0.35 s: a 1–2 round launcher (Kuva Tonkor: magazine 1,
+      // fire rate 7+ with mods) would otherwise fire faster than the ability can be recast.
       // Charged shots — wiki Fire Rate "Fire Rate and Charge Time": "Charge Time = Base Charge Time / (1 + Mod Bonus)" (bows get the
       // "x2 for Bows" bonus already in a.fr), "charge time cannot go above 10 times the base charge time"; time per shot:
       // bows and Epitaph "1 / (Modded Charge Time + Modded Reload Time)", Lanka "1 / Modded Charge Time" (plus its magazine reload),
@@ -1309,6 +1313,8 @@
         else if (/^Lanka$/.test(weapon.en)) rate = mag / (mag * ct + reload);
         else rate = atk.mag ? mag / (mag * (ct + 1 / fr) + reload) : 1 / (ct + 1 / fr);
       }
+      // (v2.34 Resupply cooldown, see above — applied after the charged-shot rate too, so bows/Lanka reloaded by casting keep it)
+      if (atk.mag && ext.reloadCast != null && reload === ext.reloadCast) rate = Math.min(rate, mag / Math.max(1e-6, RESUPPLY_CD));
     }
     // Burst-per-magazine evolutions (burst attacks only; nb = full bursts in one modded magazine):
     // Reaver's Rapture (wiki Burston Incarnon Genesis): "On Full Burst Hit: +20% Damage, resets on Reload", "Caps at 5x for +100%

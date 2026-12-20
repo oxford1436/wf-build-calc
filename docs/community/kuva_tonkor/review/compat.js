@@ -1,0 +1,12 @@
+const p = require("playwright"); const repo = "/home/claude/wf-build-calc";
+(async () => { const b = await p.chromium.launch(); const pg = await b.newPage(); await pg.goto("file://" + repo + "/index.html"); await pg.waitForFunction(() => window.WF_APP && window.WF_WEAPONS);
+  const r = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine; const w = window.WF_WEAPONS.find((x) => x.id === "kuva_tonkor");
+    const ids = ["galvanized_chamber","primed_firestorm","vital_sense","vile_acceleration","serration","primed_magazine_warp","critical_delay","vigilante_supplies"];
+    const ms = ids.map((id) => A.MOD_BY_ID[id]);
+    const clashes = []; for (let i = 0; i < ms.length; i++) for (let j = i + 1; j < ms.length; j++) if (E.clash(ms[i], ms[j])) clashes.push([ids[i], ids[j]]);
+    const info = ms.map((m) => ({ id: m.id, ko: m.ko, en: m.en, compat: m.compat, exilus: m.exilus, pol: m.pol, drain: m.drain, set: m.set, eff: m.eff ? Object.keys(m.eff) : null }));
+    const cands = A.candidateMods(w, w.attacks[0], { aim: false, cast: false, boss: true }).map((c) => c.id);
+    const tm = A.MOD_BY_ID["tainted_mag"];
+    return { clashes, info, inCands: ids.map((id) => [id, cands.includes(id)]), wtype: w.type, wcls: w.cls, tm: tm && { compat: tm.compat, drain: tm.drain, pol: tm.pol } };
+  });
+  console.log(JSON.stringify(r, null, 1)); await b.close(); })();

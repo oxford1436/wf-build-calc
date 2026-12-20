@@ -199,6 +199,17 @@ const { chromium } = require("playwright");
       const fr = w.attacks[0].fr || (w.attacks[0].parts && w.attacks[0].parts[0].fr);
       check("v1.50 리서플라이: 재장전 시간 0, 탄약 무한", r.ammo && r.ammo.resupply && Math.abs(r.rate - fr) / fr < 0.02, "rate " + r.rate.toFixed(2) + " / fr " + fr);
     }
+    // v2.34: Resupply has a 0.35 s cooldown between casts (wiki "Resupply") — Kuva Tonkor (magazine 1) with Vile Acceleration +
+    // Speed Trigger (fire rate 7.9) would be 1 / (1/7.9 + 0.15) = 3.6 shots/s if every shot could be reloaded by a cast; the
+    // cooldown caps it at 1 / 0.35 = 2.86. Kuva Zarr (magazine 5) is not affected.
+    {
+      const w = weapon("kuva_tonkor"), atk = w.attacks[A.defaultAttack(w)];
+      const r = E.evaluate(w, atk, ["Vile Acceleration", "Speed Trigger"].map(M), Object.assign(baseO(), { ext: { reloadCast: 0.15 } })).rate;
+      const wz = weapon("kuva_zarr"), az = wz.attacks[A.defaultAttack(wz)];
+      const rz = E.evaluate(wz, az, ["Vile Acceleration"].map(M), Object.assign(baseO(), { ext: { reloadCast: 0.15 } })).rate;
+      const frz = (az.fr || az.parts[0].fr) * 1.9, ez = 5 / (5 / frz + 0.15);
+      check("v2.34 리서플라이 재시전 대기 0.35초: 쿠바 톤코어(탄창 1) 초당 2.86발 상한, 쿠바 자르(탄창 5)는 그대로", Math.abs(r - 1 / 0.35) < 0.02 && Math.abs(rz - ez) / ez < 0.02, `톤코어 ${r.toFixed(2)} · 자르 ${rz.toFixed(2)} (기대 ${ez.toFixed(2)})`);
+    }
     // v2.01: Primary Compression on projectile weapons is multiplicative with Serration (wiki note "On projectile weapons, the
     // damage bonus is multiplicative to other damage bonus sources (e.g. Serration)"; effectiveness table: Tonkor (Kuva Tonkor)
     // "Multiplies") — adding Serration must scale the shot by 2.65, not (1 + 1.65 + 5.6) / (1 + 5.6) = 1.25

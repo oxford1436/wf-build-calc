@@ -1,0 +1,1 @@
+{"weights":{"crowd":1,"crowd+{\"hpMult\":4}":1,"crowd+{\"killRamp\":false}":1,"single":1},"builds":[{"n":"tox #1","ids":["galvanized_chamber","primed_firestorm","primed_magazine_warp","vile_acceleration","vital_sense","serration","point_strike","hammer_shot"],"val":"tox","arcane":"primary_merciless"}],"n":40}
