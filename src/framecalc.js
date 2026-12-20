@@ -132,7 +132,10 @@
     for (const it of items) { const i = left.indexOf(it.m.pol); if (it.m.ex) continue; if (i >= 0) { left.splice(i, 1); it.cost = Math.ceil(it.m.drain / 2); it.ok = true; } }
     for (const it of items) { if (it.ok || it.m.ex) continue; if (free > 0) { free--; } else if (left.length) { left.pop(); it.cost = Math.round(it.m.drain * 1.25); it.mis = true; } }
     let drain = items.reduce((x, y) => x + y.cost, 0), forma = 0;
-    const gains = items.filter((it) => !it.ok).map((it) => ({ g: it.cost - Math.ceil(it.m.drain / 2) }));
+    // v2.33 no Umbra Forma (user 2026-12-13: an Umbra slot only takes Umbra mods and spoils the other two configs) — an Umbra-polarity
+    // mod (Umbral Intensify/Vitality/Fiber) stays at full cost in a neutral slot; Forma goes to the other mods. The app used to count a
+    // Forma on Umbral Intensify (Xaku Prime 69/74 with 3 Forma; without Umbra Forma it is 73/74 with 3 — independent review 2026-12-20).
+    const gains = items.filter((it) => !it.ok && it.m.pol !== "umbra").map((it) => ({ g: it.cost - Math.ceil(it.m.drain / 2) }));
     if (aura && !auraMatch) gains.push({ g: -aura.drain * 2 - auraBonus, aura: true });   // forma on the aura slot → matching
     gains.sort((a, b) => b.g - a.g);
     for (const x of gains) { if (drain <= cap || x.g <= 0) break; if (x.aura) cap += x.g; else drain -= x.g; forma++; }

@@ -1394,6 +1394,17 @@ const { chromium } = require("playwright");
     const caps = [cp("Corrosive Projection"), cp("Steel Charge"), cp("Ready Steel")];
     results.push({ name: "v2.31 오라 용량: 극성이 맞으면 2배, 안 맞으면 20% 덜 (쿨레르보 프라임 나라몬 칸: 코로시브 74 · 스틸 차지 67 · 레디 스틸 66)", ok: caps[0] === 74 && caps[1] === 67 && caps[2] === 66, detail: JSON.stringify(caps) });
   }
+  {
+    // v2.33 frame calculator capacity without Umbra Forma: Xaku Prime (Vazarin, Vazarin, Madurai, Naramon aura) with Corrosive
+    // Projection, Catalyzing Shields, Primed Flow, Umbral Intensify, Archon Continuity, Augur Reach, Blind Rage, Overextended, Stretch,
+    // Cunning Drift = 73/74 with 3 Forma (Madurai + Naramon x2; Umbral Intensify full 16 in a neutral slot). Before: 69/74 (Umbra Forma).
+    const C = {}; C.window = C; C.globalThis = C; C.self = C; require("vm").createContext(C);
+    for (const f of ["data/frame_mods.js", "src/framecalc.js"]) require("vm").runInContext(require("fs").readFileSync(path.resolve(__dirname, "..", f), "utf8"), C);
+    const am = (id) => (C.WF_FRAME_MODS || []).find((m) => m.id === id);
+    const ms = ["catalyzing_shields", "primed_flow", "umbral_intensify", "archon_continuity", "augur_reach", "blind_rage", "overextended", "stretch", "cunning_drift"].map(am);
+    const r = C.WF_FrameCalc && C.WF_FrameCalc._capacity ? C.WF_FrameCalc._capacity("Xaku Prime", am("corrosive_projection"), ms) : {};
+    results.push({ name: "v2.33 워프레임 용량: 움브라 포르마 없음 (자쿠 프라임 73/74, 포르마 3)", ok: r.drain === 73 && r.cap === 74 && r.forma === 3, detail: JSON.stringify(r) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) fail++; }
   if (errs.length) { console.log("PAGE ERRORS", errs); fail++; }

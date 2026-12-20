@@ -1,0 +1,216 @@
+{
+ "laetum": {
+  "atk": "인카논 형태 한 발 전체 피해 (직격 + 폭발)",
+  "rel": {
+   "none": {
+    "geo": 1,
+    "per": {
+     "crowd": 1,
+     "boss": 1,
+     "single+{\"hpMult\":10}": 1
+    }
+   },
+   "xata": {
+    "geo": 1.263,
+    "per": {
+     "crowd": 1.021,
+     "boss": 1.395,
+     "single+{\"hpMult\":10}": 1.413
+    }
+   },
+   "xataVuln": {
+    "geo": 1.322,
+    "per": {
+     "crowd": 1.025,
+     "boss": 1.544,
+     "single+{\"hpMult\":10}": 1.459
+    }
+   },
+   "roar": {
+    "geo": 1.263,
+    "per": {
+     "crowd": 1.023,
+     "boss": 1.395,
+     "single+{\"hpMult\":10}": 1.413
+    }
+   }
+  }
+ },
+ "glaxion4": {
+  "atk": "기본 사격",
+  "rel": {
+   "none": {
+    "geo": 1,
+    "per": {
+     "crowd": 1,
+     "crowd+{\"killRamp\":false}": 1,
+     "single": 1,
+     "boss": 1
+    }
+   },
+   "xata": {
+    "geo": 1.334,
+    "per": {
+     "crowd": 1.233,
+     "crowd+{\"killRamp\":false}": 1.233,
+     "single": 1.389,
+     "boss": 1.498
+    }
+   },
+   "xataVuln": {
+    "geo": 1.466,
+    "per": {
+     "crowd": 1.309,
+     "crowd+{\"killRamp\":false}": 1.25,
+     "single": 1.623,
+     "boss": 1.739
+    }
+   },
+   "roar": {
+    "geo": 1.395,
+    "per": {
+     "crowd": 1.252,
+     "crowd+{\"killRamp\":false}": 1.228,
+     "single": 1.534,
+     "boss": 1.607
+    }
+   }
+  }
+ },
+ "toxo5": {
+  "atk": "인카논 형태",
+  "rel": {
+   "none": {
+    "geo": 1,
+    "per": {
+     "crowd": 1,
+     "crowd+{\"killRamp\":false}": 1,
+     "single": 1,
+     "boss": 1
+    }
+   },
+   "xata": {
+    "geo": 1.132,
+    "per": {
+     "crowd": 1.033,
+     "crowd+{\"killRamp\":false}": 1.025,
+     "single": 1.167,
+     "boss": 1.327
+    }
+   },
+   "xataVuln": {
+    "geo": 1.203,
+    "per": {
+     "crowd": 1.05,
+     "crowd+{\"killRamp\":false}": 1.045,
+     "single": 1.26,
+     "boss": 1.514
+    }
+   },
+   "roar": {
+    "geo": 1.189,
+    "per": {
+     "crowd": 1.047,
+     "crowd+{\"killRamp\":false}": 1.043,
+     "single": 1.26,
+     "boss": 1.452
+    }
+   }
+  }
+ },
+ "burston": {
+  "atk": "인카논 형태 한 발 전체 피해 (직격 + 폭발)",
+  "rel": {
+   "none": {
+    "geo": 1,
+    "per": {
+     "crowd": 1,
+     "boss": 1
+    }
+   },
+   "xata": {
+    "geo": 1.241,
+    "per": {
+     "crowd": 1.07,
+     "boss": 1.44
+    }
+   },
+   "xataVuln": {
+    "geo": 1.343,
+    "per": {
+     "crowd": 1.099,
+     "boss": 1.64
+    }
+   },
+   "roar": {
+    "geo": 1.28,
+    "per": {
+     "crowd": 1.074,
+     "boss": 1.527
+    }
+   }
+  }
+ },
+ "ichor": {
+  "atk": "일반 공격 (휘두르기, 연속기 빌드)",
+  "rel": {
+   "none": {
+    "geo": 1,
+    "per": {
+     "crowd": 1
+    }
+   },
+   "xata": {
+    "geo": 1.022,
+    "per": {
+     "crowd": 1.022
+    }
+   },
+   "xataVuln": {
+    "geo": 1.016,
+    "per": {
+     "crowd": 1.016
+    }
+   },
+   "roar": {
+    "geo": 1.274,
+    "per": {
+     "crowd": 1.274
+    }
+   }
+  }
+ },
+ "magistar": {
+  "atk": "강한 내려찍기 (슬램)",
+  "rel": {
+   "none": {
+    "geo": 1,
+    "per": {
+     "crowd": 1,
+     "boss": 1
+    }
+   },
+   "xata": {
+    "geo": 1.08,
+    "per": {
+     "crowd": 1,
+     "boss": 1.167
+    }
+   },
+   "xataVuln": {
+    "geo": 1.122,
+    "per": {
+     "crowd": 1,
+     "boss": 1.26
+    }
+   },
+   "roar": {
+    "geo": 1.122,
+    "per": {
+     "crowd": 1,
+     "boss": 1.26
+    }
+   }
+  }
+ }
+}
