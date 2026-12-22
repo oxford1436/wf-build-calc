@@ -34,7 +34,9 @@ for m in mods:
     # (Primed) game entry that kept the plain name: Intensify / Stretch / Rush / Aviator ... have an unreleased 10-rank Expert copy
     # (+55% strength, +82.5% range) that WFCD lists under the same name with the released mod's drops; the wiki tables stop at
     # +30% Intensify / +45% Stretch (rank 5). Released Primed mods are named "Primed ..." and are kept.
-    e["_xp"] = "/Expert/" in m.get("uniqueName", "") and not name.startswith("Primed ")
+    # v2.37: the same for the 5-rank "/Intermediate/" copies (Sure Footed +90%, Rage 60%, Handspring +240% ...): wiki Sure Footed
+    # stops at rank 3 "+60% Chance to Resist Knockdown", and Sure Footed + Fortitude (+40%) is the known 100% pair.
+    e["_xp"] = ("/Expert/" in m.get("uniqueName", "") or "/Intermediate/" in m.get("uniqueName", "")) and not name.startswith("Primed ")
     if name in seen:
         prev = out[seen[name]]
         if prev.get("_xp") != e["_xp"]:

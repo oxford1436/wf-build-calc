@@ -1414,6 +1414,9 @@ const { chromium } = require("playwright");
     results.push({ name: "v2.28 워프레임 모드 데이터: 인텐시파이 +30%·스트레치 +45% (출시 안 된 10랭크 복사본 +55%·+82.5%가 아님), 프라임드 플로우 +185%는 유지",
       ok: fm("Intensify").stats && fm("Intensify").stats.str === 0.3 && fm("Stretch").stats.rng === 0.45 && fm("Primed Flow").stats.energy === 1.85 && fm("Intensify").drain === 11,
       detail: JSON.stringify([fm("Intensify").stats, fm("Stretch").stats, fm("Primed Flow").stats]) });
+    // v2.37 the 5-rank "/Intermediate/" copies too: Sure Footed +90% (cost 11) — wiki rank 3 "+60% Chance to Resist Knockdown" (cost 9)
+    results.push({ name: "v2.37 워프레임 모드 데이터: 슈어 풋티드 +60%(수용량 9), 스틸 파이버 +100% 유지",
+      ok: /60%/.test((fm("Sure Footed").text || []).join()) && fm("Sure Footed").drain === 9 && fm("Steel Fiber").stats.ar === 1, detail: JSON.stringify([fm("Sure Footed").text, fm("Sure Footed").drain, fm("Steel Fiber").stats]) });
   }
   {
     // v2.31 aura capacity (wiki Polarity: "matching polarities will increase the bonus mod points by 100%", "non-matching polarities
