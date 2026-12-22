@@ -1,0 +1,44 @@
+{
+ "w": "kuva_sobek",
+ "a": 0,
+ "f": {
+  "valtype": "tox",
+  "valpct": "60"
+ },
+ "val": {
+  "type": "tox",
+  "pct": 0.6
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "10-14 A",
+  "mods": [
+   "Galvanized Hell",
+   "Primed Point Blank",
+   "Critical Deceleration",
+   "Primed Ravage",
+   "Primed Chilling Grasp",
+   "Frigid Blast",
+   "Shotgun Barrage",
+   "Acid Shells"
+  ],
+  "arcane": "primary_merciless"
+ },
+ "variants": [
+  {
+   "n": "칩플립",
+   "swap": {},
+   "arcane": "shotgun_chipflip"
+  }
+ ],
+ "search": true,
+ "lock": [
+  "acid_shells"
+ ],
+ "exclude": "^Primed Shred"
+}

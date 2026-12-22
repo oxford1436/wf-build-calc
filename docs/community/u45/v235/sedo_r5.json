@@ -1,0 +1,560 @@
+{
+ "w": "cedo_prime",
+ "weights": {
+  "crowd+{\"factions\":[\"grineer\"]}": 1,
+  "crowd+{\"factions\":[\"corpus\"]}": 1,
+  "crowd+{\"factions\":[\"infested\"]}": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1,
+  "single+{\"tier\":\"heavy\"}": 1
+ },
+ "elemOrder": [
+  "tox",
+  "elec",
+  "cold"
+ ],
+ "build": {
+  "n": "10-23 세팅",
+  "mods": [
+   "Galvanized Hell",
+   "Galvanized Savvy",
+   "Critical Deceleration",
+   "Primed Ravage",
+   "Riven",
+   "Primed Charged Shell",
+   "Primed Chilling Grasp",
+   "Magnetic Strafe"
+  ],
+  "arcane": "primary_blight",
+  "rivStats": [
+   [
+    "tox",
+    1.082
+   ],
+   [
+    "cc",
+    1.093
+   ],
+   [
+    "ms",
+    1.463
+   ],
+   [
+    "fac_c",
+    -0.37
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "지금 / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CG>AB / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Primed Charged Shell",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>AB / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Accelerated Blast",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR CG>AB / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR MS>AB / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR CG>Ba / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Shotgun Barrage",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR Ra>AB / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Accelerated Blast",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR Ra>Ba / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR MS>AB Ra>Ba / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR MS>AB CD>Ba / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Shotgun Barrage",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "CS>CR CG>AB Ra>Ba / primary_blight",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_blight"
+  },
+  {
+   "n": "지금 / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CG>AB / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Primed Charged Shell",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>AB / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Accelerated Blast",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR CG>AB / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR MS>AB / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR CG>Ba / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Shotgun Barrage",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR Ra>AB / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Accelerated Blast",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR Ra>Ba / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR MS>AB Ra>Ba / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR MS>AB CD>Ba / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Shotgun Barrage",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "CS>CR CG>AB Ra>Ba / primary_mercil",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "primary_merciless"
+  },
+  {
+   "n": "지금 / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Primed Charged Shell",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CG>AB / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Primed Charged Shell",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>AB / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Accelerated Blast",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR CG>AB / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR MS>AB / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR CG>Ba / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Shotgun Barrage",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR Ra>AB / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Accelerated Blast",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR Ra>Ba / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR MS>AB Ra>Ba / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR MS>AB CD>Ba / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Shotgun Barrage",
+    "Primed Ravage",
+    "Riven",
+    "Caustic Ruinate",
+    "Primed Chilling Grasp",
+    "Accelerated Blast"
+   ],
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "CS>CR CG>AB Ra>Ba / shotgun_chipfl",
+   "mods": [
+    "Galvanized Hell",
+    "Galvanized Savvy",
+    "Critical Deceleration",
+    "Shotgun Barrage",
+    "Riven",
+    "Caustic Ruinate",
+    "Accelerated Blast",
+    "Magnetic Strafe"
+   ],
+   "arcane": "shotgun_chipflip"
+  }
+ ],
+ "search": false,
+ "fixArc": true,
+ "a": 0,
+ "atkPatch": {
+  "primerRate": 0.05
+ }
+}

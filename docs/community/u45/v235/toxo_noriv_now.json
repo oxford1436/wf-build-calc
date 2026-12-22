@@ -1,0 +1,48 @@
+{
+ "w": "dual_toxocyst",
+ "a": 1,
+ "evo": {
+  "2": 1,
+  "3": 2,
+  "4": 0
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "리벤 없음",
+  "mods": [
+   "Primed Pistol Gambit",
+   "Galvanized Shot",
+   "Galvanized Diffusion",
+   "Merciless Gunfight",
+   "Primed Convulsion",
+   "Primed Target Cracker",
+   "Lethal Torrent",
+   "Pistol Pestilence"
+  ],
+  "arcane": "secondary_enervate"
+ },
+ "variants": [
+  {
+   "n": "s2",
+   "swap": {
+    "Primed Pistol Gambit": "Hornet Strike"
+   },
+   "seed": true
+  },
+  {
+   "n": "s3",
+   "swap": {
+    "Pistol Pestilence": "Primed Heated Charge",
+    "Primed Convulsion": "Pathogen Rounds"
+   },
+   "seed": true
+  }
+ ],
+ "search": true,
+ "exclude": "^Primed Shred"
+}

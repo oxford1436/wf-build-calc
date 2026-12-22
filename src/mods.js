@@ -241,10 +241,12 @@
   add("kinbound_gunslinger", "킨바운드 건슬링어", "Kinbound Gunslinger", ["pistol"], { fr: 1.32 }, Object.assign({ group: "p_gunsl", note: "킨바운드 세트 2개: 연사 +165%" }, KIN));
   // Weak point mods (patch notes "New Weakpoint Damage Mods"): weak point damage adds to the body-part multiplier like hsMult
   // (wikiwiki ダメージの仕組み: (部位倍率 + 弱点ダメージMOD) × 1.5 on headshots). Overkill: wiki rank 0–5, cost 6→11, Madurai.
-  // Focus Fire / Crack Shot have no wiki page yet (2026-12-12): cost unknown → opt-in only.
-  add("overkill", "오버킬", "Overkill", ["shotgun"], { tox: 0.6, hsMult: 1.8 }, { drain: 11, pol: "madurai", maxRank: 5, rarity: "r", u45: true, note: "U45 신규 — 약점 피해 +180%는 헤드샷 비율을 넣었을 때만" });
-  add("focus_fire", "포커스 파이어", "Focus Fire", ["rifle"], { elec: 0.6, hsMult: 1.8 }, { u45: true, manual: "수용량·극성이 위키에 아직 없음 — 직접 골랐을 때만", note: "U45 신규 — 약점 피해 +180%는 헤드샷 비율을 넣었을 때만" });
-  add("crack_shot", "크랙 샷", "Crack Shot", ["pistol"], { cold: 0.6, hsMult: 1.8 }, { u45: true, manual: "수용량·극성이 위키에 아직 없음 — 직접 골랐을 때만", note: "U45 신규 — 약점 피해 +180%는 헤드샷 비율을 넣었을 때만" });
+  // v2.35: wiki Overkill / Focus Fire (read 2026-12-22) and game data (Mods.json baseDrain 6, fusionLimit 5): Naramon, 6→11 — the three
+  // are the same mod family, Crack Shot from game data. (2026-12-12 the wiki had Overkill as Madurai and no page for the other two.)
+  const WPT = { drain: 11, pol: "naramon", maxRank: 5, rarity: "r", u45: true, note: "U45 신규 — 약점 피해 +180%는 헤드샷 비율을 넣었을 때만" };
+  add("overkill", "오버킬", "Overkill", ["shotgun"], { tox: 0.6, hsMult: 1.8 }, WPT);
+  add("focus_fire", "포커스 파이어", "Focus Fire", ["rifle"], { elec: 0.6, hsMult: 1.8 }, WPT);
+  add("crack_shot", "크랙 샷", "Crack Shot", ["pistol"], { cold: 0.6, hsMult: 1.8 }, WPT);
 
   /* ---------------- magazine / reload (ammo-supplement candidates) ---------------- */
   add("primed_magazine_warp", "프라임드 매거진 워프", "Primed Magazine Warp", ["rifle"], { mag: 0.55 }, { group: "r_mag", ammo: true });
@@ -307,6 +309,20 @@
     primary_bulwark: { ko: "프라이머리 불워크", en: "Primary Bulwark", slot: "primary", manual: true, bulwark: true, note: "워프레임 방어력 1,000 초과 1당 피해 +1% (최대 +500%) — 방어력 입력값 사용" },
     fractalized_reset: { ko: "프랙탈라이즈드 리셋", en: "Fractalized Reset", slot: "primary", cond: [{ when: "cast", eff: { reload: 1.2 } }], note: "시전 후 5초간 재장전 +240% (가동률 50% 가정)" },
     primary_debilitate: { ko: "프라이머리 디빌리테이트", en: "Primary Debilitate", slot: "primary", debilitate: 1, note: "합성 상태이상이 10중첩인 적에게 명중마다 구성 기본 상태이상 1개 추가 (별도 피해라 팩션 보너스를 한 번 더 받음, 위키)" },
+    // v2.35 Update 45 arcanes. Shotgun Chipflip as reworked in Hotfix 45.0.4 (2026-12-16): "Weak Point hits with 3 pellets: +150% Critical
+    // Hit Chance for 5s", "Non-Weak Point hits with 3 pellets: +150% Critical Hit Damage for 5s" (rank 5; wiki Shotgun Chipflip, read
+    // 2026-12-22): Primary-slot Shotguns, not Fulmin / EFV-5 Jupiter; added onto mods like Blunderbuss and Ravage; the two buffs are timed
+    // separately; the pellets must land within the same shot; one projectile through several enemies counts once; Resupply / Xata's
+    // Whisper extra hits don't count. Engine: chip (uptime from the pellets per shot, never on for a shot of fewer than 3).
+    // Opt-in: the same wiki page's Tips say "Chipflip can only activate Tails against targets that have no natural weak points" (then body
+    // shots on ordinary enemies would never start the crit damage buff), while arca.live 192575787 (2026-12-18, tested with the Kohm)
+    // reports both buffs staying up from careless sprays — the value here is the upper end.
+    shotgun_chipflip: { ko: "샷건 칩플립", en: "Shotgun Chipflip", slot: "primary", types: ["Shotgun"], chip: { n: 3, cd: 1.5, cc: 1.5, t: 5 }, manual: true, note: "한 발에서 약점이 아닌 부위에 3발 이상 맞으면 5초간 치명타 피해 +150%, 약점에 3발 이상이면 치명타 확률 +150% (핫픽스 45.0.4 개편). 위키 팁은 치명타 피해 쪽이 약점 없는 적에게만 켜진다고 해서 이 값은 상한 — 직접 골랐을 때만 계산" },
+    // Primary Darkshot (wiki): "On Player Invisible upon damaging Overguard: +300% Critical Chance for 24 seconds." — needs invisibility and
+    // an Overguarded enemy, which the calculator can't know: opt-in
+    primary_darkshot: { ko: "프라이머리 다크샷", en: "Primary Darkshot", slot: "primary", manual: true, eff: { cc: 3.0 }, note: "은신 중 오버가드에 피해를 주면 24초간 치명타 확률 +300% — 늘 켜져 있다고 가정" },
+    // Secondary Dauntless (wiki): rank 5 consumes 18 Overguard per hit, base damage +36 — needs the player's own Overguard: opt-in
+    secondary_dauntless: { ko: "세컨더리 던틀리스", en: "Secondary Dauntless", slot: "secondary", manual: true, eff: { baseAdd: 36 }, note: "명중마다 내 오버가드 18을 써서 기본 피해 +36 — 오버가드가 계속 있다고 가정" },
     primary_exhilarate: { ko: "프라이머리 익질러레이트", en: "Primary Exhilarate", slot: "primary", none: true, note: "에너지 회복" },
     primary_obstruct: { ko: "프라이머리 옵스트럭트", en: "Primary Obstruct", slot: "primary", none: true, note: "적 무기 고장" },
     longbow_sharpshot: { ko: "롱보우 샤프샷", en: "Longbow Sharpshot", slot: "primary", types: ["Bow"], cond: [{ when: "hs", eff: { dmg: 1.5 } }], note: "약점 명중 후 다음 발 +300% (헤드샷 50% 가정)" },
@@ -341,6 +357,8 @@
     melee_assimilation: { ko: "밀리 어시밀레이션", en: "Melee Assimilation", slot: "melee", manual: true, eff: { heavy: 1.5 }, note: "실드를 깬 뒤 강공 피해 +150% (코퍼스 상대)" },
     melee_afflictions: { ko: "밀리 어플릭션즈", en: "Melee Afflictions", slot: "melee", none: true, note: "넘어뜨린 적에게 상태이상 중첩 추가 — 수치화 어려워 제외" },
     melee_fortification: { ko: "밀리 포티피케이션", en: "Melee Fortification", slot: "melee", none: true, note: "방어력" },
+    // Melee Scourge (wiki): "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x" (exactly 5x still works)
+    melee_scourge: { ko: "밀리 스커지", en: "Melee Scourge", slot: "melee", none: true, note: "연속기 5배 이하일 때만 15% 확률로 무작위 상태이상 7개 — 연속기를 쌓는 세팅에서는 꺼져 수치화에서 제외" },
     melee_vortex: { ko: "밀리 볼텍스", en: "Melee Vortex", slot: "melee", none: true, note: "적 끌어당기기" },
   };
 

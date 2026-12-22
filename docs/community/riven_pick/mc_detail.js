@@ -14,8 +14,9 @@ const jobs = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
     if (j.evo) S.evo = j.evo;
     const h = Buffer.from(JSON.stringify(S), "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     await pg.goto("file://" + (j.html || repo + "/index.html") + "#s=" + h); await pg.waitForFunction((w) => window.WF_APP && window.WF_APP.st.weapon && (window.WF_APP.st.base || window.WF_APP.st.weapon).id === w, c.w);
-    const r = await pg.evaluate(({ builds, vars, nb }) => {
+    const r = await pg.evaluate(({ builds, vars, nb, arcDefs }) => {
       const A = window.WF_APP, E = window.WFEngine, st = A.st;
+      if (arcDefs) Object.assign(window.WF_ARCANES, arcDefs);   // 2026-12-22: job-local arcanes (e.g. Chipflip always on — `pel` scales the pellet count, so its own 3-pellet test can't be used here)
       const rows = [];
       for (const v of vars) {
         const o = Object.assign(A.readOpts(), v.o || {}); if (v.level || v.steel != null || v.factions) { if (v.level) o.level = v.level; if (v.steel != null) o.steel = v.steel; if (v.factions) o.factions = v.factions; } o.targets = E.targetsFor(o);
@@ -44,7 +45,7 @@ const jobs = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
           return { n: bd.n, meta: bd.meta, s: x.score, pf, cc: x.cc, cd: x.cd, critf: x.critf, ms: x.ms, rate: x.rate, sc: x.sc, procs: x.procs, K: x.K, N: x.N, ntypes: x.ntypes, gco: x.gco, dmgb: x.dmgb, sd: x.sd, total: x.total, Btot: x.Btot, mbd: x.mbd, Tdur: x.Tdur, dotN: x.dotN, lay: x.layout ? x.layout.coef : null, mp: x.layout ? x.layout.mp : null }; }) });
       }
       return { evo: st.evoSel, atk: st.weapon.attacks[st.atk].name, pellets: st.weapon.attacks[st.atk].pellets, rows, og: [100, 200, 350, 150, 250, 400].map((l) => [l, E.overguardAt ? E.overguardAt(l) : null]) };
-    }, { builds: j.builds || [], vars: j.vars || [{ v: "as is" }], nb: j.nb || null });
+    }, { builds: j.builds || [], vars: j.vars || [{ v: "as is" }], nb: j.nb || null, arcDefs: j.arcDefs || null });
     out.push(Object.assign({ name: j.name }, r, { errs: errs.slice(0, 2) }));
     await pg.close();
   }

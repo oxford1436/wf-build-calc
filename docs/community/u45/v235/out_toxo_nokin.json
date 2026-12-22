@@ -1,0 +1,475 @@
+{
+ "atk": "인카논 형태",
+ "evo": {
+  "2": 1,
+  "3": 2,
+  "4": 0
+ },
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single",
+  "boss"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 9.513560823840448,
+   "crowd+{\"killRamp\":false}": 9.619258760753505,
+   "single": 25.830319608827065,
+   "boss": 2.67742923656365
+  },
+  "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+  "stat": {
+   "cc": 1.21,
+   "cd": 8.85,
+   "sc": 0.774,
+   "rate": 35.15,
+   "fr": 35.15,
+   "ms": 4.65,
+   "mag": 270,
+   "tMag": 7.68,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "리벤",
+   "갈바나이즈드 샷",
+   "갈바나이즈드 디퓨젼",
+   "머시리스 건파이트",
+   "프라임드 컨벌션",
+   "프라임드 타겟 크래커",
+   "리썰 토렌트",
+   "호넷 스트라이크"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "갈바나이즈드 샷",
+   "best": [
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9475,
+     "per": {
+      "crowd": 0.976,
+      "crowd+{\"killRamp\":false}": 0.972,
+      "single": 0.807,
+      "boss": 1.053
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.9269,
+     "per": {
+      "crowd": 0.973,
+      "crowd+{\"killRamp\":false}": 0.968,
+      "single": 0.771,
+      "boss": 1.018
+     }
+    },
+    {
+     "ko": "졸트",
+     "u45": false,
+     "geo": 0.9189,
+     "per": {
+      "crowd": 0.976,
+      "crowd+{\"killRamp\":false}": 0.967,
+      "single": 0.749,
+      "boss": 1.009
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "저귤러스 스파인즈",
+    "geo": 0.9147
+   }
+  },
+  {
+   "slot": "갈바나이즈드 디퓨젼",
+   "best": [
+    {
+     "ko": "배럴 디퓨젼",
+     "u45": false,
+     "geo": 0.943,
+     "per": {
+      "crowd": 0.971,
+      "crowd+{\"killRamp\":false}": 0.962,
+      "single": 0.846,
+      "boss": 1
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.8722,
+     "per": {
+      "crowd": 0.949,
+      "crowd+{\"killRamp\":false}": 0.94,
+      "single": 0.747,
+      "boss": 0.869
+     }
+    },
+    {
+     "ko": "액셀러레이티드 아이소토프",
+     "u45": false,
+     "geo": 0.8671,
+     "per": {
+      "crowd": 0.943,
+      "crowd+{\"killRamp\":false}": 0.942,
+      "single": 0.782,
+      "boss": 0.813
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "저귤러스 스파인즈",
+    "geo": 0.8346
+   }
+  },
+  {
+   "slot": "머시리스 건파이트",
+   "best": [
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9896,
+     "per": {
+      "crowd": 0.878,
+      "crowd+{\"killRamp\":false}": 0.88,
+      "single": 1.14,
+      "boss": 1.089
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.9721,
+     "per": {
+      "crowd": 0.874,
+      "crowd+{\"killRamp\":false}": 0.876,
+      "single": 1.089,
+      "boss": 1.07
+     }
+    },
+    {
+     "ko": "액셀러레이티드 아이소토프",
+     "u45": false,
+     "geo": 0.9609,
+     "per": {
+      "crowd": 0.879,
+      "crowd+{\"killRamp\":false}": 0.883,
+      "single": 1.078,
+      "boss": 1.019
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "센세이트 샷",
+    "geo": 0.9429
+   }
+  },
+  {
+   "slot": "프라임드 컨벌션",
+   "best": [
+    {
+     "ko": "졸트",
+     "u45": false,
+     "geo": 0.9393,
+     "per": {
+      "crowd": 0.975,
+      "crowd+{\"killRamp\":false}": 0.975,
+      "single": 0.885,
+      "boss": 0.925
+     }
+    },
+    {
+     "ko": "코스틱 포튜이티",
+     "u45": true,
+     "geo": 0.9127,
+     "per": {
+      "crowd": 0.963,
+      "crowd+{\"killRamp\":false}": 0.972,
+      "single": 0.914,
+      "boss": 0.811
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.8061,
+     "per": {
+      "crowd": 0.931,
+      "crowd+{\"killRamp\":false}": 0.942,
+      "single": 0.829,
+      "boss": 0.58
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.9127
+   }
+  },
+  {
+   "slot": "프라임드 타겟 크래커",
+   "best": [
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9463,
+     "per": {
+      "crowd": 0.969,
+      "crowd+{\"killRamp\":false}": 0.973,
+      "single": 0.965,
+      "boss": 0.882
+     }
+    },
+    {
+     "ko": "액셀러레이티드 아이소토프",
+     "u45": false,
+     "geo": 0.9401,
+     "per": {
+      "crowd": 0.976,
+      "crowd+{\"killRamp\":false}": 0.978,
+      "single": 0.998,
+      "boss": 0.82
+     }
+    },
+    {
+     "ko": "마그네틱 마이트",
+     "u45": false,
+     "geo": 0.9354,
+     "per": {
+      "crowd": 0.986,
+      "crowd+{\"killRamp\":false}": 0.986,
+      "single": 0.885,
+      "boss": 0.89
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "센세이트 샷",
+    "geo": 0.9113
+   }
+  },
+  {
+   "slot": "리썰 토렌트",
+   "best": [
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9565,
+     "per": {
+      "crowd": 0.984,
+      "crowd+{\"killRamp\":false}": 0.99,
+      "single": 0.97,
+      "boss": 0.886
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.9327,
+     "per": {
+      "crowd": 0.977,
+      "crowd+{\"killRamp\":false}": 0.984,
+      "single": 0.919,
+      "boss": 0.856
+     }
+    },
+    {
+     "ko": "액셀러레이티드 아이소토프",
+     "u45": false,
+     "geo": 0.9171,
+     "per": {
+      "crowd": 0.988,
+      "crowd+{\"killRamp\":false}": 0.991,
+      "single": 0.895,
+      "boss": 0.807
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "저귤러스 스파인즈",
+    "geo": 0.8835
+   }
+  },
+  {
+   "slot": "호넷 스트라이크",
+   "best": [
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9933,
+     "per": {
+      "crowd": 0.984,
+      "crowd+{\"killRamp\":false}": 0.984,
+      "single": 1.14,
+      "boss": 0.882
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.9751,
+     "per": {
+      "crowd": 0.98,
+      "crowd+{\"killRamp\":false}": 0.979,
+      "single": 1.089,
+      "boss": 0.865
+     }
+    },
+    {
+     "ko": "마그네틱 마이트",
+     "u45": false,
+     "geo": 0.9601,
+     "per": {
+      "crowd": 0.997,
+      "crowd+{\"killRamp\":false}": 0.996,
+      "single": 1,
+      "boss": 0.856
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "센세이트 샷",
+    "geo": 0.9406
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "코스틱 포튜이티(컨벌션)",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "코스틱 포튜이티",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+tox1.00+viral1.11+corr0.60",
+   "stat": {
+    "cc": 1.284,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 35.15,
+    "fr": 35.15,
+    "ms": 4.65,
+    "mag": 270,
+    "tMag": 7.68,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.9127,
+   "per": {
+    "crowd": 0.963,
+    "crowd+{\"killRamp\":false}": 0.972,
+    "single": 0.914,
+    "boss": 0.811
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 추천(12-10)",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 35.15,
+    "fr": 35.15,
+    "ms": 4.65,
+    "mag": 270,
+    "tMag": 7.68,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1,
+   "per": {
+    "crowd": 1,
+    "crowd+{\"killRamp\":false}": 1,
+    "single": 1,
+    "boss": 1
+   },
+   "ids": [
+    "__riven",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "merciless_gunfight",
+    "primed_convulsion",
+    "primed_target_cracker",
+    "lethal_torrent",
+    "hornet_strike"
+   ]
+  },
+  {
+   "n": "found from 코스틱 포튜이티(컨벌션)",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 컨벌션",
+    "머시리스 건파이트",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "호넷 스트라이크"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr2.65+viral1.11",
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 35.15,
+    "fr": 35.15,
+    "ms": 4.65,
+    "mag": 270,
+    "tMag": 7.68,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1,
+   "per": {
+    "crowd": 1,
+    "crowd+{\"killRamp\":false}": 1,
+    "single": 1,
+    "boss": 1
+   },
+   "ids": [
+    "__riven",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "primed_convulsion",
+    "merciless_gunfight",
+    "primed_target_cracker",
+    "lethal_torrent",
+    "hornet_strike"
+   ]
+  }
+ ],
+ "nEval": 3004,
+ "errs": []
+}

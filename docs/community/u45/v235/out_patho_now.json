@@ -1,0 +1,366 @@
+{
+ "atk": "충전 투척 + 강공 기폭 (회수 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 3.385661981317935,
+   "crowd+{\"killRamp\":false}": 3.443812598650343,
+   "single": 0.6175596549788425
+  },
+  "lay": "viral1.00+elec1.08",
+  "stat": {
+   "cc": 1.799,
+   "cd": 8.2,
+   "sc": 0.38,
+   "rate": 0.68,
+   "fr": null,
+   "ms": 1,
+   "mag": null,
+   "tMag": null,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "킬링 블로우",
+   "갈바나이즈드 리플렉스",
+   "갈바나이즈드 스틸",
+   "아말감 오르건 섀터",
+   "리벤",
+   "볼래틸 퀵 리턴",
+   "밀리 엘리멘탈리스트",
+   "프라임드 프레셔 포인트"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "킬링 블로우",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9504,
+     "per": {
+      "crowd": 0.952,
+      "crowd+{\"killRamp\":false}": 0.944,
+      "single": 0.955
+     }
+    },
+    {
+     "ko": "위핑 운즈",
+     "u45": false,
+     "geo": 0.9493,
+     "per": {
+      "crowd": 0.948,
+      "crowd+{\"killRamp\":false}": 0.945,
+      "single": 0.955
+     }
+    },
+    {
+     "ko": "쇼킹 터치",
+     "u45": false,
+     "geo": 0.9421,
+     "per": {
+      "crowd": 0.938,
+      "crowd+{\"killRamp\":false}": 0.933,
+      "single": 0.955
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9267
+   }
+  },
+  {
+   "slot": "갈바나이즈드 리플렉스",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9579,
+     "per": {
+      "crowd": 1.027,
+      "crowd+{\"killRamp\":false}": 0.993,
+      "single": 0.862
+     }
+    },
+    {
+     "ko": "밀리 프라워스",
+     "u45": false,
+     "geo": 0.936,
+     "per": {
+      "crowd": 1.008,
+      "crowd+{\"killRamp\":false}": 0.999,
+      "single": 0.814
+     }
+    },
+    {
+     "ko": "쇼킹 터치",
+     "u45": false,
+     "geo": 0.9297,
+     "per": {
+      "crowd": 0.994,
+      "crowd+{\"killRamp\":false}": 0.985,
+      "single": 0.821
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.8901
+   }
+  },
+  {
+   "slot": "갈바나이즈드 스틸",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 1.0066,
+     "per": {
+      "crowd": 1.036,
+      "crowd+{\"killRamp\":false}": 1.005,
+      "single": 0.979
+     }
+    },
+    {
+     "ko": "위핑 운즈",
+     "u45": false,
+     "geo": 0.9983,
+     "per": {
+      "crowd": 1.03,
+      "crowd+{\"killRamp\":false}": 1.008,
+      "single": 0.959
+     }
+    },
+    {
+     "ko": "밀리 프라워스",
+     "u45": false,
+     "geo": 0.9969,
+     "per": {
+      "crowd": 1.049,
+      "crowd+{\"killRamp\":false}": 1.02,
+      "single": 0.927
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9533
+   }
+  },
+  {
+   "slot": "아말감 오르건 섀터",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9517,
+     "per": {
+      "crowd": 0.954,
+      "crowd+{\"killRamp\":false}": 0.946,
+      "single": 0.955
+     }
+    },
+    {
+     "ko": "위핑 운즈",
+     "u45": false,
+     "geo": 0.9506,
+     "per": {
+      "crowd": 0.95,
+      "crowd+{\"killRamp\":false}": 0.947,
+      "single": 0.955
+     }
+    },
+    {
+     "ko": "밀리 프라워스",
+     "u45": false,
+     "geo": 0.944,
+     "per": {
+      "crowd": 0.947,
+      "crowd+{\"killRamp\":false}": 0.941,
+      "single": 0.944
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9276
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "볼래틸 퀵 리턴",
+   "best": [
+    {
+     "ko": "위핑 운즈",
+     "u45": false,
+     "geo": 0.7092,
+     "per": {
+      "crowd": 0.619,
+      "crowd+{\"killRamp\":false}": 0.562,
+      "single": 1.026
+     }
+    },
+    {
+     "ko": "밀리 프라워스",
+     "u45": false,
+     "geo": 0.7008,
+     "per": {
+      "crowd": 0.61,
+      "crowd+{\"killRamp\":false}": 0.55,
+      "single": 1.026
+     }
+    },
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.6837,
+     "per": {
+      "crowd": 0.556,
+      "crowd+{\"killRamp\":false}": 0.56,
+      "single": 1.026
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.6348
+   }
+  },
+  {
+   "slot": "밀리 엘리멘탈리스트",
+   "best": [
+    {
+     "ko": "갈바나이즈드 엘리멘탈리스트",
+     "u45": false,
+     "geo": 0.9475,
+     "per": {
+      "crowd": 0.958,
+      "crowd+{\"killRamp\":false}": 0.93,
+      "single": 0.955
+     }
+    },
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9473,
+     "per": {
+      "crowd": 0.959,
+      "crowd+{\"killRamp\":false}": 0.928,
+      "single": 0.955
+     }
+    },
+    {
+     "ko": "위핑 운즈",
+     "u45": false,
+     "geo": 0.9462,
+     "per": {
+      "crowd": 0.955,
+      "crowd+{\"killRamp\":false}": 0.929,
+      "single": 0.955
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9191
+   }
+  },
+  {
+   "slot": "프라임드 프레셔 포인트",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 1.011,
+     "per": {
+      "crowd": 1.018,
+      "crowd+{\"killRamp\":false}": 1.013,
+      "single": 1.002
+     }
+    },
+    {
+     "ko": "위핑 운즈",
+     "u45": false,
+     "geo": 1.0064,
+     "per": {
+      "crowd": 1.013,
+      "crowd+{\"killRamp\":false}": 1.014,
+      "single": 0.992
+     }
+    },
+    {
+     "ko": "밀리 프라워스",
+     "u45": false,
+     "geo": 0.9944,
+     "per": {
+      "crowd": 1.009,
+      "crowd+{\"killRamp\":false}": 1.005,
+      "single": 0.97
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9728
+   }
+  }
+ ],
+ "variants": [],
+ "found": [
+  {
+   "n": "found from seed",
+   "mods": [
+    "킬링 블로우",
+    "갈바나이즈드 리플렉스",
+    "볼택 스트라이크",
+    "아말감 오르건 섀터",
+    "리벤",
+    "볼래틸 퀵 리턴",
+    "밀리 엘리멘탈리스트",
+    "위핑 운즈"
+   ],
+   "arcane": "melee_influence",
+   "lay": "viral1.00+elec1.68",
+   "stat": {
+    "cc": 1.271,
+    "cd": 5.83,
+    "sc": 1.064,
+    "rate": 0.68,
+    "fr": null,
+    "ms": 1,
+    "mag": null,
+    "tMag": null,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0137,
+   "per": {
+    "crowd": 1.059,
+    "crowd+{\"killRamp\":false}": 1.032,
+    "single": 0.954
+   },
+   "ids": [
+    "killing_blow",
+    "galvanized_reflex",
+    "voltaic_strike",
+    "amalgam_organ_shatter",
+    "__riven",
+    "volatile_quick_return",
+    "melee_elementalist",
+    "weeping_wounds"
+   ]
+  }
+ ],
+ "nEval": 1356,
+ "errs": []
+}

@@ -1,0 +1,594 @@
+{
+ "atk": "인카논 형태",
+ "evo": {
+  "2": 1,
+  "3": 0,
+  "4": 1
+ },
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single",
+  "boss"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 5.2635555088281745,
+   "crowd+{\"killRamp\":false}": 8.546900051088716,
+   "single": 4.032838068463741,
+   "boss": 0.05040901555786809
+  },
+  "lay": "rad1.20+viral3.25",
+  "stat": {
+   "cc": 1.32,
+   "cd": 9.88,
+   "sc": 1.944,
+   "rate": 11.2,
+   "fr": 11.2,
+   "ms": 2.92,
+   "mag": 170,
+   "tMag": 15.18,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "갈바나이즈드 체임버",
+   "바이탈 센스",
+   "크리티컬 딜레이",
+   "해머 샷",
+   "써마이트 라운즈",
+   "프라임드 크라이오 라운즈",
+   "멀리그난트 포스",
+   "하이 볼티지"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 0.7213,
+     "per": {
+      "crowd": 0.662,
+      "crowd+{\"killRamp\":false}": 0.576,
+      "single": 0.488,
+      "boss": 1.453
+     }
+    },
+    {
+     "ko": "스플릿 체임버",
+     "u45": false,
+     "geo": 0.711,
+     "per": {
+      "crowd": 0.682,
+      "crowd+{\"killRamp\":false}": 0.668,
+      "single": 0.531,
+      "boss": 1.055
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.6322,
+     "per": {
+      "crowd": 0.59,
+      "crowd+{\"killRamp\":false}": 0.496,
+      "single": 0.372,
+      "boss": 1.467
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.7213
+   }
+  },
+  {
+   "slot": "바이탈 센스",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.2296,
+     "per": {
+      "crowd": 1.081,
+      "crowd+{\"killRamp\":false}": 1.047,
+      "single": 1.242,
+      "boss": 1.626
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.0435,
+     "per": {
+      "crowd": 1,
+      "crowd+{\"killRamp\":false}": 0.898,
+      "single": 0.813,
+      "boss": 1.625
+     }
+    },
+    {
+     "ko": "바일 액셀러레이션",
+     "u45": false,
+     "geo": 0.9181,
+     "per": {
+      "crowd": 0.885,
+      "crowd+{\"killRamp\":false}": 0.933,
+      "single": 1.003,
+      "boss": 0.858
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.2296
+   }
+  },
+  {
+   "slot": "크리티컬 딜레이",
+   "best": [
+    {
+     "ko": "포인트 스트라이크",
+     "u45": false,
+     "geo": 0.946,
+     "per": {
+      "crowd": 0.937,
+      "crowd+{\"killRamp\":false}": 0.949,
+      "single": 0.929,
+      "boss": 0.969
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 0.9159,
+     "per": {
+      "crowd": 0.828,
+      "crowd+{\"killRamp\":false}": 0.813,
+      "single": 0.915,
+      "boss": 1.144
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.7861,
+     "per": {
+      "crowd": 0.741,
+      "crowd+{\"killRamp\":false}": 0.687,
+      "single": 0.642,
+      "boss": 1.168
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9159
+   }
+  },
+  {
+   "slot": "해머 샷",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.439,
+     "per": {
+      "crowd": 1.265,
+      "crowd+{\"killRamp\":false}": 1.178,
+      "single": 1.364,
+      "boss": 2.109
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.2905,
+     "per": {
+      "crowd": 1.208,
+      "crowd+{\"killRamp\":false}": 1.048,
+      "single": 1.026,
+      "boss": 2.134
+     }
+    },
+    {
+     "ko": "바일 액셀러레이션",
+     "u45": false,
+     "geo": 1.1664,
+     "per": {
+      "crowd": 1.132,
+      "crowd+{\"killRamp\":false}": 1.112,
+      "single": 1.304,
+      "boss": 1.127
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.439
+   }
+  },
+  {
+   "slot": "써마이트 라운즈",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.6484,
+     "per": {
+      "crowd": 1.393,
+      "crowd+{\"killRamp\":false}": 1.326,
+      "single": 1.521,
+      "boss": 2.629
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.4371,
+     "per": {
+      "crowd": 1.345,
+      "crowd+{\"killRamp\":false}": 1.129,
+      "single": 1.05,
+      "boss": 2.675
+     }
+    },
+    {
+     "ko": "바일 액셀러레이션",
+     "u45": false,
+     "geo": 1.286,
+     "per": {
+      "crowd": 1.178,
+      "crowd+{\"killRamp\":false}": 1.179,
+      "single": 1.336,
+      "boss": 1.474
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.6484
+   }
+  },
+  {
+   "slot": "프라임드 크라이오 라운즈",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.9258,
+     "per": {
+      "crowd": 0.906,
+      "crowd+{\"killRamp\":false}": 0.855,
+      "single": 0.553,
+      "boss": 1.713
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 0.8656,
+     "per": {
+      "crowd": 0.874,
+      "crowd+{\"killRamp\":false}": 0.914,
+      "single": 0.656,
+      "boss": 1.071
+     }
+    },
+    {
+     "ko": "바일 액셀러레이션",
+     "u45": false,
+     "geo": 0.8516,
+     "per": {
+      "crowd": 0.831,
+      "crowd+{\"killRamp\":false}": 0.881,
+      "single": 0.646,
+      "boss": 1.113
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.8656
+   }
+  },
+  {
+   "slot": "멀리그난트 포스",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.5767,
+     "per": {
+      "crowd": 1.356,
+      "crowd+{\"killRamp\":false}": 1.295,
+      "single": 1.521,
+      "boss": 2.313
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.355,
+     "per": {
+      "crowd": 1.26,
+      "crowd+{\"killRamp\":false}": 1.116,
+      "single": 1.05,
+      "boss": 2.284
+     }
+    },
+    {
+     "ko": "바일 액셀러레이션",
+     "u45": false,
+     "geo": 1.213,
+     "per": {
+      "crowd": 1.173,
+      "crowd+{\"killRamp\":false}": 1.152,
+      "single": 1.326,
+      "boss": 1.208
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.5767
+   }
+  },
+  {
+   "slot": "하이 볼티지",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.7033,
+     "per": {
+      "crowd": 1.414,
+      "crowd+{\"killRamp\":false}": 1.339,
+      "single": 1.592,
+      "boss": 2.794
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.606,
+     "per": {
+      "crowd": 1.38,
+      "crowd+{\"killRamp\":false}": 1.152,
+      "single": 1.09,
+      "boss": 3.841
+     }
+    },
+    {
+     "ko": "바일 액셀러레이션",
+     "u45": false,
+     "geo": 1.4737,
+     "per": {
+      "crowd": 1.247,
+      "crowd+{\"killRamp\":false}": 1.191,
+      "single": 1.401,
+      "boss": 2.266
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.7033
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "s2",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "바이탈 센스",
+    "크리티컬 딜레이",
+    "갈바나이즈드 앱티튜드",
+    "써마이트 라운즈",
+    "프라임드 크라이오 라운즈",
+    "바일 액셀러레이션",
+    "하이 볼티지"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "rad1.20+viral2.65",
+   "stat": {
+    "cc": 1.32,
+    "cd": 8.02,
+    "sc": 1.62,
+    "rate": 18.4,
+    "fr": 18.4,
+    "ms": 2.92,
+    "mag": 170,
+    "tMag": 9.24,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.193,
+   "per": {
+    "crowd": 1.288,
+    "crowd+{\"killRamp\":false}": 1.169,
+    "single": 1.381,
+    "boss": 0.975
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "s3",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "바이탈 센스",
+    "크리티컬 딜레이",
+    "서레이션",
+    "써마이트 라운즈",
+    "프라임드 크라이오 라운즈",
+    "멀리그난트 포스",
+    "하이 볼티지"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "rad1.20+viral3.25",
+   "stat": {
+    "cc": 1.32,
+    "cd": 8.02,
+    "sc": 1.512,
+    "rate": 11.2,
+    "fr": 11.2,
+    "ms": 2.92,
+    "mag": 170,
+    "tMag": 15.18,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2905,
+   "per": {
+    "crowd": 1.208,
+    "crowd+{\"killRamp\":false}": 1.048,
+    "single": 1.026,
+    "boss": 2.134
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from seed",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "코스틱 인덕션",
+    "크리티컬 딜레이",
+    "바이탈 센스",
+    "서레이션",
+    "프라임드 크라이오 라운즈",
+    "해머 샷",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "viral2.65+corr0.60",
+   "stat": {
+    "cc": 1.32,
+    "cd": 9.88,
+    "sc": 0.972,
+    "rate": 21.6,
+    "fr": 21.6,
+    "ms": 2.92,
+    "mag": 170,
+    "tMag": 7.87,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 2.4176,
+   "per": {
+    "crowd": 1.852,
+    "crowd+{\"killRamp\":false}": 1.466,
+    "single": 2.047,
+    "boss": 6.149
+   },
+   "ids": [
+    "galvanized_chamber",
+    "caustic_induction",
+    "critical_delay",
+    "vital_sense",
+    "serration",
+    "primed_cryo_rounds",
+    "hammer_shot",
+    "vile_acceleration"
+   ]
+  },
+  {
+   "n": "found from s2",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "코스틱 인덕션",
+    "크리티컬 딜레이",
+    "바이탈 센스",
+    "해머 샷",
+    "프라임드 크라이오 라운즈",
+    "서레이션",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "viral2.65+corr0.60",
+   "stat": {
+    "cc": 1.32,
+    "cd": 9.88,
+    "sc": 0.972,
+    "rate": 21.6,
+    "fr": 21.6,
+    "ms": 2.92,
+    "mag": 170,
+    "tMag": 7.87,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 2.4176,
+   "per": {
+    "crowd": 1.852,
+    "crowd+{\"killRamp\":false}": 1.466,
+    "single": 2.047,
+    "boss": 6.149
+   },
+   "ids": [
+    "galvanized_chamber",
+    "caustic_induction",
+    "critical_delay",
+    "vital_sense",
+    "hammer_shot",
+    "primed_cryo_rounds",
+    "serration",
+    "vile_acceleration"
+   ]
+  },
+  {
+   "n": "found from s3",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "코스틱 인덕션",
+    "크리티컬 딜레이",
+    "바이탈 센스",
+    "서레이션",
+    "프라임드 크라이오 라운즈",
+    "해머 샷",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "viral2.65+corr0.60",
+   "stat": {
+    "cc": 1.32,
+    "cd": 9.88,
+    "sc": 0.972,
+    "rate": 21.6,
+    "fr": 21.6,
+    "ms": 2.92,
+    "mag": 170,
+    "tMag": 7.87,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 2.4176,
+   "per": {
+    "crowd": 1.852,
+    "crowd+{\"killRamp\":false}": 1.466,
+    "single": 2.047,
+    "boss": 6.149
+   },
+   "ids": [
+    "galvanized_chamber",
+    "caustic_induction",
+    "critical_delay",
+    "vital_sense",
+    "serration",
+    "primed_cryo_rounds",
+    "hammer_shot",
+    "vile_acceleration"
+   ]
+  }
+ ],
+ "nEval": 12528,
+ "errs": []
+}

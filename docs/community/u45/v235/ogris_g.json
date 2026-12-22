@@ -1,0 +1,73 @@
+{
+ "w": "kuva_ogris",
+ "cyte": true,
+ "f": {
+  "valtype": "heat",
+  "valpct": "28.7",
+  "level": "100",
+  "steel": false,
+  "scenario": "crowd"
+ },
+ "val": {
+  "type": "heat",
+  "pct": 0.287
+ },
+ "patch": {
+  "resupplyElem": "corr"
+ },
+ "weights": {
+  "crowd+{\"factions\":[\"grineer\"]}": 1
+ },
+ "build": {
+  "n": "사이트-09 그리니어",
+  "mods": [
+   "Malignant Force",
+   "Riven",
+   "Primed Firestorm",
+   "Galvanized Chamber",
+   "Nightwatch Napalm",
+   "High Voltage",
+   "Primed Bane Of Grineer",
+   "Vile Acceleration"
+  ],
+  "arcane": "primary_merciless",
+  "rivStats": [
+   [
+    "fr",
+    0.741
+   ],
+   [
+    "ms",
+    1.096
+   ],
+   [
+    "dmg",
+    2.032
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "코스틱 인덕션(High Voltage)",
+   "swap": {
+    "High Voltage": "Caustic Induction"
+   },
+   "seed": true
+  },
+  {
+   "n": "스피드 트리거",
+   "swap": {
+    "High Voltage": "Speed Trigger"
+   },
+   "seed": true
+  },
+  {
+   "n": "다크샷",
+   "swap": {},
+   "arcane": "primary_darkshot"
+  }
+ ],
+ "search": true,
+ "fixArc": true,
+ "pairs": 10
+}

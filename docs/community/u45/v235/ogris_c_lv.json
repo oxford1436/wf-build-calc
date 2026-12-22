@@ -1,0 +1,78 @@
+{
+ "w": "kuva_ogris",
+ "cyte": true,
+ "f": {
+  "valtype": "heat",
+  "valpct": "28.7",
+  "level": "100",
+  "steel": false,
+  "scenario": "crowd"
+ },
+ "val": {
+  "type": "heat",
+  "pct": 0.287
+ },
+ "weights": {
+  "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+ },
+ "build": {
+  "n": "사이트-09 코퍼스·인페스티드",
+  "mods": [
+   "Malignant Force",
+   "Riven",
+   "Primed Firestorm",
+   "Galvanized Chamber",
+   "Nightwatch Napalm",
+   "Speed Trigger",
+   "Primed Bane Of Corpus",
+   "Vile Acceleration"
+  ],
+  "arcane": "primary_merciless",
+  "rivStats": [
+   [
+    "fr",
+    0.741
+   ],
+   [
+    "ms",
+    1.096
+   ],
+   [
+    "dmg",
+    2.032
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "스피드 트리거",
+   "swap": {
+    "Speed Trigger": "Speed Trigger"
+   }
+  },
+  {
+   "n": "하이 볼티지",
+   "swap": {
+    "Speed Trigger": "High Voltage"
+   }
+  },
+  {
+   "n": "코스틱",
+   "swap": {
+    "Speed Trigger": "Caustic Induction"
+   }
+  },
+  {
+   "n": "다크샷",
+   "swap": {},
+   "arcane": "primary_darkshot"
+  }
+ ],
+ "search": false,
+ "fixArc": true,
+ "pairs": 6
+}

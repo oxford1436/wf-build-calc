@@ -1,0 +1,453 @@
+{
+ "atk": "유탄 한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single+{\"tier\":\"heavy\"}",
+  "boss"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 37.008109170779726,
+   "crowd+{\"killRamp\":false}": 38.950796321883026,
+   "single+{\"tier\":\"heavy\"}": 7.2909999999999995,
+   "boss": 4.390709853152812
+  },
+  "lay": "punct0.63+corr4.58+viral1.45",
+  "stat": {
+   "cc": 0.9,
+   "cd": 9.48,
+   "sc": 0.17,
+   "rate": 7.29,
+   "fr": 7.29,
+   "ms": 4.04,
+   "mag": null,
+   "tMag": null,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "갈바나이즈드 체임버",
+   "프라임드 파이어스톰",
+   "바이탈 센스",
+   "바일 액셀러레이션",
+   "리벤",
+   "서레이션",
+   "프라임드 매거진 워프",
+   "크리티컬 딜레이"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.0026,
+     "per": {
+      "crowd": 0.961,
+      "crowd+{\"killRamp\":false}": 0.955,
+      "single+{\"tier\":\"heavy\"}": 1.174,
+      "boss": 0.938
+     }
+    },
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 0.9995,
+     "per": {
+      "crowd": 0.941,
+      "crowd+{\"killRamp\":false}": 0.962,
+      "single+{\"tier\":\"heavy\"}": 1.261,
+      "boss": 0.874
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9897,
+     "per": {
+      "crowd": 0.939,
+      "crowd+{\"killRamp\":false}": 0.96,
+      "single+{\"tier\":\"heavy\"}": 1.239,
+      "boss": 0.859
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.0026
+   }
+  },
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "파이어스톰",
+     "u45": false,
+     "geo": 0.845,
+     "per": {
+      "crowd": 0.717,
+      "crowd+{\"killRamp\":false}": 0.711,
+      "single+{\"tier\":\"heavy\"}": 1,
+      "boss": 1
+     }
+    },
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 0.7856,
+     "per": {
+      "crowd": 0.495,
+      "crowd+{\"killRamp\":false}": 0.484,
+      "single+{\"tier\":\"heavy\"}": 1.261,
+      "boss": 1.261
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.7785,
+     "per": {
+      "crowd": 0.494,
+      "crowd+{\"killRamp\":false}": 0.484,
+      "single+{\"tier\":\"heavy\"}": 1.239,
+      "boss": 1.239
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.7567
+   }
+  },
+  {
+   "slot": "바이탈 센스",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.017,
+     "per": {
+      "crowd": 1.005,
+      "crowd+{\"killRamp\":false}": 0.967,
+      "single+{\"tier\":\"heavy\"}": 1.174,
+      "boss": 0.938
+     }
+    },
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 1.0169,
+     "per": {
+      "crowd": 0.976,
+      "crowd+{\"killRamp\":false}": 0.974,
+      "single+{\"tier\":\"heavy\"}": 1.261,
+      "boss": 0.892
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 1.0078,
+     "per": {
+      "crowd": 1.007,
+      "crowd+{\"killRamp\":false}": 0.968,
+      "single+{\"tier\":\"heavy\"}": 1.196,
+      "boss": 0.885
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.017
+   }
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 0.9262,
+     "per": {
+      "crowd": 0.984,
+      "crowd+{\"killRamp\":false}": 0.989,
+      "single+{\"tier\":\"heavy\"}": 0.87,
+      "boss": 0.87
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9133,
+     "per": {
+      "crowd": 0.98,
+      "crowd+{\"killRamp\":false}": 0.987,
+      "single+{\"tier\":\"heavy\"}": 0.848,
+      "boss": 0.848
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.8871,
+     "per": {
+      "crowd": 0.974,
+      "crowd+{\"killRamp\":false}": 0.983,
+      "single+{\"tier\":\"heavy\"}": 0.804,
+      "boss": 0.804
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.8738
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "서레이션",
+   "best": [
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 0.9986,
+     "per": {
+      "crowd": 1.012,
+      "crowd+{\"killRamp\":false}": 0.974,
+      "single+{\"tier\":\"heavy\"}": 1.261,
+      "boss": 0.8
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9891,
+     "per": {
+      "crowd": 1.011,
+      "crowd+{\"killRamp\":false}": 0.972,
+      "single+{\"tier\":\"heavy\"}": 1.239,
+      "boss": 0.786
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 0.9888,
+     "per": {
+      "crowd": 1,
+      "crowd+{\"killRamp\":false}": 1,
+      "single+{\"tier\":\"heavy\"}": 1,
+      "boss": 0.956
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9737
+   }
+  },
+  {
+   "slot": "프라임드 매거진 워프",
+   "best": [
+    {
+     "ko": "테인티드 매그",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd": 1,
+      "crowd+{\"killRamp\":false}": 1,
+      "single+{\"tier\":\"heavy\"}": 1,
+      "boss": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 0.9424,
+     "per": {
+      "crowd": 0.986,
+      "crowd+{\"killRamp\":false}": 0.991,
+      "single+{\"tier\":\"heavy\"}": 0.885,
+      "boss": 0.913
+     }
+    },
+    {
+     "ko": "비질란티 아마먼츠",
+     "u45": false,
+     "geo": 0.9424,
+     "per": {
+      "crowd": 0.986,
+      "crowd+{\"killRamp\":false}": 0.991,
+      "single+{\"tier\":\"heavy\"}": 0.885,
+      "boss": 0.913
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "팽드 퓨설레이드",
+    "geo": 0.9349
+   }
+  },
+  {
+   "slot": "크리티컬 딜레이",
+   "best": [
+    {
+     "ko": "포인트 스트라이크",
+     "u45": false,
+     "geo": 0.9762,
+     "per": {
+      "crowd": 1.003,
+      "crowd+{\"killRamp\":false}": 0.959,
+      "single+{\"tier\":\"heavy\"}": 1.087,
+      "boss": 0.869
+     }
+    },
+    {
+     "ko": "스피드 트리거",
+     "u45": false,
+     "geo": 0.9279,
+     "per": {
+      "crowd": 0.934,
+      "crowd+{\"killRamp\":false}": 0.931,
+      "single+{\"tier\":\"heavy\"}": 1.348,
+      "boss": 0.633
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9193,
+     "per": {
+      "crowd": 0.931,
+      "crowd+{\"killRamp\":false}": 0.929,
+      "single+{\"tier\":\"heavy\"}": 1.326,
+      "boss": 0.623
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9132
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "다크샷",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "프라임드 파이어스톰",
+    "바이탈 센스",
+    "바일 액셀러레이션",
+    "리벤",
+    "서레이션",
+    "프라임드 매거진 워프",
+    "크리티컬 딜레이"
+   ],
+   "arcane": "primary_darkshot",
+   "lay": "punct0.63+corr4.58+viral1.45",
+   "stat": {
+    "cc": 1.8,
+    "cd": 9.48,
+    "sc": 0.17,
+    "rate": 7.29,
+    "fr": 7.29,
+    "ms": 4.04,
+    "mag": null,
+    "tMag": null,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0411,
+   "per": {
+    "crowd": 1.007,
+    "crowd+{\"killRamp\":false}": 1,
+    "single+{\"tier\":\"heavy\"}": 1,
+    "boss": 1.167
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "코스틱(크딜)",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "프라임드 파이어스톰",
+    "바이탈 센스",
+    "바일 액셀러레이션",
+    "리벤",
+    "서레이션",
+    "프라임드 매거진 워프",
+    "코스틱 인덕션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct0.63+corr5.17+viral1.45",
+   "stat": {
+    "cc": 0.3,
+    "cd": 9.48,
+    "sc": 0.17,
+    "rate": 9.19,
+    "fr": 9.19,
+    "ms": 4.04,
+    "mag": null,
+    "tMag": null,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.9132,
+   "per": {
+    "crowd": 0.923,
+    "crowd+{\"killRamp\":false}": 0.928,
+    "single+{\"tier\":\"heavy\"}": 1.261,
+    "boss": 0.644
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "코스틱(바이탈)",
+   "mods": [
+    "갈바나이즈드 체임버",
+    "프라임드 파이어스톰",
+    "코스틱 인덕션",
+    "바일 액셀러레이션",
+    "리벤",
+    "서레이션",
+    "프라임드 매거진 워프",
+    "크리티컬 딜레이"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct0.63+corr5.17+viral1.45",
+   "stat": {
+    "cc": 0.9,
+    "cd": 6.49,
+    "sc": 0.17,
+    "rate": 8.56,
+    "fr": 8.56,
+    "ms": 4.04,
+    "mag": null,
+    "tMag": null,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.017,
+   "per": {
+    "crowd": 1.005,
+    "crowd+{\"killRamp\":false}": 0.967,
+    "single+{\"tier\":\"heavy\"}": 1.174,
+    "boss": 0.938
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "nEval": 1060,
+ "errs": []
+}

@@ -1,0 +1,27 @@
+{
+ "w": "xoris",
+ "a": 0,
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1
+ },
+ "build": {
+  "n": "사용자",
+  "mods": [
+   "Killing Blow",
+   "Galvanized Reflex",
+   "Galvanized Steel",
+   "Amalgam Organ Shatter",
+   "Shocking Touch",
+   "Volatile Quick Return",
+   "Melee Elementalist",
+   "Primed Pressure Point"
+  ],
+  "arcane": "melee_influence"
+ },
+ "variants": [],
+ "search": true,
+ "fixArc": true,
+ "exclude": "^Primed Shred"
+}

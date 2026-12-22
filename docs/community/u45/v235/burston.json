@@ -1,0 +1,64 @@
+{
+ "w": "burston_prime",
+ "a": 0,
+ "evo": {
+  "2": 0,
+  "3": 2,
+  "4": 1
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "boss": 1,
+  "single+{\"tier\":\"heavy\"}": 1
+ },
+ "build": {
+  "n": "11-07 세팅",
+  "mods": [
+   "Serration",
+   "Critical Delay",
+   "Primed Cryo Rounds",
+   "Vile Acceleration",
+   "Galvanized Chamber",
+   "Gilded Truth",
+   "Vital Sense",
+   "Riven"
+  ],
+  "arcane": "primary_merciless",
+  "rivStats": [
+   [
+    "cd",
+    1.466
+   ],
+   [
+    "cc",
+    1.701
+   ],
+   [
+    "tox",
+    0.957
+   ],
+   [
+    "mag",
+    -0.432
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "12-12 추천",
+   "swap": {
+    "Vile Acceleration": "Caustic Induction"
+   },
+   "seed": true
+  },
+  {
+   "n": "포커스 파이어(크라이오)",
+   "swap": {
+    "Primed Cryo Rounds": "Focus Fire"
+   }
+  }
+ ],
+ "search": true,
+ "pairs": 10
+}

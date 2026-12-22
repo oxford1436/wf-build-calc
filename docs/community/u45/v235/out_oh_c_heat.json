@@ -1,0 +1,436 @@
+{
+ "atk": "로켓 한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}",
+  "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 59.999999999999986,
+   "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 5.761499999999999,
+   "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 40
+  },
+  "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+  "stat": {
+   "cc": 0.09,
+   "cd": 3.2,
+   "sc": 0.752,
+   "rate": 5.76,
+   "fr": 5.76,
+   "ms": 4.02,
+   "mag": 3,
+   "tMag": 0.52,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "멀리그난트 포스",
+   "리벤",
+   "프라임드 파이어스톰",
+   "갈바나이즈드 체임버",
+   "나이트워치 네이팜",
+   "스피드 트리거",
+   "프라임드 베인 오브 코퍼스",
+   "바일 액셀러레이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "멀리그난트 포스",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 아마먼츠",
+     "u45": false,
+     "geo": 1,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9284
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "파이어스톰",
+     "u45": false,
+     "geo": 0.6682,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.655,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.655,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.655,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.573,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.573,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.655,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 0.655
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.4459,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.342,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.407,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 0.407
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 0.4459,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.342,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.407,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 0.407
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.4433
+   }
+  },
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "프라임드 크라이오 라운즈",
+     "u45": false,
+     "geo": 0.8979,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.422,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "스플릿 체임버",
+     "u45": false,
+     "geo": 0.8979,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.422,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.8233,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.422,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.5,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.7551
+   }
+  },
+  {
+   "slot": "나이트워치 네이팜",
+   "best": [
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.0169,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.143,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 1.0139,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.117,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.0125,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.104,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.0125
+   }
+  },
+  {
+   "slot": "스피드 트리거",
+   "best": [
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9984,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.987,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.995,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.961,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 0.9933,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.948,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9933
+   }
+  },
+  {
+   "slot": "프라임드 베인 오브 코퍼스",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.8233,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.422,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.5,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 0.8233,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.422,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.5,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 아마먼츠",
+     "u45": false,
+     "geo": 0.8233,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.422,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.5,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.7551
+   }
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9881,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.909,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.9845,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.883,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 0.9827,
+     "per": {
+      "crowd+{\"factions\":[\"corpus\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.87,
+      "crowd+{\"factions\":[\"corpus\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 0.9827
+   }
+  }
+ ],
+ "variants": [],
+ "nEval": 2432,
+ "errs": []
+}

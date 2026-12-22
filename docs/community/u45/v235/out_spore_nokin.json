@@ -1,0 +1,568 @@
+{
+ "atk": "한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}",
+  "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}",
+  "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}",
+  "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}",
+  "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}",
+  "crowd"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 4.605419348932901,
+   "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 3.244248816390709,
+   "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 3.244248816390709,
+   "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 3.244248816390709,
+   "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1.9525634303317154,
+   "crowd": 3.647474671080462
+  },
+  "lay": "impact1.00+viral1.20+heat1.65",
+  "stat": {
+   "cc": 1.004,
+   "cd": 8.13,
+   "sc": 0.286,
+   "rate": 1.84,
+   "fr": 2.57,
+   "ms": 3.75,
+   "mag": 11,
+   "tMag": 4.27,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "피스톨 페스틸런스",
+   "프로스트바이트",
+   "프라임드 히티드 차지",
+   "갈바나이즈드 디퓨젼",
+   "프라임드 피스톨 갬빗",
+   "리썰 토렌트",
+   "프라임드 타겟 크래커",
+   "프라임드 펄미네이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "피스톨 페스틸런스",
+   "best": [
+    {
+     "ko": "패서전 라운즈",
+     "u45": false,
+     "geo": 1.0066,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 1.04
+     }
+    },
+    {
+     "ko": "프라임드 컨벌션",
+     "u45": false,
+     "geo": 0.2925,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.254,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.285,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.256,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.24,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.312,
+      "crowd": 0.452
+     }
+    },
+    {
+     "ko": "졸트",
+     "u45": false,
+     "geo": 0.2836,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.235,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.28,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.254,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.24,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.318,
+      "crowd": 0.409
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.2018
+   }
+  },
+  {
+   "slot": "프로스트바이트",
+   "best": [
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.0066,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 1.04
+     }
+    },
+    {
+     "ko": "크랙 샷",
+     "u45": true,
+     "geo": 0.9977,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 0.986
+     }
+    },
+    {
+     "ko": "프라임드 컨벌션",
+     "u45": false,
+     "geo": 0.9968,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.919,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 1.067
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 0.9977
+   }
+  },
+  {
+   "slot": "프라임드 히티드 차지",
+   "best": [
+    {
+     "ko": "스코치",
+     "u45": false,
+     "geo": 0.8426,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.704,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.602,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 0.844
+     }
+    },
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 0.463,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.403,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.544,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.453,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.421,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.56,
+      "crowd": 0.42
+     }
+    },
+    {
+     "ko": "매그넘 포스",
+     "u45": false,
+     "geo": 0.4065,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.383,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.453,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.421,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.358,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.48,
+      "crowd": 0.359
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.3576
+   }
+  },
+  {
+   "slot": "갈바나이즈드 디퓨젼",
+   "best": [
+    {
+     "ko": "배럴 디퓨젼",
+     "u45": false,
+     "geo": 0.7775,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.704,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.602,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.602,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 0.866
+     }
+    },
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 0.6607,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.647,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.602,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.648,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.648,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.784,
+      "crowd": 0.65
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.6578,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.508,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.817,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.595,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.595,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.809,
+      "crowd": 0.68
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.5953
+   }
+  },
+  {
+   "slot": "프라임드 피스톨 갬빗",
+   "best": [
+    {
+     "ko": "크리핑 불스아이",
+     "u45": false,
+     "geo": 0.9406,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.933,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.933,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.933,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.933,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.933,
+      "crowd": 0.978
+     }
+    },
+    {
+     "ko": "코스틱 포튜이티",
+     "u45": true,
+     "geo": 0.7684,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.704,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.636,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.602,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.968,
+      "crowd": 0.789
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.735,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.541,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.731,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.786,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.751,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.918,
+      "crowd": 0.735
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.7684
+   }
+  },
+  {
+   "slot": "리썰 토렌트",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 0.9297,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.901,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1.119,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.788,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.788,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1.257,
+      "crowd": 0.819
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 0.9043,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.771,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1.094,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1.005,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.658,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1.039,
+      "crowd": 0.943
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 0.8787,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.732,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1.038,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1.038,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.625,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1.038,
+      "crowd": 0.899
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.8739
+   }
+  },
+  {
+   "slot": "프라임드 타겟 크래커",
+   "best": [
+    {
+     "ko": "코스틱 포튜이티",
+     "u45": true,
+     "geo": 0.8533,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.704,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.636,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 0.862
+     }
+    },
+    {
+     "ko": "할로우 포인트",
+     "u45": false,
+     "geo": 0.8484,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.704,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.602,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 0.88
+     }
+    },
+    {
+     "ko": "마그네틱 마이트",
+     "u45": false,
+     "geo": 0.8484,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.704,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.602,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+      "crowd": 0.88
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.8533
+   }
+  },
+  {
+   "slot": "프라임드 펄미네이션",
+   "best": [
+    {
+     "ko": "펄미네이션",
+     "u45": false,
+     "geo": 0.8064,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.832,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.784,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.784,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.784,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.831,
+      "crowd": 0.824
+     }
+    },
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 0.7585,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.733,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.883,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.883,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.545,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.905,
+      "crowd": 0.676
+     }
+    },
+    {
+     "ko": "마그네틱 마이트",
+     "u45": false,
+     "geo": 0.7564,
+     "per": {
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.733,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.883,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.883,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.545,
+      "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.905,
+      "crowd": 0.664
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 포튜이티",
+    "geo": 0.7091
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "코스틱 포튜이티(페스틸런스)",
+   "mods": [
+    "코스틱 포튜이티",
+    "프로스트바이트",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "리썰 토렌트",
+    "프라임드 타겟 크래커",
+    "프라임드 펄미네이션"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+blast2.25+corr0.60",
+   "stat": {
+    "cc": 1.144,
+    "cd": 8.13,
+    "sc": 0.208,
+    "rate": 1.84,
+    "fr": 2.57,
+    "ms": 3.75,
+    "mag": 11,
+    "tMag": 4.27,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.2018,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 0.192,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 0.229,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 0.204,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 0.179,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 0.228,
+    "crowd": 0.184
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 세팅",
+   "mods": [
+    "패서전 라운즈",
+    "프로스트바이트",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "리썰 토렌트",
+    "프라임드 타겟 크래커",
+    "프라임드 펄미네이션"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+viral1.50+heat1.65",
+   "stat": {
+    "cc": 1.004,
+    "cd": 8.13,
+    "sc": 0.208,
+    "rate": 1.84,
+    "fr": 2.57,
+    "ms": 3.75,
+    "mag": 11,
+    "tMag": 4.27,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0066,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+    "crowd": 1.04
+   },
+   "ids": [
+    "pathogen_rounds",
+    "frostbite",
+    "primed_heated_charge",
+    "galvanized_diffusion",
+    "primed_pistol_gambit",
+    "lethal_torrent",
+    "primed_target_cracker",
+    "primed_fulmination"
+   ]
+  },
+  {
+   "n": "found from 코스틱 포튜이티(페스틸런스)",
+   "mods": [
+    "패서전 라운즈",
+    "프로스트바이트",
+    "프라임드 히티드 차지",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "리썰 토렌트",
+    "프라임드 타겟 크래커",
+    "프라임드 펄미네이션"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact1.00+viral1.50+heat1.65",
+   "stat": {
+    "cc": 1.004,
+    "cd": 8.13,
+    "sc": 0.208,
+    "rate": 1.84,
+    "fr": 2.57,
+    "ms": 3.75,
+    "mag": 11,
+    "tMag": 4.27,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0066,
+   "per": {
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":100}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":150}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":200}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":250}": 1,
+    "crowd+{\"factions\":[\"corrupted\"],\"steel\":true,\"crowdN\":20,\"levelSteps\":[0,0,0],\"level\":400}": 1,
+    "crowd": 1.04
+   },
+   "ids": [
+    "pathogen_rounds",
+    "frostbite",
+    "primed_heated_charge",
+    "galvanized_diffusion",
+    "primed_pistol_gambit",
+    "lethal_torrent",
+    "primed_target_cracker",
+    "primed_fulmination"
+   ]
+  }
+ ],
+ "nEval": 7704,
+ "errs": []
+}

@@ -18,7 +18,7 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
   if (job.ls) { await pg.goto("file://" + repo + "/index.html"); await pg.waitForFunction(() => window.WF_APP && window.WF_APP.st.weapon && window.WF_APP.st.weapon.modular); }
   else { await pg.goto("file://" + repo + "/index.html#s=" + h); await pg.waitForFunction((w) => window.WF_APP && window.WF_APP.st.weapon && (window.WF_APP.st.base || window.WF_APP.st.weapon).id === w, job.w); }
   const r = await pg.evaluate((job) => {
-    const A = window.WF_APP, E = window.WFEngine, st = A.st, w = st.weapon, atk = w.attacks[st.atk], cls = w.cls === "pistol" ? "pistol" : w.cls;
+    const A = window.WF_APP, E = window.WFEngine, st = A.st, w = st.weapon; if (job.atkPatch) Object.assign(w.attacks[st.atk], job.atkPatch); const atk = w.attacks[st.atk], cls = w.cls === "pistol" ? "pistol" : w.cls;
     const wt = job.weights || { crowd: 1, boss: 1 }, scen = Object.keys(wt);
     const O = {}; for (const s of scen) { const i = s.indexOf("+"); const sc = i < 0 ? s : s.slice(0, i), extra = i < 0 ? null : s.slice(i + 1);
       O[s] = Object.assign(A.readOpts(), { scenario: sc, handPenalty: false }, job.o || {}, extra ? JSON.parse(extra) : {}); O[s].targets = E.targetsFor(O[s]);
@@ -74,6 +74,15 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
             for (const m of cands) { if (!legal(cur.ids, i, m)) continue; const ids = cur.ids.slice(); ids[i] = m.id; const c = Object.assign({}, cur, { ids }); if (ok(c) && score(c).obj > score(bs).obj + 1e-9) bs = c; } cur = bs; }
           if (score(cur).obj <= before + 1e-6) break; }
         return Object.assign(show(Object.assign({}, cur, { n: "found from " + (st0.n || "recorded") })), { ids: cur.ids }); });
+    }
+    // v2.35 job.pairs: best two-slot changes (each slot's top `pairs` single replacements + every U45 mod), arcane fixed
+    if (job.pairs) {
+      const per = rec.ids.map((id, i) => { if (id === "__riven") return []; const l = [];
+        for (const m of cands) { if (!legal(rec.ids, i, m)) continue; const ids = rec.ids.slice(); ids[i] = m.id; const c = Object.assign({}, rec, { ids }); if (ok(c)) l.push([m, score(c).obj]); }
+        l.sort((x, y) => y[1] - x[1]); return l.slice(0, job.pairs).concat(l.slice(job.pairs).filter((x) => x[0].u45)).map((x) => x[0]); });
+      const res = []; for (let i = 0; i < rec.ids.length; i++) for (let j = i + 1; j < rec.ids.length; j++) for (const m of per[i]) for (const q of per[j]) {
+        if (m.id === q.id || E.clash(m, q)) continue; const ids = rec.ids.slice(); ids[i] = m.id; if (!legal(ids, j, q)) continue; ids[j] = q.id; const c = Object.assign({}, rec, { ids }); if (!ok(c)) continue; res.push([score(c), ko(rec.ids[i]) + "→" + m.ko, ko(rec.ids[j]) + "→" + q.ko]); }
+      res.sort((x, y) => y[0].obj - x[0].obj); out.pairs = res.slice(0, 12).map(([s, x, y]) => Object.assign({ x, y }, rel(s)));
     }
     out.nEval = nEval; return out;
   }, job);

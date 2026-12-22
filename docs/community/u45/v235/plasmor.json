@@ -1,0 +1,82 @@
+{
+ "w": "tenet_arca_plasmor",
+ "f": {
+  "valtype": "tox",
+  "valpct": "60"
+ },
+ "weights": {
+  "crowd+{\"blastKillShot\":false}": 2,
+  "single+{\"hpMult\":10}": 1,
+  "single+{\"tier\":\"heavy\"}": 1,
+  "single+{\"tier\":\"heavy\",\"og\":true}": 1
+ },
+ "build": {
+  "n": "추천(11-17)",
+  "mods": [
+   "Riven",
+   "Galvanized Hell",
+   "Shotgun Barrage",
+   "Magnetic Strafe",
+   "Primed Chilling Grasp",
+   "Galvanized Savvy",
+   "Critical Deceleration",
+   "Primed Ravage"
+  ],
+  "arcane": "primary_merciless",
+  "rivStats": [
+   [
+    "fr",
+    0.955
+   ],
+   [
+    "ms",
+    1.436
+   ],
+   [
+    "ammoeff",
+    0.543
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "12-12 추천",
+   "swap": {
+    "Magnetic Strafe": "Caustic Ruinate"
+   },
+   "seed": true
+  },
+  {
+   "n": "지금 + 칩플립",
+   "swap": {},
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "12-12 추천 + 칩플립",
+   "swap": {
+    "Magnetic Strafe": "Caustic Ruinate"
+   },
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "12-12 + 칩플립 + 래비지→프라임드 포인트 블랭크",
+   "swap": {
+    "Magnetic Strafe": "Caustic Ruinate",
+    "Primed Ravage": "Primed Point Blank"
+   },
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "오버킬",
+   "swap": {
+    "Magnetic Strafe": "Overkill"
+   }
+  }
+ ],
+ "search": true,
+ "val": {
+  "type": "tox",
+  "pct": 0.6
+ },
+ "pairs": 10
+}

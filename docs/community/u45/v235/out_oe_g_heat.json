@@ -1,0 +1,405 @@
+{
+ "atk": "로켓 한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 32.1228453282535,
+   "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 21.932557180471402,
+   "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 21.932557180471402,
+   "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 21.932557180471402
+  },
+  "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+  "stat": {
+   "cc": 0.09,
+   "cd": 3.2,
+   "sc": 0.752,
+   "rate": 5.76,
+   "fr": 5.76,
+   "ms": 4.02,
+   "mag": 3,
+   "tMag": 0.52,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "멀리그난트 포스",
+   "리벤",
+   "프라임드 파이어스톰",
+   "갈바나이즈드 체임버",
+   "나이트워치 네이팜",
+   "스피드 트리거",
+   "프라임드 베인 오브 그리니어",
+   "바일 액셀러레이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "멀리그난트 포스",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.1263,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1.046,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.532,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.064,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.064
+     }
+    },
+    {
+     "ko": "크리티컬 딜레이",
+     "u45": false,
+     "geo": 1.0539,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.975,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.428,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.966,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.966
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 1.009,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1.062,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.086,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.086,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.835
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.1263
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "파이어스톰",
+     "u45": false,
+     "geo": 0.7288,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.655,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.78,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.786,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.736,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.695
+     }
+    },
+    {
+     "ko": "스톰브링어",
+     "u45": false,
+     "geo": 0.6051,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.562,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.823,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.721,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.597
+     }
+    },
+    {
+     "ko": "하이 볼티지",
+     "u45": false,
+     "geo": 0.5892,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.562,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.721,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.721,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.597
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "포커스 파이어",
+    "geo": 0.5892
+   }
+  },
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "스톰브링어",
+     "u45": false,
+     "geo": 1.0793,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+     }
+    },
+    {
+     "ko": "하이 볼티지",
+     "u45": false,
+     "geo": 0.9525,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+     }
+    },
+    {
+     "ko": "포커스 파이어",
+     "u45": true,
+     "geo": 0.8825,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "포커스 파이어",
+    "geo": 0.8825
+   }
+  },
+  {
+   "slot": "나이트워치 네이팜",
+   "best": [
+    {
+     "ko": "스톰브링어",
+     "u45": false,
+     "geo": 1.2573,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.465
+     }
+    },
+    {
+     "ko": "하이 볼티지",
+     "u45": false,
+     "geo": 1.2573,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.465
+     }
+    },
+    {
+     "ko": "포커스 파이어",
+     "u45": true,
+     "geo": 1.2573,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.465
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "포커스 파이어",
+    "geo": 1.2573
+   }
+  },
+  {
+   "slot": "스피드 트리거",
+   "best": [
+    {
+     "ko": "스톰브링어",
+     "u45": false,
+     "geo": 1.1574,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.908,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.33,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.33,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.33
+     }
+    },
+    {
+     "ko": "하이 볼티지",
+     "u45": false,
+     "geo": 1.1574,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.908,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.33,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.33,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.33
+     }
+    },
+    {
+     "ko": "포커스 파이어",
+     "u45": true,
+     "geo": 1.1574,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.908,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.33,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.33,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.33
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "포커스 파이어",
+    "geo": 1.1574
+   }
+  },
+  {
+   "slot": "프라임드 베인 오브 그리니어",
+   "best": [
+    {
+     "ko": "스톰브링어",
+     "u45": false,
+     "geo": 1.1649,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+     }
+    },
+    {
+     "ko": "하이 볼티지",
+     "u45": false,
+     "geo": 0.9941,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.845
+     }
+    },
+    {
+     "ko": "포커스 파이어",
+     "u45": true,
+     "geo": 0.9211,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.465,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.845,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "포커스 파이어",
+    "geo": 0.9211
+   }
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.0987,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.935,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.369,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.369,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.913
+     }
+    },
+    {
+     "ko": "스톰브링어",
+     "u45": false,
+     "geo": 1.0503,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.882,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.824,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.207,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.207,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.207
+     }
+    },
+    {
+     "ko": "하이 볼티지",
+     "u45": false,
+     "geo": 1.0503,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.882,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.824,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.207,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1.207,
+      "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1.207
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.0987
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "스피드 트리거",
+   "mods": [
+    "멀리그난트 포스",
+    "리벤",
+    "프라임드 파이어스톰",
+    "갈바나이즈드 체임버",
+    "나이트워치 네이팜",
+    "스피드 트리거",
+    "프라임드 베인 오브 그리니어",
+    "바일 액셀러레이션"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+   "stat": {
+    "cc": 0.09,
+    "cd": 3.2,
+    "sc": 0.752,
+    "rate": 5.76,
+    "fr": 5.76,
+    "ms": 4.02,
+    "mag": 3,
+    "tMag": 0.52,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+    "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+    "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+    "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+    "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "nEval": 1520,
+ "errs": []
+}

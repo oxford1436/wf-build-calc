@@ -1,0 +1,41 @@
+{
+ "w": "coda_pathocyst",
+ "a": 0,
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1
+ },
+ "build": {
+  "n": "seed",
+  "mods": [
+   "Killing Blow",
+   "Galvanized Reflex",
+   "Galvanized Steel",
+   "Amalgam Organ Shatter",
+   "Riven",
+   "Volatile Quick Return",
+   "Melee Elementalist",
+   "Primed Pressure Point"
+  ],
+  "arcane": "melee_influence",
+  "rivStats": [
+   [
+    "elec",
+    1.078
+   ],
+   [
+    "cc",
+    2.148
+   ],
+   [
+    "sd",
+    1.104
+   ]
+  ]
+ },
+ "variants": [],
+ "search": true,
+ "fixArc": true,
+ "exclude": "Caustic|Kinbound|Sensate|Focus Fire|Overkill|Crack Shot|^Primed Shred"
+}

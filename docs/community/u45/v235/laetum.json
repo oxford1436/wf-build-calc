@@ -1,0 +1,75 @@
+{
+ "w": "laetum",
+ "a": 3,
+ "evo": {
+  "2": 1,
+  "3": 0,
+  "4": 1,
+  "5": 2
+ },
+ "patch": {
+  "defaults": {
+   "blastKillShot": false
+  }
+ },
+ "weights": {
+  "crowd": 1,
+  "boss": 1,
+  "single+{\"hpMult\":10}": 1
+ },
+ "build": {
+  "n": "사용자 완성",
+  "mods": [
+   "Galvanized Diffusion",
+   "Anemic Agility",
+   "Lethal Torrent",
+   "Riven",
+   "Pistol Pestilence",
+   "Primed Target Cracker",
+   "Primed Convulsion",
+   "Primed Heated Charge"
+  ],
+  "arcane": "secondary_enervate",
+  "rivStats": [
+   [
+    "cd",
+    1.039
+   ],
+   [
+    "viralm",
+    1.083
+   ],
+   [
+    "ms",
+    1.439
+   ],
+   [
+    "impact",
+    -1.563
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "12-12 추천(킨바운드)",
+   "swap": {
+    "Anemic Agility": "Kinbound Gunslinger",
+    "Primed Heated Charge": "Kinbound Hornet Strike"
+   },
+   "seed": true
+  },
+  {
+   "n": "크랙 샷(히티드)",
+   "swap": {
+    "Primed Heated Charge": "Crack Shot"
+   }
+  },
+  {
+   "n": "던틀리스",
+   "swap": {},
+   "arcane": "secondary_dauntless"
+  }
+ ],
+ "search": true,
+ "pairs": 10
+}

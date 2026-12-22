@@ -1386,6 +1386,17 @@ const { chromium } = require("playwright");
       const x = A.evalBuild([], null, null, o, null, null, w); return { mag: x.magS, t: x.tMag, fr: x.frRaw, atk: w.attacks[A.st.atk].en }; }).catch((e) => ({ err: e.message }));
     await pg.close();
     results.push({ name: "v2.29 인카논 형태는 충전량이 탄창 (레이텀 216발)", ok: !ip.err && ip.mag === 216 && Math.abs(ip.t - 216 / ip.fr) < 1e-6, detail: JSON.stringify(ip) });
+    // v2.35 Shotgun Chipflip (Hotfix 45.0.4: 3 pellets on a non-weak point → +150% crit damage 5 s, on a weak point → +150% crit chance):
+    // Boar Prime (8 pellets) without headshots gets +1.5 on the mod sum of crit damage and no crit chance; Tenet Arca Plasmor (1 projectile)
+    // never lands 3 in one shot without multishot; not offered to rifles
+    pg = await open({ w: "boar_prime", a: 0, f: { rivmode: "none" }, ab: [], mb: [], s: [] });
+    const cf = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine; const W = (id) => window.WF_WEAPONS.find((x) => x.id === id);
+      const run = (w, arc, patch) => { A.st.base = w; A.st.weapon = w; A.st.atk = 0; const o = Object.assign(A.readOpts(), { targets: null, aim: false, hs: 0 }, patch || {}); o.targets = E.targetsFor(o); A.st.results = { o }; return A.evalBuild([], null, arc, o, null, null, w); };
+      const bp = W("boar_prime"), ap = W("tenet_arca_plasmor"), b0 = run(bp, null), b1 = run(bp, "shotgun_chipflip"), h1 = run(bp, "shotgun_chipflip", { hs: 1 }), a0 = run(ap, null), a1 = run(ap, "shotgun_chipflip");
+      const def = window.WF_ARCANES.shotgun_chipflip, has = (w) => (!def.types || def.types.includes(w.type));   // same test as app.js typeOk
+      return { cd: b1.cd - b0.cd, want: 1.5 * bp.attacks[0].cd, cc: b1.cc - b0.cc, hsCc: h1.cc / b0.cc, ap: a1.cd - a0.cd, sg: has(bp), rf: has(W("soma_prime")), man: !!def.manual }; }).catch((e) => ({ err: e.message }));
+    await pg.close();
+    results.push({ name: "v2.35 샷건 칩플립: 보어 프라임 몸통 명중이면 치명타 피해 +150%만, 약점이면 치명타 확률 ×2.5, 한 발짜리 플라즈모어는 멀티샷 없이는 안 켜짐, 샷건 전용 · 직접 고를 때만", ok: !cf.err && Math.abs(cf.cd - cf.want) < 0.02 && Math.abs(cf.cc) < 1e-6 && Math.abs(cf.hsCc - 2.5) < 0.01 && Math.abs(cf.ap) < 1e-6 && cf.sg === true && cf.rf === false && cf.man === true, detail: JSON.stringify(cf) });
     // v2.28 frame calculator data: WFCD keeps unreleased 10-rank "/Expert/" copies under the plain names (Intensify +55%, Stretch
     // +82.5%); the wiki tables end at +30% / +45% (rank 5)
     const FM = {}; require("vm").runInNewContext(require("fs").readFileSync(path.resolve(__dirname, "..", "data", "frame_mods.js"), "utf8"), { self: FM, globalThis: FM });

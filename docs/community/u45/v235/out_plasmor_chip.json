@@ -1,0 +1,615 @@
+{
+ "atk": "기본 사격",
+ "evo": {},
+ "scen": [
+  "crowd+{\"blastKillShot\":false}",
+  "single+{\"hpMult\":10}",
+  "single+{\"tier\":\"heavy\"}",
+  "single+{\"tier\":\"heavy\",\"og\":true}"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd+{\"blastKillShot\":false}": 1.3941967307153353,
+   "single+{\"hpMult\":10}": 0.3527062970935002,
+   "single+{\"tier\":\"heavy\"}": 1.6351406358969314,
+   "single+{\"tier\":\"heavy\",\"og\":true}": 1.3243711023925944
+  },
+  "lay": "rad0.63+viral2.02+mag0.60",
+  "stat": {
+   "cc": 0.66,
+   "cd": 8.4,
+   "sc": 0.612,
+   "rate": 2.43,
+   "fr": 3.65,
+   "ms": 4.49,
+   "mag": 21.9,
+   "tMag": 5.99,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "리벤",
+   "갈바나이즈드 헬",
+   "샷건 배러지",
+   "마그네틱 스트레이프",
+   "프라임드 칠링 그래스프",
+   "갈바나이즈드 새비",
+   "크리티컬 디셀러레이션",
+   "프라임드 래비지"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "갈바나이즈드 헬",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 0.8893,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.931,
+      "single+{\"hpMult\":10}": 0.891,
+      "single+{\"tier\":\"heavy\"}": 0.897,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.803
+     }
+    },
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 0.8423,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.055,
+      "single+{\"hpMult\":10}": 0.664,
+      "single+{\"tier\":\"heavy\"}": 0.796,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.72
+     }
+    },
+    {
+     "ko": "헬스 체임버",
+     "u45": false,
+     "geo": 0.8408,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.898,
+      "single+{\"hpMult\":10}": 0.742,
+      "single+{\"tier\":\"heavy\"}": 0.857,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.819
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 0.8893
+   }
+  },
+  {
+   "slot": "샷건 배러지",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.1373,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.029,
+      "single+{\"hpMult\":10}": 1.43,
+      "single+{\"tier\":\"heavy\"}": 1.048,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 1.198
+     }
+    },
+    {
+     "ko": "칠링 리로드",
+     "u45": false,
+     "geo": 1.0214,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.046,
+      "single+{\"hpMult\":10}": 1.022,
+      "single+{\"tier\":\"heavy\"}": 0.932,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 1.066
+     }
+    },
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 1.0201,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.101,
+      "single+{\"hpMult\":10}": 1.046,
+      "single+{\"tier\":\"heavy\"}": 0.887,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.982
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.1373
+   }
+  },
+  {
+   "slot": "마그네틱 스트레이프",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.0999,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.011,
+      "single+{\"hpMult\":10}": 1.304,
+      "single+{\"tier\":\"heavy\"}": 1.18,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 1.023
+     }
+    },
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 0.9912,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.125,
+      "single+{\"hpMult\":10}": 0.914,
+      "single+{\"tier\":\"heavy\"}": 0.967,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.856
+     }
+    },
+    {
+     "ko": "센세이트 쉘",
+     "u45": true,
+     "geo": 0.9191,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.915,
+      "single+{\"hpMult\":10}": 0.947,
+      "single+{\"tier\":\"heavy\"}": 0.967,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.856
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.0999
+   }
+  },
+  {
+   "slot": "프라임드 칠링 그래스프",
+   "best": [
+    {
+     "ko": "프라임드 차지드 쉘",
+     "u45": false,
+     "geo": 0.8645,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.029,
+      "single+{\"hpMult\":10}": 0.614,
+      "single+{\"tier\":\"heavy\"}": 0.857,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.867
+     }
+    },
+    {
+     "ko": "칠링 리로드",
+     "u45": false,
+     "geo": 0.8568,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.977,
+      "single+{\"hpMult\":10}": 0.734,
+      "single+{\"tier\":\"heavy\"}": 0.815,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.808
+     }
+    },
+    {
+     "ko": "프리지드 블래스트",
+     "u45": false,
+     "geo": 0.8187,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.891,
+      "single+{\"hpMult\":10}": 0.73,
+      "single+{\"tier\":\"heavy\"}": 0.836,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.759
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 0.7445
+   }
+  },
+  {
+   "slot": "갈바나이즈드 새비",
+   "best": [
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 0.8887,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.187,
+      "single+{\"hpMult\":10}": 0.635,
+      "single+{\"tier\":\"heavy\"}": 0.796,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.778
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 0.6448,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.954,
+      "single+{\"hpMult\":10}": 0.464,
+      "single+{\"tier\":\"heavy\"}": 0.604,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.437
+     }
+    },
+    {
+     "ko": "칠링 리로드",
+     "u45": false,
+     "geo": 0.5763,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.921,
+      "single+{\"hpMult\":10}": 0.346,
+      "single+{\"tier\":\"heavy\"}": 0.542,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.4
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 0.6448
+   }
+  },
+  {
+   "slot": "크리티컬 디셀러레이션",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 0.9298,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.915,
+      "single+{\"hpMult\":10}": 0.995,
+      "single+{\"tier\":\"heavy\"}": 0.959,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.87
+     }
+    },
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 0.8663,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.088,
+      "single+{\"hpMult\":10}": 0.687,
+      "single+{\"tier\":\"heavy\"}": 0.777,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.773
+     }
+    },
+    {
+     "ko": "프라임드 애모 스톡",
+     "u45": false,
+     "geo": 0.7991,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 0.968,
+      "single+{\"hpMult\":10}": 0.633,
+      "single+{\"tier\":\"heavy\"}": 0.777,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 0.707
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 0.9298
+   }
+  },
+  {
+   "slot": "프라임드 래비지",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.2427,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.111,
+      "single+{\"hpMult\":10}": 1.456,
+      "single+{\"tier\":\"heavy\"}": 1.277,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 1.292
+     }
+    },
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 1.1235,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1.234,
+      "single+{\"hpMult\":10}": 1.04,
+      "single+{\"tier\":\"heavy\"}": 1.046,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 1.08
+     }
+    },
+    {
+     "ko": "센세이트 쉘",
+     "u45": true,
+     "geo": 1.0476,
+     "per": {
+      "crowd+{\"blastKillShot\":false}": 1,
+      "single+{\"hpMult\":10}": 1.117,
+      "single+{\"tier\":\"heavy\"}": 1.046,
+      "single+{\"tier\":\"heavy\",\"og\":true}": 1.08
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.2427
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "12-12 추천",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 헬",
+    "샷건 배러지",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "rad0.63+viral2.02+corr0.60",
+   "stat": {
+    "cc": 0.66,
+    "cd": 9.2,
+    "sc": 0.612,
+    "rate": 2.25,
+    "fr": 3.25,
+    "ms": 4.49,
+    "mag": 21.9,
+    "tMag": 6.72,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0999,
+   "per": {
+    "crowd+{\"blastKillShot\":false}": 1.011,
+    "single+{\"hpMult\":10}": 1.304,
+    "single+{\"tier\":\"heavy\"}": 1.18,
+    "single+{\"tier\":\"heavy\",\"og\":true}": 1.023
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "지금 + 칩플립",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 헬",
+    "샷건 배러지",
+    "마그네틱 스트레이프",
+    "프라임드 칠링 그래스프",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "rad0.63+viral2.02+mag0.60",
+   "stat": {
+    "cc": 0.66,
+    "cd": 8.4,
+    "sc": 0.612,
+    "rate": 2.43,
+    "fr": 3.65,
+    "ms": 4.49,
+    "mag": 21.9,
+    "tMag": 5.99,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1,
+   "per": {
+    "crowd+{\"blastKillShot\":false}": 1,
+    "single+{\"hpMult\":10}": 1,
+    "single+{\"tier\":\"heavy\"}": 1,
+    "single+{\"tier\":\"heavy\",\"og\":true}": 1
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "12-12 추천 + 칩플립",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 헬",
+    "샷건 배러지",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "rad0.63+viral2.02+corr0.60",
+   "stat": {
+    "cc": 0.66,
+    "cd": 9.2,
+    "sc": 0.612,
+    "rate": 2.25,
+    "fr": 3.25,
+    "ms": 4.49,
+    "mag": 21.9,
+    "tMag": 6.72,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0999,
+   "per": {
+    "crowd+{\"blastKillShot\":false}": 1.011,
+    "single+{\"hpMult\":10}": 1.304,
+    "single+{\"tier\":\"heavy\"}": 1.18,
+    "single+{\"tier\":\"heavy\",\"og\":true}": 1.023
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "12-12 + 칩플립 + 래비지→프라임드 포인트 블랭크",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 헬",
+    "샷건 배러지",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 포인트 블랭크"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "rad0.63+viral2.02+corr0.60",
+   "stat": {
+    "cc": 0.66,
+    "cd": 7,
+    "sc": 0.612,
+    "rate": 2.25,
+    "fr": 3.25,
+    "ms": 4.49,
+    "mag": 21.9,
+    "tMag": 6.72,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2298,
+   "per": {
+    "crowd+{\"blastKillShot\":false}": 1.221,
+    "single+{\"hpMult\":10}": 1.339,
+    "single+{\"tier\":\"heavy\"}": 1.18,
+    "single+{\"tier\":\"heavy\",\"og\":true}": 1.194
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "오버킬",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 헬",
+    "샷건 배러지",
+    "오버킬",
+    "프라임드 칠링 그래스프",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "rad0.63+viral2.63",
+   "stat": {
+    "cc": 0.66,
+    "cd": 8.4,
+    "sc": 0.612,
+    "rate": 2.25,
+    "fr": 3.25,
+    "ms": 4.49,
+    "mag": 21.9,
+    "tMag": 6.72,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.7879,
+   "per": {
+    "crowd+{\"blastKillShot\":false}": 0.888,
+    "single+{\"hpMult\":10}": 0.725,
+    "single+{\"tier\":\"heavy\"}": 0.809,
+    "single+{\"tier\":\"heavy\",\"og\":true}": 0.657
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 칩플립 고정",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 헬",
+    "코스틱 루이네이트",
+    "마그네틱 스트레이프",
+    "프라임드 칠링 그래스프",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "rad0.63+viral2.02+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.66,
+    "cd": 7,
+    "sc": 0.612,
+    "rate": 2.43,
+    "fr": 3.65,
+    "ms": 4.49,
+    "mag": 21.9,
+    "tMag": 5.99,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2427,
+   "per": {
+    "crowd+{\"blastKillShot\":false}": 1.111,
+    "single+{\"hpMult\":10}": 1.456,
+    "single+{\"tier\":\"heavy\"}": 1.277,
+    "single+{\"tier\":\"heavy\",\"og\":true}": 1.292
+   },
+   "ids": [
+    "__riven",
+    "galvanized_hell",
+    "caustic_ruinate",
+    "magnetic_strafe",
+    "primed_chilling_grasp",
+    "galvanized_savvy",
+    "critical_deceleration",
+    "shotgun_barrage"
+   ]
+  },
+  {
+   "n": "found from 12-12 추천",
+   "mods": [
+    "리벤",
+    "갈바나이즈드 헬",
+    "마그네틱 스트레이프",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "rad0.63+viral2.02+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.66,
+    "cd": 7,
+    "sc": 0.612,
+    "rate": 2.43,
+    "fr": 3.65,
+    "ms": 4.49,
+    "mag": 21.9,
+    "tMag": 5.99,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2427,
+   "per": {
+    "crowd+{\"blastKillShot\":false}": 1.111,
+    "single+{\"hpMult\":10}": 1.456,
+    "single+{\"tier\":\"heavy\"}": 1.277,
+    "single+{\"tier\":\"heavy\",\"og\":true}": 1.292
+   },
+   "ids": [
+    "__riven",
+    "galvanized_hell",
+    "magnetic_strafe",
+    "caustic_ruinate",
+    "primed_chilling_grasp",
+    "galvanized_savvy",
+    "critical_deceleration",
+    "shotgun_barrage"
+   ]
+  }
+ ],
+ "nEval": 3764,
+ "errs": []
+}

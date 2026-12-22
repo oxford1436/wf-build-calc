@@ -1,0 +1,402 @@
+{
+ "atk": "충전 투척 + 강공 기폭 (회수 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 6.302399507901955,
+   "crowd+{\"killRamp\":false}": 6.532896250832048,
+   "single": 0.3932782907727666
+  },
+  "lay": "elec1.90",
+  "stat": {
+   "cc": 0.704,
+   "cd": 7.92,
+   "sc": 0.2,
+   "rate": 0.61,
+   "fr": null,
+   "ms": 1,
+   "mag": null,
+   "tMag": null,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "킬링 블로우",
+   "갈바나이즈드 리플렉스",
+   "갈바나이즈드 스틸",
+   "아말감 오르건 섀터",
+   "쇼킹 터치",
+   "볼래틸 퀵 리턴",
+   "밀리 엘리멘탈리스트",
+   "프라임드 프레셔 포인트"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "킬링 블로우",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9469,
+     "per": {
+      "crowd": 0.948,
+      "crowd+{\"killRamp\":false}": 0.946,
+      "single": 0.946
+     }
+    },
+    {
+     "ko": "블러드 러쉬",
+     "u45": false,
+     "geo": 0.9357,
+     "per": {
+      "crowd": 0.926,
+      "crowd+{\"killRamp\":false}": 0.936,
+      "single": 0.945
+     }
+    },
+    {
+     "ko": "코스틱 스팬",
+     "u45": true,
+     "geo": 0.9325,
+     "per": {
+      "crowd": 0.949,
+      "crowd+{\"killRamp\":false}": 0.948,
+      "single": 0.902
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9325
+   }
+  },
+  {
+   "slot": "갈바나이즈드 리플렉스",
+   "best": [
+    {
+     "ko": "커럽트 차지",
+     "u45": false,
+     "geo": 0.8034,
+     "per": {
+      "crowd": 0.892,
+      "crowd+{\"killRamp\":false}": 0.872,
+      "single": 0.667
+     }
+    },
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.7417,
+     "per": {
+      "crowd": 0.853,
+      "crowd+{\"killRamp\":false}": 0.836,
+      "single": 0.572
+     }
+    },
+    {
+     "ko": "포커스 에너지",
+     "u45": false,
+     "geo": 0.7044,
+     "per": {
+      "crowd": 0.818,
+      "crowd+{\"killRamp\":false}": 0.803,
+      "single": 0.532
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.7031
+   }
+  },
+  {
+   "slot": "갈바나이즈드 스틸",
+   "best": [
+    {
+     "ko": "새크리피셜 스틸",
+     "u45": false,
+     "geo": 1.0096,
+     "per": {
+      "crowd": 1.014,
+      "crowd+{\"killRamp\":false}": 1.004,
+      "single": 1.011
+     }
+    },
+    {
+     "ko": "블러드 러쉬",
+     "u45": false,
+     "geo": 0.8739,
+     "per": {
+      "crowd": 0.905,
+      "crowd+{\"killRamp\":false}": 0.928,
+      "single": 0.794
+     }
+    },
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.8282,
+     "per": {
+      "crowd": 0.899,
+      "crowd+{\"killRamp\":false}": 0.903,
+      "single": 0.7
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.8018
+   }
+  },
+  {
+   "slot": "아말감 오르건 섀터",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9636,
+     "per": {
+      "crowd": 0.959,
+      "crowd+{\"killRamp\":false}": 0.957,
+      "single": 0.974
+     }
+    },
+    {
+     "ko": "코스틱 스팬",
+     "u45": true,
+     "geo": 0.9552,
+     "per": {
+      "crowd": 0.961,
+      "crowd+{\"killRamp\":false}": 0.959,
+      "single": 0.946
+     }
+    },
+    {
+     "ko": "프라임드 피버 스트라이크",
+     "u45": false,
+     "geo": 0.9522,
+     "per": {
+      "crowd": 0.939,
+      "crowd+{\"killRamp\":false}": 0.952,
+      "single": 0.966
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9552
+   }
+  },
+  {
+   "slot": "쇼킹 터치",
+   "best": [
+    {
+     "ko": "프라임드 피버 스트라이크",
+     "u45": false,
+     "geo": 1.0365,
+     "per": {
+      "crowd": 1.025,
+      "crowd+{\"killRamp\":false}": 1.03,
+      "single": 1.055
+     }
+    },
+    {
+     "ko": "비럴런트 스커지",
+     "u45": false,
+     "geo": 1.0048,
+     "per": {
+      "crowd": 1.026,
+      "crowd+{\"killRamp\":false}": 1.03,
+      "single": 0.96
+     }
+    },
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9894,
+     "per": {
+      "crowd": 0.999,
+      "crowd+{\"killRamp\":false}": 1.001,
+      "single": 0.969
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9505
+   }
+  },
+  {
+   "slot": "볼래틸 퀵 리턴",
+   "best": [
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.6935,
+     "per": {
+      "crowd": 0.558,
+      "crowd+{\"killRamp\":false}": 0.554,
+      "single": 1.079
+     }
+    },
+    {
+     "ko": "블러드 러쉬",
+     "u45": false,
+     "geo": 0.6876,
+     "per": {
+      "crowd": 0.548,
+      "crowd+{\"killRamp\":false}": 0.549,
+      "single": 1.08
+     }
+    },
+    {
+     "ko": "프라임드 피버 스트라이크",
+     "u45": false,
+     "geo": 0.6824,
+     "per": {
+      "crowd": 0.546,
+      "crowd+{\"killRamp\":false}": 0.551,
+      "single": 1.057
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.675
+   }
+  },
+  {
+   "slot": "밀리 엘리멘탈리스트",
+   "best": [
+    {
+     "ko": "갈바나이즈드 엘리멘탈리스트",
+     "u45": false,
+     "geo": 0.9696,
+     "per": {
+      "crowd": 0.966,
+      "crowd+{\"killRamp\":false}": 0.965,
+      "single": 0.977
+     }
+    },
+    {
+     "ko": "프라임드 피버 스트라이크",
+     "u45": false,
+     "geo": 0.9575,
+     "per": {
+      "crowd": 0.932,
+      "crowd+{\"killRamp\":false}": 0.947,
+      "single": 0.995
+     }
+    },
+    {
+     "ko": "비럴런트 스커지",
+     "u45": false,
+     "geo": 0.9404,
+     "per": {
+      "crowd": 0.944,
+      "crowd+{\"killRamp\":false}": 0.957,
+      "single": 0.92
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9274
+   }
+  },
+  {
+   "slot": "프라임드 프레셔 포인트",
+   "best": [
+    {
+     "ko": "새크리피셜 프레셔",
+     "u45": false,
+     "geo": 0.968,
+     "per": {
+      "crowd": 0.977,
+      "crowd+{\"killRamp\":false}": 0.982,
+      "single": 0.945
+     }
+    },
+    {
+     "ko": "볼택 스트라이크",
+     "u45": false,
+     "geo": 0.9645,
+     "per": {
+      "crowd": 0.983,
+      "crowd+{\"killRamp\":false}": 0.987,
+      "single": 0.925
+     }
+    },
+    {
+     "ko": "블러드 러쉬",
+     "u45": false,
+     "geo": 0.9519,
+     "per": {
+      "crowd": 0.957,
+      "crowd+{\"killRamp\":false}": 0.975,
+      "single": 0.924
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 스팬",
+    "geo": 0.9454
+   }
+  }
+ ],
+ "variants": [],
+ "found": [
+  {
+   "n": "found from 사용자",
+   "mods": [
+    "킬링 블로우",
+    "갈바나이즈드 리플렉스",
+    "새크리피셜 스틸",
+    "아말감 오르건 섀터",
+    "프라임드 피버 스트라이크",
+    "볼래틸 퀵 리턴",
+    "밀리 엘리멘탈리스트",
+    "새크리피셜 프레셔"
+   ],
+   "arcane": "melee_influence",
+   "lay": "corr2.65",
+   "stat": {
+    "cc": 1.43,
+    "cd": 5.64,
+    "sc": 0.2,
+    "rate": 0.61,
+    "fr": null,
+    "ms": 1,
+    "mag": null,
+    "tMag": null,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0729,
+   "per": {
+    "crowd": 1.055,
+    "crowd+{\"killRamp\":false}": 1.044,
+    "single": 1.121
+   },
+   "ids": [
+    "killing_blow",
+    "galvanized_reflex",
+    "sacrificial_steel",
+    "amalgam_organ_shatter",
+    "primed_fever_strike",
+    "volatile_quick_return",
+    "melee_elementalist",
+    "sacrificial_pressure"
+   ]
+  }
+ ],
+ "nEval": 1479,
+ "errs": []
+}

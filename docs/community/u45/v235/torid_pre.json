@@ -1,0 +1,43 @@
+{
+ "w": "torid",
+ "a": 3,
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "seed",
+  "mods": [
+   "Galvanized Chamber",
+   "Vital Sense",
+   "Critical Delay",
+   "Hammer Shot",
+   "Thermite Rounds",
+   "Primed Cryo Rounds",
+   "Malignant Force",
+   "High Voltage"
+  ],
+  "arcane": "primary_merciless"
+ },
+ "variants": [
+  {
+   "n": "s2",
+   "swap": {
+    "Hammer Shot": "Galvanized Aptitude",
+    "Malignant Force": "Vile Acceleration"
+   },
+   "seed": true
+  },
+  {
+   "n": "s3",
+   "swap": {
+    "Hammer Shot": "Serration"
+   },
+   "seed": true
+  }
+ ],
+ "search": true,
+ "exclude": "Caustic|Kinbound|Sensate|Focus Fire|Overkill|Crack Shot|^Primed Shred"
+}

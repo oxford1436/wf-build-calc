@@ -1,0 +1,564 @@
+{
+ "atk": "기본 사격",
+ "evo": {},
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single+{\"tier\":\"heavy\"}",
+  "boss"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 3.9482611761660813,
+   "crowd+{\"killRamp\":false}": 5.4063884895169325,
+   "single+{\"tier\":\"heavy\"}": 1.8767464199933444,
+   "boss": 0.07190086143215622
+  },
+  "lay": "impact0.47+slash0.08+punct0.08+viral2.63",
+  "stat": {
+   "cc": 0.63,
+   "cd": 6.03,
+   "sc": 0.336,
+   "rate": 3.93,
+   "fr": 5.75,
+   "ms": 15.25,
+   "mag": 20,
+   "tMag": 3.48,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "갈바나이즈드 헬",
+   "프라임드 포인트 블랭크",
+   "크리티컬 디셀러레이션",
+   "프라임드 래비지",
+   "프라임드 칠링 그래스프",
+   "프리지드 블래스트",
+   "샷건 배러지",
+   "애시드 쉘즈"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "갈바나이즈드 헬",
+   "best": [
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 1.1938,
+     "per": {
+      "crowd": 1.05,
+      "crowd+{\"killRamp\":false}": 1.006,
+      "single+{\"tier\":\"heavy\"}": 1.119,
+      "boss": 1.719
+     }
+    },
+    {
+     "ko": "헬스 체임버",
+     "u45": false,
+     "geo": 0.8284,
+     "per": {
+      "crowd": 0.778,
+      "crowd+{\"killRamp\":false}": 0.735,
+      "single+{\"tier\":\"heavy\"}": 0.783,
+      "boss": 1.052
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 0.6395,
+     "per": {
+      "crowd": 0.594,
+      "crowd+{\"killRamp\":false}": 0.552,
+      "single+{\"tier\":\"heavy\"}": 0.524,
+      "boss": 0.975
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 0.6395
+   }
+  },
+  {
+   "slot": "프라임드 포인트 블랭크",
+   "best": [
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 1.0786,
+     "per": {
+      "crowd": 1.116,
+      "crowd+{\"killRamp\":false}": 1.101,
+      "single+{\"tier\":\"heavy\"}": 1.204,
+      "boss": 0.915
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.0515,
+     "per": {
+      "crowd": 0.966,
+      "crowd+{\"killRamp\":false}": 1.087,
+      "single+{\"tier\":\"heavy\"}": 1.301,
+      "boss": 0.895
+     }
+    },
+    {
+     "ko": "마그네틱 스트레이프",
+     "u45": false,
+     "geo": 0.9542,
+     "per": {
+      "crowd": 1.099,
+      "crowd+{\"killRamp\":false}": 1.131,
+      "single+{\"tier\":\"heavy\"}": 1.071,
+      "boss": 0.623
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.0515
+   }
+  },
+  {
+   "slot": "크리티컬 디셀러레이션",
+   "best": [
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 1.1271,
+     "per": {
+      "crowd": 1.046,
+      "crowd+{\"killRamp\":false}": 0.945,
+      "single+{\"tier\":\"heavy\"}": 1.096,
+      "boss": 1.491
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.0251,
+     "per": {
+      "crowd": 0.906,
+      "crowd+{\"killRamp\":false}": 0.847,
+      "single+{\"tier\":\"heavy\"}": 1.128,
+      "boss": 1.277
+     }
+    },
+    {
+     "ko": "마그네틱 스트레이프",
+     "u45": false,
+     "geo": 0.9591,
+     "per": {
+      "crowd": 1.043,
+      "crowd+{\"killRamp\":false}": 0.986,
+      "single+{\"tier\":\"heavy\"}": 0.9,
+      "boss": 0.914
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.0251
+   }
+  },
+  {
+   "slot": "프라임드 래비지",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.1581,
+     "per": {
+      "crowd": 1.013,
+      "crowd+{\"killRamp\":false}": 0.956,
+      "single+{\"tier\":\"heavy\"}": 1.26,
+      "boss": 1.475
+     }
+    },
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 1.1562,
+     "per": {
+      "crowd": 1.106,
+      "crowd+{\"killRamp\":false}": 1.029,
+      "single+{\"tier\":\"heavy\"}": 1.119,
+      "boss": 1.404
+     }
+    },
+    {
+     "ko": "마그네틱 스트레이프",
+     "u45": false,
+     "geo": 0.9952,
+     "per": {
+      "crowd": 1.099,
+      "crowd+{\"killRamp\":false}": 1.047,
+      "single+{\"tier\":\"heavy\"}": 0.898,
+      "boss": 0.949
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.1581
+   }
+  },
+  {
+   "slot": "프라임드 칠링 그래스프",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.0947,
+     "per": {
+      "crowd": 0.949,
+      "crowd+{\"killRamp\":false}": 0.935,
+      "single+{\"tier\":\"heavy\"}": 1.115,
+      "boss": 1.45
+     }
+    },
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 1.0592,
+     "per": {
+      "crowd": 0.995,
+      "crowd+{\"killRamp\":false}": 0.898,
+      "single+{\"tier\":\"heavy\"}": 1.036,
+      "boss": 1.36
+     }
+    },
+    {
+     "ko": "마그네틱 스트레이프",
+     "u45": false,
+     "geo": 1.0146,
+     "per": {
+      "crowd": 1.094,
+      "crowd+{\"killRamp\":false}": 1.064,
+      "single+{\"tier\":\"heavy\"}": 0.88,
+      "boss": 1.035
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.0947
+   }
+  },
+  {
+   "slot": "프리지드 블래스트",
+   "best": [
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 1.4027,
+     "per": {
+      "crowd": 1.294,
+      "crowd+{\"killRamp\":false}": 1.172,
+      "single+{\"tier\":\"heavy\"}": 1.327,
+      "boss": 1.923
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.3168,
+     "per": {
+      "crowd": 1.21,
+      "crowd+{\"killRamp\":false}": 1.123,
+      "single+{\"tier\":\"heavy\"}": 1.26,
+      "boss": 1.756
+     }
+    },
+    {
+     "ko": "마그네틱 스트레이프",
+     "u45": false,
+     "geo": 1.1879,
+     "per": {
+      "crowd": 1.248,
+      "crowd+{\"killRamp\":false}": 1.196,
+      "single+{\"tier\":\"heavy\"}": 1.085,
+      "boss": 1.229
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.3168
+   }
+  },
+  {
+   "slot": "샷건 배러지",
+   "best": [
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 1.1005,
+     "per": {
+      "crowd": 1.012,
+      "crowd+{\"killRamp\":false}": 0.878,
+      "single+{\"tier\":\"heavy\"}": 1.021,
+      "boss": 1.615
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.024,
+     "per": {
+      "crowd": 0.898,
+      "crowd+{\"killRamp\":false}": 0.813,
+      "single+{\"tier\":\"heavy\"}": 1.021,
+      "boss": 1.475
+     }
+    },
+    {
+     "ko": "마그네틱 스트레이프",
+     "u45": false,
+     "geo": 1.0233,
+     "per": {
+      "crowd": 1.083,
+      "crowd+{\"killRamp\":false}": 0.95,
+      "single+{\"tier\":\"heavy\"}": 0.94,
+      "boss": 1.133
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.024
+   }
+  },
+  {
+   "slot": "애시드 쉘즈",
+   "best": [
+    {
+     "ko": "클립 델리게이션",
+     "u45": false,
+     "geo": 0.9785,
+     "per": {
+      "crowd": 0.564,
+      "crowd+{\"killRamp\":false}": 0.481,
+      "single+{\"tier\":\"heavy\"}": 1.47,
+      "boss": 2.301
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 0.9349,
+     "per": {
+      "crowd": 0.532,
+      "crowd+{\"killRamp\":false}": 0.459,
+      "single+{\"tier\":\"heavy\"}": 1.47,
+      "boss": 2.128
+     }
+    },
+    {
+     "ko": "마그네틱 스트레이프",
+     "u45": false,
+     "geo": 0.8103,
+     "per": {
+      "crowd": 0.497,
+      "crowd+{\"killRamp\":false}": 0.452,
+      "single+{\"tier\":\"heavy\"}": 1.285,
+      "boss": 1.493
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 0.9349
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "FB>CD",
+   "mods": [
+    "갈바나이즈드 헬",
+    "프라임드 포인트 블랭크",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "프라임드 칠링 그래스프",
+    "클립 델리게이션",
+    "샷건 배러지",
+    "애시드 쉘즈"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.47+slash0.08+punct0.08+viral2.02",
+   "stat": {
+    "cc": 0.63,
+    "cd": 6.03,
+    "sc": 0.682,
+    "rate": 3.93,
+    "fr": 5.75,
+    "ms": 26.5,
+    "mag": 20,
+    "tMag": 3.48,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.4027,
+   "per": {
+    "crowd": 1.294,
+    "crowd+{\"killRamp\":false}": 1.172,
+    "single+{\"tier\":\"heavy\"}": 1.327,
+    "boss": 1.923
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "FB>CR",
+   "mods": [
+    "갈바나이즈드 헬",
+    "프라임드 포인트 블랭크",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "프라임드 칠링 그래스프",
+    "코스틱 루이네이트",
+    "샷건 배러지",
+    "애시드 쉘즈"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.47+slash0.08+punct0.08+viral2.02+corr0.60",
+   "stat": {
+    "cc": 0.63,
+    "cd": 6.95,
+    "sc": 0.21,
+    "rate": 3.93,
+    "fr": 5.75,
+    "ms": 15.25,
+    "mag": 20,
+    "tMag": 3.48,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.3168,
+   "per": {
+    "crowd": 1.21,
+    "crowd+{\"killRamp\":false}": 1.123,
+    "single+{\"tier\":\"heavy\"}": 1.26,
+    "boss": 1.756
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "FB>CD PR>CR",
+   "mods": [
+    "갈바나이즈드 헬",
+    "프라임드 포인트 블랭크",
+    "크리티컬 디셀러레이션",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "클립 델리게이션",
+    "샷건 배러지",
+    "애시드 쉘즈"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.47+slash0.08+punct0.08+viral2.02+corr0.60",
+   "stat": {
+    "cc": 0.63,
+    "cd": 4.42,
+    "sc": 0.682,
+    "rate": 3.93,
+    "fr": 5.75,
+    "ms": 26.5,
+    "mag": 20,
+    "tMag": 3.48,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.7593,
+   "per": {
+    "crowd": 1.386,
+    "crowd+{\"killRamp\":false}": 1.195,
+    "single+{\"tier\":\"heavy\"}": 1.937,
+    "boss": 2.986
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "FB>CD CrD>CR",
+   "mods": [
+    "갈바나이즈드 헬",
+    "프라임드 포인트 블랭크",
+    "코스틱 루이네이트",
+    "프라임드 래비지",
+    "프라임드 칠링 그래스프",
+    "클립 델리게이션",
+    "샷건 배러지",
+    "애시드 쉘즈"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.47+slash0.08+punct0.08+viral2.02+corr0.60",
+   "stat": {
+    "cc": 0.21,
+    "cd": 6.95,
+    "sc": 0.682,
+    "rate": 4.15,
+    "fr": 6.25,
+    "ms": 26.5,
+    "mag": 20,
+    "tMag": 3.2,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.6293,
+   "per": {
+    "crowd": 1.238,
+    "crowd+{\"killRamp\":false}": 1.163,
+    "single+{\"tier\":\"heavy\"}": 1.757,
+    "boss": 2.787
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "best",
+   "mods": [
+    "클립 델리게이션",
+    "코스틱 루이네이트",
+    "갈바나이즈드 헬",
+    "마그네틱 스트레이프",
+    "프라임드 포인트 블랭크",
+    "프라임드 칠링 그래스프",
+    "샷건 배러지",
+    "애시드 쉘즈"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "impact0.47+slash0.08+punct0.08+viral2.02+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.21,
+    "cd": 4.42,
+    "sc": 0.682,
+    "rate": 4.57,
+    "fr": 7.25,
+    "ms": 26.5,
+    "mag": 20,
+    "tMag": 2.76,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.8804,
+   "per": {
+    "crowd": 1.614,
+    "crowd+{\"killRamp\":false}": 1.395,
+    "single+{\"tier\":\"heavy\"}": 1.79,
+    "boss": 3.101
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "nEval": 1268,
+ "errs": []
+}

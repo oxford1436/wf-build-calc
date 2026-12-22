@@ -1,0 +1,41 @@
+{
+ "w": "torid",
+ "a": 3,
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single+{\"tier\":\"heavy\"}": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "코스틱 없는 최선",
+  "ids": [
+   "galvanized_chamber",
+   "serration",
+   "critical_delay",
+   "vital_sense",
+   "vile_acceleration",
+   "primed_cryo_rounds",
+   "infected_clip",
+   "hellfire"
+  ],
+  "arcane": "primary_merciless"
+ },
+ "variants": [
+  {
+   "n": "새 최선",
+   "mods": [
+    "Galvanized Chamber",
+    "Caustic Induction",
+    "Critical Delay",
+    "Vital Sense",
+    "Serration",
+    "Primed Cryo Rounds",
+    "Hammer Shot",
+    "Vile Acceleration"
+   ]
+  }
+ ],
+ "search": false,
+ "exclude": "^Primed Shred"
+}

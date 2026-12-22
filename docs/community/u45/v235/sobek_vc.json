@@ -1,0 +1,56 @@
+{
+ "w": "kuva_sobek",
+ "a": 0,
+ "f": {
+  "valtype": "cold",
+  "valpct": "60"
+ },
+ "val": {
+  "type": "cold",
+  "pct": 0.6
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single+{\"tier\":\"heavy\"}": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "냉기 A",
+  "mods": [
+   "Galvanized Hell",
+   "Primed Point Blank",
+   "Critical Deceleration",
+   "Primed Ravage",
+   "Toxic Barrage",
+   "Contagious Spread",
+   "Shotgun Barrage",
+   "Acid Shells"
+  ],
+  "arcane": "primary_merciless"
+ },
+ "variants": [
+  {
+   "n": "CS>CD",
+   "swap": {
+    "Contagious Spread": "Clip Delegation"
+   }
+  },
+  {
+   "n": "CS>CR",
+   "swap": {
+    "Contagious Spread": "Caustic Ruinate"
+   }
+  },
+  {
+   "n": "CS>CD PR>CR",
+   "swap": {
+    "Contagious Spread": "Clip Delegation",
+    "Primed Ravage": "Caustic Ruinate"
+   }
+  }
+ ],
+ "search": false,
+ "lock": [],
+ "exclude": "^Primed Shred"
+}

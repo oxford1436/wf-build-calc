@@ -1,0 +1,76 @@
+{
+ "w": "kuva_sobek",
+ "a": 0,
+ "f": {
+  "valtype": "tox",
+  "valpct": "60"
+ },
+ "val": {
+  "type": "tox",
+  "pct": 0.6
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single+{\"tier\":\"heavy\"}": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "10-14 A",
+  "mods": [
+   "Galvanized Hell",
+   "Primed Point Blank",
+   "Critical Deceleration",
+   "Primed Ravage",
+   "Primed Chilling Grasp",
+   "Frigid Blast",
+   "Shotgun Barrage",
+   "Acid Shells"
+  ],
+  "arcane": "primary_merciless"
+ },
+ "variants": [
+  {
+   "n": "FB>CD",
+   "swap": {
+    "Frigid Blast": "Clip Delegation"
+   }
+  },
+  {
+   "n": "FB>CR",
+   "swap": {
+    "Frigid Blast": "Caustic Ruinate"
+   }
+  },
+  {
+   "n": "FB>CD PR>CR",
+   "swap": {
+    "Frigid Blast": "Clip Delegation",
+    "Primed Ravage": "Caustic Ruinate"
+   }
+  },
+  {
+   "n": "FB>CD CrD>CR",
+   "swap": {
+    "Frigid Blast": "Clip Delegation",
+    "Critical Deceleration": "Caustic Ruinate"
+   }
+  },
+  {
+   "n": "best",
+   "mods": [
+    "Clip Delegation",
+    "Caustic Ruinate",
+    "Galvanized Hell",
+    "Magnetic Strafe",
+    "Primed Point Blank",
+    "Primed Chilling Grasp",
+    "Shotgun Barrage",
+    "Acid Shells"
+   ]
+  }
+ ],
+ "search": false,
+ "lock": [],
+ "exclude": "^Primed Shred"
+}

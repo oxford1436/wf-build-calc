@@ -1109,6 +1109,17 @@
       const g2 = 1 - Math.exp(-hitsS * cc0.p * cc0.dur);
       galeG = Math.min(0.99, 1 - (1 - galeG) * (1 - g2));
     }
+    // v2.35 Shotgun Chipflip (src/mods.js): the share of time each 5 s buff is up. Pellets per shot = pellets × multishot (whole number:
+    // the two neighbours, weighted); each lands on a weak point with chance o.hs. A shot with ≥ 3 body hits starts/refreshes the crit
+    // damage buff, ≥ 3 weak point hits the crit chance buff. Both add to the mod bonuses.
+    if (arc && arc.chip && !isMeleeKind(atk.kind)) {
+      const cf = arc.chip, pel = ((parentAtk || atk).pellets || atk.pellets || 1) * Math.max(0, 1 + a.ms + (ext.msAdd || 0)), hsP = Math.min(1, Math.max(0, o.hs || 0));
+      const atLeast = (n, q) => { if (q >= 1) return n >= cf.n ? 1 : 0; let r = 0, c = 1; for (let k = 0; k <= n; k++) { if (k >= cf.n) r += c * Math.pow(q, k) * Math.pow(1 - q, n - k); c = c * (n - k) / (k + 1); } return r; };
+      const lo = Math.floor(pel + 1e-9), w = pel - lo, chance = (q) => q > 0 ? (1 - w) * atLeast(lo, q) + w * atLeast(lo + 1, q) : 0;
+      const shots = (atk.fr || 1) * Math.max(0.05, 1 + a.fr + a.frneg + (ext.frAdd || 0)) * cf.t;   // shots fired within one buff duration
+      const up = (p) => p >= 1 ? 1 : 1 - Math.pow(1 - p, Math.max(1, shots));
+      a.cd += cf.cd * up(chance(1 - hsP)); a.cc += cf.cc * up(chance(hsP));
+    }
     // v2.10 innate Ammo Efficiency (wiki AX-52 "When hip-firing, the weapon has +75% ammo efficiency"; Velox "innate 20% Ammo
     // Efficiency"), added to the modded stat before the 75% cap
     if (weapon.ammoEffInnate && !isMeleeKind(atk.kind) && !(weapon.ammoEffInnate.hip && o.aim)) a.ammoEff = (a.ammoEff || 0) + weapon.ammoEffInnate.eff;

@@ -1,0 +1,72 @@
+{
+ "w": "kuva_tonkor",
+ "cyte": true,
+ "f": {
+  "valtype": "tox",
+  "valpct": "60",
+  "level": "150",
+  "steel": true,
+  "scenario": "crowd"
+ },
+ "val": {
+  "type": "tox",
+  "pct": 0.6
+ },
+ "patch": {
+  "resupplyElem": "viral"
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single+{\"tier\":\"heavy\"}": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "12-20",
+  "mods": [
+   "Galvanized Chamber",
+   "Primed Firestorm",
+   "Vital Sense",
+   "Vile Acceleration",
+   "Riven",
+   "Serration",
+   "Primed Magazine Warp",
+   "Critical Delay"
+  ],
+  "arcane": "primary_merciless",
+  "rivStats": [
+   [
+    "cd",
+    1.114
+   ],
+   [
+    "ms",
+    1.114
+   ],
+   [
+    "ammoeff",
+    0.557
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "다크샷",
+   "swap": {},
+   "arcane": "primary_darkshot"
+  },
+  {
+   "n": "코스틱(크딜)",
+   "swap": {
+    "Critical Delay": "Caustic Induction"
+   }
+  },
+  {
+   "n": "코스틱(바이탈)",
+   "swap": {
+    "Vital Sense": "Caustic Induction"
+   }
+  }
+ ],
+ "search": false
+}

@@ -1,0 +1,594 @@
+{
+ "atk": "인카논 형태",
+ "evo": {
+  "2": 1,
+  "3": 2,
+  "4": 0
+ },
+ "scen": [
+  "crowd",
+  "crowd+{\"killRamp\":false}",
+  "single",
+  "boss"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 7.394293908964977,
+   "crowd+{\"killRamp\":false}": 7.647096983453202,
+   "single": 8.370222643344588,
+   "boss": 0.14652841715112624
+  },
+  "lay": "impact0.20+slash0.30+punct0.50+corr3.25",
+  "stat": {
+   "cc": 1.49,
+   "cd": 8.85,
+   "sc": 1.032,
+   "rate": 24.75,
+   "fr": 24.75,
+   "ms": 4.65,
+   "mag": 270,
+   "tMag": 10.91,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "프라임드 피스톨 갬빗",
+   "갈바나이즈드 샷",
+   "갈바나이즈드 디퓨젼",
+   "머시리스 건파이트",
+   "프라임드 컨벌션",
+   "프라임드 타겟 크래커",
+   "리썰 토렌트",
+   "피스톨 페스틸런스"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "프라임드 피스톨 갬빗",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.3651,
+     "per": {
+      "crowd": 1.057,
+      "crowd+{\"killRamp\":false}": 1.06,
+      "single": 1.167,
+      "boss": 2.655
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.3651,
+     "per": {
+      "crowd": 1.057,
+      "crowd+{\"killRamp\":false}": 1.06,
+      "single": 1.167,
+      "boss": 2.655
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.3301,
+     "per": {
+      "crowd": 1.014,
+      "crowd+{\"killRamp\":false}": 1.026,
+      "single": 1.464,
+      "boss": 2.055
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 1.3651
+   }
+  },
+  {
+   "slot": "갈바나이즈드 샷",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.1418,
+     "per": {
+      "crowd": 0.94,
+      "crowd+{\"killRamp\":false}": 0.921,
+      "single": 0.636,
+      "boss": 3.083
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.1418,
+     "per": {
+      "crowd": 0.94,
+      "crowd+{\"killRamp\":false}": 0.921,
+      "single": 0.636,
+      "boss": 3.083
+     }
+    },
+    {
+     "ko": "어거 팩트",
+     "u45": false,
+     "geo": 0.8094,
+     "per": {
+      "crowd": 0.769,
+      "crowd+{\"killRamp\":false}": 0.771,
+      "single": 0.39,
+      "boss": 1.858
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 1.1418
+   }
+  },
+  {
+   "slot": "갈바나이즈드 디퓨젼",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.0844,
+     "per": {
+      "crowd": 0.932,
+      "crowd+{\"killRamp\":false}": 0.936,
+      "single": 0.722,
+      "boss": 2.195
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.0844,
+     "per": {
+      "crowd": 0.932,
+      "crowd+{\"killRamp\":false}": 0.936,
+      "single": 0.722,
+      "boss": 2.195
+     }
+    },
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.0586,
+     "per": {
+      "crowd": 0.919,
+      "crowd+{\"killRamp\":false}": 0.907,
+      "single": 0.861,
+      "boss": 1.751
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 1.0844
+   }
+  },
+  {
+   "slot": "머시리스 건파이트",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.2789,
+     "per": {
+      "crowd": 0.933,
+      "crowd+{\"killRamp\":false}": 0.934,
+      "single": 1.167,
+      "boss": 2.633
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.2789,
+     "per": {
+      "crowd": 0.933,
+      "crowd+{\"killRamp\":false}": 0.934,
+      "single": 1.167,
+      "boss": 2.633
+     }
+    },
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.2453,
+     "per": {
+      "crowd": 0.893,
+      "crowd+{\"killRamp\":false}": 0.9,
+      "single": 1.464,
+      "boss": 2.046
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 1.2789
+   }
+  },
+  {
+   "slot": "프라임드 컨벌션",
+   "best": [
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.1229,
+     "per": {
+      "crowd": 0.968,
+      "crowd+{\"killRamp\":false}": 0.964,
+      "single": 1.096,
+      "boss": 1.553
+     }
+    },
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.1051,
+     "per": {
+      "crowd": 0.946,
+      "crowd+{\"killRamp\":false}": 0.964,
+      "single": 1.096,
+      "boss": 1.491
+     }
+    },
+    {
+     "ko": "크랙 샷",
+     "u45": true,
+     "geo": 1.0983,
+     "per": {
+      "crowd": 0.944,
+      "crowd+{\"killRamp\":false}": 0.964,
+      "single": 1.096,
+      "boss": 1.458
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.0983
+   }
+  },
+  {
+   "slot": "프라임드 타겟 크래커",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.1339,
+     "per": {
+      "crowd": 0.982,
+      "crowd+{\"killRamp\":false}": 0.988,
+      "single": 0.888,
+      "boss": 1.92
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.1339,
+     "per": {
+      "crowd": 0.982,
+      "crowd+{\"killRamp\":false}": 0.988,
+      "single": 0.888,
+      "boss": 1.92
+     }
+    },
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.117,
+     "per": {
+      "crowd": 0.949,
+      "crowd+{\"killRamp\":false}": 0.964,
+      "single": 1.096,
+      "boss": 1.553
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 1.1339
+   }
+  },
+  {
+   "slot": "리썰 토렌트",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.1181,
+     "per": {
+      "crowd": 0.981,
+      "crowd+{\"killRamp\":false}": 0.981,
+      "single": 0.848,
+      "boss": 1.914
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.1181,
+     "per": {
+      "crowd": 0.981,
+      "crowd+{\"killRamp\":false}": 0.981,
+      "single": 0.848,
+      "boss": 1.914
+     }
+    },
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.0894,
+     "per": {
+      "crowd": 0.916,
+      "crowd+{\"killRamp\":false}": 0.937,
+      "single": 1.065,
+      "boss": 1.542
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 1.1181
+   }
+  },
+  {
+   "slot": "피스톨 페스틸런스",
+   "best": [
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 1.3577,
+     "per": {
+      "crowd": 1.063,
+      "crowd+{\"killRamp\":false}": 1.055,
+      "single": 1.13,
+      "boss": 2.682
+     }
+    },
+    {
+     "ko": "킨바운드 호넷 스트라이크",
+     "u45": true,
+     "geo": 1.3577,
+     "per": {
+      "crowd": 1.063,
+      "crowd+{\"killRamp\":false}": 1.055,
+      "single": 1.13,
+      "boss": 2.682
+     }
+    },
+    {
+     "ko": "킨바운드 건슬링어",
+     "u45": true,
+     "geo": 1.1899,
+     "per": {
+      "crowd": 1.076,
+      "crowd+{\"killRamp\":false}": 1.089,
+      "single": 1.248,
+      "boss": 1.37
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 1.3577
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "s2",
+   "mods": [
+    "호넷 스트라이크",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "프라임드 컨벌션",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "피스톨 페스틸런스"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+corr3.25",
+   "stat": {
+    "cc": 1.21,
+    "cd": 8.85,
+    "sc": 1.032,
+    "rate": 24.75,
+    "fr": 24.75,
+    "ms": 4.65,
+    "mag": 270,
+    "tMag": 10.91,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.3651,
+   "per": {
+    "crowd": 1.057,
+    "crowd+{\"killRamp\":false}": 1.06,
+    "single": 1.167,
+    "boss": 2.655
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "s3",
+   "mods": [
+    "프라임드 피스톨 갬빗",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트",
+    "패서전 라운즈",
+    "프라임드 타겟 크래커",
+    "리썰 토렌트",
+    "프라임드 히티드 차지"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+gas3.55",
+   "stat": {
+    "cc": 1.49,
+    "cd": 8.85,
+    "sc": 0.774,
+    "rate": 24.75,
+    "fr": 24.75,
+    "ms": 4.65,
+    "mag": 270,
+    "tMag": 10.91,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.724,
+   "per": {
+    "crowd": 0.81,
+    "crowd+{\"killRamp\":false}": 0.834,
+    "single": 0.601,
+    "boss": 0.677
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "found": [
+  {
+   "n": "found from 리벤 없음",
+   "mods": [
+    "프라임드 피스톨 갬빗",
+    "갈바나이즈드 샷",
+    "갈바나이즈드 디퓨젼",
+    "킨바운드 건슬링어",
+    "딥 프리즈",
+    "킨바운드 호넷 스트라이크",
+    "프라임드 타겟 크래커",
+    "코스틱 포튜이티"
+   ],
+   "arcane": "secondary_encumber",
+   "lay": "impact0.20+slash0.30+punct0.50+viral1.90+corr0.60",
+   "stat": {
+    "cc": 1.014,
+    "cd": 7.5,
+    "sc": 0.774,
+    "rate": 36.56,
+    "fr": 36.56,
+    "ms": 4.05,
+    "mag": 270,
+    "tMag": 7.38,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 2.135,
+   "per": {
+    "crowd": 1.039,
+    "crowd+{\"killRamp\":false}": 1.018,
+    "single": 2.716,
+    "boss": 7.233
+   },
+   "ids": [
+    "primed_pistol_gambit",
+    "galvanized_shot",
+    "galvanized_diffusion",
+    "kinbound_gunslinger",
+    "deep_freeze",
+    "kinbound_hornet_strike",
+    "primed_target_cracker",
+    "caustic_fortuity"
+   ]
+  },
+  {
+   "n": "found from s2",
+   "mods": [
+    "킨바운드 호넷 스트라이크",
+    "딥 프리즈",
+    "갈바나이즈드 디퓨젼",
+    "킨바운드 건슬링어",
+    "코스틱 포튜이티",
+    "프라임드 타겟 크래커",
+    "갈바나이즈드 샷",
+    "리썰 토렌트"
+   ],
+   "arcane": "secondary_enervate",
+   "lay": "impact0.20+slash0.30+punct0.50+viral1.90+corr0.60",
+   "stat": {
+    "cc": 1.284,
+    "cd": 7.5,
+    "sc": 0.774,
+    "rate": 43.31,
+    "fr": 43.31,
+    "ms": 4.65,
+    "mag": 270,
+    "tMag": 6.23,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 2.3753,
+   "per": {
+    "crowd": 1.058,
+    "crowd+{\"killRamp\":false}": 1.028,
+    "single": 2.637,
+    "boss": 11.095
+   },
+   "ids": [
+    "kinbound_hornet_strike",
+    "deep_freeze",
+    "galvanized_diffusion",
+    "kinbound_gunslinger",
+    "caustic_fortuity",
+    "primed_target_cracker",
+    "galvanized_shot",
+    "lethal_torrent"
+   ]
+  },
+  {
+   "n": "found from s3",
+   "mods": [
+    "딥 프리즈",
+    "갈바나이즈드 샷",
+    "프라임드 피스톨 갬빗",
+    "킨바운드 건슬링어",
+    "킨바운드 호넷 스트라이크",
+    "코스틱 포튜이티",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 타겟 크래커"
+   ],
+   "arcane": "secondary_encumber",
+   "lay": "impact0.20+slash0.30+punct0.50+viral1.90+corr0.60",
+   "stat": {
+    "cc": 1.014,
+    "cd": 7.5,
+    "sc": 0.774,
+    "rate": 36.56,
+    "fr": 36.56,
+    "ms": 4.05,
+    "mag": 270,
+    "tMag": 7.38,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 2.135,
+   "per": {
+    "crowd": 1.039,
+    "crowd+{\"killRamp\":false}": 1.018,
+    "single": 2.716,
+    "boss": 7.233
+   },
+   "ids": [
+    "deep_freeze",
+    "galvanized_shot",
+    "primed_pistol_gambit",
+    "kinbound_gunslinger",
+    "kinbound_hornet_strike",
+    "caustic_fortuity",
+    "galvanized_diffusion",
+    "primed_target_cracker"
+   ]
+  }
+ ],
+ "nEval": 13312,
+ "errs": []
+}

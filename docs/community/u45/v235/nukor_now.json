@@ -1,0 +1,45 @@
+{
+ "w": "kuva_nukor",
+ "a": 0,
+ "f": {
+  "valtype": "mag",
+  "valpct": "37.8"
+ },
+ "val": {
+  "type": "mag",
+  "pct": 0.378
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "seed",
+  "mods": [
+   "Galvanized Diffusion",
+   "Galvanized Shot",
+   "Primed Target Cracker",
+   "Lethal Torrent",
+   "Jolt",
+   "Pistol Pestilence",
+   "Primed Heated Charge",
+   "Magnetic Might"
+  ],
+  "arcane": "secondary_enervate"
+ },
+ "variants": [
+  {
+   "n": "s2",
+   "swap": {
+    "Magnetic Might": "Frostbite",
+    "Jolt": "Primed Pistol Gambit"
+   },
+   "seed": true
+  }
+ ],
+ "search": true,
+ "fixArc": true,
+ "exclude": "^Primed Shred"
+}

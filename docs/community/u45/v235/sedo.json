@@ -1,0 +1,80 @@
+{
+ "w": "cedo_prime",
+ "weights": {
+  "crowd+{\"factions\":[\"grineer\"]}": 1,
+  "crowd+{\"factions\":[\"corpus\"]}": 1,
+  "crowd+{\"factions\":[\"infested\"]}": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single": 1,
+  "single+{\"tier\":\"heavy\"}": 1
+ },
+ "elemOrder": [
+  "tox",
+  "elec",
+  "cold"
+ ],
+ "build": {
+  "n": "10-23 세팅",
+  "mods": [
+   "Galvanized Hell",
+   "Galvanized Savvy",
+   "Critical Deceleration",
+   "Primed Ravage",
+   "Riven",
+   "Primed Charged Shell",
+   "Primed Chilling Grasp",
+   "Magnetic Strafe"
+  ],
+  "arcane": "primary_blight",
+  "rivStats": [
+   [
+    "tox",
+    1.082
+   ],
+   [
+    "cc",
+    1.093
+   ],
+   [
+    "ms",
+    1.463
+   ],
+   [
+    "fac_c",
+    -0.37
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "12-12 추천",
+   "swap": {
+    "Primed Charged Shell": "Caustic Ruinate"
+   },
+   "seed": true
+  },
+  {
+   "n": "지금 + 칩플립",
+   "swap": {},
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "12-12 + 칩플립",
+   "swap": {
+    "Primed Charged Shell": "Caustic Ruinate"
+   },
+   "arcane": "shotgun_chipflip"
+  },
+  {
+   "n": "12-12 + 머시리스",
+   "swap": {
+    "Primed Charged Shell": "Caustic Ruinate"
+   },
+   "arcane": "primary_merciless"
+  }
+ ],
+ "search": true,
+ "fixArc": false,
+ "a": 0,
+ "pairs": 10
+}

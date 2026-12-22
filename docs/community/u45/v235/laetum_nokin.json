@@ -1,0 +1,64 @@
+{
+ "w": "laetum",
+ "a": 3,
+ "evo": {
+  "2": 1,
+  "3": 0,
+  "4": 1,
+  "5": 2
+ },
+ "patch": {
+  "defaults": {
+   "blastKillShot": false
+  }
+ },
+ "weights": {
+  "crowd": 1,
+  "boss": 1,
+  "single+{\"hpMult\":10}": 1
+ },
+ "build": {
+  "n": "사용자 완성",
+  "mods": [
+   "Galvanized Diffusion",
+   "Anemic Agility",
+   "Lethal Torrent",
+   "Riven",
+   "Pistol Pestilence",
+   "Primed Target Cracker",
+   "Primed Convulsion",
+   "Primed Heated Charge"
+  ],
+  "arcane": "secondary_enervate",
+  "rivStats": [
+   [
+    "cd",
+    1.039
+   ],
+   [
+    "viralm",
+    1.083
+   ],
+   [
+    "ms",
+    1.439
+   ],
+   [
+    "impact",
+    -1.563
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "코스틱 포튜이티(컨벌션)",
+   "swap": {
+    "Primed Convulsion": "Caustic Fortuity"
+   },
+   "seed": true
+  }
+ ],
+ "search": true,
+ "exclude": "Kinbound",
+ "pairs": 10
+}

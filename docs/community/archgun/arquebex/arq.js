@@ -30,7 +30,9 @@ const AM = [
   ["cbul", "차지드 불릿", "Charged Bullets", { elec: 0.6, sc: 0.6 }, { pol: "madurai", drain: 7 }],
   ["ccas", "컨테미네이션 케이싱", "Contamination Casing", { tox: 0.6, sc: 0.6 }, { pol: "madurai", drain: 7 }],
   ["mm", "모디파이드 뮤니션즈", "Modified Munitions", { sc: 0.6 }, { pol: "vazarin", drain: 9 }],
-  ["cbl", "코멧 블래스트", "Comet Blast", { impact: 0.9 }, { pol: "naramon", drain: 7 }],
+  ["cbl", "코멧 블래스트", "Comet Blast", { impact: 1.5 }, { pol: "naramon", drain: 7 }],   // Update 45: 90 -> 150 (Mods.json 2026-12-22)
+  ["cbar", "코스틱 바릴레", "Caustic Barillet", { corrm: 0.6 }, { pol: "madurai", drain: 7 }],   // Update 45
+  ["tau", "센세이트 배럴", "Sensate Barrel", { taum: 1.2 }, { pol: "naramon", drain: 9 }],   // Update 45
 ].map(([id, ko, en, eff, x]) => Object.assign({ id: "arq_" + id, ko, en, compat: ["archgun"], eff }, x));
 const base = { cc: 0.5, cd: 3, sc: 0.5, fr: 3.3333335, pellets: 1, mag: 10, reload: 0, ammoCost: 0 };
 const W = {

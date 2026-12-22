@@ -1,0 +1,88 @@
+{
+ "w": "sancti_magistar",
+ "a": 2,
+ "evo": {
+  "2": 1,
+  "3": 0,
+  "4": 2
+ },
+ "f": {
+  "rivmode": "none",
+  "frame": "wukong_prime",
+  "aura": "ready_steel",
+  "fa0": "아케인 퓨리",
+  "fa1": "아케인 스트라이크",
+  "energy": "556",
+  "strength": "190",
+  "duration": "209",
+  "range": "34",
+  "efficiency": "160",
+  "sh0": "v_mcd",
+  "tau0": true,
+  "sh1": "v_mcd",
+  "tau1": true,
+  "sh2": "v_mcd",
+  "tau2": true,
+  "sh3": "a_cast",
+  "sh4": "a_cast"
+ },
+ "mb": [
+  "nira_hatred",
+  "nira_anguish",
+  "tenacious_bond"
+ ],
+ "weights": {
+  "crowd": 1,
+  "boss": 1,
+  "single+{\"tier\":\"heavy\",\"hpMult\":4}": 1
+ },
+ "build": {
+  "n": "사용자 장착 리벤",
+  "mods": [
+   "Galvanized Reflex",
+   "Riven",
+   "Focus Radon",
+   "Corrupt Charge",
+   "Blood Rush",
+   "Galvanized Steel",
+   "Seismic Wave",
+   "Primed Fever Strike"
+  ],
+  "arcane": "melee_exposure",
+  "rivStats": [
+   [
+    "cc",
+    2.193
+   ],
+   [
+    "dmg",
+    1.907
+   ],
+   [
+    "cd",
+    1.107
+   ],
+   [
+    "sc",
+    -0.793
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "포커스 에너지",
+   "swap": {
+    "Focus Radon": "Focus Energy"
+   },
+   "seed": true
+  },
+  {
+   "n": "코스틱 스팬",
+   "swap": {
+    "Primed Fever Strike": "Caustic Span"
+   }
+  }
+ ],
+ "search": true,
+ "fixArc": true
+}

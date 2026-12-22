@@ -1,0 +1,1759 @@
+{
+ "atk": "기본 사격",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"grineer\"]}",
+  "crowd+{\"factions\":[\"corpus\"]}",
+  "crowd+{\"factions\":[\"infested\"]}",
+  "crowd+{\"killRamp\":false}",
+  "single",
+  "single+{\"tier\":\"heavy\"}"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"grineer\"]}": 1.5051781118187766,
+   "crowd+{\"factions\":[\"corpus\"]}": 2.7256827664132204,
+   "crowd+{\"factions\":[\"infested\"]}": 2.56519101536786,
+   "crowd+{\"killRamp\":false}": 2.317664083711022,
+   "single": 1.6172363845586297,
+   "single+{\"tier\":\"heavy\"}": 1.6172363845586297
+  },
+  "lay": "punct1.00+corr2.73+cold1.65+mag0.60",
+  "stat": {
+   "cc": 0.982,
+   "cd": 6.24,
+   "sc": 0.036,
+   "rate": 5.94,
+   "fr": 8.1,
+   "ms": 31.59,
+   "mag": 40,
+   "tMag": 4.94,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "갈바나이즈드 헬",
+   "갈바나이즈드 새비",
+   "크리티컬 디셀러레이션",
+   "프라임드 래비지",
+   "리벤",
+   "프라임드 차지드 쉘",
+   "프라임드 칠링 그래스프",
+   "마그네틱 스트레이프"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "갈바나이즈드 헬",
+   "best": [
+    {
+     "ko": "헬스 체임버",
+     "u45": false,
+     "geo": 0.8495,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.766,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.952,
+      "crowd+{\"factions\":[\"infested\"]}": 0.887,
+      "crowd+{\"killRamp\":false}": 0.854,
+      "single": 0.825,
+      "single+{\"tier\":\"heavy\"}": 0.825
+     }
+    },
+    {
+     "ko": "액셀러레이티드 블래스트",
+     "u45": true,
+     "geo": 0.8153,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.61,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.015,
+      "crowd+{\"factions\":[\"infested\"]}": 0.872,
+      "crowd+{\"killRamp\":false}": 0.822,
+      "single": 0.813,
+      "single+{\"tier\":\"heavy\"}": 0.813
+     }
+    },
+    {
+     "ko": "아토믹 폴아웃",
+     "u45": false,
+     "geo": 0.7967,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.625,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"]}": 0.881,
+      "crowd+{\"killRamp\":false}": 0.802,
+      "single": 0.772,
+      "single+{\"tier\":\"heavy\"}": 0.772
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "액셀러레이티드 블래스트",
+    "geo": 0.8153
+   }
+  },
+  {
+   "slot": "갈바나이즈드 새비",
+   "best": [
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 0.9107,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.742,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.121,
+      "crowd+{\"factions\":[\"infested\"]}": 0.967,
+      "crowd+{\"killRamp\":false}": 0.932,
+      "single": 0.872,
+      "single+{\"tier\":\"heavy\"}": 0.872
+     }
+    },
+    {
+     "ko": "액셀러레이티드 블래스트",
+     "u45": true,
+     "geo": 0.8271,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.615,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.015,
+      "crowd+{\"factions\":[\"infested\"]}": 0.94,
+      "crowd+{\"killRamp\":false}": 0.824,
+      "single": 0.813,
+      "single+{\"tier\":\"heavy\"}": 0.813
+     }
+    },
+    {
+     "ko": "아토믹 폴아웃",
+     "u45": false,
+     "geo": 0.8,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.632,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"]}": 0.891,
+      "crowd+{\"killRamp\":false}": 0.805,
+      "single": 0.772,
+      "single+{\"tier\":\"heavy\"}": 0.772
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "액셀러레이티드 블래스트",
+    "geo": 0.8271
+   }
+  },
+  {
+   "slot": "크리티컬 디셀러레이션",
+   "best": [
+    {
+     "ko": "아토믹 폴아웃",
+     "u45": false,
+     "geo": 1.0056,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.939,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.026,
+      "crowd+{\"factions\":[\"infested\"]}": 0.962,
+      "crowd+{\"killRamp\":false}": 0.965,
+      "single": 1.075,
+      "single+{\"tier\":\"heavy\"}": 1.075
+     }
+    },
+    {
+     "ko": "액셀러레이티드 블래스트",
+     "u45": true,
+     "geo": 0.9737,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.818,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.075,
+      "crowd+{\"factions\":[\"infested\"]}": 0.993,
+      "crowd+{\"killRamp\":false}": 0.977,
+      "single": 1,
+      "single+{\"tier\":\"heavy\"}": 1
+     }
+    },
+    {
+     "ko": "센세이트 쉘",
+     "u45": true,
+     "geo": 0.9552,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.895,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.991,
+      "crowd+{\"factions\":[\"infested\"]}": 0.935,
+      "crowd+{\"killRamp\":false}": 0.942,
+      "single": 0.986,
+      "single+{\"tier\":\"heavy\"}": 0.986
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "액셀러레이티드 블래스트",
+    "geo": 0.9737
+   }
+  },
+  {
+   "slot": "프라임드 래비지",
+   "best": [
+    {
+     "ko": "액셀러레이티드 블래스트",
+     "u45": true,
+     "geo": 0.9252,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.772,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.036,
+      "crowd+{\"factions\":[\"infested\"]}": 0.947,
+      "crowd+{\"killRamp\":false}": 0.921,
+      "single": 0.948,
+      "single+{\"tier\":\"heavy\"}": 0.948
+     }
+    },
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 0.9175,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.875,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.952,
+      "crowd+{\"factions\":[\"infested\"]}": 0.887,
+      "crowd+{\"killRamp\":false}": 0.911,
+      "single": 0.942,
+      "single+{\"tier\":\"heavy\"}": 0.942
+     }
+    },
+    {
+     "ko": "아토믹 폴아웃",
+     "u45": false,
+     "geo": 0.9086,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.812,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.982,
+      "crowd+{\"factions\":[\"infested\"]}": 0.918,
+      "crowd+{\"killRamp\":false}": 0.902,
+      "single": 0.923,
+      "single+{\"tier\":\"heavy\"}": 0.923
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "액셀러레이티드 블래스트",
+    "geo": 0.9252
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "프라임드 차지드 쉘",
+   "best": [
+    {
+     "ko": "코스틱 루이네이트",
+     "u45": true,
+     "geo": 1.1575,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.024,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.026,
+      "crowd+{\"factions\":[\"infested\"]}": 1.09,
+      "crowd+{\"killRamp\":false}": 1.068,
+      "single": 1.403,
+      "single+{\"tier\":\"heavy\"}": 1.403
+     }
+    },
+    {
+     "ko": "스캐터링 인페르노",
+     "u45": false,
+     "geo": 1.0849,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.881,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.026,
+      "crowd+{\"factions\":[\"infested\"]}": 1.09,
+      "crowd+{\"killRamp\":false}": 0.981,
+      "single": 1.299,
+      "single+{\"tier\":\"heavy\"}": 1.299
+     }
+    },
+    {
+     "ko": "블레이즈",
+     "u45": false,
+     "geo": 1.0779,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.881,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.026,
+      "crowd+{\"factions\":[\"infested\"]}": 1.09,
+      "crowd+{\"killRamp\":false}": 0.977,
+      "single": 1.277,
+      "single+{\"tier\":\"heavy\"}": 1.277
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 루이네이트",
+    "geo": 1.1575
+   }
+  },
+  {
+   "slot": "프라임드 칠링 그래스프",
+   "best": [
+    {
+     "ko": "블레이즈",
+     "u45": false,
+     "geo": 0.9975,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1,
+      "crowd+{\"factions\":[\"corpus\"]}": 1,
+      "crowd+{\"factions\":[\"infested\"]}": 0.989,
+      "crowd+{\"killRamp\":false}": 0.996,
+      "single": 1,
+      "single+{\"tier\":\"heavy\"}": 1
+     }
+    },
+    {
+     "ko": "액셀러레이티드 블래스트",
+     "u45": true,
+     "geo": 0.99,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.888,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.047,
+      "crowd+{\"factions\":[\"infested\"]}": 0.964,
+      "crowd+{\"killRamp\":false}": 0.973,
+      "single": 1.039,
+      "single+{\"tier\":\"heavy\"}": 1.039
+     }
+    },
+    {
+     "ko": "칠링 리로드",
+     "u45": false,
+     "geo": 0.9883,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.945,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.018,
+      "crowd+{\"factions\":[\"infested\"]}": 0.944,
+      "crowd+{\"killRamp\":false}": 0.987,
+      "single": 1.02,
+      "single+{\"tier\":\"heavy\"}": 1.02
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "액셀러레이티드 블래스트",
+    "geo": 0.99
+   }
+  },
+  {
+   "slot": "마그네틱 스트레이프",
+   "best": [
+    {
+     "ko": "액셀러레이티드 블래스트",
+     "u45": true,
+     "geo": 0.9628,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.925,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.98,
+      "crowd+{\"factions\":[\"infested\"]}": 0.935,
+      "crowd+{\"killRamp\":false}": 0.942,
+      "single": 0.999,
+      "single+{\"tier\":\"heavy\"}": 0.999
+     }
+    },
+    {
+     "ko": "샷건 배러지",
+     "u45": false,
+     "geo": 0.9446,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 0.862,
+      "crowd+{\"factions\":[\"corpus\"]}": 1,
+      "crowd+{\"factions\":[\"infested\"]}": 0.941,
+      "crowd+{\"killRamp\":false}": 0.94,
+      "single": 0.965,
+      "single+{\"tier\":\"heavy\"}": 0.965
+     }
+    },
+    {
+     "ko": "프라임드 포인트 블랭크",
+     "u45": false,
+     "geo": 0.9396,
+     "per": {
+      "crowd+{\"factions\":[\"grineer\"]}": 1.077,
+      "crowd+{\"factions\":[\"corpus\"]}": 0.871,
+      "crowd+{\"factions\":[\"infested\"]}": 0.89,
+      "crowd+{\"killRamp\":false}": 0.908,
+      "single": 0.953,
+      "single+{\"tier\":\"heavy\"}": 0.953
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "액셀러레이티드 블래스트",
+    "geo": 0.9628
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "지금 / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "프라임드 차지드 쉘",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.00+corr2.73+cold1.65+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 6.24,
+    "sc": 0.036,
+    "rate": 5.94,
+    "fr": 8.1,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.94,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1,
+    "crowd+{\"factions\":[\"corpus\"]}": 1,
+    "crowd+{\"factions\":[\"infested\"]}": 1,
+    "crowd+{\"killRamp\":false}": 1,
+    "single": 1,
+    "single+{\"tier\":\"heavy\"}": 1
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.00+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 5.94,
+    "fr": 8.1,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.94,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1575,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.024,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.026,
+    "crowd+{\"factions\":[\"infested\"]}": 1.09,
+    "crowd+{\"killRamp\":false}": 1.068,
+    "single": 1.403,
+    "single+{\"tier\":\"heavy\"}": 1.403
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CG>AB / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "프라임드 차지드 쉘",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+corr2.73+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 6.24,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.99,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.888,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.047,
+    "crowd+{\"factions\":[\"infested\"]}": 0.964,
+    "crowd+{\"killRamp\":false}": 0.973,
+    "single": 1.039,
+    "single+{\"tier\":\"heavy\"}": 1.039
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>AB / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "액셀러레이티드 블래스트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+viral2.73+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 6.24,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0501,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.68,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.081,
+    "crowd+{\"factions\":[\"infested\"]}": 1.15,
+    "crowd+{\"killRamp\":false}": 0.944,
+    "single": 1.296,
+    "single+{\"tier\":\"heavy\"}": 1.296
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>AB / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 10.66,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 36.63,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2836,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.131,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.174,
+    "crowd+{\"factions\":[\"infested\"]}": 1.19,
+    "crowd+{\"killRamp\":false}": 1.12,
+    "single": 1.59,
+    "single+{\"tier\":\"heavy\"}": 1.59
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 6.41,
+    "fr": 9,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.44,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1164,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.948,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.015,
+    "crowd+{\"factions\":[\"infested\"]}": 1.08,
+    "crowd+{\"killRamp\":false}": 1.008,
+    "single": 1.36,
+    "single+{\"tier\":\"heavy\"}": 1.36
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>Ba / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "샷건 배러지",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.00+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 10.66,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 12.15,
+    "ms": 36.63,
+    "mag": 40,
+    "tMag": 3.29,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2637,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.067,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.199,
+    "crowd+{\"factions\":[\"infested\"]}": 1.18,
+    "crowd+{\"killRamp\":false}": 1.133,
+    "single": 1.544,
+    "single+{\"tier\":\"heavy\"}": 1.544
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR Ra>AB / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "액셀러레이티드 블래스트",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 4.56,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1691,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.908,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.081,
+    "crowd+{\"factions\":[\"infested\"]}": 1.15,
+    "crowd+{\"killRamp\":false}": 1.044,
+    "single": 1.472,
+    "single+{\"tier\":\"heavy\"}": 1.472
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR Ra>Ba / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.00+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 4.56,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 12.15,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.29,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1435,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.857,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.099,
+    "crowd+{\"factions\":[\"infested\"]}": 1.168,
+    "crowd+{\"killRamp\":false}": 1.06,
+    "single": 1.384,
+    "single+{\"tier\":\"heavy\"}": 1.384
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB Ra>Ba / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 4.56,
+    "sc": 0.036,
+    "rate": 8.22,
+    "fr": 13.05,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.07,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0601,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.838,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.048,
+    "crowd+{\"factions\":[\"infested\"]}": 1.042,
+    "crowd+{\"killRamp\":false}": 0.968,
+    "single": 1.266,
+    "single+{\"tier\":\"heavy\"}": 1.266
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB CD>Ba / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "샷건 배러지",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.502,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 8.57,
+    "fr": 13.95,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 2.87,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0683,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.863,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.001,
+    "crowd+{\"factions\":[\"infested\"]}": 1.065,
+    "crowd+{\"killRamp\":false}": 0.956,
+    "single": 1.3,
+    "single+{\"tier\":\"heavy\"}": 1.3
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>AB Ra>Ba / primary_blight",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_blight",
+   "lay": "punct1.90+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 8.02,
+    "sc": 0.036,
+    "rate": 8.9,
+    "fr": 14.85,
+    "ms": 36.63,
+    "mag": 40,
+    "tMag": 2.69,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2969,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.932,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.263,
+    "crowd+{\"factions\":[\"infested\"]}": 1.237,
+    "crowd+{\"killRamp\":false}": 1.169,
+    "single": 1.672,
+    "single+{\"tier\":\"heavy\"}": 1.672
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "지금 / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "프라임드 차지드 쉘",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.00+corr2.73+cold1.65+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 6.24,
+    "sc": 0.036,
+    "rate": 6.33,
+    "fr": 8.1,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.94,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.4244,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.323,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.249,
+    "crowd+{\"factions\":[\"infested\"]}": 1.113,
+    "crowd+{\"killRamp\":false}": 1.493,
+    "single": 1.744,
+    "single+{\"tier\":\"heavy\"}": 1.744
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.00+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 6.33,
+    "fr": 8.1,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.94,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.5312,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.342,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.266,
+    "crowd+{\"factions\":[\"infested\"]}": 1.14,
+    "crowd+{\"killRamp\":false}": 1.47,
+    "single": 2.128,
+    "single+{\"tier\":\"heavy\"}": 2.128
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CG>AB / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "프라임드 차지드 쉘",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+corr2.73+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 6.24,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.4407,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.206,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.309,
+    "crowd+{\"factions\":[\"infested\"]}": 1.157,
+    "crowd+{\"killRamp\":false}": 1.42,
+    "single": 1.857,
+    "single+{\"tier\":\"heavy\"}": 1.857
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>AB / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "액셀러레이티드 블래스트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+viral2.73+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 6.24,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.5254,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.034,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.338,
+    "crowd+{\"factions\":[\"infested\"]}": 1.247,
+    "crowd+{\"killRamp\":false}": 1.422,
+    "single": 2.266,
+    "single+{\"tier\":\"heavy\"}": 2.266
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>AB / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2828,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.847,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.199,
+    "crowd+{\"factions\":[\"infested\"]}": 1.18,
+    "crowd+{\"killRamp\":false}": 1.301,
+    "single": 1.69,
+    "single+{\"tier\":\"heavy\"}": 1.69
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 6.86,
+    "fr": 9,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.44,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.6014,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.393,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.273,
+    "crowd+{\"factions\":[\"infested\"]}": 1.171,
+    "crowd+{\"killRamp\":false}": 1.525,
+    "single": 2.308,
+    "single+{\"tier\":\"heavy\"}": 2.308
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>Ba / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "샷건 배러지",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.00+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 8.55,
+    "fr": 12.15,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.29,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2279,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.792,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.191,
+    "crowd+{\"factions\":[\"infested\"]}": 1.181,
+    "crowd+{\"killRamp\":false}": 1.219,
+    "single": 1.588,
+    "single+{\"tier\":\"heavy\"}": 1.588
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR Ra>AB / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "액셀러레이티드 블래스트",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 4.56,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.5096,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.219,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.173,
+    "crowd+{\"factions\":[\"infested\"]}": 1.232,
+    "crowd+{\"killRamp\":false}": 1.431,
+    "single": 2.167,
+    "single+{\"tier\":\"heavy\"}": 2.167
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR Ra>Ba / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.00+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 4.56,
+    "sc": 0.036,
+    "rate": 8.55,
+    "fr": 12.15,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.29,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.5143,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.257,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.204,
+    "crowd+{\"factions\":[\"infested\"]}": 1.241,
+    "crowd+{\"killRamp\":false}": 1.347,
+    "single": 2.183,
+    "single+{\"tier\":\"heavy\"}": 2.183
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB Ra>Ba / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 4.56,
+    "sc": 0.036,
+    "rate": 8.99,
+    "fr": 13.05,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.07,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.5031,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.144,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.192,
+    "crowd+{\"factions\":[\"infested\"]}": 1.256,
+    "crowd+{\"killRamp\":false}": 1.324,
+    "single": 2.255,
+    "single+{\"tier\":\"heavy\"}": 2.255
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB CD>Ba / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "샷건 배러지",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.502,
+    "cd": 7.2,
+    "sc": 0.036,
+    "rate": 9.41,
+    "fr": 13.95,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 2.87,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.494,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.084,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.171,
+    "crowd+{\"factions\":[\"infested\"]}": 1.269,
+    "crowd+{\"killRamp\":false}": 1.291,
+    "single": 2.312,
+    "single+{\"tier\":\"heavy\"}": 2.312
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>AB Ra>Ba / primary_mercil",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "primary_merciless",
+   "lay": "punct1.90+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 4.56,
+    "sc": 0.036,
+    "rate": 9.81,
+    "fr": 14.85,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 2.69,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1677,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.694,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.214,
+    "crowd+{\"factions\":[\"infested\"]}": 1.112,
+    "crowd+{\"killRamp\":false}": 1.13,
+    "single": 1.548,
+    "single+{\"tier\":\"heavy\"}": 1.548
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "지금 / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "프라임드 차지드 쉘",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.00+corr2.73+cold1.65+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 9.84,
+    "sc": 0.036,
+    "rate": 5.94,
+    "fr": 8.1,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.94,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2871,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.305,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.053,
+    "crowd+{\"factions\":[\"infested\"]}": 1.077,
+    "crowd+{\"killRamp\":false}": 1.148,
+    "single": 1.636,
+    "single+{\"tier\":\"heavy\"}": 1.636
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.00+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 10.8,
+    "sc": 0.036,
+    "rate": 5.94,
+    "fr": 8.1,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.94,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.3952,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.336,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.067,
+    "crowd+{\"factions\":[\"infested\"]}": 1.15,
+    "crowd+{\"killRamp\":false}": 1.129,
+    "single": 1.997,
+    "single+{\"tier\":\"heavy\"}": 1.997
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CG>AB / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "프라임드 차지드 쉘",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+corr2.73+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 9.84,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.33,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.43,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.132,
+    "crowd+{\"factions\":[\"infested\"]}": 1.136,
+    "crowd+{\"killRamp\":false}": 1.19,
+    "single": 1.59,
+    "single+{\"tier\":\"heavy\"}": 1.59
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>AB / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "액셀러레이티드 블래스트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+viral2.73+mag0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 9.84,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.302,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.106,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.158,
+    "crowd+{\"factions\":[\"infested\"]}": 1.203,
+    "crowd+{\"killRamp\":false}": 1.109,
+    "single": 1.688,
+    "single+{\"tier\":\"heavy\"}": 1.688
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>AB / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 10.8,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1839,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.907,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.159,
+    "crowd+{\"factions\":[\"infested\"]}": 1.176,
+    "crowd+{\"killRamp\":false}": 1.092,
+    "single": 1.428,
+    "single+{\"tier\":\"heavy\"}": 1.428
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 10.8,
+    "sc": 0.036,
+    "rate": 6.41,
+    "fr": 9,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 4.44,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.3265,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.353,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.079,
+    "crowd+{\"factions\":[\"infested\"]}": 1.133,
+    "crowd+{\"killRamp\":false}": 1.127,
+    "single": 1.71,
+    "single+{\"tier\":\"heavy\"}": 1.71
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>Ba / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "샷건 배러지",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.00+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 10.8,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 12.15,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.29,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1237,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.831,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.147,
+    "crowd+{\"factions\":[\"infested\"]}": 1.145,
+    "crowd+{\"killRamp\":false}": 1.042,
+    "single": 1.33,
+    "single+{\"tier\":\"heavy\"}": 1.33
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR Ra>AB / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "액셀러레이티드 블래스트",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 8.16,
+    "sc": 0.036,
+    "rate": 7.27,
+    "fr": 10.8,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.7,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.4571,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.462,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.173,
+    "crowd+{\"factions\":[\"infested\"]}": 1.218,
+    "crowd+{\"killRamp\":false}": 1.218,
+    "single": 1.94,
+    "single+{\"tier\":\"heavy\"}": 1.94
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR Ra>Ba / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.00+viral2.73+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 8.16,
+    "sc": 0.036,
+    "rate": 7.86,
+    "fr": 12.15,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.29,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.4977,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.531,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.172,
+    "crowd+{\"factions\":[\"infested\"]}": 1.246,
+    "crowd+{\"killRamp\":false}": 1.256,
+    "single": 2.004,
+    "single+{\"tier\":\"heavy\"}": 2.004
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB Ra>Ba / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 8.16,
+    "sc": 0.036,
+    "rate": 8.22,
+    "fr": 13.05,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 3.07,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.4135,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.254,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.171,
+    "crowd+{\"factions\":[\"infested\"]}": 1.231,
+    "crowd+{\"killRamp\":false}": 1.21,
+    "single": 1.91,
+    "single+{\"tier\":\"heavy\"}": 1.91
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR MS>AB CD>Ba / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "샷건 배러지",
+    "프라임드 래비지",
+    "리벤",
+    "코스틱 루이네이트",
+    "프라임드 칠링 그래스프",
+    "액셀러레이티드 블래스트"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+viral2.73+corr0.60",
+   "stat": {
+    "cc": 0.502,
+    "cd": 10.8,
+    "sc": 0.036,
+    "rate": 8.57,
+    "fr": 13.95,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 2.87,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.2937,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 1.128,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.145,
+    "crowd+{\"factions\":[\"infested\"]}": 1.218,
+    "crowd+{\"killRamp\":false}": 1.121,
+    "single": 1.631,
+    "single+{\"tier\":\"heavy\"}": 1.631
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "CS>CR CG>AB Ra>Ba / shotgun_chipfl",
+   "mods": [
+    "갈바나이즈드 헬",
+    "갈바나이즈드 새비",
+    "크리티컬 디셀러레이션",
+    "샷건 배러지",
+    "리벤",
+    "코스틱 루이네이트",
+    "액셀러레이티드 블래스트",
+    "마그네틱 스트레이프"
+   ],
+   "arcane": "shotgun_chipflip",
+   "lay": "punct1.90+tox1.08+mag0.60+corr0.60",
+   "stat": {
+    "cc": 0.982,
+    "cd": 8.16,
+    "sc": 0.036,
+    "rate": 8.9,
+    "fr": 14.85,
+    "ms": 31.59,
+    "mag": 40,
+    "tMag": 2.69,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.1912,
+   "per": {
+    "crowd+{\"factions\":[\"grineer\"]}": 0.824,
+    "crowd+{\"factions\":[\"corpus\"]}": 1.212,
+    "crowd+{\"factions\":[\"infested\"]}": 1.215,
+    "crowd+{\"killRamp\":false}": 1.059,
+    "single": 1.492,
+    "single+{\"tier\":\"heavy\"}": 1.492
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "nEval": 1554,
+ "errs": []
+}

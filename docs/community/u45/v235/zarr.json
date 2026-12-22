@@ -1,0 +1,68 @@
+{
+ "w": "kuva_zarr",
+ "cyte": true,
+ "f": {
+  "valtype": "tox",
+  "valpct": "36.9",
+  "level": "150",
+  "steel": true,
+  "scenario": "crowd"
+ },
+ "weights": {
+  "crowd": 1,
+  "crowd+{\"killRamp\":false}": 1,
+  "single+{\"tier\":\"heavy\"}": 1,
+  "boss": 1
+ },
+ "build": {
+  "n": "사용자 세팅",
+  "mods": [
+   "Primed Firestorm",
+   "Galvanized Chamber",
+   "Critical Delay",
+   "Vital Sense",
+   "Riven",
+   "Speed Trigger",
+   "Vile Acceleration",
+   "Amalgam Serration"
+  ],
+  "arcane": "primary_merciless",
+  "rivStats": [
+   [
+    "cd",
+    1.43
+   ],
+   [
+    "ms",
+    1.021
+   ],
+   [
+    "cc",
+    1.819
+   ],
+   [
+    "dur",
+    -0.845
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "코스틱 인덕션(스피드 트리거)",
+   "swap": {
+    "Speed Trigger": "Caustic Induction"
+   },
+   "seed": true
+  },
+  {
+   "n": "다크샷",
+   "swap": {},
+   "arcane": "primary_darkshot"
+  }
+ ],
+ "search": true,
+ "val": {
+  "type": "tox",
+  "pct": 0.369
+ }
+}

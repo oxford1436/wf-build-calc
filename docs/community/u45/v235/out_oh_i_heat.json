@@ -1,0 +1,436 @@
+{
+ "atk": "로켓 한 발 전체 피해 (직격 + 폭발)",
+ "evo": {},
+ "scen": [
+  "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}",
+  "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}",
+  "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 59.999999999999986,
+   "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 59.999999999999986,
+   "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.9204999999999999,
+   "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 40
+  },
+  "lay": "impact0.54+punct0.23+gas0.82+elec4.20+viral1.45",
+  "stat": {
+   "cc": 0.09,
+   "cd": 3.2,
+   "sc": 0.752,
+   "rate": 5.76,
+   "fr": 5.76,
+   "ms": 4.02,
+   "mag": 3,
+   "tMag": 0.52,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "멀리그난트 포스",
+   "리벤",
+   "프라임드 파이어스톰",
+   "갈바나이즈드 체임버",
+   "나이트워치 네이팜",
+   "스피드 트리거",
+   "프라임드 베인 오브 인페스티드",
+   "바일 액셀러레이션"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "멀리그난트 포스",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.052,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.5,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 1.052,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.5,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "크리티컬 딜레이",
+     "u45": false,
+     "geo": 1.045,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.422,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.0125
+   }
+  },
+  {
+   "slot": "리벤"
+  },
+  {
+   "slot": "프라임드 파이어스톰",
+   "best": [
+    {
+     "ko": "파이어스톰",
+     "u45": false,
+     "geo": 0.6682,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.655,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.655,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.655,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.573,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.573,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.655,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 0.655
+     }
+    },
+    {
+     "ko": "크리티컬 딜레이",
+     "u45": false,
+     "geo": 0.4763,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.407,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.422,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 0.407
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.469,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.407,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.342,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.407,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.5,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 0.407
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크래쉬 코스",
+    "geo": 0.469
+   }
+  },
+  {
+   "slot": "갈바나이즈드 체임버",
+   "best": [
+    {
+     "ko": "스플릿 체임버",
+     "u45": false,
+     "geo": 0.9249,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.8554,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 0.8554,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크래쉬 코스",
+    "geo": 0.7986
+   }
+  },
+  {
+   "slot": "나이트워치 네이팜",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.052,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.5,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 1.052,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.5,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 아마먼츠",
+     "u45": false,
+     "geo": 1.052,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.5,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크래쉬 코스",
+    "geo": 1.052
+   }
+  },
+  {
+   "slot": "스피드 트리거",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 1.0084,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.972,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.266,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 1.0084,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.972,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.266,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 아마먼츠",
+     "u45": false,
+     "geo": 1.0084,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.972,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 0.972,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.266,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크래쉬 코스",
+    "geo": 1.0084
+   }
+  },
+  {
+   "slot": "프라임드 베인 오브 인페스티드",
+   "best": [
+    {
+     "ko": "서레이션",
+     "u45": false,
+     "geo": 0.8252,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.75,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "크리티컬 딜레이",
+     "u45": false,
+     "geo": 0.8145,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.522,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.522,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.711,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "헤비 칼리버",
+     "u45": false,
+     "geo": 0.7704,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 0.535,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 0.309,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.75,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "센세이트 라운즈",
+    "geo": 0.7704
+   }
+  },
+  {
+   "slot": "바일 액셀러레이션",
+   "best": [
+    {
+     "ko": "코스틱 인덕션",
+     "u45": true,
+     "geo": 1.0338,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1.305,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "프라임드 슈레드",
+     "u45": false,
+     "geo": 0.9881,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.909,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    },
+    {
+     "ko": "비질란티 퍼버",
+     "u45": false,
+     "geo": 0.9845,
+     "per": {
+      "crowd+{\"factions\":[\"infested\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1,
+      "boss+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0]}": 0.883,
+      "crowd+{\"factions\":[\"infested\"],\"level\":165,\"levelSteps\":[0,0,0],\"tAcq\":0.3}": 1
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "코스틱 인덕션",
+    "geo": 1.0338
+   }
+  }
+ ],
+ "variants": [],
+ "nEval": 2432,
+ "errs": []
+}

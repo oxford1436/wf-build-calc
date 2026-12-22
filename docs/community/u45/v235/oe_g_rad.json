@@ -1,0 +1,70 @@
+{
+ "w": "kuva_ogris",
+ "cyte": true,
+ "f": {
+  "valtype": "heat",
+  "valpct": "28.7",
+  "level": "100",
+  "steel": false,
+  "scenario": "crowd"
+ },
+ "val": {
+  "type": "heat",
+  "pct": 0.287
+ },
+ "patch": {
+  "resupplyElem": "rad"
+ },
+ "weights": {
+  "crowd+{\"factions\":[\"grineer\"],\"level\":65,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"grineer\"],\"level\":230,\"levelSteps\":[0,0,0]}": 1,
+  "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1
+ },
+ "build": {
+  "n": "사이트-09 그리니어",
+  "mods": [
+   "Malignant Force",
+   "Riven",
+   "Primed Firestorm",
+   "Galvanized Chamber",
+   "Nightwatch Napalm",
+   "Speed Trigger",
+   "Primed Bane Of Grineer",
+   "Vile Acceleration"
+  ],
+  "arcane": "primary_merciless",
+  "rivStats": [
+   [
+    "fr",
+    0.741
+   ],
+   [
+    "ms",
+    1.096
+   ],
+   [
+    "dmg",
+    2.032
+   ]
+  ]
+ },
+ "variants": [
+  {
+   "n": "스피드 트리거",
+   "mods": [
+    "Malignant Force",
+    "Riven",
+    "Primed Firestorm",
+    "Galvanized Chamber",
+    "Nightwatch Napalm",
+    "Speed Trigger",
+    "Primed Bane Of Grineer",
+    "Vile Acceleration"
+   ]
+  }
+ ],
+ "search": false,
+ "fixArc": true
+}
