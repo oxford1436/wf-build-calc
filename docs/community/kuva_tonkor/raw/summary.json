@@ -1,0 +1,1634 @@
+{
+"c0.15_f0_s0_2_cc_ae": {
+"geo": 16.3807,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 해머 샷 · 포인트 스트라이크",
+"rate": 6.027,
+"per": {
+"crowd": 32.7864,
+"crowd+{\"hpMult\":4}": 17.3258,
+"crowd+{\"hpMult\":16}": 7.6277,
+"crowd+{\"killRamp\":false}": 35.889,
+"single": 6.0269,
+"boss": 1.1061,
+"crowd+{\"factions\":[\"grineer\"]}": 22.7268,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 36.4579,
+"crowd+{\"level\":100,\"steel\":false}": 38.0729
+}
+},
+"c0.15_f0_s0_2_cd_ae": {
+"geo": 16.2081,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 5.653,
+"per": {
+"crowd": 32.3757,
+"crowd+{\"hpMult\":4}": 18.3384,
+"crowd+{\"hpMult\":16}": 7.376,
+"crowd+{\"killRamp\":false}": 35.8638,
+"single": 5.6531,
+"boss": 1.0878,
+"crowd+{\"factions\":[\"grineer\"]}": 22.0605,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 36.165,
+"crowd+{\"level\":100,\"steel\":false}": 38.1748
+}
+},
+"c0.15_f0_s0_2_cd_ms": {
+"geo": 16.6183,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.714,
+"per": {
+"crowd": 32.9583,
+"crowd+{\"hpMult\":4}": 19.4857,
+"crowd+{\"hpMult\":16}": 8.302,
+"crowd+{\"killRamp\":false}": 33.2396,
+"single": 4.7135,
+"boss": 1.4218,
+"crowd+{\"factions\":[\"grineer\"]}": 22.2657,
+"crowd+{\"factions\":[\"corpus\"]}": 40.0986,
+"crowd+{\"factions\":[\"infested\"]}": 40.0986,
+"crowd+{\"level\":100,\"steel\":false}": 37.7808
+}
+},
+"c0.15_f0_s0_2_dmg_ae": {
+"geo": 16.0611,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 해머 샷 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 5.653,
+"per": {
+"crowd": 31.8516,
+"crowd+{\"hpMult\":4}": 16.2822,
+"crowd+{\"hpMult\":16}": 7.3227,
+"crowd+{\"killRamp\":false}": 35.5795,
+"single": 5.6531,
+"boss": 1.2224,
+"crowd+{\"factions\":[\"grineer\"]}": 21.5401,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 35.2688,
+"crowd+{\"level\":100,\"steel\":false}": 37.8568
+}
+},
+"c0.15_f0_s0_2_dmg_cd": {
+"geo": 16.0501,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.714,
+"per": {
+"crowd": 32.6637,
+"crowd+{\"hpMult\":4}": 17.7295,
+"crowd+{\"hpMult\":16}": 7.694,
+"crowd+{\"killRamp\":false}": 33.2396,
+"single": 4.7135,
+"boss": 1.2342,
+"crowd+{\"factions\":[\"grineer\"]}": 21.674,
+"crowd+{\"factions\":[\"corpus\"]}": 40.0986,
+"crowd+{\"factions\":[\"infested\"]}": 40.0986,
+"crowd+{\"level\":100,\"steel\":false}": 37.7808
+}
+},
+"c0.15_f0_s0_2_ms_ae": {
+"geo": 16.5348,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 해머 샷 · 서레이션 · 크리티컬 딜레이",
+"rate": 5.653,
+"per": {
+"crowd": 32.8845,
+"crowd+{\"hpMult\":4}": 17.314,
+"crowd+{\"hpMult\":16}": 7.3945,
+"crowd+{\"killRamp\":false}": 35.5795,
+"single": 5.6531,
+"boss": 1.34,
+"crowd+{\"factions\":[\"grineer\"]}": 23.7044,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 35.2688,
+"crowd+{\"level\":100,\"steel\":false}": 37.8568
+}
+},
+"c0.15_f0_s0_cc_ms_ae": {
+"geo": 17.7198,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 해머 샷 · 크리티컬 딜레이",
+"rate": 4.911,
+"per": {
+"crowd": 34.3392,
+"crowd+{\"hpMult\":4}": 22.2273,
+"crowd+{\"hpMult\":16}": 9.3995,
+"crowd+{\"killRamp\":false}": 34.6322,
+"single": 4.911,
+"boss": 1.5692,
+"crowd+{\"factions\":[\"grineer\"]}": 23.1986,
+"crowd+{\"factions\":[\"corpus\"]}": 41.7786,
+"crowd+{\"factions\":[\"infested\"]}": 41.7786,
+"crowd+{\"level\":100,\"steel\":false}": 39.3637
+}
+},
+"c0.15_f0_s0_cd_cc_ms": {
+"geo": 17.9612,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 4.971,
+"per": {
+"crowd": 34.7559,
+"crowd+{\"hpMult\":4}": 21.4937,
+"crowd+{\"hpMult\":16}": 9.5989,
+"crowd+{\"killRamp\":false}": 37.5384,
+"single": 4.9706,
+"boss": 1.5613,
+"crowd+{\"factions\":[\"grineer\"]}": 23.4801,
+"crowd+{\"factions\":[\"corpus\"]}": 42.2856,
+"crowd+{\"factions\":[\"infested\"]}": 42.2856,
+"crowd+{\"level\":100,\"steel\":false}": 39.8414
+}
+},
+"c0.15_f0_s0_cd_ms_ae": {
+"geo": 17.459,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 헤비 칼리버 · 크리티컬 딜레이",
+"rate": 4.911,
+"per": {
+"crowd": 34.3392,
+"crowd+{\"hpMult\":4}": 21.236,
+"crowd+{\"hpMult\":16}": 8.6289,
+"crowd+{\"killRamp\":false}": 34.6322,
+"single": 4.911,
+"boss": 1.5426,
+"crowd+{\"factions\":[\"grineer\"]}": 23.1986,
+"crowd+{\"factions\":[\"corpus\"]}": 41.7786,
+"crowd+{\"factions\":[\"infested\"]}": 41.7786,
+"crowd+{\"level\":100,\"steel\":false}": 39.3637
+}
+},
+"c0.15_f0_s0_dmg_cc_ms": {
+"geo": 17.6985,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 4.971,
+"per": {
+"crowd": 34.4452,
+"crowd+{\"hpMult\":4}": 21.1967,
+"crowd+{\"hpMult\":16}": 9.1666,
+"crowd+{\"killRamp\":false}": 35.0524,
+"single": 4.9706,
+"boss": 1.5883,
+"crowd+{\"factions\":[\"grineer\"]}": 22.8561,
+"crowd+{\"factions\":[\"corpus\"]}": 42.2856,
+"crowd+{\"factions\":[\"infested\"]}": 42.2856,
+"crowd+{\"level\":100,\"steel\":false}": 39.8414
+}
+},
+"c0.15_f0_s0_dmg_cd_cc": {
+"geo": 17.5448,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 4.971,
+"per": {
+"crowd": 34.7559,
+"crowd+{\"hpMult\":4}": 21.4937,
+"crowd+{\"hpMult\":16}": 8.7304,
+"crowd+{\"killRamp\":false}": 35.3686,
+"single": 4.9706,
+"boss": 1.441,
+"crowd+{\"factions\":[\"grineer\"]}": 23.4801,
+"crowd+{\"factions\":[\"corpus\"]}": 42.2856,
+"crowd+{\"factions\":[\"infested\"]}": 42.2856,
+"crowd+{\"level\":100,\"steel\":false}": 39.8414
+}
+},
+"c0.15_f0_s0_dmg_cd_ms": {
+"geo": 17.2923,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 헤비 칼리버 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 4.971,
+"per": {
+"crowd": 34.4452,
+"crowd+{\"hpMult\":4}": 19.6189,
+"crowd+{\"hpMult\":16}": 8.3176,
+"crowd+{\"killRamp\":false}": 35.0524,
+"single": 4.9706,
+"boss": 1.4993,
+"crowd+{\"factions\":[\"grineer\"]}": 22.8561,
+"crowd+{\"factions\":[\"corpus\"]}": 42.2856,
+"crowd+{\"factions\":[\"infested\"]}": 42.2856,
+"crowd+{\"level\":100,\"steel\":false}": 39.8414
+}
+},
+"c0.15_f0_s3_2_cc_ae": {
+"geo": 9.6833,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.7425,
+"crowd+{\"hpMult\":4}": 11.7782,
+"crowd+{\"hpMult\":16}": 5.3014,
+"crowd+{\"killRamp\":false}": 19.0729,
+"single": 2.6804,
+"boss": 0.8565,
+"crowd+{\"factions\":[\"grineer\"]}": 12.6619,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 21.4849
+}
+},
+"c0.15_f0_s3_2_cd_ae": {
+"geo": 9.6519,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 비질란티 아마먼츠 · 해머 샷 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.7425,
+"crowd+{\"hpMult\":4}": 11.5907,
+"crowd+{\"hpMult\":16}": 5.262,
+"crowd+{\"killRamp\":false}": 18.9024,
+"single": 2.6804,
+"boss": 0.8565,
+"crowd+{\"factions\":[\"grineer\"]}": 12.6619,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 21.4849
+}
+},
+"c0.15_f0_s3_2_cd_ms": {
+"geo": 9.6163,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 17.2701,
+"crowd+{\"hpMult\":4}": 12.3965,
+"crowd+{\"hpMult\":16}": 5.6248,
+"crowd+{\"killRamp\":false}": 18.4949,
+"single": 2.449,
+"boss": 1.1553,
+"crowd+{\"factions\":[\"grineer\"]}": 11.8672,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f0_s3_2_dmg_ae": {
+"geo": 9.4375,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.5749,
+"crowd+{\"hpMult\":4}": 10.4404,
+"crowd+{\"hpMult\":16}": 4.837,
+"crowd+{\"killRamp\":false}": 18.9024,
+"single": 2.6804,
+"boss": 0.8565,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3254,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 21.4849
+}
+},
+"c0.15_f0_s3_2_dmg_cd": {
+"geo": 9.1904,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 해머 샷 · 비질란티 아마먼츠 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 17.2701,
+"crowd+{\"hpMult\":4}": 11.1841,
+"crowd+{\"hpMult\":16}": 5.1035,
+"crowd+{\"killRamp\":false}": 17.4259,
+"single": 2.449,
+"boss": 1.0107,
+"crowd+{\"factions\":[\"grineer\"]}": 11.8672,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 19.6296
+}
+},
+"c0.15_f0_s3_2_ms_ae": {
+"geo": 9.8942,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 서레이션 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.7425,
+"crowd+{\"hpMult\":4}": 11.7028,
+"crowd+{\"hpMult\":16}": 5.3003,
+"crowd+{\"killRamp\":false}": 18.9024,
+"single": 2.6804,
+"boss": 1.0791,
+"crowd+{\"factions\":[\"grineer\"]}": 12.6619,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 21.4849
+}
+},
+"c0.15_f0_s3_cc_ms_ae": {
+"geo": 10.1743,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.728,
+"per": {
+"crowd": 19.075,
+"crowd+{\"hpMult\":4}": 12.4584,
+"crowd+{\"hpMult\":16}": 5.667,
+"crowd+{\"killRamp\":false}": 19.4113,
+"single": 2.728,
+"boss": 1.0982,
+"crowd+{\"factions\":[\"grineer\"]}": 12.8866,
+"crowd+{\"factions\":[\"corpus\"]}": 23.2076,
+"crowd+{\"factions\":[\"infested\"]}": 23.2076,
+"crowd+{\"level\":100,\"steel\":false}": 21.8661
+}
+},
+"c0.15_f0_s3_cd_cc_ms": {
+"geo": 10.3089,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 18.4949,
+"crowd+{\"hpMult\":4}": 13.6082,
+"crowd+{\"hpMult\":16}": 6.9114,
+"crowd+{\"killRamp\":false}": 18.4949,
+"single": 2.449,
+"boss": 1.3053,
+"crowd+{\"factions\":[\"grineer\"]}": 14.5754,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f0_s3_cd_ms_ae": {
+"geo": 9.9765,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 해머 샷 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.728,
+"per": {
+"crowd": 19.075,
+"crowd+{\"hpMult\":4}": 11.7209,
+"crowd+{\"hpMult\":16}": 5.3943,
+"crowd+{\"killRamp\":false}": 19.2378,
+"single": 2.728,
+"boss": 1.0168,
+"crowd+{\"factions\":[\"grineer\"]}": 12.8866,
+"crowd+{\"factions\":[\"corpus\"]}": 23.2076,
+"crowd+{\"factions\":[\"infested\"]}": 23.2076,
+"crowd+{\"level\":100,\"steel\":false}": 21.8661
+}
+},
+"c0.15_f0_s3_dmg_cc_ms": {
+"geo": 10.0045,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 17.2701,
+"crowd+{\"hpMult\":4}": 13.6082,
+"crowd+{\"hpMult\":16}": 6.7364,
+"crowd+{\"killRamp\":false}": 18.4949,
+"single": 2.449,
+"boss": 1.3053,
+"crowd+{\"factions\":[\"grineer\"]}": 11.8672,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f0_s3_dmg_cd_cc": {
+"geo": 9.9882,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 비질란티 아마먼츠 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 18.4949,
+"crowd+{\"hpMult\":4}": 13.1571,
+"crowd+{\"hpMult\":16}": 6.2322,
+"crowd+{\"killRamp\":false}": 18.4949,
+"single": 2.449,
+"boss": 1.0916,
+"crowd+{\"factions\":[\"grineer\"]}": 14.5754,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f0_s3_dmg_cd_ms": {
+"geo": 9.8365,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 17.2701,
+"crowd+{\"hpMult\":4}": 13.6082,
+"crowd+{\"hpMult\":16}": 6.2237,
+"crowd+{\"killRamp\":false}": 18.4949,
+"single": 2.449,
+"boss": 1.1929,
+"crowd+{\"factions\":[\"grineer\"]}": 11.8672,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f1_s0_2_cc_ae": {
+"geo": 21.4873,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 해머 샷 · 포인트 스트라이크",
+"rate": 6.027,
+"per": {
+"crowd": 35.889,
+"crowd+{\"hpMult\":4}": 27.8867,
+"crowd+{\"hpMult\":16}": 16.7235,
+"crowd+{\"killRamp\":false}": 38.3806,
+"single": 6.0269,
+"boss": 2.9015,
+"crowd+{\"factions\":[\"grineer\"]}": 25.5491,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.4048
+}
+},
+"c0.15_f1_s0_2_cd_ae": {
+"geo": 21.6945,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 5.653,
+"per": {
+"crowd": 35.8638,
+"crowd+{\"hpMult\":4}": 28.8262,
+"crowd+{\"hpMult\":16}": 16.2103,
+"crowd+{\"killRamp\":false}": 38.1748,
+"single": 5.6531,
+"boss": 3.2544,
+"crowd+{\"factions\":[\"grineer\"]}": 25.4953,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 42.5357
+}
+},
+"c0.15_f1_s0_2_cd_ms": {
+"geo": 21.2752,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 4.971,
+"per": {
+"crowd": 35.0524,
+"crowd+{\"hpMult\":4}": 28.567,
+"crowd+{\"hpMult\":16}": 15.991,
+"crowd+{\"killRamp\":false}": 37.5384,
+"single": 4.9706,
+"boss": 3.4918,
+"crowd+{\"factions\":[\"grineer\"]}": 24.0863,
+"crowd+{\"factions\":[\"corpus\"]}": 42.2856,
+"crowd+{\"factions\":[\"infested\"]}": 42.2856,
+"crowd+{\"level\":100,\"steel\":false}": 42.2856
+}
+},
+"c0.15_f1_s0_2_dmg_ae": {
+"geo": 21.4567,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 비질란티 아마먼츠 · 스피드 트리거 · 크리티컬 딜레이",
+"rate": 6.733,
+"per": {
+"crowd": 36.1304,
+"crowd+{\"hpMult\":4}": 26.0111,
+"crowd+{\"hpMult\":16}": 14.3686,
+"crowd+{\"killRamp\":false}": 36.666,
+"single": 6.7332,
+"boss": 3.2415,
+"crowd+{\"factions\":[\"grineer\"]}": 26.0682,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.5831
+}
+},
+"c0.15_f1_s0_2_dmg_cd": {
+"geo": 21.1655,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 코스틱 인덕션 · 바일 액셀러레이션 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 5.213,
+"per": {
+"crowd": 35.4685,
+"crowd+{\"hpMult\":4}": 28.1407,
+"crowd+{\"hpMult\":16}": 15.3548,
+"crowd+{\"killRamp\":false}": 37.904,
+"single": 5.2128,
+"boss": 3.1392,
+"crowd+{\"factions\":[\"grineer\"]}": 24.6616,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 42.5357
+}
+},
+"c0.15_f1_s0_2_ms_ae": {
+"geo": 21.6983,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 코스틱 인덕션 · 크리티컬 딜레이",
+"rate": 6.387,
+"per": {
+"crowd": 36.1613,
+"crowd+{\"hpMult\":4}": 27.9645,
+"crowd+{\"hpMult\":16}": 15.777,
+"crowd+{\"killRamp\":false}": 36.4309,
+"single": 6.3867,
+"boss": 3.2542,
+"crowd+{\"factions\":[\"grineer\"]}": 26.1352,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.4995
+}
+},
+"c0.15_f1_s0_cc_ms_ae": {
+"geo": 22.0655,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 5.869,
+"per": {
+"crowd": 36.0415,
+"crowd+{\"hpMult\":4}": 29.1381,
+"crowd+{\"hpMult\":16}": 16.47,
+"crowd+{\"killRamp\":false}": 38.2961,
+"single": 5.8689,
+"boss": 3.5343,
+"crowd+{\"factions\":[\"grineer\"]}": 25.8762,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 42.5357
+}
+},
+"c0.15_f1_s0_cd_cc_ms": {
+"geo": 22.5943,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 4.971,
+"per": {
+"crowd": 37.5384,
+"crowd+{\"hpMult\":4}": 30.3195,
+"crowd+{\"hpMult\":16}": 18.2358,
+"crowd+{\"killRamp\":false}": 39.8414,
+"single": 4.9706,
+"boss": 3.7714,
+"crowd+{\"factions\":[\"grineer\"]}": 29.5831,
+"crowd+{\"factions\":[\"corpus\"]}": 42.2856,
+"crowd+{\"factions\":[\"infested\"]}": 42.2856,
+"crowd+{\"level\":100,\"steel\":false}": 42.2856
+}
+},
+"c0.15_f1_s0_cd_ms_ae": {
+"geo": 22.0655,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 5.869,
+"per": {
+"crowd": 36.0415,
+"crowd+{\"hpMult\":4}": 29.1381,
+"crowd+{\"hpMult\":16}": 16.47,
+"crowd+{\"killRamp\":false}": 38.2961,
+"single": 5.8689,
+"boss": 3.5343,
+"crowd+{\"factions\":[\"grineer\"]}": 25.8762,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 42.5357
+}
+},
+"c0.15_f1_s0_dmg_cc_ms": {
+"geo": 21.6679,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 스피드 트리거 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 5.657,
+"per": {
+"crowd": 35.8674,
+"crowd+{\"hpMult\":4}": 28.8325,
+"crowd+{\"hpMult\":16}": 16.1219,
+"crowd+{\"killRamp\":false}": 38.1773,
+"single": 5.6574,
+"boss": 3.4069,
+"crowd+{\"factions\":[\"grineer\"]}": 25.5031,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.2976
+}
+},
+"c0.15_f1_s0_dmg_cd_cc": {
+"geo": 22.3455,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 4.971,
+"per": {
+"crowd": 37.5384,
+"crowd+{\"hpMult\":4}": 30.3195,
+"crowd+{\"hpMult\":16}": 17.6313,
+"crowd+{\"killRamp\":false}": 39.8414,
+"single": 4.9706,
+"boss": 3.4918,
+"crowd+{\"factions\":[\"grineer\"]}": 29.5831,
+"crowd+{\"factions\":[\"corpus\"]}": 42.2856,
+"crowd+{\"factions\":[\"infested\"]}": 42.2856,
+"crowd+{\"level\":100,\"steel\":false}": 42.2856
+}
+},
+"c0.15_f1_s0_dmg_cd_ms": {
+"geo": 21.6011,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 스피드 트리거 · 바일 액셀러레이션 · 리벤 · 바이탈 센스 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 5.657,
+"per": {
+"crowd": 35.8674,
+"crowd+{\"hpMult\":4}": 28.8325,
+"crowd+{\"hpMult\":16}": 15.632,
+"crowd+{\"killRamp\":false}": 38.1773,
+"single": 5.6574,
+"boss": 3.4069,
+"crowd+{\"factions\":[\"grineer\"]}": 25.5031,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.2976
+}
+},
+"c0.15_f1_s3_2_cc_ae": {
+"geo": 12.0907,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 20.243,
+"crowd+{\"hpMult\":4}": 16.3501,
+"crowd+{\"hpMult\":16}": 9.8338,
+"crowd+{\"killRamp\":false}": 21.4849,
+"single": 2.6804,
+"boss": 1.883,
+"crowd+{\"factions\":[\"grineer\"]}": 15.953,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 22.8029
+}
+},
+"c0.15_f1_s3_2_cd_ae": {
+"geo": 12.1162,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 비질란티 아마먼츠 · 리벤 · 바이탈 센스 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.831,
+"per": {
+"crowd": 19.9657,
+"crowd+{\"hpMult\":4}": 16.2716,
+"crowd+{\"hpMult\":16}": 9.5115,
+"crowd+{\"killRamp\":false}": 21.3817,
+"single": 2.8312,
+"boss": 1.9013,
+"crowd+{\"factions\":[\"grineer\"]}": 13.7195,
+"crowd+{\"factions\":[\"corpus\"]}": 24.0857,
+"crowd+{\"factions\":[\"infested\"]}": 24.0857,
+"crowd+{\"level\":100,\"steel\":false}": 24.0857
+}
+},
+"c0.15_f1_s3_2_cd_ms": {
+"geo": 11.5093,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 18.4949,
+"crowd+{\"hpMult\":4}": 14.9382,
+"crowd+{\"hpMult\":16}": 10.2746,
+"crowd+{\"killRamp\":false}": 19.6296,
+"single": 2.449,
+"boss": 2.2674,
+"crowd+{\"factions\":[\"grineer\"]}": 14.5754,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f1_s3_2_dmg_ae": {
+"geo": 11.7616,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.831,
+"per": {
+"crowd": 19.9657,
+"crowd+{\"hpMult\":4}": 15.7322,
+"crowd+{\"hpMult\":16}": 8.6518,
+"crowd+{\"killRamp\":false}": 21.3817,
+"single": 2.8312,
+"boss": 1.705,
+"crowd+{\"factions\":[\"grineer\"]}": 13.7195,
+"crowd+{\"factions\":[\"corpus\"]}": 24.0857,
+"crowd+{\"factions\":[\"infested\"]}": 24.0857,
+"crowd+{\"level\":100,\"steel\":false}": 22.6935
+}
+},
+"c0.15_f1_s3_2_dmg_cd": {
+"geo": 11.2885,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 비질란티 아마먼츠 · 세미-라이플 캐노네이드 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 18.4949,
+"crowd+{\"hpMult\":4}": 14.9382,
+"crowd+{\"hpMult\":16}": 9.143,
+"crowd+{\"killRamp\":false}": 19.6296,
+"single": 2.449,
+"boss": 2.0994,
+"crowd+{\"factions\":[\"grineer\"]}": 14.5754,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f1_s3_2_ms_ae": {
+"geo": 12.1207,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.831,
+"per": {
+"crowd": 19.9657,
+"crowd+{\"hpMult\":4}": 16.2716,
+"crowd+{\"hpMult\":16}": 9.1263,
+"crowd+{\"killRamp\":false}": 21.3817,
+"single": 2.8312,
+"boss": 1.9889,
+"crowd+{\"factions\":[\"grineer\"]}": 13.7195,
+"crowd+{\"factions\":[\"corpus\"]}": 24.0857,
+"crowd+{\"factions\":[\"infested\"]}": 24.0857,
+"crowd+{\"level\":100,\"steel\":false}": 24.0857
+}
+},
+"c0.15_f1_s3_cc_ms_ae": {
+"geo": 12.5527,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.728,
+"per": {
+"crowd": 20.6022,
+"crowd+{\"hpMult\":4}": 16.6402,
+"crowd+{\"hpMult\":16}": 10.0083,
+"crowd+{\"killRamp\":false}": 21.8661,
+"single": 2.728,
+"boss": 2.3386,
+"crowd+{\"factions\":[\"grineer\"]}": 16.236,
+"crowd+{\"factions\":[\"corpus\"]}": 23.2076,
+"crowd+{\"factions\":[\"infested\"]}": 23.2076,
+"crowd+{\"level\":100,\"steel\":false}": 23.2076
+}
+},
+"c0.15_f1_s3_cd_cc_ms": {
+"geo": 12.0601,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 19.6296,
+"crowd+{\"hpMult\":4}": 15.9899,
+"crowd+{\"hpMult\":16}": 11.375,
+"crowd+{\"killRamp\":false}": 20.8338,
+"single": 2.449,
+"boss": 2.2674,
+"crowd+{\"factions\":[\"grineer\"]}": 17.4259,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f1_s3_cd_ms_ae": {
+"geo": 12.5527,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.728,
+"per": {
+"crowd": 20.6022,
+"crowd+{\"hpMult\":4}": 16.6402,
+"crowd+{\"hpMult\":16}": 10.0083,
+"crowd+{\"killRamp\":false}": 21.8661,
+"single": 2.728,
+"boss": 2.3386,
+"crowd+{\"factions\":[\"grineer\"]}": 16.236,
+"crowd+{\"factions\":[\"corpus\"]}": 23.2076,
+"crowd+{\"factions\":[\"infested\"]}": 23.2076,
+"crowd+{\"level\":100,\"steel\":false}": 23.2076
+}
+},
+"c0.15_f1_s3_dmg_cc_ms": {
+"geo": 11.578,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 18.4949,
+"crowd+{\"hpMult\":4}": 15.8547,
+"crowd+{\"hpMult\":16}": 10.2746,
+"crowd+{\"killRamp\":false}": 19.6296,
+"single": 2.449,
+"boss": 2.2674,
+"crowd+{\"factions\":[\"grineer\"]}": 14.5754,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f1_s3_dmg_cd_cc": {
+"geo": 12.0498,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 19.6296,
+"crowd+{\"hpMult\":4}": 15.8547,
+"crowd+{\"hpMult\":16}": 11.375,
+"crowd+{\"killRamp\":false}": 20.8338,
+"single": 2.449,
+"boss": 2.2674,
+"crowd+{\"factions\":[\"grineer\"]}": 17.4259,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.15_f1_s3_dmg_cd_ms": {
+"geo": 11.578,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.449,
+"per": {
+"crowd": 18.4949,
+"crowd+{\"hpMult\":4}": 15.8547,
+"crowd+{\"hpMult\":16}": 10.2746,
+"crowd+{\"killRamp\":false}": 19.6296,
+"single": 2.449,
+"boss": 2.2674,
+"crowd+{\"factions\":[\"grineer\"]}": 14.5754,
+"crowd+{\"factions\":[\"corpus\"]}": 20.8338,
+"crowd+{\"factions\":[\"infested\"]}": 20.8338,
+"crowd+{\"level\":100,\"steel\":false}": 20.8338
+}
+},
+"c0.3_f0_s0_2_cc_ae": {
+"geo": 15.1819,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 해머 샷 · 포인트 스트라이크",
+"rate": 4.862,
+"per": {
+"crowd": 31.7476,
+"crowd+{\"hpMult\":4}": 17.3341,
+"crowd+{\"hpMult\":16}": 6.7639,
+"crowd+{\"killRamp\":false}": 33.9992,
+"single": 4.8624,
+"boss": 0.9078,
+"crowd+{\"factions\":[\"grineer\"]}": 22.3585,
+"crowd+{\"factions\":[\"corpus\"]}": 41.365,
+"crowd+{\"factions\":[\"infested\"]}": 34.5986,
+"crowd+{\"level\":100,\"steel\":false}": 36.3929
+}
+},
+"c0.3_f0_s0_2_cd_ae": {
+"geo": 14.6777,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 해머 샷 · 바일 액셀러레이션 · 리벤 · 서레이션 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 4.616,
+"per": {
+"crowd": 29.8846,
+"crowd+{\"hpMult\":4}": 15.6892,
+"crowd+{\"hpMult\":16}": 6.7822,
+"crowd+{\"killRamp\":false}": 32.2771,
+"single": 4.6161,
+"boss": 1.0622,
+"crowd+{\"factions\":[\"grineer\"]}": 20.6918,
+"crowd+{\"factions\":[\"corpus\"]}": 39.2698,
+"crowd+{\"factions\":[\"infested\"]}": 32.8462,
+"crowd+{\"level\":100,\"steel\":false}": 34.5496
+}
+},
+"c0.3_f0_s0_2_cd_ms": {
+"geo": 12.2083,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 3.482,
+"per": {
+"crowd": 24.3502,
+"crowd+{\"hpMult\":4}": 13.9086,
+"crowd+{\"hpMult\":16}": 5.9979,
+"crowd+{\"killRamp\":false}": 24.558,
+"single": 3.4824,
+"boss": 1.0504,
+"crowd+{\"factions\":[\"grineer\"]}": 16.4503,
+"crowd+{\"factions\":[\"corpus\"]}": 29.6256,
+"crowd+{\"factions\":[\"infested\"]}": 29.6256,
+"crowd+{\"level\":100,\"steel\":false}": 27.9131
+}
+},
+"c0.3_f0_s0_2_dmg_ae": {
+"geo": 14.5351,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 해머 샷 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 4.616,
+"per": {
+"crowd": 29.6175,
+"crowd+{\"hpMult\":4}": 15.5049,
+"crowd+{\"hpMult\":16}": 6.4523,
+"crowd+{\"killRamp\":false}": 32.2771,
+"single": 4.6161,
+"boss": 1.0622,
+"crowd+{\"factions\":[\"grineer\"]}": 20.6918,
+"crowd+{\"factions\":[\"corpus\"]}": 39.2698,
+"crowd+{\"factions\":[\"infested\"]}": 31.9732,
+"crowd+{\"level\":100,\"steel\":false}": 34.5496
+}
+},
+"c0.3_f0_s0_2_dmg_cd": {
+"geo": 11.8175,
+"mods": "프라임드 매거진 워프 · 프라임드 파이어스톰 · 갈바나이즈드 체임버 · 바일 액셀러레이션 · 리벤 · 바이탈 센스 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 3.482,
+"per": {
+"crowd": 24.1325,
+"crowd+{\"hpMult\":4}": 13.0988,
+"crowd+{\"hpMult\":16}": 5.6844,
+"crowd+{\"killRamp\":false}": 24.558,
+"single": 3.4824,
+"boss": 0.8812,
+"crowd+{\"factions\":[\"grineer\"]}": 16.0131,
+"crowd+{\"factions\":[\"corpus\"]}": 29.6256,
+"crowd+{\"factions\":[\"infested\"]}": 29.6256,
+"crowd+{\"level\":100,\"steel\":false}": 27.9131
+}
+},
+"c0.3_f0_s0_2_ms_ae": {
+"geo": 14.754,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 해머 샷 · 서레이션 · 크리티컬 딜레이",
+"rate": 4.616,
+"per": {
+"crowd": 29.6175,
+"crowd+{\"hpMult\":4}": 15.1518,
+"crowd+{\"hpMult\":16}": 6.9722,
+"crowd+{\"killRamp\":false}": 32.2771,
+"single": 4.6161,
+"boss": 1.168,
+"crowd+{\"factions\":[\"grineer\"]}": 20.6918,
+"crowd+{\"factions\":[\"corpus\"]}": 39.2698,
+"crowd+{\"factions\":[\"infested\"]}": 31.9732,
+"crowd+{\"level\":100,\"steel\":false}": 34.5496
+}
+},
+"c0.3_f0_s0_cc_ms_ae": {
+"geo": 15.641,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.911,
+"per": {
+"crowd": 32.0651,
+"crowd+{\"hpMult\":4}": 17.2547,
+"crowd+{\"hpMult\":16}": 6.7067,
+"crowd+{\"killRamp\":false}": 34.6322,
+"single": 4.911,
+"boss": 1.1356,
+"crowd+{\"factions\":[\"grineer\"]}": 22.5821,
+"crowd+{\"factions\":[\"corpus\"]}": 41.7786,
+"crowd+{\"factions\":[\"infested\"]}": 34.9446,
+"crowd+{\"level\":100,\"steel\":false}": 37.0884
+}
+},
+"c0.3_f0_s0_cd_cc_ms": {
+"geo": 13.0124,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 3.621,
+"per": {
+"crowd": 25.3176,
+"crowd+{\"hpMult\":4}": 15.6569,
+"crowd+{\"hpMult\":16}": 6.756,
+"crowd+{\"killRamp\":false}": 27.3445,
+"single": 3.6208,
+"boss": 1.1145,
+"crowd+{\"factions\":[\"grineer\"]}": 17.1039,
+"crowd+{\"factions\":[\"corpus\"]}": 30.8026,
+"crowd+{\"factions\":[\"infested\"]}": 30.8026,
+"crowd+{\"level\":100,\"steel\":false}": 29.0221
+}
+},
+"c0.3_f0_s0_cd_ms_ae": {
+"geo": 15.8104,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.911,
+"per": {
+"crowd": 32.0651,
+"crowd+{\"hpMult\":4}": 17.5933,
+"crowd+{\"hpMult\":16}": 7.2305,
+"crowd+{\"killRamp\":false}": 34.6322,
+"single": 4.911,
+"boss": 1.1505,
+"crowd+{\"factions\":[\"grineer\"]}": 22.5821,
+"crowd+{\"factions\":[\"corpus\"]}": 41.7786,
+"crowd+{\"factions\":[\"infested\"]}": 34.9446,
+"crowd+{\"level\":100,\"steel\":false}": 37.0884
+}
+},
+"c0.3_f0_s0_dmg_cc_ms": {
+"geo": 12.7479,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 3.621,
+"per": {
+"crowd": 25.0913,
+"crowd+{\"hpMult\":4}": 14.6575,
+"crowd+{\"hpMult\":16}": 6.413,
+"crowd+{\"killRamp\":false}": 25.5336,
+"single": 3.6208,
+"boss": 1.1337,
+"crowd+{\"factions\":[\"grineer\"]}": 16.6493,
+"crowd+{\"factions\":[\"corpus\"]}": 30.8026,
+"crowd+{\"factions\":[\"infested\"]}": 30.8026,
+"crowd+{\"level\":100,\"steel\":false}": 29.0221
+}
+},
+"c0.3_f0_s0_dmg_cd_cc": {
+"geo": 12.7875,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 스피드 트리거 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 3.864,
+"per": {
+"crowd": 26.7788,
+"crowd+{\"hpMult\":4}": 14.2555,
+"crowd+{\"hpMult\":16}": 5.939,
+"crowd+{\"killRamp\":false}": 27.2509,
+"single": 3.8643,
+"boss": 0.8233,
+"crowd+{\"factions\":[\"grineer\"]}": 17.7691,
+"crowd+{\"factions\":[\"corpus\"]}": 32.8742,
+"crowd+{\"factions\":[\"infested\"]}": 32.8742,
+"crowd+{\"level\":100,\"steel\":false}": 30.974
+}
+},
+"c0.3_f0_s0_dmg_cd_ms": {
+"geo": 12.7441,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 코스틱 인덕션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 3.748,
+"per": {
+"crowd": 25.9702,
+"crowd+{\"hpMult\":4}": 14.0963,
+"crowd+{\"hpMult\":16}": 6.0366,
+"crowd+{\"killRamp\":false}": 26.428,
+"single": 3.7476,
+"boss": 0.9813,
+"crowd+{\"factions\":[\"grineer\"]}": 17.2325,
+"crowd+{\"factions\":[\"corpus\"]}": 31.8815,
+"crowd+{\"factions\":[\"infested\"]}": 31.8815,
+"crowd+{\"level\":100,\"steel\":false}": 30.0387
+}
+},
+"c0.3_f0_s3_2_cc_ae": {
+"geo": 8.9042,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 17.5012,
+"crowd+{\"hpMult\":4}": 10.3506,
+"crowd+{\"hpMult\":16}": 4.6396,
+"crowd+{\"killRamp\":false}": 18.9024,
+"single": 2.6804,
+"boss": 0.6388,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3254,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 19.0729,
+"crowd+{\"level\":100,\"steel\":false}": 21.4849
+}
+},
+"c0.3_f0_s3_2_cd_ae": {
+"geo": 9.0527,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.5749,
+"crowd+{\"hpMult\":4}": 10.0822,
+"crowd+{\"hpMult\":16}": 4.1715,
+"crowd+{\"killRamp\":false}": 18.9024,
+"single": 2.6804,
+"boss": 0.6782,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3254,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 21.4849
+}
+},
+"c0.3_f0_s3_2_cd_ms": {
+"geo": 8.0405,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 14.5903,
+"crowd+{\"hpMult\":4}": 11.1154,
+"crowd+{\"hpMult\":16}": 4.2728,
+"crowd+{\"killRamp\":false}": 15.625,
+"single": 2.069,
+"boss": 0.9222,
+"crowd+{\"factions\":[\"grineer\"]}": 10.0257,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f0_s3_2_dmg_ae": {
+"geo": 8.551,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 비질란티 아마먼츠 · 크리티컬 딜레이",
+"rate": 2.422,
+"per": {
+"crowd": 16.7868,
+"crowd+{\"hpMult\":4}": 9.8063,
+"crowd+{\"hpMult\":16}": 4.3156,
+"crowd+{\"killRamp\":false}": 17.0828,
+"single": 2.4224,
+"boss": 0.774,
+"crowd+{\"factions\":[\"grineer\"]}": 11.1389,
+"crowd+{\"factions\":[\"corpus\"]}": 20.6078,
+"crowd+{\"factions\":[\"infested\"]}": 20.6078,
+"crowd+{\"level\":100,\"steel\":false}": 19.4166
+}
+},
+"c0.3_f0_s3_2_dmg_cd": {
+"geo": 7.7443,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 비질란티 아마먼츠 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 14.5903,
+"crowd+{\"hpMult\":4}": 9.5566,
+"crowd+{\"hpMult\":16}": 4.0831,
+"crowd+{\"killRamp\":false}": 15.625,
+"single": 2.069,
+"boss": 0.7712,
+"crowd+{\"factions\":[\"grineer\"]}": 10.0257,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f0_s3_2_ms_ae": {
+"geo": 9.0672,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 17.5012,
+"crowd+{\"hpMult\":4}": 10.2172,
+"crowd+{\"hpMult\":16}": 4.5909,
+"crowd+{\"killRamp\":false}": 18.7425,
+"single": 2.6804,
+"boss": 0.8393,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3254,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 19.0729,
+"crowd+{\"level\":100,\"steel\":false}": 20.243
+}
+},
+"c0.3_f0_s3_cc_ms_ae": {
+"geo": 9.3069,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.501,
+"per": {
+"crowd": 17.4894,
+"crowd+{\"hpMult\":4}": 11.4228,
+"crowd+{\"hpMult\":16}": 5.0764,
+"crowd+{\"killRamp\":false}": 17.7977,
+"single": 2.5012,
+"boss": 1.007,
+"crowd+{\"factions\":[\"grineer\"]}": 11.8153,
+"crowd+{\"factions\":[\"corpus\"]}": 21.2784,
+"crowd+{\"factions\":[\"infested\"]}": 21.2784,
+"crowd+{\"level\":100,\"steel\":false}": 20.0484
+}
+},
+"c0.3_f0_s3_cd_cc_ms": {
+"geo": 8.7092,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 15.625,
+"crowd+{\"hpMult\":4}": 11.4966,
+"crowd+{\"hpMult\":16}": 5.839,
+"crowd+{\"killRamp\":false}": 15.625,
+"single": 2.069,
+"boss": 1.1028,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3137,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f0_s3_cd_ms_ae": {
+"geo": 9.1461,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.501,
+"per": {
+"crowd": 17.4894,
+"crowd+{\"hpMult\":4}": 10.9907,
+"crowd+{\"hpMult\":16}": 4.8305,
+"crowd+{\"killRamp\":false}": 17.6386,
+"single": 2.5012,
+"boss": 0.9323,
+"crowd+{\"factions\":[\"grineer\"]}": 11.8153,
+"crowd+{\"factions\":[\"corpus\"]}": 21.2784,
+"crowd+{\"factions\":[\"infested\"]}": 21.2784,
+"crowd+{\"level\":100,\"steel\":false}": 20.0484
+}
+},
+"c0.3_f0_s3_dmg_cc_ms": {
+"geo": 8.3604,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 14.5903,
+"crowd+{\"hpMult\":4}": 11.4966,
+"crowd+{\"hpMult\":16}": 5.3384,
+"crowd+{\"killRamp\":false}": 15.625,
+"single": 2.069,
+"boss": 1.0542,
+"crowd+{\"factions\":[\"grineer\"]}": 10.0257,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f0_s3_dmg_cd_cc": {
+"geo": 8.3966,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 비질란티 아마먼츠 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 15.625,
+"crowd+{\"hpMult\":4}": 11.1154,
+"crowd+{\"hpMult\":16}": 5.0108,
+"crowd+{\"killRamp\":false}": 15.625,
+"single": 2.069,
+"boss": 0.9222,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3137,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f0_s3_dmg_cd_ms": {
+"geo": 8.2172,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 14.5903,
+"crowd+{\"hpMult\":4}": 11.1154,
+"crowd+{\"hpMult\":16}": 5.0177,
+"crowd+{\"killRamp\":false}": 15.625,
+"single": 2.069,
+"boss": 0.9761,
+"crowd+{\"factions\":[\"grineer\"]}": 10.0257,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f1_s0_2_cc_ae": {
+"geo": 20.1503,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 비질란티 아마먼츠",
+"rate": 6.027,
+"per": {
+"crowd": 35.6013,
+"crowd+{\"hpMult\":4}": 23.64,
+"crowd+{\"hpMult\":16}": 13.1123,
+"crowd+{\"killRamp\":false}": 36.1656,
+"single": 6.0269,
+"boss": 2.5165,
+"crowd+{\"factions\":[\"grineer\"]}": 24.9396,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.4048
+}
+},
+"c0.3_f1_s0_2_cd_ae": {
+"geo": 20.2219,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 비질란티 아마먼츠 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 5.653,
+"per": {
+"crowd": 35.2832,
+"crowd+{\"hpMult\":4}": 24.5295,
+"crowd+{\"hpMult\":16}": 13.5282,
+"crowd+{\"killRamp\":false}": 35.8638,
+"single": 5.6531,
+"boss": 2.7215,
+"crowd+{\"factions\":[\"grineer\"]}": 24.2771,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.2963
+}
+},
+"c0.3_f1_s0_2_cd_ms": {
+"geo": 15.9818,
+"mods": "스피드 트리거 · 프라임드 파이어스톰 · 갈바나이즈드 체임버 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 3.972,
+"per": {
+"crowd": 27.7736,
+"crowd+{\"hpMult\":4}": 20.4254,
+"crowd+{\"hpMult\":16}": 11.0431,
+"crowd+{\"killRamp\":false}": 28.0106,
+"single": 3.972,
+"boss": 2.2866,
+"crowd+{\"factions\":[\"grineer\"]}": 18.7631,
+"crowd+{\"factions\":[\"corpus\"]}": 33.7906,
+"crowd+{\"factions\":[\"infested\"]}": 33.7906,
+"crowd+{\"level\":100,\"steel\":false}": 31.8374
+}
+},
+"c0.3_f1_s0_2_dmg_ae": {
+"geo": 20.129,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 5.653,
+"per": {
+"crowd": 35.2832,
+"crowd+{\"hpMult\":4}": 24.5295,
+"crowd+{\"hpMult\":16}": 12.9196,
+"crowd+{\"killRamp\":false}": 35.8638,
+"single": 5.6531,
+"boss": 2.7215,
+"crowd+{\"factions\":[\"grineer\"]}": 24.2771,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.2963
+}
+},
+"c0.3_f1_s0_2_dmg_cd": {
+"geo": 16.0928,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 코스틱 인덕션 · 바일 액셀러레이션 · 리벤 · 스피드 트리거 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.072,
+"per": {
+"crowd": 28.471,
+"crowd+{\"hpMult\":4}": 20.9383,
+"crowd+{\"hpMult\":16}": 11.3205,
+"crowd+{\"killRamp\":false}": 28.714,
+"single": 4.0718,
+"boss": 1.9602,
+"crowd+{\"factions\":[\"grineer\"]}": 19.2342,
+"crowd+{\"factions\":[\"corpus\"]}": 34.6392,
+"crowd+{\"factions\":[\"infested\"]}": 34.6392,
+"crowd+{\"level\":100,\"steel\":false}": 32.6369
+}
+},
+"c0.3_f1_s0_2_ms_ae": {
+"geo": 20.2553,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 5.653,
+"per": {
+"crowd": 35.2832,
+"crowd+{\"hpMult\":4}": 24.5295,
+"crowd+{\"hpMult\":16}": 13.7533,
+"crowd+{\"killRamp\":false}": 35.8638,
+"single": 5.6531,
+"boss": 2.7215,
+"crowd+{\"factions\":[\"grineer\"]}": 24.2771,
+"crowd+{\"factions\":[\"corpus\"]}": 42.5357,
+"crowd+{\"factions\":[\"infested\"]}": 42.5357,
+"crowd+{\"level\":100,\"steel\":false}": 40.2963
+}
+},
+"c0.3_f1_s0_cc_ms_ae": {
+"geo": 20.7289,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.911,
+"per": {
+"crowd": 34.6322,
+"crowd+{\"hpMult\":4}": 28.2245,
+"crowd+{\"hpMult\":16}": 15.5256,
+"crowd+{\"killRamp\":false}": 37.0884,
+"single": 4.911,
+"boss": 3.0535,
+"crowd+{\"factions\":[\"grineer\"]}": 23.7975,
+"crowd+{\"factions\":[\"corpus\"]}": 41.7786,
+"crowd+{\"factions\":[\"infested\"]}": 41.7786,
+"crowd+{\"level\":100,\"steel\":false}": 41.7786
+}
+},
+"c0.3_f1_s0_cd_cc_ms": {
+"geo": 16.7655,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 스피드 트리거 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 3.972,
+"per": {
+"crowd": 28.0106,
+"crowd+{\"hpMult\":4}": 22.828,
+"crowd+{\"hpMult\":16}": 12.5571,
+"crowd+{\"killRamp\":false}": 29.9971,
+"single": 3.972,
+"boss": 2.4697,
+"crowd+{\"factions\":[\"grineer\"]}": 19.2475,
+"crowd+{\"factions\":[\"corpus\"]}": 33.7906,
+"crowd+{\"factions\":[\"infested\"]}": 33.7906,
+"crowd+{\"level\":100,\"steel\":false}": 33.7906
+}
+},
+"c0.3_f1_s0_cd_ms_ae": {
+"geo": 20.7289,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.911,
+"per": {
+"crowd": 34.6322,
+"crowd+{\"hpMult\":4}": 28.2245,
+"crowd+{\"hpMult\":16}": 15.5256,
+"crowd+{\"killRamp\":false}": 37.0884,
+"single": 4.911,
+"boss": 3.0535,
+"crowd+{\"factions\":[\"grineer\"]}": 23.7975,
+"crowd+{\"factions\":[\"corpus\"]}": 41.7786,
+"crowd+{\"factions\":[\"infested\"]}": 41.7786,
+"crowd+{\"level\":100,\"steel\":false}": 41.7786
+}
+},
+"c0.3_f1_s0_dmg_cc_ms": {
+"geo": 16.666,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 바일 액셀러레이션 · 리벤 · 스피드 트리거 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 3.972,
+"per": {
+"crowd": 28.0106,
+"crowd+{\"hpMult\":4}": 22.828,
+"crowd+{\"hpMult\":16}": 12.5571,
+"crowd+{\"killRamp\":false}": 29.9971,
+"single": 3.972,
+"boss": 2.4697,
+"crowd+{\"factions\":[\"grineer\"]}": 19.2475,
+"crowd+{\"factions\":[\"corpus\"]}": 33.7906,
+"crowd+{\"factions\":[\"infested\"]}": 33.7906,
+"crowd+{\"level\":100,\"steel\":false}": 31.8374
+}
+},
+"c0.3_f1_s0_dmg_cd_cc": {
+"geo": 16.7419,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 스피드 트리거 · 바일 액셀러레이션 · 리벤 · 바이탈 센스 · 프라임드 매거진 워프 · 포인트 스트라이크",
+"rate": 3.972,
+"per": {
+"crowd": 28.0106,
+"crowd+{\"hpMult\":4}": 22.828,
+"crowd+{\"hpMult\":16}": 12.7832,
+"crowd+{\"killRamp\":false}": 29.9971,
+"single": 3.972,
+"boss": 2.392,
+"crowd+{\"factions\":[\"grineer\"]}": 19.2475,
+"crowd+{\"factions\":[\"corpus\"]}": 33.7906,
+"crowd+{\"factions\":[\"infested\"]}": 33.7906,
+"crowd+{\"level\":100,\"steel\":false}": 33.7906
+}
+},
+"c0.3_f1_s0_dmg_cd_ms": {
+"geo": 16.6652,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 스피드 트리거 · 바일 액셀러레이션 · 리벤 · 프라임드 슈레드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 4.142,
+"per": {
+"crowd": 28.9611,
+"crowd+{\"hpMult\":4}": 21.2987,
+"crowd+{\"hpMult\":16}": 11.5153,
+"crowd+{\"killRamp\":false}": 29.2083,
+"single": 4.1419,
+"boss": 2.3844,
+"crowd+{\"factions\":[\"grineer\"]}": 19.5653,
+"crowd+{\"factions\":[\"corpus\"]}": 35.2355,
+"crowd+{\"factions\":[\"infested\"]}": 35.2355,
+"crowd+{\"level\":100,\"steel\":false}": 33.1987
+}
+},
+"c0.3_f1_s3_2_cc_ae": {
+"geo": 11.3948,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.9024,
+"crowd+{\"hpMult\":4}": 15.405,
+"crowd+{\"hpMult\":16}": 9.0996,
+"crowd+{\"killRamp\":false}": 20.243,
+"single": 2.6804,
+"boss": 1.6666,
+"crowd+{\"factions\":[\"grineer\"]}": 12.9888,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 22.8029
+}
+},
+"c0.3_f1_s3_2_cd_ae": {
+"geo": 11.4709,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 비질란티 아마먼츠 · 리벤 · 바이탈 센스 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.9024,
+"crowd+{\"hpMult\":4}": 15.405,
+"crowd+{\"hpMult\":16}": 9.0049,
+"crowd+{\"killRamp\":false}": 20.243,
+"single": 2.6804,
+"boss": 1.8001,
+"crowd+{\"factions\":[\"grineer\"]}": 12.9888,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 22.8029
+}
+},
+"c0.3_f1_s3_2_cd_ms": {
+"geo": 9.6585,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 해머 샷 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 15.625,
+"crowd+{\"hpMult\":4}": 12.6202,
+"crowd+{\"hpMult\":16}": 8.1183,
+"crowd+{\"killRamp\":false}": 16.5836,
+"single": 2.069,
+"boss": 1.9156,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3137,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f1_s3_2_dmg_ae": {
+"geo": 11.1352,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.9024,
+"crowd+{\"hpMult\":4}": 14.8944,
+"crowd+{\"hpMult\":16}": 8.191,
+"crowd+{\"killRamp\":false}": 20.243,
+"single": 2.6804,
+"boss": 1.6142,
+"crowd+{\"factions\":[\"grineer\"]}": 12.9888,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 21.4849
+}
+},
+"c0.3_f1_s3_2_dmg_cd": {
+"geo": 9.5368,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 비질란티 아마먼츠 · 세미-라이플 캐노네이드 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 15.625,
+"crowd+{\"hpMult\":4}": 12.6202,
+"crowd+{\"hpMult\":16}": 7.7243,
+"crowd+{\"killRamp\":false}": 16.5836,
+"single": 2.069,
+"boss": 1.7736,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3137,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f1_s3_2_ms_ae": {
+"geo": 11.4751,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 해머 샷 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.68,
+"per": {
+"crowd": 18.9024,
+"crowd+{\"hpMult\":4}": 15.405,
+"crowd+{\"hpMult\":16}": 8.6402,
+"crowd+{\"killRamp\":false}": 20.243,
+"single": 2.6804,
+"boss": 1.883,
+"crowd+{\"factions\":[\"grineer\"]}": 12.9888,
+"crowd+{\"factions\":[\"corpus\"]}": 22.8029,
+"crowd+{\"factions\":[\"infested\"]}": 22.8029,
+"crowd+{\"level\":100,\"steel\":false}": 22.8029
+}
+},
+"c0.3_f1_s3_cc_ms_ae": {
+"geo": 11.4705,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.501,
+"per": {
+"crowd": 18.8896,
+"crowd+{\"hpMult\":4}": 15.257,
+"crowd+{\"hpMult\":16}": 8.8722,
+"crowd+{\"killRamp\":false}": 20.0484,
+"single": 2.5012,
+"boss": 2.1442,
+"crowd+{\"factions\":[\"grineer\"]}": 14.8864,
+"crowd+{\"factions\":[\"corpus\"]}": 21.2784,
+"crowd+{\"factions\":[\"infested\"]}": 21.2784,
+"crowd+{\"level\":100,\"steel\":false}": 21.2784
+}
+},
+"c0.3_f1_s3_cd_cc_ms": {
+"geo": 10.1887,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 서레이션 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 16.5836,
+"crowd+{\"hpMult\":4}": 13.5087,
+"crowd+{\"hpMult\":16}": 9.61,
+"crowd+{\"killRamp\":false}": 17.601,
+"single": 2.069,
+"boss": 1.9156,
+"crowd+{\"factions\":[\"grineer\"]}": 14.7218,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f1_s3_cd_ms_ae": {
+"geo": 11.5092,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 세미-라이플 캐노네이드 · 바이탈 센스 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.501,
+"per": {
+"crowd": 18.8896,
+"crowd+{\"hpMult\":4}": 15.257,
+"crowd+{\"hpMult\":16}": 9.1764,
+"crowd+{\"killRamp\":false}": 20.0484,
+"single": 2.5012,
+"boss": 2.1442,
+"crowd+{\"factions\":[\"grineer\"]}": 14.8864,
+"crowd+{\"factions\":[\"corpus\"]}": 21.2784,
+"crowd+{\"factions\":[\"infested\"]}": 21.2784,
+"crowd+{\"level\":100,\"steel\":false}": 21.2784
+}
+},
+"c0.3_f1_s3_dmg_cc_ms": {
+"geo": 9.7814,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 해머 샷 · 리벤 · 세미-라이플 캐노네이드 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 15.625,
+"crowd+{\"hpMult\":4}": 13.3944,
+"crowd+{\"hpMult\":16}": 8.6802,
+"crowd+{\"killRamp\":false}": 16.5836,
+"single": 2.069,
+"boss": 1.9156,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3137,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f1_s3_dmg_cd_cc": {
+"geo": 10.1212,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 16.5836,
+"crowd+{\"hpMult\":4}": 13.3944,
+"crowd+{\"hpMult\":16}": 9.0689,
+"crowd+{\"killRamp\":false}": 17.601,
+"single": 2.069,
+"boss": 1.9156,
+"crowd+{\"factions\":[\"grineer\"]}": 14.7218,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+},
+"c0.3_f1_s3_dmg_cd_ms": {
+"geo": 9.7814,
+"mods": "갈바나이즈드 체임버 · 프라임드 파이어스톰 · 바이탈 센스 · 세미-라이플 캐노네이드 · 리벤 · 비질란티 아마먼츠 · 프라임드 매거진 워프 · 크리티컬 딜레이",
+"rate": 2.069,
+"per": {
+"crowd": 15.625,
+"crowd+{\"hpMult\":4}": 13.3944,
+"crowd+{\"hpMult\":16}": 8.6802,
+"crowd+{\"killRamp\":false}": 16.5836,
+"single": 2.069,
+"boss": 1.9156,
+"crowd+{\"factions\":[\"grineer\"]}": 12.3137,
+"crowd+{\"factions\":[\"corpus\"]}": 17.601,
+"crowd+{\"factions\":[\"infested\"]}": 17.601,
+"crowd+{\"level\":100,\"steel\":false}": 17.601
+}
+}
+}

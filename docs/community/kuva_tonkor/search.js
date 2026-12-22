@@ -23,7 +23,7 @@ const stage = process.argv[2], args = JSON.parse(process.argv[3] || "{}");
   await pg.waitForFunction(() => window.WF_APP && window.WF_APP.st.weapon && window.WF_APP.st.weapon.id === "kuva_tonkor");
   const r = await pg.evaluate(({ stage, args }) => {
     const A = window.WF_APP, E = window.WFEngine, st = A.st, w = st.weapon, atk = w.attacks[st.atk];
-    const mkO = (extra) => { const o = Object.assign(A.readOpts(), { targets: null }, args.o || {}, extra || {}); o.targets = E.targetsFor(o); return o; };
+    const mkO = (extra) => { const o = Object.assign(A.readOpts(), { targets: null }, args.o || {}, extra || {}); if (args.fx != null && o.ext) o.ext = Object.assign({}, o.ext, { xhit: (o.ext.xhit || 0) * args.fx }); o.targets = E.targetsFor(o); return o; };   // args.fx: share of shots that carry the Resupply element (0 = never)
     const o0 = mkO(); st.results = { o: o0 };
     const ARCS = args.arcs || Object.keys(window.WF_ARCANES).filter((k) => { const a = window.WF_ARCANES[k]; return a.slot === "primary" && !a.manual && !a.none && !(a.types && !a.types.includes(w.type)); }).concat([null]);
     const cands = A.candidateMods(w, atk, { aim: false, cast: false, boss: true }).filter((c) => !(args.exclude || []).includes(c.id));
