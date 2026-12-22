@@ -7,6 +7,8 @@ A = sys.argv[1].rstrip("/") + "/"; OUT = sys.argv[2]
 mods = json.load(open(A + "Mods.json", encoding="utf-8"))
 ko = json.load(open(A + "ko.json", encoding="utf-8"))
 wf = json.load(open(A + "Warframes.json", encoding="utf-8"))
+# v2.38: Exilus mods that WFCD flags only as isUtility (Sure Footed ...) — wiki Exilus Adapter, "Exilus Mods" box (read 2026-12-22)
+EXILUS_WIKI = {"Sure Footed", "Preparation", "Kavat's Grace", "Synth Reflex", "Vigilante Pursuit", "Peculiar Bloom", "Aero Vantage", "Proton Pulse"}
 STAT = [(r"Ability Strength", "str"), (r"Ability Duration", "dur"), (r"Ability Range", "rng"), (r"Ability Efficiency", "eff"),
         (r"Energy Max", "energy"), (r"Health$", "hp"), (r"Shield Capacity$", "sh"), (r"Armor$", "ar"), (r"Casting Speed", "cast")]
 out, seen = [], {}
@@ -26,7 +28,7 @@ for m in mods:
     kl = (k_.get("levelStats") or [{}])[-1].get("stats") or []
     compat = m.get("compatName") or "WARFRAME"
     e = {"id": re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_"), "en": name, "ko": k_.get("name") or name, "compat": compat,
-         "ex": bool(m.get("isExilus")), "drain": (m.get("baseDrain") or 0) + (m.get("fusionLimit") or 0) * (1 if (m.get("baseDrain") or 0) >= 0 else -1),
+         "ex": bool(m.get("isExilus")) or name in EXILUS_WIKI, "drain": (m.get("baseDrain") or 0) + (m.get("fusionLimit") or 0) * (1 if (m.get("baseDrain") or 0) >= 0 else -1),
          "pol": m.get("polarity"), "fam": re.sub(r"^(Primed|Umbral|Archon|Galvanized) ", "", name), "umbral": name.startswith("Umbral "),
          "stats": stats, "text": [re.sub(r"<[^>]+>", "", x).replace("\\n", " ") for x in (kl or lines)]}
     if compat == "AURA": e["drain"] = -abs(m.get("baseDrain") or 0) - (m.get("fusionLimit") or 0)

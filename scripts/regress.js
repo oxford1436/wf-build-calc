@@ -1417,6 +1417,9 @@ const { chromium } = require("playwright");
     // v2.37 the 5-rank "/Intermediate/" copies too: Sure Footed +90% (cost 11) — wiki rank 3 "+60% Chance to Resist Knockdown" (cost 9)
     results.push({ name: "v2.37 워프레임 모드 데이터: 슈어 풋티드 +60%(수용량 9), 스틸 파이버 +100% 유지",
       ok: /60%/.test((fm("Sure Footed").text || []).join()) && fm("Sure Footed").drain === 9 && fm("Steel Fiber").stats.ar === 1, detail: JSON.stringify([fm("Sure Footed").text, fm("Sure Footed").drain, fm("Steel Fiber").stats]) });
+    // v2.38 wiki Exilus Adapter "Exilus Mods" box: Sure Footed goes in the Exilus slot; Fortitude does not (not listed)
+    results.push({ name: "v2.38 워프레임 모드 데이터: 슈어 풋티드·프레퍼레이션은 익실러스, 포티튜드는 일반 칸",
+      ok: fm("Sure Footed").ex === true && fm("Preparation").ex === true && fm("Power Drift").ex === true && fm("Fortitude").ex === false, detail: JSON.stringify(["Sure Footed", "Preparation", "Power Drift", "Fortitude"].map((x) => fm(x).ex)) });
   }
   {
     // v2.31 aura capacity (wiki Polarity: "matching polarities will increase the bonus mod points by 100%", "non-matching polarities
