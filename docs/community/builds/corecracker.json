@@ -76,6 +76,22 @@
    ],
    "exilus": "Primed Steady Hands",
    "arcane": "cascadia_flare"
+  },
+  {
+   "name": "2026-12-22 난사 추천 (피스톨리어)",
+   "kind": "session",
+   "mods": [
+    "Primed Target Cracker",
+    "Primed Heated Charge",
+    "Galvanized Shot",
+    "Caustic Fortuity",
+    "Galvanized Diffusion",
+    "Primed Pistol Gambit",
+    "Primed Fulmination",
+    "Magnetic Might"
+   ],
+   "exilus": "Primed Steady Hands",
+   "arcane": "cascadia_flare"
   }
  ]
 }
