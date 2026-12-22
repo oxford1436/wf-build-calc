@@ -130,6 +130,8 @@
     items.sort((a, b) => b.cost - a.cost);
     let free = neutral; const left = slots.slice();
     for (const it of items) { const i = left.indexOf(it.m.pol); if (it.m.ex) continue; if (i >= 0) { left.splice(i, 1); it.cost = Math.ceil(it.m.drain / 2); it.ok = true; } }
+    // v2.36 a Universal slot (Brysko) matches any polarity except Umbra (wiki Polarity)
+    for (const it of items) { const i = left.indexOf("omni"); if (i < 0) break; if (it.ok || it.m.ex || it.m.pol === "umbra") continue; left.splice(i, 1); it.cost = Math.ceil(it.m.drain / 2); it.ok = true; }
     for (const it of items) { if (it.ok || it.m.ex) continue; if (free > 0) { free--; } else if (left.length) { left.pop(); it.cost = Math.round(it.m.drain * 1.25); it.mis = true; } }
     let drain = items.reduce((x, y) => x + y.cost, 0), forma = 0;
     // v2.33 no Umbra Forma (user 2026-12-13: an Umbra slot only takes Umbra mods and spoils the other two configs) — an Umbra-polarity

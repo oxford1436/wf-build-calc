@@ -1397,6 +1397,16 @@ const { chromium } = require("playwright");
       return { cd: b1.cd - b0.cd, want: 1.5 * bp.attacks[0].cd, cc: b1.cc - b0.cc, hsCc: h1.cc / b0.cc, ap: a1.cd - a0.cd, sg: has(bp), rf: has(W("soma_prime")), man: !!def.manual }; }).catch((e) => ({ err: e.message }));
     await pg.close();
     results.push({ name: "v2.35 샷건 칩플립: 보어 프라임 몸통 명중이면 치명타 피해 +150%만, 약점이면 치명타 확률 ×2.5, 한 발짜리 플라즈모어는 멀티샷 없이는 안 켜짐, 샷건 전용 · 직접 고를 때만", ok: !cf.err && Math.abs(cf.cd - cf.want) < 0.02 && Math.abs(cf.cc) < 1e-6 && Math.abs(cf.hsCc - 2.5) < 0.01 && Math.abs(cf.ap) < 1e-6 && cf.sg === true && cf.rf === false && cf.man === true, detail: JSON.stringify(cf) });
+    // v2.36 Corecracker (wiki): Strength multiplier 1.25x additive with Hornet Strike, Blood Gambit +150% x Strength capped at 400%,
+    // Topaz shard crit additive with Pistol Gambit, Thermodynamic's Heat/Cold don't combine, Universal slot matches any polarity
+    pg = await open({ w: "corecracker", a: 0, f: { rivmode: "none", frame: "brysko", strength: "200", statincl: true, sh0: "t_scc", tau0: true, fa0: "아케인 써모다이나믹" }, ab: ["Blood Gambit"], mb: [], s: [] });
+    const br = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon; const run = (ids, patch) => { A.st.atk = 0; const o = Object.assign(A.readOpts(), { targets: null }, patch || {}); o.targets = E.targetsFor(o); A.st.results = { o }; return A.evalBuild(ids, null, null, o, null, null, w); };
+      const x = run(["primed_pistol_gambit"]), h = run(["hornet_strike"]), h0 = run([]);
+      const ex = w.exalted, plan = E.capacityPlan(w, ["primed_target_cracker"].map((i) => A.MOD_BY_ID[i]));
+      return { cc: +x.cc.toFixed(3), wantCc: +(0.4 * (1 + 1.87 + 0.75)).toFixed(3), ms: +x.ms.toFixed(2), msCap: +window.WF_BUFFS.abilities["Blood Gambit"].fx({ str: 5 }, false, w).msAdd, mode: ex.mode + ex.k, lay: x.layout && Object.keys(x.layout.coef).join("+"), alt: w.attacks[1].parts.length, primer: w.attacks.some((q) => /primer/.test(q.en)), omni: plan.asg[0].how + plan.asg[0].cost, dps: h.score > h0.score }; }).catch((e) => ({ err: e.message }));
+    await pg.close();
+    results.push({ name: "v2.36 코어크래커: 위력 1.25배 합연산, 블러드 갬빗 +300%(위력 200%)·최대 400%, 토파즈는 피스톨 갬빗과 합연산, 써모다이나믹 화염·냉기 안 합쳐짐, 범용 극성 칸",
+      ok: !br.err && br.cc === br.wantCc && br.ms === 4 && br.msCap === 4 && br.mode === "mult1.25" && /heat/.test(br.lay) && /cold/.test(br.lay) && !/blast/.test(br.lay) && br.alt === 2 && !br.primer && br.omni === "match7", detail: JSON.stringify(br) });
     // v2.28 frame calculator data: WFCD keeps unreleased 10-rank "/Expert/" copies under the plain names (Intensify +55%, Stretch
     // +82.5%); the wiki tables end at +30% / +45% (rank 5)
     const FM = {}; require("vm").runInNewContext(require("fs").readFileSync(path.resolve(__dirname, "..", "data", "frame_mods.js"), "utf8"), { self: FM, globalThis: FM });

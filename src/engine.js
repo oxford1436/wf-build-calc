@@ -1829,6 +1829,9 @@
       if (pk) { free[pk]--; put(m, pk, halfD(m.d), "match"); } else left.push(m);
     }
     left.sort((x, y) => y.d - x.d);
+    // v2.36 innate Universal slot (Corecracker "Any"): wiki Polarity "Any - O (Any polarity except Umbra)" — matches the most expensive
+    // mod that has no slot of its own; it used to count as a mismatched slot (one Forma too many)
+    while (free.omni > 0) { const i = left.findIndex((m) => m.p && m.p !== "umbra"); if (i < 0) break; const m = left.splice(i, 1)[0]; free.omni--; put(m, "omni", halfD(m.d), "match"); }
     const badList = []; for (const p in free) for (let i = 0; i < free[p]; i++) badList.push(p);
     const badSlots = badList.length;
     // forma the slots under the biggest leftover mods: re-polarize mismatched slots first, then empty ones

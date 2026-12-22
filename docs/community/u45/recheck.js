@@ -18,26 +18,29 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
   if (job.ls) { await pg.goto("file://" + repo + "/index.html"); await pg.waitForFunction(() => window.WF_APP && window.WF_APP.st.weapon && window.WF_APP.st.weapon.modular); }
   else { await pg.goto("file://" + repo + "/index.html#s=" + h); await pg.waitForFunction((w) => window.WF_APP && window.WF_APP.st.weapon && (window.WF_APP.st.base || window.WF_APP.st.weapon).id === w, job.w); }
   const r = await pg.evaluate((job) => {
-    const A = window.WF_APP, E = window.WFEngine, st = A.st, w = st.weapon; if (job.atkPatch) Object.assign(w.attacks[st.atk], job.atkPatch); const atk = w.attacks[st.atk], cls = w.cls === "pistol" ? "pistol" : w.cls;
+    const A = window.WF_APP, E = window.WFEngine, st = A.st, w = st.weapon; if (job.atkPatch) Object.assign(w.attacks[st.atk], job.atkPatch); if (job.frAlt) for (const q of [w.attacks[1]].concat(w.attacks[1].parts || [])) { q.fr = job.frAlt; delete q.burst; } const atk = w.attacks[st.atk], cls = w.cls === "pistol" ? "pistol" : w.cls;
     const wt = job.weights || { crowd: 1, boss: 1 }, scen = Object.keys(wt);
-    const O = {}; for (const s of scen) { const i = s.indexOf("+"); const sc = i < 0 ? s : s.slice(0, i), extra = i < 0 ? null : s.slice(i + 1);
-      O[s] = Object.assign(A.readOpts(), { scenario: sc, handPenalty: false }, job.o || {}, extra ? JSON.parse(extra) : {}); O[s].targets = E.targetsFor(O[s]);
+    // v2.36: "crowd@1", "boss@0+{...}" = that scenario with attack 1 / 0 (one build used with two fire modes, e.g. Corecracker)
+    const atk0 = st.atk, atkOf = {}; const O = {}; for (const s of scen) { const i = s.indexOf("+"); const sc0 = i < 0 ? s : s.slice(0, i), extra = i < 0 ? null : s.slice(i + 1); const sc = sc0.split("@")[0]; atkOf[s] = sc0.includes("@") ? +sc0.split("@")[1] : atk0;
+      O[s] = Object.assign(A.readOpts(), { scenario: sc, handPenalty: false }, job.o || {}, extra ? JSON.parse(extra) : {}); if (job.extAdd) { O[s].ext = Object.assign({}, O[s].ext); for (const k in job.extAdd) O[s].ext[k] = (O[s].ext[k] || 0) + job.extAdd[k]; } O[s].targets = E.targetsFor(O[s]);
       if (O[s].hpMult) for (const k of ["lo", "hi", "top"]) for (const fa of Object.keys(O[s].targets[k])) for (const t of Object.values(O[s].targets[k][fa])) { if (t && t.hp) { t.hp *= O[s].hpMult; t.sh *= O[s].hpMult; } } }
     const exRe = job.exclude ? new RegExp(job.exclude, "i") : null;   // v2.28 e.g. "Kinbound" (Umbra-polarity mods — user: no Umbra Forma on weapons)
-    const cands = [...new Map([].concat(A.candidateMods(w, atk, { boss: false }), A.candidateMods(w, atk, { boss: true })).filter((m) => !m.exilus && !m.manual && !(exRe && exRe.test(m.en + " " + m.id))).map((m) => [m.id, m])).values()];
+    const cands = [...new Map([].concat(...[...new Set([st.atk].concat(Object.values(atkOf)))].map((q) => [].concat(A.candidateMods(w, w.attacks[q], { boss: false }), A.candidateMods(w, w.attacks[q], { boss: true })))).filter((m) => !m.exilus && !m.manual && !(exRe && exRe.test(m.en + " " + m.id))).map((m) => [m.id, m])).values()];
     const idOf = (n) => /^riven$/i.test(n) ? "__riven" : (window.WF_MODS.find((m) => m.en === n) || { id: "?" + n }).id;
     const ko = (id) => id === "__riven" ? "리벤" : (A.MOD_BY_ID[id] || { ko: id }).ko;
     const rivEff = (bd) => bd.rivStats ? A.effFromStats(bd.rivStats) : bd.riv ? A.effFromStats(bd.riv.map((k) => [k, A.rivPlanVal(cls, k, "3+1")])) : undefined;
+    const mixAtk = new Set(Object.values(atkOf)).size > 1;   // the two attacks have their own physical split: compare layouts by elements only
     const memo = new Map(); let nEval = 0;
     const score = (bd) => {
       const key = bd.ids.join(",") + "|" + bd.arcane + "|" + JSON.stringify(bd.rivStats || bd.riv || null);
       if (memo.has(key)) return memo.get(key);
       const eff = bd.ids.includes("__riven") ? rivEff(bd) : undefined, out = { per: {}, obj: -Infinity };
       const tab = {}; let n = 1;
-      const layStr = (x) => x.layout ? Object.entries(x.layout.coef).filter(([, q]) => q > 0.005).map(([t, q]) => t + q.toFixed(2)).join("+") : "";
-      for (let i = 0; i < n; i++) for (const s of scen) { nEval++; const x = A.evalBuild(bd.ids, job.val || null, bd.arcane || null, Object.assign({}, O[s], { layoutIdx: i }), eff, job.elemOrder || null, w);
+      const layStr = (x) => x.layout ? Object.entries(x.layout.coef).filter(([t, q]) => q > 0.005 && !(mixAtk && /^(impact|punct|slash)$/.test(t))).map(([t, q]) => t + q.toFixed(2)).join("+") : "";
+      for (let i = 0; i < n; i++) for (const s of scen) { nEval++; st.atk = atkOf[s]; const x = A.evalBuild(bd.ids, job.val || null, bd.arcane || null, Object.assign({}, O[s], { layoutIdx: i }), eff, job.elemOrder || null, w);
         n = Math.max(n, x.nLayouts || 1); const k = layStr(x); (tab[k] = tab[k] || {})[s] = x; if (!out.stat) out.stat = { cc: +x.cc.toFixed(3), cd: +x.cd.toFixed(2), sc: +x.sc.toFixed(3), rate: +x.rate.toFixed(2), fr: x.frRaw != null ? +x.frRaw.toFixed(2) : null, ms: +x.ms.toFixed(2), tauG: x.tauG, mag: x.magS != null ? +x.magS.toFixed(1) : null, tMag: x.tMag != null ? +x.tMag.toFixed(2) : null, frHand: x.frHand != null ? +x.frHand.toFixed(2) : null, handOver: !!x.handOver }; }
-      for (const k in tab) { if (scen.some((s) => !tab[k][s])) continue; const o_ = scen.reduce((t, s) => t + wt[s] * Math.log(Math.max(1e-12, tab[k][s].score)), 0);
+      for (const k in tab) { if (scen.some((s) => !tab[k][s])) continue; if (job.needElem && !k.split("+").some((q) => q.startsWith(job.needElem))) continue;   // v2.36: e.g. "heat" for Hot Shot / Topaz shards (they need Heat status from this weapon)
+         const o_ = scen.reduce((t, s) => t + wt[s] * Math.log(Math.max(1e-12, tab[k][s].score)), 0);
         if (o_ > out.obj) { out.obj = o_; out.lay = k; for (const s of scen) out.per[s] = tab[k][s].score; } }
       memo.set(key, out); return out;
     };
@@ -83,6 +86,13 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
       const res = []; for (let i = 0; i < rec.ids.length; i++) for (let j = i + 1; j < rec.ids.length; j++) for (const m of per[i]) for (const q of per[j]) {
         if (m.id === q.id || E.clash(m, q)) continue; const ids = rec.ids.slice(); ids[i] = m.id; if (!legal(ids, j, q)) continue; ids[j] = q.id; const c = Object.assign({}, rec, { ids }); if (!ok(c)) continue; res.push([score(c), ko(rec.ids[i]) + "→" + m.ko, ko(rec.ids[j]) + "→" + q.ko]); }
       res.sort((x, y) => y[0].obj - x[0].obj); out.pairs = res.slice(0, 12).map(([s, x, y]) => Object.assign({ x, y }, rel(s)));
+    }
+    // v2.36 job.enum: every 8-mod combination of a pool (job.enum.pool, English names; job.enum.must always in), per-scenario scores of all
+    if (job.enum) {
+      const pool = job.enum.pool.map(idOf), must = (job.enum.must || []).map(idOf), need = 8 - must.length, res = [];
+      const rec_ = (i, cur) => { if (cur.length === need) { const ids = must.concat(cur); if (ids.some((x, k) => ids.some((y, l) => l > k && E.clash(A.MOD_BY_ID[x], A.MOD_BY_ID[y])))) return; const s = score(Object.assign({}, rec, { ids })); if (s.obj > -Infinity) res.push({ ids, per: scen.map((k) => +s.per[k].toFixed(3)), rate: s.stat.rate, lay: s.lay }); return; }
+        for (let k = i; k < pool.length; k++) rec_(k + 1, cur.concat(pool[k])); };
+      rec_(0, []); out.enum = res; out.enumKo = Object.fromEntries(pool.concat(must).map((x) => [x, ko(x)]));
     }
     out.nEval = nEval; return out;
   }, job);

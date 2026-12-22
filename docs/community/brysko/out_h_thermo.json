@@ -1,0 +1,564 @@
+{
+ "atk": "기본 사격",
+ "evo": {},
+ "scen": [
+  "crowd",
+  "crowd+{\"hpMult\":4}",
+  "crowd+{\"hpMult\":16}",
+  "crowd+{\"killRamp\":false}",
+  "single+{\"hpMult\":4}",
+  "boss",
+  "crowd+{\"factions\":[\"grineer\"]}",
+  "crowd+{\"factions\":[\"corpus\"]}",
+  "crowd+{\"factions\":[\"infested\"]}"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd": 1.9935941192798285,
+   "crowd+{\"hpMult\":4}": 1.8211958305099676,
+   "crowd+{\"hpMult\":16}": 1.4368446548140676,
+   "crowd+{\"killRamp\":false}": 2.0114034937342495,
+   "single+{\"hpMult\":4}": 1.8623076310548494,
+   "boss": 1.4783273635495928,
+   "crowd+{\"factions\":[\"grineer\"]}": 1.9584470376108092,
+   "crowd+{\"factions\":[\"corpus\"]}": 2.01140349373425,
+   "crowd+{\"factions\":[\"infested\"]}": 2.01140349373425
+  },
+  "lay": "impact0.73+punct0.14+slash0.14+heat2.85+viral1.21+corr0.60+cold1.20",
+  "stat": {
+   "cc": 2.208,
+   "cd": 8.55,
+   "sc": 0.35,
+   "rate": 2.01,
+   "fr": 2.93,
+   "ms": 7.65,
+   "mag": 8,
+   "tMag": 2.73,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "갈바나이즈드 디퓨젼",
+   "리썰 토렌트",
+   "프라임드 타겟 크래커",
+   "프라임드 피스톨 갬빗",
+   "프라임드 히티드 차지",
+   "피스톨 엘리멘탈리스트",
+   "코스틱 포튜이티",
+   "호넷 스트라이크"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "갈바나이즈드 디퓨젼",
+   "best": [
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.5754,
+     "per": {
+      "crowd": 2.032,
+      "crowd+{\"hpMult\":4}": 1.653,
+      "crowd+{\"hpMult\":16}": 1.067,
+      "crowd+{\"killRamp\":false}": 2.014,
+      "single+{\"hpMult\":4}": 1,
+      "boss": 0.987,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.683,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.233,
+      "crowd+{\"factions\":[\"infested\"]}": 2.233
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.5062,
+     "per": {
+      "crowd": 1.9,
+      "crowd+{\"hpMult\":4}": 1.555,
+      "crowd+{\"hpMult\":16}": 1.067,
+      "crowd+{\"killRamp\":false}": 1.883,
+      "single+{\"hpMult\":4}": 1.013,
+      "boss": 0.968,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.626,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.053,
+      "crowd+{\"factions\":[\"infested\"]}": 2.053
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.4199,
+     "per": {
+      "crowd": 1.815,
+      "crowd+{\"hpMult\":4}": 1.477,
+      "crowd+{\"hpMult\":16}": 0.992,
+      "crowd+{\"killRamp\":false}": 1.799,
+      "single+{\"hpMult\":4}": 0.926,
+      "boss": 0.885,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.536,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.973,
+      "crowd+{\"factions\":[\"infested\"]}": 1.973
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.3946
+   }
+  },
+  {
+   "slot": "리썰 토렌트",
+   "best": [
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.2242,
+     "per": {
+      "crowd": 1.552,
+      "crowd+{\"hpMult\":4}": 1.373,
+      "crowd+{\"hpMult\":16}": 0.857,
+      "crowd+{\"killRamp\":false}": 1.577,
+      "single+{\"hpMult\":4}": 0.765,
+      "boss": 0.75,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.303,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.694,
+      "crowd+{\"factions\":[\"infested\"]}": 1.694
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.1434,
+     "per": {
+      "crowd": 1.402,
+      "crowd+{\"hpMult\":4}": 1.234,
+      "crowd+{\"hpMult\":16}": 0.823,
+      "crowd+{\"killRamp\":false}": 1.404,
+      "single+{\"hpMult\":4}": 0.815,
+      "boss": 0.744,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.18,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.528,
+      "crowd+{\"factions\":[\"infested\"]}": 1.528
+     }
+    },
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 1.111,
+     "per": {
+      "crowd": 1.121,
+      "crowd+{\"hpMult\":4}": 1.112,
+      "crowd+{\"hpMult\":16}": 1.063,
+      "crowd+{\"killRamp\":false}": 1.111,
+      "single+{\"hpMult\":4}": 1.121,
+      "boss": 1.107,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.121,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.121,
+      "crowd+{\"factions\":[\"infested\"]}": 1.121
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.0873
+   }
+  },
+  {
+   "slot": "프라임드 타겟 크래커",
+   "best": [
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.5459,
+     "per": {
+      "crowd": 2.122,
+      "crowd+{\"hpMult\":4}": 1.544,
+      "crowd+{\"hpMult\":16}": 0.968,
+      "crowd+{\"killRamp\":false}": 2.123,
+      "single+{\"hpMult\":4}": 0.926,
+      "boss": 0.846,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.599,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.445,
+      "crowd+{\"factions\":[\"infested\"]}": 2.445
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.4737,
+     "per": {
+      "crowd": 1.973,
+      "crowd+{\"hpMult\":4}": 1.363,
+      "crowd+{\"hpMult\":16}": 0.958,
+      "crowd+{\"killRamp\":false}": 1.972,
+      "single+{\"hpMult\":4}": 1.013,
+      "boss": 0.83,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.483,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.275,
+      "crowd+{\"factions\":[\"infested\"]}": 2.275
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.385,
+     "per": {
+      "crowd": 1.879,
+      "crowd+{\"hpMult\":4}": 1.279,
+      "crowd+{\"hpMult\":16}": 0.892,
+      "crowd+{\"killRamp\":false}": 1.878,
+      "single+{\"hpMult\":4}": 0.926,
+      "boss": 0.759,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.39,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.184,
+      "crowd+{\"factions\":[\"infested\"]}": 2.184
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.3643
+   }
+  },
+  {
+   "slot": "프라임드 피스톨 갬빗",
+   "best": [
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.6354,
+     "per": {
+      "crowd": 2.187,
+      "crowd+{\"hpMult\":4}": 1.737,
+      "crowd+{\"hpMult\":16}": 1.054,
+      "crowd+{\"killRamp\":false}": 2.189,
+      "single+{\"hpMult\":4}": 1,
+      "boss": 0.914,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.749,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.445,
+      "crowd+{\"factions\":[\"infested\"]}": 2.445
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.5549,
+     "per": {
+      "crowd": 2.018,
+      "crowd+{\"hpMult\":4}": 1.539,
+      "crowd+{\"hpMult\":16}": 1.088,
+      "crowd+{\"killRamp\":false}": 2.042,
+      "single+{\"hpMult\":4}": 1.013,
+      "boss": 0.925,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.587,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.275,
+      "crowd+{\"factions\":[\"infested\"]}": 2.275
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.4704,
+     "per": {
+      "crowd": 1.948,
+      "crowd+{\"hpMult\":4}": 1.456,
+      "crowd+{\"hpMult\":16}": 1.005,
+      "crowd+{\"killRamp\":false}": 1.948,
+      "single+{\"hpMult\":4}": 0.926,
+      "boss": 0.846,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.55,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.184,
+      "crowd+{\"factions\":[\"infested\"]}": 2.184
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.447
+   }
+  },
+  {
+   "slot": "프라임드 히티드 차지",
+   "best": [
+    {
+     "ko": "아네믹 어질리티",
+     "u45": false,
+     "geo": 1.2918,
+     "per": {
+      "crowd": 1.328,
+      "crowd+{\"hpMult\":4}": 1.229,
+      "crowd+{\"hpMult\":16}": 1.236,
+      "crowd+{\"killRamp\":false}": 1.316,
+      "single+{\"hpMult\":4}": 1.328,
+      "boss": 1.213,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.328,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.328,
+      "crowd+{\"factions\":[\"infested\"]}": 1.328
+     }
+    },
+    {
+     "ko": "건슬링어",
+     "u45": false,
+     "geo": 1.2359,
+     "per": {
+      "crowd": 1.27,
+      "crowd+{\"hpMult\":4}": 1.176,
+      "crowd+{\"hpMult\":16}": 1.183,
+      "crowd+{\"killRamp\":false}": 1.259,
+      "single+{\"hpMult\":4}": 1.27,
+      "boss": 1.161,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.27,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.27,
+      "crowd+{\"factions\":[\"infested\"]}": 1.27
+     }
+    },
+    {
+     "ko": "액셀러레이티드 아이소토프",
+     "u45": false,
+     "geo": 1.1535,
+     "per": {
+      "crowd": 1.159,
+      "crowd+{\"hpMult\":4}": 1.149,
+      "crowd+{\"hpMult\":16}": 1.145,
+      "crowd+{\"killRamp\":false}": 1.149,
+      "single+{\"hpMult\":4}": 1.159,
+      "boss": 1.144,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.159,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.159,
+      "crowd+{\"factions\":[\"infested\"]}": 1.159
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "퍼멜",
+    "geo": 1.024
+   }
+  },
+  {
+   "slot": "피스톨 엘리멘탈리스트",
+   "best": [
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.4143,
+     "per": {
+      "crowd": 1.831,
+      "crowd+{\"hpMult\":4}": 1.438,
+      "crowd+{\"hpMult\":16}": 0.969,
+      "crowd+{\"killRamp\":false}": 1.832,
+      "single+{\"hpMult\":4}": 0.909,
+      "boss": 0.869,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.451,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.057,
+      "crowd+{\"factions\":[\"infested\"]}": 2.057
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.4062,
+     "per": {
+      "crowd": 1.755,
+      "crowd+{\"hpMult\":4}": 1.309,
+      "crowd+{\"hpMult\":16}": 1.057,
+      "crowd+{\"killRamp\":false}": 1.755,
+      "single+{\"hpMult\":4}": 0.951,
+      "boss": 0.982,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.38,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.978,
+      "crowd+{\"factions\":[\"infested\"]}": 1.978
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.2711,
+     "per": {
+      "crowd": 1.617,
+      "crowd+{\"hpMult\":4}": 1.185,
+      "crowd+{\"hpMult\":16}": 0.947,
+      "crowd+{\"killRamp\":false}": 1.617,
+      "single+{\"hpMult\":4}": 0.841,
+      "boss": 0.83,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.252,
+      "crowd+{\"factions\":[\"corpus\"]}": 1.837,
+      "crowd+{\"factions\":[\"infested\"]}": 1.837
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.2515
+   }
+  },
+  {
+   "slot": "코스틱 포튜이티",
+   "best": [
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.7256,
+     "per": {
+      "crowd": 2.3,
+      "crowd+{\"hpMult\":4}": 1.985,
+      "crowd+{\"hpMult\":16}": 1.198,
+      "crowd+{\"killRamp\":false}": 2.303,
+      "single+{\"hpMult\":4}": 0.926,
+      "boss": 0.956,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.949,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.499,
+      "crowd+{\"factions\":[\"infested\"]}": 2.499
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.6473,
+     "per": {
+      "crowd": 2.128,
+      "crowd+{\"hpMult\":4}": 1.821,
+      "crowd+{\"hpMult\":16}": 1.11,
+      "crowd+{\"killRamp\":false}": 2.129,
+      "single+{\"hpMult\":4}": 1.013,
+      "boss": 0.999,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.761,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.339,
+      "crowd+{\"factions\":[\"infested\"]}": 2.339
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.5506,
+     "per": {
+      "crowd": 2.027,
+      "crowd+{\"hpMult\":4}": 1.725,
+      "crowd+{\"hpMult\":16}": 1.037,
+      "crowd+{\"killRamp\":false}": 2.027,
+      "single+{\"hpMult\":4}": 0.926,
+      "boss": 0.914,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.662,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.239,
+      "crowd+{\"factions\":[\"infested\"]}": 2.239
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.5247
+   }
+  },
+  {
+   "slot": "호넷 스트라이크",
+   "best": [
+    {
+     "ko": "프로스트바이트",
+     "u45": false,
+     "geo": 1.7062,
+     "per": {
+      "crowd": 2.209,
+      "crowd+{\"hpMult\":4}": 1.812,
+      "crowd+{\"hpMult\":16}": 1.151,
+      "crowd+{\"killRamp\":false}": 2.212,
+      "single+{\"hpMult\":4}": 1.08,
+      "boss": 1.032,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.804,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.445,
+      "crowd+{\"factions\":[\"infested\"]}": 2.445
+     }
+    },
+    {
+     "ko": "아이스 스톰",
+     "u45": false,
+     "geo": 1.6052,
+     "per": {
+      "crowd": 2.056,
+      "crowd+{\"hpMult\":4}": 1.618,
+      "crowd+{\"hpMult\":16}": 1.123,
+      "crowd+{\"killRamp\":false}": 2.057,
+      "single+{\"hpMult\":4}": 1.094,
+      "boss": 0.968,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.68,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.275,
+      "crowd+{\"factions\":[\"infested\"]}": 2.275
+     }
+    },
+    {
+     "ko": "딥 프리즈",
+     "u45": false,
+     "geo": 1.5218,
+     "per": {
+      "crowd": 1.963,
+      "crowd+{\"hpMult\":4}": 1.636,
+      "crowd+{\"hpMult\":16}": 1.038,
+      "crowd+{\"killRamp\":false}": 1.963,
+      "single+{\"hpMult\":4}": 1,
+      "boss": 0.885,
+      "crowd+{\"factions\":[\"grineer\"]}": 1.586,
+      "crowd+{\"factions\":[\"corpus\"]}": 2.184,
+      "crowd+{\"factions\":[\"infested\"]}": 2.184
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "크랙 샷",
+    "geo": 1.4886
+   }
+  }
+ ],
+ "variants": [],
+ "found": [
+  {
+   "n": "found from h_thermo",
+   "mods": [
+    "프로스트바이트",
+    "아네믹 어질리티",
+    "리썰 토렌트",
+    "아이스 스톰",
+    "프라임드 히티드 차지",
+    "피스톨 엘리멘탈리스트",
+    "갈바나이즈드 디퓨젼",
+    "머시리스 건파이트"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.73+punct0.14+slash0.14+blast2.65+viral1.21+heat1.20+cold1.20",
+   "stat": {
+    "cc": 1.3,
+    "cd": 6.28,
+    "sc": 0.56,
+    "rate": 3.01,
+    "fr": 4.58,
+    "ms": 7.65,
+    "mag": 11,
+    "tMag": 2.4,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 2.2952,
+   "per": {
+    "crowd": 3.588,
+    "crowd+{\"hpMult\":4}": 2.262,
+    "crowd+{\"hpMult\":16}": 1.272,
+    "crowd+{\"killRamp\":false}": 3.589,
+    "single+{\"hpMult\":4}": 1.137,
+    "boss": 0.909,
+    "crowd+{\"factions\":[\"grineer\"]}": 2.376,
+    "crowd+{\"factions\":[\"corpus\"]}": 4.409,
+    "crowd+{\"factions\":[\"infested\"]}": 4.409
+   },
+   "ids": [
+    "frostbite",
+    "anemic_agility",
+    "lethal_torrent",
+    "ice_storm",
+    "primed_heated_charge",
+    "pistol_elementalist",
+    "galvanized_diffusion",
+    "merciless_gunfight"
+   ]
+  }
+ ],
+ "nEval": 11799,
+ "errs": []
+}

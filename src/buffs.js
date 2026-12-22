@@ -44,6 +44,13 @@
     fx: (s, h, w) => (w && w.cls === "melee" ? {} : { dmgAdd: 0.125 * s.str }), time: (s) => 25 * s.dur });
   add("Elemental Ward", { ko: "엘리멘탈 워드 (독)", note: "독 속성 워드: 재장전 속도 +35%×지속시간. 화염·전기·냉기 워드는 체력·실드·방어력이라 무기 피해와 무관",
     fx: (s) => ({ reloadAdd: 0.35 * s.dur }), time: (s) => 25 * s.dur });
+  // v2.36 Brysko (wiki Brysko/Abilities, read 2026-12-22). Blood Gambit: weapon multishot 45/55/65/75% × Strength, 90/110/130/150% for
+  // Corecracker; "Multishot chance is capped at 200% (400% for Corecracker), achieved at 267% Ability Strength"; "stacks additively
+  // with multishot mods such as Barrel Diffusion". Melee projectiles get it too (community tests) — not modelled for melee.
+  add("Blood Gambit", { ko: "블러드 갬빗", note: "멀티샷 +75%×위력(최대 +200%), 코어크래커는 +150%×위력(최대 +400%) — 위력 267%에서 최대. 멀티샷 모드와 합연산. 근접 투사체에 붙는 멀티샷은 미반영",
+    fx: (s, h, w) => (w && w.cls === "melee" ? {} : w && w.id === "corecracker" ? { msAdd: Math.min(4, 1.5 * s.str) } : { msAdd: Math.min(2, 0.75 * s.str) }), time: (s) => 30 * s.dur });
+  add("Takedown", { ko: "테이크다운", note: "라이카가 띄운 적끼리 피해를 나눔(50%×위력, 최대 100%, 방어력 무시) — 무기 버프가 아니라 계산에서 뺍니다", fx: null });
+  add("Corecracker", { ko: "코어크래커", note: "무기 목록에서 코어크래커를 고르면 위력이 기본 피해에 반영됩니다(1.25×위력, 호넷 스트라이크와 합연산). 처치 때 생기는 구체의 타우 빔은 모드와 무관해 계산에서 뺍니다", fx: null });
   // exalted-weapon abilities: the weapon itself scales with Ability Strength (pick the exalted weapon in the weapon list)
   for (const [k, ko] of [["Exalted Blade", "익절티드 블레이드"], ["Artemis Bow", "아르테미스 보우"], ["Peacemaker", "피스메이커"], ["Razorwing", "레이저윙"], ["Balefire", "베일파이어"],
     ["Primal Fury", "프라이멀 퓨리"], ["Hysteria", "히스테리아"], ["Serene Storm", "세린 스톰"], ["Landslide", "랜드슬라이드"], ["Whipclaw", "윕클로"], ["Shattered Lash", "섀터드 래쉬"],
@@ -166,7 +173,8 @@
     { id: "e_corr", color: "emerald", ko: "에메랄드 — 부식 최대 중첩 +2 (타우포지드 +3)", kind: "weapon", slot: "any", fx: (t) => ({ corrMax: t ? 3 : 2 }) },
     { id: "e_heal", color: "emerald", ko: "에메랄드 — 독 상태이상마다 체력 +2 회복", kind: "none" },
     { id: "e_abil", color: "emerald", ko: "에메랄드 — 부식 상태 적에게 어빌리티 피해 +10%", kind: "none" },
-    { id: "t_scc", color: "topaz", ko: "토파즈 — 화염 상태 적 처치마다 보조무기 치명타 확률 +1% (최대 50%, 타우포지드 75%)", kind: "weapon", slot: "secondary", fx: (t) => ({ ccFlat: t ? 0.75 : 0.5 }) },
+    // v2.36: additive with crit mods, not flat — wiki Archon Shard: "Critical Chance bonus is additive with similar buffs such as Pistol Gambit"
+    { id: "t_scc", color: "topaz", ko: "토파즈 — 화염 상태 적 처치마다 보조무기 치명타 확률 +1% (최대 50%, 타우포지드 75%)", kind: "weapon", slot: "secondary", fx: (t) => ({ ccAdd: t ? 0.75 : 0.5 }) },
     { id: "t_blast", color: "topaz", ko: "토파즈 — 폭발 처치 시 체력 회복", kind: "none" },
     { id: "t_bsh", color: "topaz", ko: "토파즈 — 폭발 처치 시 실드 회복", kind: "none" },
     { id: "t_abil", color: "topaz", ko: "토파즈 — 방사능 상태 적에게 어빌리티 피해 +10%", kind: "none" },

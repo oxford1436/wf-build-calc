@@ -585,6 +585,10 @@ def ex_mode(n):
         return {"mode": "mult", "k": 1.25}
     if n.startswith("Garuda"):
         return {"mode": "none"}
+    # v2.36 Corecracker (wiki "Corecracker", read 2026-12-22): Strength "1x / 1.08x / 1.15x / 1.25x" weapon damage multiplier,
+    # additive with other damage bonuses such as Hornet Strike — the same rule as Neutralizer/Lizzie
+    if n == "Corecracker":
+        return {"mode": "mult", "k": 1.25}
     return {"mode": "base"}
 
 
@@ -644,6 +648,23 @@ for n in ex_names:
     weapons.append(W)
     n_ex += 1
 print("exalted", n_ex)
+# v2.36 Corecracker (wiki "Corecracker (Weapon)"): Fan the Hammer "shoots all remaining rounds in the magazine in a quick burst" —
+# wiki attack data Trigger "Mag Burst", BurstDelay 0.1 s, FireRate 4.1667; every projectile = 75 direct + 100 in a 4 m explosion
+# ("Alt-Fire Radial Attack"). It is a mode of its own, not a status primer for the main fire, so the automatic "+primer" pair goes.
+_cc = next((w for w in weapons if w["en"] == "Corecracker"), None)
+if _cc:
+    _by = {x["en"]: x for x in _cc["attacks"]}
+    _m, _d, _r = _by.get("Normal Attack"), _by.get("Alt-Fire"), _by.get("Alt-Fire Radial Attack")
+    if _m and _d and _r:
+        _m["semi"] = True
+        _fr = round(8 / (1 / 4.1667 + 8 * 0.1), 4)
+        for _x in (_d, _r):
+            _x["fr"], _x["burst"] = _fr, [8, 0.1, 4.1667]
+        _d["ptLock"] = True          # wiki: "Cannot Punch Through"
+        _full = {k: v for k, v in _d.items() if k not in ("desc",)}
+        _full.update({"name": "보조 사격 (패닝) 한 발 전체 피해 (직격 + 폭발)", "en": "Alt-Fire+Explosion", "parts": [dict(_d), dict(_r)],
+                      "desc": "남은 탄창을 한 번에 쏟는 보조 사격. 폭발에 맞으면 나도 휘청거립니다(위키)"})
+        _cc["attacks"] = [_m, _full, _d, _r]
 
 # verified overrides
 byid = {w["id"]: w for w in weapons}

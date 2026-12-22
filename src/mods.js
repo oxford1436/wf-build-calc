@@ -380,6 +380,10 @@
     arcane_blade_charger: { ko: "아케인 블레이드 차저", en: "Arcane Blade Charger", kind: "weapon", slot: "melee", manual: true, eff: { dmg: 3.0 }, note: "주무기 처치 시 30% 확률 12초 근접 피해 +300%" },
     arcane_primary_charger: { ko: "아케인 프라이머리 차저", en: "Arcane Primary Charger", kind: "weapon", slot: "primary", manual: true, eff: { dmg: 3.0 }, note: "근접 처치 시 30% 확률 12초 주무기 피해 +300%" },
     arcane_hot_shot: { ko: "아케인 핫 샷", en: "Arcane Hot Shot", kind: "weapon", slot: "any", manual: true, eff: { cc: 3.0 }, note: "어빌리티로 화염 상태이상을 걸 때마다 무기 치명타 +6% (50중첩 가정)" },
+    // v2.36 wiki Arcane Thermodynamic: energy orbs "+24% Weapon Cold Damage. Stacks up to 10x. for 20s", health orbs the same with Heat;
+    // "Neither bonus combines with any damage types already present on the weapon, nor do they combine with each other"; applies to
+    // exalted weapons. Holding 10 + 10 needs one orb of each kind every 2 s (wiki) → manual, both at 5 stacks
+    arcane_thermodynamic: { ko: "아케인 써모다이나믹", en: "Arcane Thermodynamic", kind: "weapon", slot: "any", manual: true, elem: { heatx: 1.2, coldx: 1.2 }, note: "체력 오브마다 화염 +24%, 에너지 오브마다 냉기 +24% (각 10중첩, 20초) — 각각 5중첩으로 가정" },
     arcane_crepuscular: { ko: "아케인 크리퍼스큘러", en: "Arcane Crepuscular", kind: "weapon", slot: "any", manual: true, stat: { str: 0.3 }, cdFinalAdd: 3, note: "투명 상태에서 최종 치명타 배율 +3 (모든 배율 뒤에 더함)·위력 +30% (투명 유지 가정)" },
     theorem_demulcent: { ko: "시오럼 디멀센트", en: "Theorem Demulcent", kind: "weapon", slot: "any", manual: true, eff: { dmg: 1.8 }, note: "레지듀얼 아케인 구역 안에서 무기 피해 +180% (최대 중첩)" },
     arcane_pistoleer: { ko: "아케인 피스톨리어", en: "Arcane Pistoleer", kind: "ammo", slot: "secondary", note: "보조무기 약점 처치 시 60% 확률 12초 탄약 무한 (탄약 보완용)" },

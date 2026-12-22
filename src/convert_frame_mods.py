@@ -48,7 +48,8 @@ for e in out: e.pop("_xp", None)
 pol = {}
 for f in wf:
     if f.get("productCategory") != "Suits": continue
-    pol[f["name"]] = {"slots": f.get("polarities") or [], "aura": f.get("aura"), "power": f.get("power"), "health": f.get("health"), "shield": f.get("shield"), "armor": f.get("armor")}
+    # v2.36: WFCD writes the Universal slot as "aura" (Brysko: wiki infobox "Universal, Vazarin")
+    pol[f["name"]] = {"slots": ["omni" if x in ("aura", "universal", "any") else x for x in f.get("polarities") or []], "aura": f.get("aura"), "power": f.get("power"), "health": f.get("health"), "shield": f.get("shield"), "armor": f.get("armor")}
 arcs = []
 for a in json.load(open(A + "Arcanes.json", encoding="utf-8")):
     if "Warframe" not in (a.get("type") or ""): continue

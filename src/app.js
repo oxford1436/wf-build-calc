@@ -996,6 +996,8 @@ self.onmessage = function (ev) {
     const picks = shardPicks();
     const cnt = { cav: picks.filter((p) => ["crimson", "azure", "violet"].includes(p.s.color)).length };
     for (const p of picks) if (p.s.kind === "weapon" && (p.s.slot === "any" || p.s.slot === st.weapon.slot)) list.push(p.s.fx(p.t, cnt, s));
+    // v2.36 warframe arcanes that add an element to weapons (Thermodynamic) go in with the ability elements, before the damage types are combined
+    for (const id of faIds || pickedFA()) if (FRAME_ARC[id] && FRAME_ARC[id].elem) list.push({ elem: FRAME_ARC[id].elem });
     const au = pickedAura();
     if (au && au.fx && auraOk(au, st.weapon)) list.push(au.fx);
     const gear = [];   // companion Bond mods: always-on gear, kept in the "without buffs" comparison too

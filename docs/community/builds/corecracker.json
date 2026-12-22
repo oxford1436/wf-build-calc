@@ -1,0 +1,62 @@
+{
+ "weapon": "corecracker",
+ "attack": 0,
+ "valence": null,
+ "riven": null,
+ "notes": "브리스코 익절티드(기본 사격). 조건은 docs/community/brysko/README.md — 야간 점검은 워프레임 버프(블러드 갬빗·너리시·샤드) 없이 돌므로 참고만.",
+ "builds": [
+  {
+   "name": "The Nerd Stash 가스 + 자성",
+   "community": "thenerdstash",
+   "kind": "read",
+   "url": "https://thenerdstash.com/the-ultimate-warframe-brysko-build-guide-for-steel-path-beyond/",
+   "date": "2026-12-16",
+   "mods": [
+    "Primed Pistol Gambit",
+    "Primed Heated Charge",
+    "Primed Target Cracker",
+    "Pistol Pestilence",
+    "Jolt",
+    "Ice Storm",
+    "Galvanized Diffusion",
+    "Lethal Torrent"
+   ],
+   "exilus": "Lethal Momentum",
+   "arcane": "secondary_encumber"
+  },
+  {
+   "name": "games.gg 패닝 고투자",
+   "community": "games.gg",
+   "kind": "read",
+   "url": "https://games.gg/ko/warframe/guides/",
+   "date": "2026-12-15",
+   "mods": [
+    "Galvanized Diffusion",
+    "Lethal Torrent",
+    "Primed Target Cracker",
+    "Pistol Elementalist",
+    "Sensate Shot",
+    "Pummel",
+    "Primed Heated Charge",
+    "Pistol Pestilence"
+   ],
+   "arcane": "secondary_enervate"
+  },
+  {
+   "name": "2026-12-22 추천 (v2.36)",
+   "kind": "session",
+   "mods": [
+    "Primed Target Cracker",
+    "Primed Heated Charge",
+    "Lethal Torrent",
+    "Caustic Fortuity",
+    "Primed Quickdraw",
+    "Galvanized Diffusion",
+    "Primed Slip Magazine",
+    "Primed Pistol Gambit"
+   ],
+   "exilus": "Primed Steady Hands",
+   "arcane": "cascadia_flare"
+  }
+ ]
+}
