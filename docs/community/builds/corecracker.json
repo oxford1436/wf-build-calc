@@ -43,6 +43,25 @@
    "arcane": "secondary_enervate"
   },
   {
+   "name": "유튜브 '우연' 난사 (핫 샷 + 피스톨리어)",
+   "community": "youtube",
+   "kind": "read",
+   "url": "https://www.youtube.com/watch?v=raf5F5-LSiw",
+   "date": "2026-12-14",
+   "mods": [
+    "Galvanized Shot",
+    "Magnetic Might",
+    "Primed Heated Charge",
+    "Caustic Fortuity",
+    "Galvanized Diffusion",
+    "Primed Pistol Gambit",
+    "Primed Target Cracker",
+    "Primed Slip Magazine"
+   ],
+   "exilus": "Primed Steady Hands",
+   "arcane": "cascadia_flare"
+  },
+  {
    "name": "2026-12-22 추천 (v2.36)",
    "kind": "session",
    "mods": [

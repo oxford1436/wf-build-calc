@@ -1,0 +1,669 @@
+{
+ "atk": "기본 사격",
+ "evo": {},
+ "scen": [
+  "crowd@1",
+  "crowd@1+{\"hpMult\":4}",
+  "crowd@1+{\"hpMult\":16}",
+  "single@1+{\"hpMult\":4}",
+  "boss@1"
+ ],
+ "frCap": null,
+ "base": {
+  "per": {
+   "crowd@1": 4.918099779541191,
+   "crowd@1+{\"hpMult\":4}": 2.8807987996100293,
+   "crowd@1+{\"hpMult\":16}": 1.3588838230301554,
+   "single@1+{\"hpMult\":4}": 1.7988129602858098,
+   "boss@1": 0.8155435241126927
+  },
+  "lay": "impact0.33+punct0.33+slash0.33+heat1.65+viral1.21+corr0.60",
+  "stat": {
+   "cc": 1.104,
+   "cd": 4.98,
+   "sc": 0.4,
+   "rate": 6.77,
+   "fr": 16.92,
+   "ms": 7.65,
+   "mag": 12,
+   "tMag": 0.71,
+   "frHand": null,
+   "handOver": false
+  },
+  "mods": [
+   "프라임드 타겟 크래커",
+   "프라임드 히티드 차지",
+   "리썰 토렌트",
+   "코스틱 포튜이티",
+   "프라임드 퀵드로우",
+   "갈바나이즈드 디퓨젼",
+   "프라임드 슬립 매거진",
+   "프라임드 피스톨 갬빗"
+  ]
+ },
+ "slots": [
+  {
+   "slot": "프라임드 타겟 크래커",
+   "best": [
+    {
+     "ko": "프라임드 펄미네이션",
+     "u45": false,
+     "geo": 0.9425,
+     "per": {
+      "crowd@1": 1.299,
+      "crowd@1+{\"hpMult\":4}": 1.047,
+      "crowd@1+{\"hpMult\":16}": 1.076,
+      "single@1+{\"hpMult\":4}": 0.744,
+      "boss@1": 0.684
+     }
+    },
+    {
+     "ko": "마그네틱 마이트",
+     "u45": false,
+     "geo": 0.9109,
+     "per": {
+      "crowd@1": 0.955,
+      "crowd@1+{\"hpMult\":4}": 0.869,
+      "crowd@1+{\"hpMult\":16}": 0.936,
+      "single@1+{\"hpMult\":4}": 0.879,
+      "boss@1": 0.918
+     }
+    },
+    {
+     "ko": "갈바나이즈드 샷",
+     "u45": false,
+     "geo": 0.8883,
+     "per": {
+      "crowd@1": 0.891,
+      "crowd@1+{\"hpMult\":4}": 0.854,
+      "crowd@1+{\"hpMult\":16}": 0.89,
+      "single@1+{\"hpMult\":4}": 1.064,
+      "boss@1": 0.768
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.847
+   }
+  },
+  {
+   "slot": "프라임드 히티드 차지",
+   "best": [
+    {
+     "ko": "스코치",
+     "u45": false,
+     "geo": 0.955,
+     "per": {
+      "crowd@1": 0.923,
+      "crowd@1+{\"hpMult\":4}": 0.917,
+      "crowd@1+{\"hpMult\":16}": 0.943,
+      "single@1+{\"hpMult\":4}": 1.064,
+      "boss@1": 0.936
+     }
+    },
+    {
+     "ko": "세미-피스톨 캐노네이드",
+     "u45": false,
+     "geo": 0.6741,
+     "per": {
+      "crowd@1": 0.762,
+      "crowd@1+{\"hpMult\":4}": 0.685,
+      "crowd@1+{\"hpMult\":16}": 0.667,
+      "single@1+{\"hpMult\":4}": 0.652,
+      "boss@1": 0.614
+     }
+    },
+    {
+     "ko": "호넷 스트라이크",
+     "u45": false,
+     "geo": 0.6218,
+     "per": {
+      "crowd@1": 0.708,
+      "crowd@1+{\"hpMult\":4}": 0.651,
+      "crowd@1+{\"hpMult\":16}": 0.603,
+      "single@1+{\"hpMult\":4}": 0.615,
+      "boss@1": 0.544
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.6218
+   }
+  },
+  {
+   "slot": "리썰 토렌트",
+   "best": [
+    {
+     "ko": "프라임드 펄미네이션",
+     "u45": false,
+     "geo": 1.1047,
+     "per": {
+      "crowd@1": 1.498,
+      "crowd@1+{\"hpMult\":4}": 1.243,
+      "crowd@1+{\"hpMult\":16}": 1.259,
+      "single@1+{\"hpMult\":4}": 0.87,
+      "boss@1": 0.807
+     }
+    },
+    {
+     "ko": "세미-피스톨 캐노네이드",
+     "u45": false,
+     "geo": 1.0264,
+     "per": {
+      "crowd@1": 0.999,
+      "crowd@1+{\"hpMult\":4}": 0.976,
+      "crowd@1+{\"hpMult\":16}": 1.015,
+      "single@1+{\"hpMult\":4}": 1.158,
+      "boss@1": 0.996
+     }
+    },
+    {
+     "ko": "갈바나이즈드 샷",
+     "u45": false,
+     "geo": 1.0247,
+     "per": {
+      "crowd@1": 0.992,
+      "crowd@1+{\"hpMult\":4}": 0.976,
+      "crowd@1+{\"hpMult\":16}": 1.044,
+      "single@1+{\"hpMult\":4}": 1.211,
+      "boss@1": 0.923
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 건슬링어",
+    "geo": 1.0075
+   }
+  },
+  {
+   "slot": "코스틱 포튜이티",
+   "best": [
+    {
+     "ko": "프라임드 펄미네이션",
+     "u45": false,
+     "geo": 1.0557,
+     "per": {
+      "crowd@1": 1.438,
+      "crowd@1+{\"hpMult\":4}": 1.182,
+      "crowd@1+{\"hpMult\":16}": 1.219,
+      "single@1+{\"hpMult\":4}": 0.818,
+      "boss@1": 0.774
+     }
+    },
+    {
+     "ko": "세미-피스톨 캐노네이드",
+     "u45": false,
+     "geo": 0.9699,
+     "per": {
+      "crowd@1": 0.935,
+      "crowd@1+{\"hpMult\":4}": 0.938,
+      "crowd@1+{\"hpMult\":16}": 0.971,
+      "single@1+{\"hpMult\":4}": 1.047,
+      "boss@1": 0.962
+     }
+    },
+    {
+     "ko": "마그네틱 마이트",
+     "u45": false,
+     "geo": 0.9679,
+     "per": {
+      "crowd@1": 0.943,
+      "crowd@1+{\"hpMult\":4}": 0.94,
+      "crowd@1+{\"hpMult\":16}": 1.005,
+      "single@1+{\"hpMult\":4}": 0.975,
+      "boss@1": 0.979
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.9321
+   }
+  },
+  {
+   "slot": "프라임드 퀵드로우",
+   "best": [
+    {
+     "ko": "프라임드 펄미네이션",
+     "u45": false,
+     "geo": 0.9884,
+     "per": {
+      "crowd@1": 1.316,
+      "crowd@1+{\"hpMult\":4}": 1.217,
+      "crowd@1+{\"hpMult\":16}": 1.097,
+      "single@1+{\"hpMult\":4}": 0.752,
+      "boss@1": 0.714
+     }
+    },
+    {
+     "ko": "세미-피스톨 캐노네이드",
+     "u45": false,
+     "geo": 0.9375,
+     "per": {
+      "crowd@1": 0.946,
+      "crowd@1+{\"hpMult\":4}": 0.95,
+      "crowd@1+{\"hpMult\":16}": 0.929,
+      "single@1+{\"hpMult\":4}": 0.984,
+      "boss@1": 0.882
+     }
+    },
+    {
+     "ko": "스터닝 스피드",
+     "u45": false,
+     "geo": 0.9335,
+     "per": {
+      "crowd@1": 0.945,
+      "crowd@1+{\"hpMult\":4}": 0.919,
+      "crowd@1+{\"hpMult\":16}": 0.927,
+      "single@1+{\"hpMult\":4}": 0.953,
+      "boss@1": 0.924
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.8748
+   }
+  },
+  {
+   "slot": "갈바나이즈드 디퓨젼",
+   "best": [
+    {
+     "ko": "프라임드 펄미네이션",
+     "u45": false,
+     "geo": 1.0276,
+     "per": {
+      "crowd@1": 1.366,
+      "crowd@1+{\"hpMult\":4}": 1.154,
+      "crowd@1+{\"hpMult\":16}": 1.168,
+      "single@1+{\"hpMult\":4}": 0.741,
+      "boss@1": 0.841
+     }
+    },
+    {
+     "ko": "세미-피스톨 캐노네이드",
+     "u45": false,
+     "geo": 0.9742,
+     "per": {
+      "crowd@1": 0.984,
+      "crowd@1+{\"hpMult\":4}": 0.961,
+      "crowd@1+{\"hpMult\":16}": 0.942,
+      "single@1+{\"hpMult\":4}": 0.93,
+      "boss@1": 1.06
+     }
+    },
+    {
+     "ko": "갈바나이즈드 샷",
+     "u45": false,
+     "geo": 0.9557,
+     "per": {
+      "crowd@1": 0.926,
+      "crowd@1+{\"hpMult\":4}": 0.892,
+      "crowd@1+{\"hpMult\":16}": 0.983,
+      "single@1+{\"hpMult\":4}": 1.02,
+      "boss@1": 0.963
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.9245
+   }
+  },
+  {
+   "slot": "프라임드 슬립 매거진",
+   "best": [
+    {
+     "ko": "프라임드 펄미네이션",
+     "u45": false,
+     "geo": 1.0773,
+     "per": {
+      "crowd@1": 1.503,
+      "crowd@1+{\"hpMult\":4}": 1.318,
+      "crowd@1+{\"hpMult\":16}": 1.226,
+      "single@1+{\"hpMult\":4}": 0.769,
+      "boss@1": 0.777
+     }
+    },
+    {
+     "ko": "세미-피스톨 캐노네이드",
+     "u45": false,
+     "geo": 1.0207,
+     "per": {
+      "crowd@1": 1.054,
+      "crowd@1+{\"hpMult\":4}": 1.042,
+      "crowd@1+{\"hpMult\":16}": 0.987,
+      "single@1+{\"hpMult\":4}": 1.024,
+      "boss@1": 0.998
+     }
+    },
+    {
+     "ko": "마그네틱 마이트",
+     "u45": false,
+     "geo": 0.9971,
+     "per": {
+      "crowd@1": 1.04,
+      "crowd@1+{\"hpMult\":4}": 0.979,
+      "crowd@1+{\"hpMult\":16}": 0.995,
+      "single@1+{\"hpMult\":4}": 1.024,
+      "boss@1": 0.951
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.9601
+   }
+  },
+  {
+   "slot": "프라임드 피스톨 갬빗",
+   "best": [
+    {
+     "ko": "프라임드 펄미네이션",
+     "u45": false,
+     "geo": 1.0674,
+     "per": {
+      "crowd@1": 1.429,
+      "crowd@1+{\"hpMult\":4}": 1.208,
+      "crowd@1+{\"hpMult\":16}": 1.237,
+      "single@1+{\"hpMult\":4}": 0.814,
+      "boss@1": 0.798
+     }
+    },
+    {
+     "ko": "갈바나이즈드 샷",
+     "u45": false,
+     "geo": 1.0031,
+     "per": {
+      "crowd@1": 0.942,
+      "crowd@1+{\"hpMult\":4}": 0.929,
+      "crowd@1+{\"hpMult\":16}": 1.041,
+      "single@1+{\"hpMult\":4}": 1.216,
+      "boss@1": 0.916
+     }
+    },
+    {
+     "ko": "세미-피스톨 캐노네이드",
+     "u45": false,
+     "geo": 1.0007,
+     "per": {
+      "crowd@1": 0.997,
+      "crowd@1+{\"hpMult\":4}": 1,
+      "crowd@1+{\"hpMult\":16}": 0.997,
+      "single@1+{\"hpMult\":4}": 1,
+      "boss@1": 1.01
+     }
+    }
+   ],
+   "u45best": {
+    "ko": "킨바운드 호넷 스트라이크",
+    "geo": 0.9595
+   }
+  }
+ ],
+ "variants": [
+  {
+   "n": "YOUTUBE",
+   "mods": [
+    "갈바나이즈드 샷",
+    "마그네틱 마이트",
+    "프라임드 히티드 차지",
+    "코스틱 포튜이티",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "프라임드 타겟 크래커",
+    "프라임드 슬립 매거진"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.33+punct0.33+slash0.33+heat1.65+mag0.60+viral1.21+corr0.60",
+   "stat": {
+    "cc": 1.104,
+    "cd": 5.7,
+    "sc": 0.72,
+    "rate": 4.03,
+    "fr": 12.31,
+    "ms": 7.05,
+    "mag": 12,
+    "tMag": 0.98,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.9184,
+   "per": {
+    "crowd@1": 0.811,
+    "crowd@1+{\"hpMult\":4}": 0.865,
+    "crowd@1+{\"hpMult\":16}": 0.978,
+    "single@1+{\"hpMult\":4}": 1.143,
+    "boss@1": 0.834
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "YT Slip>PFulm",
+   "mods": [
+    "갈바나이즈드 샷",
+    "마그네틱 마이트",
+    "프라임드 히티드 차지",
+    "코스틱 포튜이티",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "프라임드 타겟 크래커",
+    "프라임드 펄미네이션"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.33+punct0.33+slash0.33+heat1.65+mag0.60+viral1.21+corr0.60",
+   "stat": {
+    "cc": 1.104,
+    "cd": 5.7,
+    "sc": 0.72,
+    "rate": 3.02,
+    "fr": 12.31,
+    "ms": 7.05,
+    "mag": 8,
+    "tMag": 0.65,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.9162,
+   "per": {
+    "crowd@1": 1.014,
+    "crowd@1+{\"hpMult\":4}": 1.07,
+    "crowd@1+{\"hpMult\":16}": 1.072,
+    "single@1+{\"hpMult\":4}": 0.855,
+    "boss@1": 0.65
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "YT GShot>Lethal",
+   "mods": [
+    "리썰 토렌트",
+    "마그네틱 마이트",
+    "프라임드 히티드 차지",
+    "코스틱 포튜이티",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "프라임드 타겟 크래커",
+    "프라임드 슬립 매거진"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.33+punct0.33+slash0.33+heat1.65+mag0.60+viral1.21+corr0.60",
+   "stat": {
+    "cc": 1.104,
+    "cd": 5.7,
+    "sc": 0.4,
+    "rate": 4.43,
+    "fr": 16.92,
+    "ms": 7.65,
+    "mag": 12,
+    "tMag": 0.71,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.9145,
+   "per": {
+    "crowd@1": 0.941,
+    "crowd@1+{\"hpMult\":4}": 0.921,
+    "crowd@1+{\"hpMult\":16}": 0.91,
+    "single@1+{\"hpMult\":4}": 0.941,
+    "boss@1": 0.862
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "YT GShot>PFulm",
+   "mods": [
+    "프라임드 펄미네이션",
+    "마그네틱 마이트",
+    "프라임드 히티드 차지",
+    "코스틱 포튜이티",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "프라임드 타겟 크래커",
+    "프라임드 슬립 매거진"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.33+punct0.33+slash0.33+heat1.65+mag0.60+viral1.21+corr0.60",
+   "stat": {
+    "cc": 1.104,
+    "cd": 5.7,
+    "sc": 0.4,
+    "rate": 4.03,
+    "fr": 12.31,
+    "ms": 7.05,
+    "mag": 12,
+    "tMag": 0.98,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 1.0068,
+   "per": {
+    "crowd@1": 1.298,
+    "crowd@1+{\"hpMult\":4}": 1.185,
+    "crowd@1+{\"hpMult\":16}": 1.15,
+    "single@1+{\"hpMult\":4}": 0.793,
+    "boss@1": 0.737
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "YT GShot>Anemic",
+   "mods": [
+    "아네믹 어질리티",
+    "마그네틱 마이트",
+    "프라임드 히티드 차지",
+    "코스틱 포튜이티",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 피스톨 갬빗",
+    "프라임드 타겟 크래커",
+    "프라임드 슬립 매거진"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.33+punct0.33+slash0.33+heat1.65+mag0.60+viral1.21+corr0.60",
+   "stat": {
+    "cc": 1.104,
+    "cd": 5.7,
+    "sc": 0.4,
+    "rate": 4.57,
+    "fr": 19.23,
+    "ms": 7.05,
+    "mag": 12,
+    "tMag": 0.62,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.872,
+   "per": {
+    "crowd@1": 0.898,
+    "crowd@1+{\"hpMult\":4}": 0.859,
+    "crowd@1+{\"hpMult\":16}": 0.873,
+    "single@1+{\"hpMult\":4}": 0.899,
+    "boss@1": 0.832
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "SPAM (ours QD>Mag Slip>PFulm)",
+   "mods": [
+    "프라임드 타겟 크래커",
+    "프라임드 히티드 차지",
+    "리썰 토렌트",
+    "코스틱 포튜이티",
+    "마그네틱 마이트",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 펄미네이션",
+    "프라임드 피스톨 갬빗"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.33+punct0.33+slash0.33+heat1.65+mag0.60+viral1.21+corr0.60",
+   "stat": {
+    "cc": 1.104,
+    "cd": 5.7,
+    "sc": 0.4,
+    "rate": 3.24,
+    "fr": 16.92,
+    "ms": 7.65,
+    "mag": 8,
+    "tMag": 0.47,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.8838,
+   "per": {
+    "crowd@1": 1.141,
+    "crowd@1+{\"hpMult\":4}": 1.083,
+    "crowd@1+{\"hpMult\":16}": 0.984,
+    "single@1+{\"hpMult\":4}": 0.697,
+    "boss@1": 0.636
+   },
+   "clash": false,
+   "overCap": false
+  },
+  {
+   "n": "ours QD>PFulm",
+   "mods": [
+    "프라임드 타겟 크래커",
+    "프라임드 히티드 차지",
+    "리썰 토렌트",
+    "코스틱 포튜이티",
+    "프라임드 펄미네이션",
+    "갈바나이즈드 디퓨젼",
+    "프라임드 슬립 매거진",
+    "프라임드 피스톨 갬빗"
+   ],
+   "arcane": "cascadia_flare",
+   "lay": "impact0.33+punct0.33+slash0.33+heat1.65+viral1.21+corr0.60",
+   "stat": {
+    "cc": 1.104,
+    "cd": 4.98,
+    "sc": 0.4,
+    "rate": 4.43,
+    "fr": 16.92,
+    "ms": 7.65,
+    "mag": 12,
+    "tMag": 0.71,
+    "frHand": null,
+    "handOver": false
+   },
+   "geo": 0.9884,
+   "per": {
+    "crowd@1": 1.316,
+    "crowd@1+{\"hpMult\":4}": 1.217,
+    "crowd@1+{\"hpMult\":16}": 1.097,
+    "single@1+{\"hpMult\":4}": 0.752,
+    "boss@1": 0.714
+   },
+   "clash": false,
+   "overCap": false
+  }
+ ],
+ "nEval": 1735,
+ "errs": []
+}
