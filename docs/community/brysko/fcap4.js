@@ -1,0 +1,11 @@
+// 2026-12-22 23:51: which mod goes in the third free slot (Adaptation / Streamline / Primed Continuity / Archon Vitality), with Fleeting Expertise or without it
+const C = {}; C.window = C; C.globalThis = C; C.self = C; require("vm").createContext(C); const fs = require("fs"), path = require("path");
+for (const f of ["data/frame_mods.js", "src/framecalc.js"]) require("vm").runInContext(fs.readFileSync(path.resolve(__dirname, "../../..", f), "utf8"), C);
+const am = (en) => Object.assign({}, C.WF_FRAME_MODS.find((m) => m.en === en) || (() => { throw new Error(en); })(), en === "Sure Footed" ? { ex: true } : {});
+const X = ["Blind Rage", "Umbral Intensify", "Primed Flow", "Equilibrium", "Fortitude", "Sure Footed"], RATE = 15.7, FIRE = 0.5, NOUR = 50;
+for (const [n, s] of [["now FE+NM+Adaptation", ["Fleeting Expertise", "Narrow Minded", "Adaptation"]], ["FE+NM+Streamline", ["Fleeting Expertise", "Narrow Minded", "Streamline"]], ["FE+NM+PrimedCont", ["Fleeting Expertise", "Narrow Minded", "Primed Continuity"]],
+  ["Streamline+NM+Adaptation", ["Streamline", "Narrow Minded", "Adaptation"]], ["Streamline+NM+PrimedCont", ["Streamline", "Narrow Minded", "Primed Continuity"]], ["NM+Adaptation+PrimedCont", ["Primed Continuity", "Narrow Minded", "Adaptation"]], ["FE+PrimedCont+Streamline", ["Fleeting Expertise", "Primed Continuity", "Streamline"]]]) {
+  const m = [...X, ...s].map(am), st = (k) => 100 + 100 * m.reduce((a, x) => a + ((x.stats || {})[k] || 0), 0), dur = st("dur") / 100, eff = Math.min(1.75, st("eff") / 100 + 0.3), k = 2 - eff, c = C.WF_FrameCalc._capacity("Brysko", am("Growing Power"), m);
+  const shot = 3 * k, g = 60 / (30 * dur), o = 60 / (25 * dur), rec = g * 50 * k + o * NOUR * k, spam = 60 * FIRE * RATE * shot;
+  console.log(n.padEnd(26), JSON.stringify(c).slice(0, 150), "str", Math.round(st("str")) + 25, "dur", Math.round(st("dur")), "eff", Math.round(st("eff")), "| shot", shot.toFixed(2), "per s", (RATE * shot).toFixed(1), "641 lasts", (641 / RATE / shot).toFixed(0) + "s", "| 3rd", (30 * dur).toFixed(0) + "s", "1st", (25 * dur).toFixed(0) + "s", "casts/min", (g + o).toFixed(1), "recast energy/min", rec.toFixed(0), "spam/min", spam.toFixed(0), "sum", (rec + spam).toFixed(0));
+}
