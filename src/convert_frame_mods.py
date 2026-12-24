@@ -8,7 +8,8 @@ mods = json.load(open(A + "Mods.json", encoding="utf-8"))
 ko = json.load(open(A + "ko.json", encoding="utf-8"))
 wf = json.load(open(A + "Warframes.json", encoding="utf-8"))
 # v2.38: Exilus mods that WFCD flags only as isUtility (Sure Footed ...) — wiki Exilus Adapter, "Exilus Mods" box (read 2026-12-22)
-EXILUS_WIKI = {"Sure Footed", "Preparation", "Kavat's Grace", "Synth Reflex", "Vigilante Pursuit", "Peculiar Bloom", "Aero Vantage", "Proton Pulse"}
+EXILUS_WIKI = {"Sure Footed", "Preparation", "Kavat's Grace", "Synth Reflex", "Vigilante Pursuit", "Peculiar Bloom", "Aero Vantage", "Proton Pulse",
+               "Fused Reservoir"}  # wiki Fused Reservoir "Augment Mod/Exilus Mod" (read 2026-12-24)
 STAT = [(r"Ability Strength", "str"), (r"Ability Duration", "dur"), (r"Ability Range", "rng"), (r"Ability Efficiency", "eff"),
         (r"Energy Max", "energy"), (r"Health$", "hp"), (r"Shield Capacity$", "sh"), (r"Armor$", "ar"), (r"Casting Speed", "cast")]
 out, seen = [], {}
