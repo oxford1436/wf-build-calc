@@ -70,3 +70,8 @@
 ## 후속 2 (2026-12-24 17:23) — "워디 콤래더리는?" · "멀리 있는 적에게 코로시브 프로젝션이 적용이 돼?"
 - **워디 콤래더리**(분대 약점 치명타 확률 +75%, 마두라이 → 포르마 없이 +14): 쓰지 않음. 그로잉 파워 = 100일 때 보어 98.4~99.3(약점 명중 비율 0·5·15·50%, 패시브 0·300%), 자르 98 · 톤코어 99 · 오그리스 무리 99(`worthy.py`, `raw/worthy.txt`). 런처는 폭발이 약점을 못 맞히고(위키 Area of Effect "The explosion has a 1x headshot multiplier"), 사이트-09 패시브(약점 처치마다 +1%, 최대 300%)와 같은 칸에 더해져 묽어짐. boar_sim에 HEAD·HCC 환경 변수 추가(기본 0 = 이전과 같은 값).
 - **코로시브 프로젝션 범위:** 위키 Corrosive Projection "reduces armor for all enemies in a mission", 위키 Aura "Aura effects are map-wide, except specific auras that are explicitly limited"(예외: 에너미 레이더·인페스티드 임피던스·루트 디텍터) → 벽 너머 먼 적에게도 적용, 어빌리티 거리 34%와 무관. 예외: 오브 협곡 오브(프로핏 테이커·익스플로이터)에는 효과 없음(일본 위키).
+
+## 참고 (2026-12-24 19:04) — 중재 방어 대상 고정(앵커링)
+- 예전 방법(아카라이브 173361331, 2026-06-10 작성·06-20 수정): 오퍼레이터 상태 또는 아토미사이클을 탄 채로 구역에 들어가 미션을 시작 → 방어 대상을 원하는 자리로 유도 → 워프레임 복귀/하차하면 고정. "오퍼앵커는 막혔음"이라고만 적혀 있고 아토미사이클은 언급 없음.
+- 위키 Defense 업데이트 43.0(2026-06-17): "Fixed NPC defense targets no longer following players after Transference from Operator to Warframe or getting off an Atomicycle". 디시인사이드 ordis 464524(06-21): 고정 방법은 패치로 사라짐, 빨리 잡거나 바자린 프로텍티브 슬링. → 둘 다 막힌 것으로 봄(게임 미확인).
+- 지금: 미션을 시작한 사람을 따라감(arbi.guide, 2026-12-10), 위키 Arbitrations는 입구 하나인 막다른 방을 권함. 위키: 중재 요원에게는 무기를 줄 수 없음 → 10-28 대화의 '무기 빼앗기'는 출격 방어용(틀린 안내).
