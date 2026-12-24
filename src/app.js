@@ -2295,9 +2295,9 @@ self.onmessage = function (ev) {
     const view = location.hash === "#patch" ? "patch" : /^#frames/.test(location.hash) ? "frames" : "calc";
     $("#patchview").hidden = view !== "patch"; $("#calcview").hidden = view !== "calc"; $("#guideview").hidden = view !== "frames";
     if (view === "frames" && window.WF_renderGuide) window.WF_renderGuide($("#guideview"));
-    $$(".viewtabs a").forEach((a) => { const on = a.dataset.view === view; a.classList.toggle("on", on); a.setAttribute("aria-selected", on ? "true" : "false"); });
+    $$(".viewtabs a[data-view]").forEach((a) => { const on = a.dataset.view === view; a.classList.toggle("on", on); a.setAttribute("aria-selected", on ? "true" : "false"); });
   }
-  $$(".viewtabs a").forEach((a) => a.addEventListener("click", (e) => {
+  $$(".viewtabs a[data-view]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     const h = a.dataset.view === "patch" ? "#patch" : a.dataset.view === "frames" ? "#frames" : "";
     if (location.hash !== h) history.pushState(null, "", h || location.pathname + location.search);

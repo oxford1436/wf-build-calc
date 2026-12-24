@@ -3,6 +3,7 @@
 무기·상황·워프레임 버프·리벤을 고르면, 장착 가능한 모든 모드 조합 중 **가장 빨리 죽이는 세팅**을 찾아 주는 단일 HTML 페이지입니다.
 
 - 페이지: `index.html` (빌드 결과, 그대로 열면 됩니다)
+- **세팅 모음:** `guide.html` — 지금까지 정한 세팅·비교·순서·파밍 정보를 검색해서 보는 페이지. 원본은 `docs/guide/*.md`, 만드는 명령은 `python3 scripts/build_guide.py`
 - 데이터: [WFCD/warframe-items](https://github.com/WFCD/warframe-items) (위키 기반, 공식 한국어 이름 포함) + 위키 `Module:Weapons/data` (최대 탄약·탄약 소모·확정 상태이상·투척 속도·극성·최대 랭크·저격 줌/콤보·익절티드 무기) + 위키 `Module:Modular/data` (자우·킷건 부품)
 - 계산: 위키 피해 공식 + 적 레벨 공식으로 처치 시간을 시뮬레이션
 
@@ -16,7 +17,8 @@
 - `src/changelog.js` 버전·패치 내역 (페이지 맨 위 버전 표시와 '패치 내역' 탭, 주소 끝 `#patch`). 고칠 때마다 맨 앞에 항목을 추가합니다.
 - `src/convert.py`, `src/convert_frames.py`, `src/wiki_lua.py` WFCD·위키 데이터 → 계산기용 데이터
 - `scripts/fetch_data.sh` 최신 데이터 내려받기, `scripts/build.sh` 빌드, `scripts/regress.js` 고친 버그가 다시 생기지 않았는지 확인하는 회귀 검사 (`node scripts/regress.js`)
-- `CLAUDE.md` 오류 기록과 재발 방지 규칙
+- `CLAUDE.md` Claude 작업 규칙 요약, `docs/claude/` 전문(답변 규칙·결정 사항·오류 기록·열린 문제·사용자 게임 정보)
+- `docs/guide/` 세팅 모음 원본(형식은 그 폴더의 README), `src/guide_page.html` 화면
 - `docs/community/` 커뮤니티 세팅 조사: 절차(README), 모은 세팅(builds), 매일 다시 계산한 점검표(report.md, `scripts/community_check.js`)
 
 ## 갱신

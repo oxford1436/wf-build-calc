@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>워프레임 세팅 모음</title>
+<meta name="claude:search" content="워프레임 게임 세팅을 한곳에 모은 검색용 안내서입니다. 워프레임과 무기별 모드 8칸, 아케인, 샤드, 리벤 목표, 위습 레저부아 설치 순서, 무기 비교, 파밍 정보를 찾아봅니다. 왼쪽 목록과 검색창, 게임 모드 화면처럼 그린 청록색 칸으로 되어 있습니다. Warframe build guide, 모딩 공략, 세팅 노트.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1415);--ink:light-dark(#14191b,#e6eceb);--soft:light-dark(#55605f,#9fadab);--rule:light-dark(#d5dcda,#2a3536);--band:light-dark(#0c4a52,#0a3a41);--slot:light-dark(#17636d,#14545e);--link:light-dark(#0a6470,#74d0dc);--hot:light-dark(#cc3a1e,#e2502f);--hottext:light-dark(#b8321a,#ff8f73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.head{background:var(--band);color:#fff;padding:26px max(4vw,16px) 22px}
+.head h1{margin:0;font-size:clamp(30px,4.4vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.head p{margin:8px 0 16px;color:#d3e4e5;font-size:15px}.head p a{color:#fff}
+.find{display:flex;gap:8px;max-width:680px}
+.find input{flex:1;height:48px;padding:0 16px;border:0;border-radius:4px;background:#fff;color:#14191b;font:inherit}
+.find input::placeholder{color:#5d6968}
+.find button{height:48px;padding:0 16px;border:1px solid #7fb0b5;border-radius:4px;background:none;color:#fff;font:inherit;cursor:pointer}
+</style>
+<header class="head">
+  <h1>워프레임 세팅 모음</h1>
+  <p>%%DATE%% 기준. 모드 이름으로 찾으면 그 모드를 쓰는 세팅이 나옵니다. <a href="https://oxford1436.github.io/wf-build-calc/" target="_blank" rel="noopener">세팅 계산기</a></p>
+  <form class="find" id="find" role="search"><input id="q" type="search" placeholder="무기, 워프레임, 모드 이름" aria-label="세팅 검색" autocomplete="off" enterkeyhint="search"><button id="clear" type="button" hidden>지우기</button></form>
+</header>
+<style>
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 72px}
+#count{margin:18px 0 0;color:var(--soft);font-size:15px}
+#list section{padding-top:22px}
+#list h2{margin:0 0 4px;font-size:19px;line-height:1.3}
+#list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-top:1px solid var(--rule);color:inherit;text-decoration:none}
+#list a b{font-weight:600}#list a span{grid-column:1/-1;color:var(--soft);font-size:14px;line-height:1.5}
+#list a em{grid-area:1/2;font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap;align-self:center}#list a em.act{color:var(--hottext);font-weight:600}
+#list a:hover b{text-decoration:underline;text-underline-offset:3px}#list a[aria-current]{background:var(--band);color:#fff;margin:0 -12px;padding-inline:12px;border-radius:4px;border-color:transparent}
+#list a[aria-current] span,#list a[aria-current] em{color:#d3e4e5}
+#list q{quotes:none;grid-column:1/-1;font-size:14px;color:var(--ink)}#list q u{text-decoration:none;background:light-dark(#ffe1a8,#6b4a00)}
+@media(min-width:640px) and (max-width:999px){#list{columns:2;column-gap:32px}#list section:first-child{column-span:all}#list a,#list h2{break-inside:avoid}#list h2{break-after:avoid}}
+@media(min-width:1000px){.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 48px}#side{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:0 12px 24px 12px;margin-left:-12px}.back{display:none!important}}
+@media(max-width:999px){body.open #side{display:none}}
+</style>
+<div class="wrap">
+<div id="side">
+<p id="count" role="status" hidden></p>
+<nav id="list" aria-label="세팅 목록">
+%%NAV%%
+</nav>
+</div>
+<style>
+.back{display:inline-flex;align-items:center;height:44px;margin-top:12px;font-weight:600}
+article{padding-top:22px;max-width:880px}
+article header h2{margin:0;font-size:clamp(28px,3.6vw,36px);line-height:1.2;letter-spacing:-.02em}
+article header p{margin:6px 0 0;font-size:17px}article header .meta{color:var(--soft);font-size:14px}
+h3{margin:36px 0 8px;font-size:21px;line-height:1.35}
+article p,.txt{max-width:68ch}.txt{padding-left:22px;margin:14px 0}.txt li{margin:6px 0}
+.src{color:var(--soft);font-size:14px;margin-top:28px}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;background:light-dark(#eceeed,#222b2c);padding:1px 5px;border-radius:3px}
+.build{margin:22px 0;padding:16px;background:var(--band);color:#fff;border-radius:6px}
+.build figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:17px;line-height:1.35}
+.copy{flex:none;height:40px;padding:0 12px;border:1px solid #7fb0b5;border-radius:4px;background:none;color:#fff;font:inherit;font-size:14px;cursor:pointer}.copy:hover{background:var(--slot)}
+.build ul,.build ol{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.top{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.mods{grid-template-columns:repeat(4,minmax(0,1fr))}
+.build li{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:68px;padding:8px 10px;background:var(--slot);border-radius:4px;line-height:1.35}
+.build li i{font-style:normal;font-size:13px;color:#c4dbdd}.build li b{font-weight:600;font-size:15px}.build li small{font-size:13px;color:#d3e4e5}
+.top li{background:none;border:1px solid #4d8a92;min-height:0}
+.build li.new{background:var(--hot);border-color:var(--hot)}.build li.new i,.build li.new small{color:#fff}.build li.new i::after{content:" 바꿀 칸";font-weight:600}
+.build li.hit,.hit{outline:3px solid light-dark(#e0a100,#ffcf5c);outline-offset:1px}
+.build dl{margin:12px 0 0;display:grid;gap:4px}.build dl div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px}
+.build dt{color:#c4dbdd;font-size:14px}.build dd{margin:0;font-size:15px}.build mark{background:var(--hot);color:#fff;padding:1px 6px;border-radius:3px}
+@media(max-width:620px){.mods{grid-template-columns:1fr 1fr}.build{margin-inline:-6px;padding:14px 12px}.build li{min-height:62px}}
+article p:has(+.scroll){margin-bottom:0}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px;line-height:1.5}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--soft);padding:6px 14px 6px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+@media(max-width:600px){.num{min-width:600px;font-size:14px}.num :is(td,th):first-child{position:sticky;left:0;width:9.5em;background:var(--bg)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:14px}.stack td:empty{display:none}}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px;max-width:880px}
+</style>
+<main id="main">
+<a class="back" href="#">목록으로</a>
+%%ARTICLES%%
+<footer>주황색은 지금 세팅에서 바꿀 칸입니다. 최신본은 <a href="https://oxford1436.github.io/wf-build-calc/guide.html" target="_blank" rel="noopener">oxford1436.github.io/wf-build-calc/guide.html</a>에 있습니다.</footer>
+</main>
+</div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const q = $("#q"), clear = $("#clear"), count = $("#count"), wide = matchMedia("(min-width:1000px)");
+const flat = (s) => s.toLowerCase().replace(/[\s·\-]+/g, "");
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pages = $$("article").map((el) => {
+  const text = el.innerText.replace(/글로 복사/g, "").replace(/\s+/g, " ");
+  return { id: el.id.slice(2), el, link: $(`#list a[data-id="${el.id.slice(2)}"]`), text, t: flat(el.dataset.t), k: flat(el.dataset.k), b: flat(text) };
+});
+const loose = (w) => new RegExp([...w.replace(/[\s·\-]+/g, "")].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s·\\-]*"), "i");
+
+function mark(p) {
+  $$(".hit").forEach((x) => x.classList.remove("hit"));
+  const w = flat(q.value);
+  if (!w || !p) return;
+  const slots = $$("li[data-m]", p.el).filter((x) => flat(x.dataset.m).includes(w));
+  slots.forEach((x) => x.classList.add("hit"));
+  const first = slots[0] || $$("td,.txt li,p,h3", p.el).find((x) => flat(x.textContent).includes(w));
+  if (first && !p.t.includes(w)) { first.classList.add("hit"); first.scrollIntoView({ block: "center" }); }
+}
+function route() {
+  let id = decodeURIComponent(location.hash.slice(1)), p = pages.find((x) => x.id === id);
+  if (!p && wide.matches) p = pages[0];
+  document.body.classList.toggle("open", !!p);
+  $("#main").hidden = !p;
+  for (const x of pages) { x.el.hidden = x !== p; x === p && location.hash ? x.link.setAttribute("aria-current", "page") : x.link.removeAttribute("aria-current"); }
+  if (p) { document.title = p.el.dataset.t + " · 워프레임 세팅 모음"; if (location.hash) { const y = $(".wrap").offsetTop; if (scrollY > y || !wide.matches) scrollTo(0, wide.matches ? y : y - 4); mark(p); } }
+  else document.title = "워프레임 세팅 모음";
+}
+function search() {
+  const w = flat(q.value); clear.hidden = !q.value;
+  $$("#list q").forEach((x) => x.remove());
+  let n = 0;
+  for (const p of pages) {
+    const inName = p.t.includes(w) || p.k.includes(w), ok = !w || inName || p.b.includes(w);
+    p.link.hidden = !ok; if (ok) n++;
+    if (w && ok && !inName) {
+      const m = loose(q.value).exec(p.text);
+      if (m) p.link.insertAdjacentHTML("beforeend", `<q>${esc(p.text.slice(Math.max(0, m.index - 22), m.index))}<u>${esc(m[0])}</u>${esc(p.text.slice(m.index + m[0].length, m.index + m[0].length + 26))}</q>`);
+    }
+  }
+  $$("#list section").forEach((s) => { s.hidden = !$$("a", s).some((a) => !a.hidden); });
+  count.hidden = !w; count.textContent = n ? `'${q.value.trim()}' 검색 결과 ${n}개` : `'${q.value.trim()}'이(가) 들어간 페이지가 없습니다. 띄어쓰기 없이 짧게 입력해 보세요.`;
+}
+q.addEventListener("input", () => { if (q.value && !wide.matches && document.body.classList.contains("open")) { history.pushState(null, "", "#"); route(); } search(); });
+$("#find").addEventListener("submit", (e) => { e.preventDefault(); const p = pages.find((x) => !x.link.hidden); if (q.value && p) { location.hash = p.id; mark(p); q.blur(); } });
+clear.addEventListener("click", () => { q.value = ""; search(); mark(null); q.focus(); });
+$("#main").addEventListener("click", async (e) => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const f = b.closest(".build"), li = (x) => [...x.children].map((c) => c.textContent);
+  const lines = [`[${$("strong", f).textContent}]`];
+  $$(".top li", f).forEach((x) => { const [k, n, s] = li(x); lines.push(`${k}: ${n}${s ? ` (${s})` : ""}`); });
+  $$(".mods li", f).forEach((x) => { const [k, n, s] = li(x); lines.push(`${k}. ${n}${s ? ` (${s})` : ""}`); });
+  $$("dl div", f).forEach((x) => lines.push(`${$("dt", x).textContent}: ${$("dd", x).textContent}`));
+  try { await navigator.clipboard.writeText(lines.join("\n")); b.textContent = "복사했습니다"; }
+  catch (err) { b.textContent = "복사가 막혀 있습니다"; }
+  setTimeout(() => { b.textContent = "글로 복사"; }, 1800);
+});
+addEventListener("hashchange", route); wide.addEventListener("change", route);
+addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+route(); search();
+}
+</script>
+</body>
+</html>

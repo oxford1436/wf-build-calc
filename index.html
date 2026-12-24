@@ -421,7 +421,7 @@ label.aug{margin-left:18px}
 
 .ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .ver b{color:var(--brass);font-weight:700}
-.viewtabs{display:flex;gap:4px;margin-left:auto}
+.viewtabs{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
 .viewtabs a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .viewtabs a.on{background:var(--void);color:var(--bg);border-color:var(--void)}
 header.top p{flex-basis:100%}
@@ -442,6 +442,7 @@ header.top p{flex-basis:100%}
     <a href="#" class="on" data-view="calc" role="tab">계산기</a>
     <a href="#frames" data-view="frames" role="tab">워프레임 계산기·가이드</a>
     <a href="#patch" data-view="patch" role="tab">패치 내역</a>
+    <a href="https://oxford1436.github.io/wf-build-calc/guide.html" target="_blank" rel="noopener">세팅 모음</a>
   </nav>
   <p>무기와 상황을 고르면, 장착 가능한 모든 모드를 후보로 놓고 가장 빨리 죽이는 세팅을 찾습니다 · 데이터 WFCD warframe-items · 위키 Module:Weapons</p>
 </header>
@@ -624,6 +625,11 @@ header.top p{flex-basis:100%}
  * Add an entry for every change: { v, date, title, items: [...] }. */
 (function (root) {
   root.WF_CHANGELOG = [
+    { v: "2.39", date: "2026-12-24", title: "세팅 모음 페이지 추가",
+      items: [
+        "지금까지 정한 무기·워프레임 세팅, 비교, 위습 설치 순서, 리벤 목표, 파밍 정보를 한 페이지에서 찾아보는 '세팅 모음'을 만들고 맨 위에 링크를 넣었습니다. 모드 이름으로 검색하면 그 모드를 쓰는 세팅이 나옵니다.",
+        "워프레임 계산기에서 퓨즈드 레저부아(위습)를 익실러스 칸에도 넣을 수 있게 했습니다(위키 익실러스 목록 기준).",
+      ] },
     { v: "2.38", date: "2026-12-22", title: "워프레임 계산기: 슈어 풋티드를 익실러스 칸에",
       items: [
         "슈어 풋티드·프레퍼레이션·카밧츠 그레이스 등 8개 모드가 익실러스 모드로 표시되지 않아 일반 칸만 쓰는 것으로 용량을 계산하던 것을 고쳤습니다(위키 익실러스 목록 기준). 무기 계산에는 영향이 없습니다.",
@@ -4397,6 +4403,11 @@ header.top p{flex-basis:100%}
  * Add an entry for every change: { v, date, title, items: [...] }. */
 (function (root) {
   root.WF_CHANGELOG = [
+    { v: "2.39", date: "2026-12-24", title: "세팅 모음 페이지 추가",
+      items: [
+        "지금까지 정한 무기·워프레임 세팅, 비교, 위습 설치 순서, 리벤 목표, 파밍 정보를 한 페이지에서 찾아보는 '세팅 모음'을 만들고 맨 위에 링크를 넣었습니다. 모드 이름으로 검색하면 그 모드를 쓰는 세팅이 나옵니다.",
+        "워프레임 계산기에서 퓨즈드 레저부아(위습)를 익실러스 칸에도 넣을 수 있게 했습니다(위키 익실러스 목록 기준).",
+      ] },
     { v: "2.38", date: "2026-12-22", title: "워프레임 계산기: 슈어 풋티드를 익실러스 칸에",
       items: [
         "슈어 풋티드·프레퍼레이션·카밧츠 그레이스 등 8개 모드가 익실러스 모드로 표시되지 않아 일반 칸만 쓰는 것으로 용량을 계산하던 것을 고쳤습니다(위키 익실러스 목록 기준). 무기 계산에는 영향이 없습니다.",
@@ -11706,9 +11717,9 @@ self.onmessage = function (ev) {
     const view = location.hash === "#patch" ? "patch" : /^#frames/.test(location.hash) ? "frames" : "calc";
     $("#patchview").hidden = view !== "patch"; $("#calcview").hidden = view !== "calc"; $("#guideview").hidden = view !== "frames";
     if (view === "frames" && window.WF_renderGuide) window.WF_renderGuide($("#guideview"));
-    $$(".viewtabs a").forEach((a) => { const on = a.dataset.view === view; a.classList.toggle("on", on); a.setAttribute("aria-selected", on ? "true" : "false"); });
+    $$(".viewtabs a[data-view]").forEach((a) => { const on = a.dataset.view === view; a.classList.toggle("on", on); a.setAttribute("aria-selected", on ? "true" : "false"); });
   }
-  $$(".viewtabs a").forEach((a) => a.addEventListener("click", (e) => {
+  $$(".viewtabs a[data-view]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     const h = a.dataset.view === "patch" ? "#patch" : a.dataset.view === "frames" ? "#frames" : "";
     if (location.hash !== h) history.pushState(null, "", h || location.pathname + location.search);
