@@ -1,0 +1,51 @@
+boar base           all 100.0 {'grineer': 100.0, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.0} {'lo': 100.0, 'hi': 100.0, 'top': 100.0}
+boar now            all 94.7 {'grineer': 92.3, 'corpus': 99.1, 'infeste': 98.2, 'corrupt': 89.6} {'lo': 100.2, 'hi': 95.8, 'top': 88.6}
+boar NTcorr         all 100.2 {'grineer': 103.9, 'corpus': 99.5, 'infeste': 98.9, 'corrupt': 98.8} {'lo': 100.4, 'hi': 100.2, 'top': 100.2}
+boar corr+umb3      all 99.7 {'grineer': 106.9, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 92.5} {'lo': 100.2, 'hi': 97.6, 'top': 101.4}
+boar corr           all 100.7 {'grineer': 108.6, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 94.9} {'lo': 99.3, 'hi': 97.7, 'top': 105.3}
+boar prec           all 98.4 {'grineer': 97.4, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 96.3} {'lo': 100.2, 'hi': 97.9, 'top': 97.0}
+boar aug            all 100.6 {'grineer': 102.2, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.3} {'lo': 100.0, 'hi': 100.4, 'top': 101.4}
+boar umb3           all 98.5 {'grineer': 97.6, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 96.3} {'lo': 100.2, 'hi': 97.9, 'top': 97.2}
+boar umb3tf         all 100.7 {'grineer': 102.4, 'corpus': 100.0, 'infeste': 100.2, 'corrupt': 100.3} {'lo': 100.0, 'hi': 100.7, 'top': 101.4}
+boar str243         all 97.5 {'grineer': 97.2, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 93.0} {'lo': 100.4, 'hi': 97.8, 'top': 94.4}
+boar umb3_noNT      all 95.9 {'grineer': 94.1, 'corpus': 98.3, 'infeste': 98.2, 'corrupt': 93.1} {'lo': 99.2, 'hi': 94.5, 'top': 94.0}
+boar umb3_noNT_yel  all 93.5 {'grineer': 87.8, 'corpus': 99.1, 'infeste': 98.1, 'corrupt': 89.5} {'lo': 100.3, 'hi': 94.3, 'top': 86.4}
+## zarr ['crowd+{["grineer"]}', 'boss+{["grineer"]}', 'crowd+{["corpus"]}', 'boss+{["corpus"]}', 'crowd+{["infested"]}', 'boss+{["infested"]}', 'crowd+{["corrupted"]}', 'boss+{["corrupted"]}', 'single+{"tier":"heavy"}'] [35.92, 2.68, 42.54, 5.36, 42.54, 3.38, 35.92, 2.68, 5.36]
+zarr base           100.0 [100, 100, 100, 100, 100, 100, 100, 100, 100]
+zarr now            92.7 [84, 86, 100, 99, 100, 86, 84, 99, 99]
+zarr NTcorr         100.6 [100, 90, 100, 103, 100, 90, 118, 103, 103]
+zarr corr+umb3      109.3 [118, 126, 100, 100, 100, 100, 118, 126, 100]
+zarr corr           109.3 [118, 126, 100, 100, 100, 100, 118, 126, 100]
+zarr prec           98.1 [84, 100, 100, 100, 100, 100, 100, 100, 100]
+zarr aug            102.6 [100, 100, 100, 100, 100, 100, 100, 126, 100]
+zarr umb3           98.1 [84, 100, 100, 100, 100, 100, 100, 100, 100]
+zarr umb3tf         102.6 [100, 100, 100, 100, 100, 100, 100, 126, 100]
+zarr str243         96.3 [84, 100, 100, 100, 100, 100, 84, 100, 100]
+zarr umb3_noNT      104.2 [83, 148, 100, 93, 100, 93, 99, 148, 93]
+zarr umb3_noNT_yel  91.3 [84, 86, 100, 99, 100, 86, 84, 86, 99]
+## tonkor ['crowd+{["grineer"]}', 'boss+{["grineer"]}', 'crowd+{["corpus"]}', 'boss+{["corpus"]}', 'crowd+{["infested"]}', 'boss+{["infested"]}', 'crowd+{["corrupted"]}', 'boss+{["corrupted"]}', 'single+{"tier":"heavy"}'] [26.03, 2.27, 42.54, 5.96, 42.54, 3.75, 31.16, 2.6, 5.96]
+tonkor base           100.0 [100, 100, 100, 100, 100, 100, 100, 100, 100]
+tonkor now            92.0 [99, 78, 100, 98, 100, 86, 85, 86, 98]
+tonkor NTcorr         101.9 [121, 104, 100, 104, 100, 72, 117, 104, 104]
+tonkor corr+umb3      108.8 [140, 114, 100, 100, 100, 100, 117, 114, 100]
+tonkor corr           110.7 [140, 114, 100, 100, 100, 100, 137, 114, 100]
+tonkor prec           98.9 [100, 91, 100, 100, 100, 100, 100, 100, 100]
+tonkor aug            100.3 [102, 100, 100, 100, 100, 100, 100, 100, 100]
+tonkor umb3           98.9 [100, 91, 100, 100, 100, 100, 100, 100, 100]
+tonkor umb3tf         100.3 [102, 100, 100, 100, 100, 100, 100, 100, 100]
+tonkor str243         98.9 [100, 91, 100, 100, 100, 100, 100, 100, 100]
+tonkor umb3_noNT      93.6 [97, 83, 100, 92, 100, 92, 98, 92, 92]
+tonkor umb3_noNT_yel  88.5 [97, 78, 100, 98, 100, 68, 85, 78, 98]
+## ogris ['crowd+{["grineer"], "level": 65, "levelSteps": [0, 0, 0]}', 'crowd+{["grineer"], "level": 100, "levelSteps": [0, 0, 0]}', 'crowd+{["grineer"], "level": 165, "levelSteps": [0, 0, 0]}', 'crowd+{["grineer"], "level": 315, "levelSteps": [0, 0, 0]}', 'boss+{["grineer"], "level": 165, "levelSteps": [0, 0, 0]}'] [47.71, 45.66, 43.08, 38.83, 2.74]
+ogris base           100.0 [100, 100, 100, 100, 100]
+ogris now            90.5 [98, 93, 91, 87, 84]
+ogris NTcorr         99.3 [104, 107, 103, 97, 87]
+ogris corr+umb3      110.7 [100, 104, 106, 104, 145]
+ogris corr           111.4 [100, 104, 107, 106, 145]
+ogris prec           106.5 [100, 99, 98, 97, 145]
+ogris aug            101.6 [100, 101, 101, 102, 104]
+ogris umb3           106.9 [100, 99, 99, 98, 145]
+ogris umb3tf         102.1 [100, 101, 102, 102, 106]
+ogris str243         95.9 [100, 98, 97, 95, 90]
+ogris umb3_noNT      98.5 [92, 91, 91, 91, 133]
+ogris umb3_noNT_yel  88.9 [98, 92, 89, 84, 82]
