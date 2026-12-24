@@ -9,14 +9,30 @@ keywords: Claude Code 클로드 코드 깃허브 저장소 대화 이어가기 �
 ---
 세팅, 비교, 계산기, 답변 규칙은 모두 GitHub 저장소 `oxford1436/wf-build-calc` 안에 있습니다. 클로드 코드가 이 저장소를 열면 규칙을 스스로 읽고 시작합니다.
 
-## 처음 한 번
-1. [claude.ai/code](https://claude.ai/code)를 엽니다. 사이드바 위쪽 스위치의 **Code**, 휴대폰 앱의 **Code** 탭도 같은 곳입니다.
-2. GitHub 연결을 허용하고 저장소 `oxford1436/wf-build-calc`를 고릅니다.
-3. 입력 칸 아래의 환경 설정에서 **Network access**를 **Full**로 바꿉니다. 기본값(Limited)은 GitHub와 패키지 저장소만 열려 있어 위키 데이터를 받지 못합니다.
+## 휴대폰 앱
+1. [저장소가 골라진 새 세션 열기](https://claude.ai/code/new?repo=oxford1436/wf-build-calc)를 누릅니다. 앱에서 직접 열 때는 `< >` 모양의 **Code** 탭으로 갑니다.
+2. GitHub 로그인을 물으면 한 번 허용합니다. 이 저장소는 공개라 Claude GitHub App 설치는 건너뛰어도 열립니다.
+3. 저장소가 `oxford1436/wf-build-calc`인지 보고 질문을 보냅니다.
+
+## PC 앱
+1. 왼쪽 위에서 **Code**를 고릅니다.
+2. 입력 칸 아래 **Runs on**에서 **Cloud**를 고릅니다. **Local**은 내 컴퓨터의 폴더로 작업하는 방식이라 휴대폰에서 이어 볼 수 없습니다.
+3. 폴더 메뉴의 **Repositories**에서 저장소를 고르고 질문을 보냅니다.
+
+브라우저는 [이 주소](https://claude.ai/code?repositories=oxford1436/wf-build-calc)로 열면 저장소가 골라져 있습니다.
+
+## 처음 한 번만: 인터넷 접근 열기
+기본값은 GitHub와 패키지 저장소만 열려 있어 계산기가 위키 데이터를 받지 못합니다. 첫 세션에서 이렇게 보내면 클로드가 변경 카드를 보여 주고, 승인하면 끝입니다.
+
+"이 환경의 Network access를 Full로 바꿔 줘"
+
+직접 바꿀 때는 PC에서 폴더 메뉴의 **Environments** → **Default** 옆 설정 아이콘 → **Network access** → **Full** → **Save changes**입니다.
 
 ## 그다음부터
 - 평소처럼 물어보세요. 예: "쿠바 톤코어 리벤 이거 나왔어. 어때?"
 - 답이 정해지면 클로드가 이 모음집의 해당 페이지를 고치고 올립니다. 몇 분 뒤 [모음집 주소](https://oxford1436.github.io/wf-build-calc/guide.html)에 반영됩니다.
+- 모음집이 안 바뀌어 있으면 "main에 올려 줘"라고 하세요. 클로드 코드는 기본으로 따로 만든 브랜치에 올립니다.
+- 휴대폰에서 시작한 세션을 PC에서 이어 볼 수 있고, 앱을 닫아도 작업은 계속됩니다.
 - 주제가 바뀌면 새 세션을 여는 편이 빠르고 정확합니다. 기록이 저장소에 있어서 이어집니다.
 
 ## 옮겨지는 것과 안 옮겨지는 것
