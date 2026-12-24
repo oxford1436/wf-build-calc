@@ -1,0 +1,27 @@
+boar 약점 0 패시브 0 gp      100.0 {'grineer': 100.0, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.0}
+boar 약점 0 패시브 0 corr    100.7 {'grineer': 108.6, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 94.9}
+boar 약점 0 패시브 0 worthy  98.4 {'grineer': 97.5, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 96.3}
+boar 약점 0.05 패시브 0 gp      100.0 {'grineer': 100.0, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.0}
+boar 약점 0.05 패시브 0 corr    101.0 {'grineer': 109.2, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 95.2}
+boar 약점 0.05 패시브 0 worthy  98.8 {'grineer': 97.7, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 97.4}
+boar 약점 0.05 패시브 3 gp      100.0 {'grineer': 100.0, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.0}
+boar 약점 0.05 패시브 3 corr    100.8 {'grineer': 108.7, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 95.1}
+boar 약점 0.05 패시브 3 worthy  98.8 {'grineer': 97.8, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 97.3}
+boar 약점 0.15 패시브 0 gp      100.0 {'grineer': 100.0, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.0}
+boar 약점 0.15 패시브 0 corr    100.6 {'grineer': 107.7, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 95.0}
+boar 약점 0.15 패시브 0 worthy  98.7 {'grineer': 97.9, 'corpus': 100.0, 'infeste': 99.9, 'corrupt': 96.8}
+boar 약점 0.15 패시브 3 gp      100.0 {'grineer': 100.0, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.0}
+boar 약점 0.15 패시브 3 corr    100.5 {'grineer': 107.6, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 94.7}
+boar 약점 0.15 패시브 3 worthy  98.6 {'grineer': 97.8, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 96.7}
+boar 약점 0.5 패시브 3 gp      100.0 {'grineer': 100.0, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 100.0}
+boar 약점 0.5 패시브 3 corr    100.1 {'grineer': 104.1, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 96.4}
+boar 약점 0.5 패시브 3 worthy  99.3 {'grineer': 99.2, 'corpus': 100.0, 'infeste': 100.0, 'corrupt': 98.0}
+zarr gp      100.0 [100, 100, 100, 100, 100, 100, 100, 100, 100]
+zarr corr    109.3 [118, 126, 100, 100, 100, 100, 118, 126, 100]
+zarr worthy  98.1 [84, 100, 100, 100, 100, 100, 100, 100, 100]
+tonkor gp      100.0 [100, 100, 100, 100, 100, 100, 100, 100, 100]
+tonkor corr    110.7 [140, 114, 100, 100, 100, 100, 137, 114, 100]
+tonkor worthy  98.9 [100, 91, 100, 100, 100, 100, 100, 100, 100]
+ogris gp      100.0 [100, 100, 100, 100, 100]
+ogris corr    111.4 [100, 104, 107, 106, 145]
+ogris worthy  106.7 [100, 99, 99, 98, 145]

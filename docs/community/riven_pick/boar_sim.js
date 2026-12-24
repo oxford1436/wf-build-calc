@@ -8,6 +8,8 @@ const fs = require("fs");
 const TR = +(process.env.TRIALS || 150), GAP = process.env.GAP != null ? +process.env.GAP : 0.19, XH = 0.8075;
 // sweeps: RATE / MAG override the build's fire rate / magazine, ONLY = comma-separated build codes (e.g. CD+CL+Ba+Ra+El+CS)
 const RATE = process.env.RATE ? +process.env.RATE : 0, MAGO = process.env.MAG ? +process.env.MAG : 0, ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
+// 2026-12-24 (cyte09/worthy.py): HEAD = share of pellets that land on a weak point, HCC = extra crit chance there (Practiced Aim + Worthy Comradery, flat). Weak point x3, crit multiplier doubled (wiki Weak_Point). Default 0 = as before
+const HEAD = +(process.env.HEAD || 0), HCC = +(process.env.HCC || 0);
 let seed = +(process.env.SEED || 12345); const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed + 0.5) / 4294967296; };
 const pois = (m) => { const L = Math.exp(-m); let k = 0, p = 1; do { k++; p *= rnd(); } while (p > L); return k - 1; };
 const ogAt = (lv) => 12 * (1 + 260 * Math.pow(lv - 1, 0.9));
@@ -45,7 +47,7 @@ function sim(b, f, lvKey, row, mag) {
       const buff = ((k % mag) + phi) / r >= GAP;       // GAP seconds after every cast (once per magazine): Resupply element off
       for (let i = 0; i < 12; i++) { const e = en[i]; if (!e.alive) continue; const n = pois(m); let td = 0;
         for (let p = 0; p < n && e.alive; p++) {
-          const tier = Math.floor(cc) + (rnd() < cc - Math.floor(cc) ? 1 : 0), cm = tier === 0 ? 1 : 1 + tier * (cd - 1);
+          const head = HEAD > 0 && rnd() < HEAD, ch = head ? cc + HCC : cc, tier = Math.floor(ch) + (rnd() < ch - Math.floor(ch) ? 1 : 0), cm = (head ? 3 : 1) * (tier === 0 ? 1 : 1 + tier * ((head ? 2 * cd : cd) - 1));
           hit(e, dp * mainShare * cm); if (!e.alive || !buff) continue;
           hit(e, dp * (1 - mainShare) * cm); if (!e.alive) break;
           for (const j of nb[i]) hit(en[j], tick * cm);
