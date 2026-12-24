@@ -19,7 +19,8 @@ const jobs = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
       if (arcDefs) Object.assign(window.WF_ARCANES, arcDefs);   // 2026-12-22: job-local arcanes (e.g. Chipflip always on — `pel` scales the pellet count, so its own 3-pellet test can't be used here)
       const rows = [];
       for (const v of vars) {
-        const o = Object.assign(A.readOpts(), v.o || {}); if (v.level || v.steel != null || v.factions) { if (v.level) o.level = v.level; if (v.steel != null) o.steel = v.steel; if (v.factions) o.factions = v.factions; } o.targets = E.targetsFor(o);
+        const o = Object.assign(A.readOpts(), v.o || {}); if (v.level || v.steel != null || v.factions) { if (v.level) o.level = v.level; if (v.steel != null) o.steel = v.steel; if (v.factions) o.factions = v.factions; } if (v.extAdd) { o.ext = Object.assign({}, o.ext); for (const k in v.extAdd) o.ext[k] = k === "elem" ? Object.assign({}, o.ext.elem, Object.fromEntries(Object.entries(v.extAdd.elem).map(([t, q]) => [t, ((o.ext.elem || {})[t] || 0) + q]))) : (o.ext[k] || 0) + v.extAdd[k]; }   // 2026-12-24: buffs the hash can't carry (Shock Trooper on another frame)
+        o.targets = E.targetsFor(o);
         let w = st.weapon;
         if (v.pel || v.fo !== undefined) { w = JSON.parse(JSON.stringify(st.weapon)); const a = w.attacks[st.atk]; if (v.pel) a.pellets *= v.pel; if (v.fo !== undefined) { if (v.fo) a.fo = v.fo; else delete a.fo; } }
         // 2026-11-19: j.nb = { base: [mod names], keep: [slot indices that stay], tag } -> the base build + every single-slot swap with a mod the app would consider

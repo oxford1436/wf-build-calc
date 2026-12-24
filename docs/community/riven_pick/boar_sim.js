@@ -16,8 +16,9 @@ const magOf = (n) => Math.round(20 * (1 + n.split(" ")[1].split("+").reduce((s, 
 function sim(b, f, lvKey, row, mag) {
   const q = b.pf[f], y = q[lvKey], lv = y.tg.level, rho = row.density, n3 = 1 + rho * Math.PI * 9;
   const fac = b.meta ? b.meta.fac : /(^|[ +])CL([+]|$)/.test(b.n) ? 1.55 : 1;   // "CL" in the build name = the mission faction's Primed Cleanse (neighbourhood jobs carry it in meta)
+  const XHb = b.meta && b.meta.xh ? b.meta.xh : XH, fin = b.meta && b.meta.final ? b.meta.final : 1;   // 2026-12-24 (cyte09/): other ability strengths and Eclipse carry their own numbers in meta
   const dp = q.direct / b.ms;                        // main + extra hit per pellet, pre-crit
-  const vEst = dp / (b.Btot * (1 + b.dmgb + b.gco) * b.total * fac) - XH * fac, mainShare = vEst / (vEst + XH * fac);
+  const vEst = dp / (b.Btot * (1 + b.dmgb + b.gco) * b.total * fac * fin) - XHb * fac, mainShare = vEst / (vEst + XHb * fac);
   const nT = Math.max(1, Math.ceil((b.Tdur || 6) - 1e-9));   // ticks of one Electricity proc (engine: ceil(6 s × status duration)) — duration mods add ticks, not tick damage
   const tick = (q.dotBy.elec || 0) / b.ms / (nT * n3);
   const r = RATE || b.rate, m = b.ms, cc = b.cc, cd = b.cd, R = Math.sqrt(12 / (Math.PI * rho));
@@ -26,7 +27,7 @@ function sim(b, f, lvKey, row, mag) {
   for (let tr = 0; tr < TR; tr++) {
     const en = [];
     for (let i = 0; i < 12; i++) { const rr = R * Math.sqrt(rnd()), th = 2 * Math.PI * rnd(); const T = i === 0 ? y.tgH : y.tg;
-      en.push({ x: rr * Math.cos(th), y: rr * Math.sin(th), hp: T.hp, sh: T.sh, af: arF(T.ar), og: i === 1 ? ogAt(lv) : 0, alive: true }); }
+      en.push({ x: rr * Math.cos(th), y: rr * Math.sin(th), hp: T.hp, sh: T.sh, af: arF(T.ar * (1 - (b.meta && b.meta.strip || 0))), og: i === 1 ? ogAt(lv) : 0, alive: true }); }
     const nb = en.map((a) => en.map((c, j) => j).filter((j) => (en[j].x - a.x) ** 2 + (en[j].y - a.y) ** 2 <= 9));
     let aliveN = 12; let ticks = [];   // {t, e, d, left}
     const hit = (e, d) => { if (!e.alive) return; if (e.og > 0) { if (d < e.og) { e.og -= d; return; } d -= e.og; e.og = 0; } if (e.sh > 0) { if (d < e.sh) { e.sh -= d; return; } d -= e.sh; e.sh = 0; } e.hp -= d * e.af; if (e.hp <= 0) { e.alive = false; aliveN--; } };

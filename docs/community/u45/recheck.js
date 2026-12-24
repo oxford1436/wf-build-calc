@@ -12,7 +12,7 @@ const job = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
   // kitguns: the app restores the assembled weapon from localStorage (as scripts/regress.js does)
   if (job.ls) await pg.addInitScript((v) => { try { localStorage.setItem("wfopt2", JSON.stringify(v)); } catch (e) {} }, job.ls);
   const f = Object.assign({ rivmode: "none" }, job.cyte ? CYTE : {}, job.f || {});
-  const S = { w: job.w, a: job.a, f, ab: job.cyte ? ["Resupply"].concat(job.ab || ["Nourish"]) : (job.ab || []), abp: job.cyte ? { Resupply: "0" } : {}, mb: job.mb || ["tenacious_bond", "reinforced_bond"], s: [] };
+  const S = { w: job.w, a: job.a, f, ab: job.cyte ? ["Resupply"].concat(job.ab || ["Nourish"]) : (job.ab || []), abp: job.cyte ? { Resupply: String(job.cast != null ? job.cast : 0) } : {}, mb: job.mb || ["tenacious_bond", "reinforced_bond"], s: [] };
   if (job.evo) S.evo = job.evo;
   const h = Buffer.from(JSON.stringify(S), "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   if (job.ls) { await pg.goto("file://" + repo + "/index.html"); await pg.waitForFunction(() => window.WF_APP && window.WF_APP.st.weapon && window.WF_APP.st.weapon.modular); }
