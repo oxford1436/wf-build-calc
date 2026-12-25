@@ -3,6 +3,8 @@
 // Needs Playwright (preinstalled in the work container). Loads the built index.html straight from disk.
 const path = require("path");
 const { chromium } = require("playwright");
+// On GitHub Actions each failure is also written as an annotation, so the reason shows on the run page without opening the log
+const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title=regress.js::" + String(m).slice(0, 1500).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")); };
 
 (async () => {
   const b = await chromium.launch();
@@ -1582,9 +1584,9 @@ const { chromium } = require("playwright");
     results.push({ name: "v2.41 이름표(data/names.js)가 계산기 모드·무기의 95% 이상을 담음", ok: cov[0] > 0.95 && cov[1] > 0.95, detail: cov.map((x) => (x * 100).toFixed(1) + "%").join(" / ") });
   }
   let fail = 0;
-  for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) fail++; }
-  if (errs.length) { console.log("PAGE ERRORS", errs); fail++; }
+  for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
+  if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }
   await b.close();
   console.log(fail ? `\n${fail} 실패` : "\n모두 통과");
   process.exit(fail ? 1 : 0);
-})();
+})().catch((e) => { console.log("FAIL 검사가 중간에 멈춤", e); note("검사가 중간에 멈춤: " + (e && e.stack || e)); process.exit(1); });
