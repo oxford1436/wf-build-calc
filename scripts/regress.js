@@ -7,7 +7,8 @@ const { chromium } = require("playwright");
 const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title=regress.js::" + String(m).slice(0, 1500).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")); };
 
 (async () => {
-  const b = await chromium.launch();
+  // the Warframe calculator fetches data/guides/*.json; Chromium blocks that on file:// pages without this flag (the site is https)
+  const b = await chromium.launch({ args: ["--allow-file-access-from-files"] });
   const ctx = await b.newContext();
   const p = await ctx.newPage();
   const errs = [];
