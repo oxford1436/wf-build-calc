@@ -47,7 +47,7 @@
 자주 나는 실수: 위키 확인 없이 메커니즘을 추측함 · 엔진을 고친 뒤 이전 추천을 다시 안 돌림 · "계산 밖"이라고 하기 전에 `src/convert.py`와 `src/engine.js`를 안 찾아봄 · 조건부 효과를 늘 켜진 것으로 놓음 · 거의 한 방에 죽는 조건에서 작은 차이로 순위를 매김. 사례는 `errors.md`.
 
 ## 답을 드린 뒤 (같은 턴에)
-1. `docs/guide/<이름>.md`를 고치거나 새로 만듭니다. 할 일이 생기거나 끝났으면 `docs/guide/todo.md`도. 형식은 `docs/guide/README.md`.
+1. `docs/guide/<이름>.md`를 고치거나 새로 만듭니다. 할 일이 생기거나 끝났으면 `docs/guide/todo.md`도. 형식은 `docs/guide/README.md`(무기·워프레임은 순서가 정해져 있고 `build_guide.py`가 검사). 리벤·교체 %는 `docs/community/riven_ranges/`에서 계산.
 2. `python3 scripts/build_guide.py` → `guide.html`.
 3. 계산 과정과 경위는 `docs/community/<주제>/README.md`에, 사용자가 정한 것은 `docs/claude/decisions.md`에, 틀린 것을 찾았으면 `docs/claude/errors.md`에, 새 보유·취향은 `docs/claude/player.md`에.
 4. 커밋해서 **`main`에 푸시**합니다(GitHub Pages가 `main`을 배포). 다른 브랜치에서 시작한 세션이면 `main`에 합쳐서 올립니다.
