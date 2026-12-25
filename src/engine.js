@@ -12,7 +12,8 @@
  *  - Enemy level scaling (wiki, community-measured): f1 below +70 levels, f2 above +80, smoothstep between.
  *  - Heavy attacks: combo multiplier floor(combo/20)+1; crit-chance mods doubled; melee swings assume 12x combo.
  *  - Galvanized Aptitude/Savvy/Shot & Condition Overload: +X% direct damage per status type on target.
- *  - Toxin and Slash DoT bypass shields.
+ *  - Shields (v2.40): Toxin (hits and DoT) goes straight to health; everything else, Slash DoT included, hits the shields first
+ *    (Slash only ignores armor). Corpus shield gate: the hit that breaks the shields passes 5% of its leftover to health.
  */
 (function (root) {
   "use strict";
@@ -27,9 +28,13 @@
     grineer: { weak: ["impact", "corr"], label: "그리니어", hp: "grineer" },
     corpus: { weak: ["punct", "mag"], label: "코퍼스", hp: "corpus" },
     infested: { weak: ["slash", "heat"], label: "인페스티드", hp: "infested" },
-    corrupted: { weak: ["punct", "viral"], label: "커럽티드", hp: "corrupted" },
-    murmur: { weak: ["elec", "rad"], label: "머머(속삭임)", hp: "murmur" },
+    corrupted: { weak: ["punct", "viral"], res: ["rad"], label: "커럽티드", hp: "corrupted" },
+    murmur: { weak: ["elec", "rad"], res: ["viral"], label: "머머(속삭임)", hp: "murmur" },
   };
+  // v2.40 resistances (wiki Damage/Orokin: +50% Puncture, Viral, −50% Radiation; Damage/The_Murmur: +50% Electricity, Radiation, −50%
+  // Viral; the Grineer, Corpus and Infested pages list none) — before, only the +50% side was counted
+  const facMul = (f, T) => f.weak.includes(T) ? 1.5 : f.res && f.res.includes(T) ? 0.5 : 1;
+  const GATE_PASS = 0.05;   // Corpus shield gate, see ttk
   const DOT_TYPES = ["heat", "tox", "elec", "gas", "slash"];
   // elements Melee Influence spreads (wiki: "melee elemental status effects"; physical procs spread nothing)
   const SPREAD_EL = ["heat", "cold", "elec", "tox", "blast", "rad", "gas", "mag", "viral", "corr"];
@@ -363,15 +368,20 @@
 
   /* ---------- time-to-kill simulation ---------- */
   // p: {hp, sh, ar0, strip, r, D, blast, dot:{T:X}, Tdur, pv, ph, pc, pk, cc, cd, corrMax, dt, tmax, firstShot}
+  let WIN = new Float64Array(128);
   function ttk(p, until) {
-    let hp = p.hp, sh = p.sh, og = p.og || 0, t = 0, lastRate = 1, dealt = 0, magT = -1, magDps = 0;
-    const sh0 = p.sh || 0;
+    let hp = p.hp, sh = p.sh, og = p.og || 0, t = 0, dealt = 0, magT = -1, magDps = 0;
+    const sh0 = p.sh || 0, tf = p.tf || 0, nI = p.nI || 1;   // tf: Toxin share of the hit's damage; nI: damage instances per trigger pull
     // v2.20: the step is never longer than one fire interval. Status stacks are read once per step, so at the old fixed 0.2 s a
     // 22 shots/s weapon landed 4.4 shots on the stack state of the step's start — in a fight of a few shots that froze Viral,
     // Corrosive and Heat for most of it and made kill speed jump with the step boundary (independent review 2026-11-17, Laetum
     // 1200%: Elemental Excess +8.4% at 0.2 s, +3.8% at 0.02 s). Floor 0.02 s keeps the cost bounded.
     const r = p.r, dt = r > 0 ? Math.max(Math.min(0.02, p.dt), Math.min(p.dt, 1 / r)) : p.dt, Td = Math.max(0.5, p.Tdur);
-    const win = [], winN = Math.max(1, Math.round(1 / dt)); let winSum = 0;
+    // v2.40 speed: a ring buffer instead of array push/shift, and one state object that is refilled only while it can still change
+    const winN = Math.max(1, Math.round(1 / dt)); let winSum = 0, winLen = 0, winI = 0;
+    if (WIN.length < winN) WIN = new Float64Array(winN * 2);
+    const win = WIN;
+    const addWin = (x) => { winSum += x; if (winLen < winN) win[winLen++] = x; else { winSum -= win[winI]; win[winI] = x; winI = winI + 1 === winN ? 0 : winI + 1; } };
     const stepsMax = until ? Math.ceil(until / dt) - 1 : Math.ceil(p.tmax / dt);
     // stack-based multipliers after `shots` trigger pulls have landed their status procs
     // v1.83 stacks run out (wiki, each status page): Viral "for 6 seconds", Corrosive "for 8 seconds", Magnetic 6 s, Cold
@@ -379,13 +389,26 @@
     // last T x status duration still count: about r x T shots (at least the latest one). Before v1.83 the stacks never ran
     // out, so negative status duration (riven) and long fights kept full stacks. p.Tdur = 6 s x status duration.
     const dS = (p.Tdur != null ? p.Tdur : 6) / 6;
-    const live = (shots, T) => Math.min(shots, Math.max(1, r * T * dS));
+    const L6 = Math.max(1, r * 6 * dS), L8 = Math.max(1, r * 8 * dS), L10 = Math.max(1, r * 10 * dS);
+    const F = { nm: 0, magM: 1, extraM: 1, vm: 1, ar: 1, critf: 1 };
+    // nothing in the state moves after this many shots: every status that matters here is at its cap or its window is full, and the
+    // heat strip is at its 50% and certain (e^−25)
+    let satN = 1;
+    const need = (q, L, top) => { if (q > 0) satN = Math.max(satN, Math.min(L, top / q * (1 + 1e-9))); };
+    need(p.pv, L6, 10); need(p.pk, L6, 10); if (!p.aoeOnly) need(p.pp, L10, 5 + (p.punctMax || 0));
+    if (p.sh > 0 || p.og > 0) need(p.pm, L6, 10);
+    if (p.ar0 > 0) { need(p.pc, L8, p.corrMax); if (p.ph > 0) satN = Math.max(satN, 25 / p.ph, 1 + 2 * r + 1e-6); }
+    let satOg = -1;
     const stacks = (shots) => {
+      const ogOn = og > 0 ? 1 : 0;
+      if (satOg === ogOn) return F;
+      satOg = shots >= satN || !(r > 0) ? ogOn : -1;
+      const l6 = shots < L6 ? shots : L6, l8 = shots < L8 ? shots : L8, l10 = shots < L10 ? shots : L10;
       // v2.19 o.stCap: targets that take only a few stacks of each status (wiki Acolytes: "can only receive up to 4 stacks of any
       // Status Effect") — a check for boss choices, off by default (the generic boss takes the full 10)
       const cap = p.stCap > 0 ? p.stCap : 10;
-      const nv = Math.min(cap, p.pv * live(shots, 6)), nc = Math.min(p.corrMax, cap > 9 ? p.corrMax : cap, p.pc * live(shots, 8)), nk = Math.min(og > 0 ? 4 : 10, cap, p.pk * live(shots, 6));
-      const nm = Math.min(cap, (p.pm || 0) * live(shots, 6));
+      const nv = Math.min(cap, p.pv * l6), nc = Math.min(p.corrMax, cap > 9 ? p.corrMax : cap, p.pc * l8), nk = Math.min(og > 0 ? 4 : 10, cap, p.pk * l6);
+      const nm = Math.min(cap, (p.pm || 0) * l6);
       const magM = nm <= 0 ? 1 : nm < 1 ? 1 + nm : 2 + 0.25 * (nm - 1);      // Magnetic: shields and overguard take more
       const extraM = (1 + (p.coldVuln || 0) * nk) * (p.frozenM && nk >= 10 ? p.frozenM : 1);
       const vm = nv <= 0 ? 1 : nv < 1 ? 1 + nv : 2 + 0.25 * (nv - 1);
@@ -402,36 +425,60 @@
       const cdb = p.aoeOnly || nk <= 0 ? 0 : nk < 1 ? 0.1 * nk : nk >= 10 ? 1.0 : Math.min(0.5, 0.1 + 0.05 * (nk - 1));
       // Update 45: Piercing Caliber / Breach Loader / Bore / Auger Strike "Increase max stacks of Puncture Status by +1" (6 → +30%)
       const pMax = 5 + (p.punctMax || 0);
-      const ccp = p.aoeOnly ? 0 : Math.min(0.05 * pMax, 0.05 * Math.min(pMax, (p.pp || 0) * live(shots, 10)));
+      const ccp = p.aoeOnly ? 0 : Math.min(0.05 * pMax, 0.05 * Math.min(pMax, (p.pp || 0) * l10));
       const ccT = p.cc + ccp;
       // Devouring Attrition (p.nc): non-critical hits get 1 + chance x bonus on average
       const critf = 1 + ccT * (p.cd + cdb - 1) + (p.nc ? Math.max(0, 1 - ccT) * p.nc : 0);
-      return { nm, magM, extraM, vm, ar, critf };
+      F.nm = nm; F.magM = magM; F.extraM = extraM; F.vm = vm; F.ar = ar; F.critf = critf;
+      return F;
     };
-    // one chunk of damage through overguard → shields → health (tx: toxin, bypasses shields; sl: slash, bypasses shields and armor)
-    const land = (S, tx, sl, f) => {
+    // one chunk of damage through overguard → shields → health (tx: Toxin, bypasses shields; sl: Slash DoT, ignores armor only).
+    // v2.40 Slash: wiki Update 27.2 "Slash Status now does not bypass Shields and instead deals damage over time to Shields. Slash Status
+    // still bypasses Armor." — before, it went straight to health.
+    // v2.40 Corpus shield gate (p.gate): Update 27.2 "5% of the damage dealt when hitting the shield gate will target enemy Health", "Any
+    // Headshots or shots to Weakspots completely bypass Corpus enemy Shield Gating", Toxin "remains as-is (bypassing Shields)"; the wiki's
+    // body-part page still says weak points "completely bypass their Shield Gating". Counted per damage instance: hit = the part of S that
+    // comes from gn hits of equal size — the one that breaks the shields passes GATE_PASS of its leftover, the ones after it land in full.
+    const land = (S, tx, sl, f, hit, gn) => {
       if (og > 0) {
         // overguard first: no armor, no Viral; Magnetic and Void boost it
         const raw = (S + tx + sl) * f.magM * (p.ogM || 1);
-        if (raw < og) { og -= raw; win.push(raw); winSum += raw; if (win.length > winN) winSum -= win.shift(); lastRate = Math.max(1e-9, winSum / (win.length * dt)); return 0; }
-        const keep = 1 - og / Math.max(1e-9, raw); og = 0; S *= keep; tx *= keep; sl *= keep;
+        if (raw < og) { og -= raw; addWin(raw); return 0; }
+        const keep = 1 - og / Math.max(1e-9, raw); og = 0; S *= keep; tx *= keep; sl *= keep; hit *= keep;
       }
       if (sh > 0) {
-        const take = Math.min(sh, S * f.magM); sh -= take; S -= take / f.magM;
+        const raw = (S + sl) * f.magM;
+        if (raw < sh) { sh -= raw; S = 0; sl = 0; }
+        else {
+          const dotRaw = raw - hit * f.magM;
+          let pass = (raw - sh) / raw;
+          if (p.gate > 0 && hit > 0 && dotRaw < sh) {
+            const hr = hit * f.magM, left = sh - dotRaw, one = hr / Math.max(1, gn), used = Math.min(hr, Math.ceil(left / one - 1e-9) * one);
+            pass = (hr - used + (used - left) * (1 - p.gate)) / raw;
+          }
+          S *= pass; sl *= pass; sh = 0;
+        }
         if (sh <= 0 && f.nm > 0 && magT < 0) { magT = t; magDps = Math.min(0.3, 0.03 * f.nm) * sh0 / 6; }
       }
       const dmgH = S * f.vm * f.ar + tx * f.vm * f.ar + sl * f.vm;
       hp -= dmgH; dealt += dmgH;
-      win.push(dmgH); winSum += dmgH; if (win.length > winN) winSum -= win.shift();
-      lastRate = Math.max(1e-9, winSum / (win.length * dt));   // v1.87: rate over the last second (discrete shots leave empty steps)
+      addWin(dmgH);
       return dmgH;
     };
     // the first trigger pull lands before its own status procs (wiki "Viral Damage": attacks deal their initial damage
     // before they apply status, and multishot hits of the same shot don't benefit from each other's procs)
     if (p.D > 0) {
       const f0 = stacks(0);
-      land((p.D0 != null ? p.D0 : p.D) * f0.critf * f0.extraM, 0, 0, f0);
+      const d0 = (p.D0 != null ? p.D0 : p.D) * f0.critf * f0.extraM;
+      land(d0 * (1 - tf), d0 * tf, 0, f0, d0 * (1 - tf), nI);
       if (!until && hp <= 0) return 0;
+    }
+    const dots = [];
+    for (const T in p.dot) {
+      // procs whose ticks are running now: applied between t − delay − span and t − delay (span = number of 1 s ticks)
+      const n = p.dotN && p.dotN[T] != null ? p.dotN[T] : Td;
+      if (!(n > 0) || !p.dot[T]) continue;
+      dots.push({ D: DOT_DELAY[T] || 0, n, per: p.dot[T] / n, k: T === "tox" ? 1 : T === "slash" ? 2 : 0, fixed: p.field && T === "napalm", heat: T === "heat" && p.ph > 0 });
     }
     for (let i = 0; i <= stepsMax; i++) {
       const shots = 1 + r * t;
@@ -443,25 +490,22 @@
       const shotDmg = nShot * (p.D * f.critf + (t >= 1.5 ? p.blast * f.critf : 0) + (p.F || 0));
       let shieldable = 0;
       let toxRate = 0, slashRate = 0;
-      for (const T in p.dot) {
-        // procs whose ticks are running now: applied between t − delay − span and t − delay (span = number of 1 s ticks)
-        const D = DOT_DELAY[T] || 0, n = p.dotN && p.dotN[T] != null ? p.dotN[T] : Td;
-        if (!(n > 0) || !p.dot[T]) continue;
-        const te = t - D;
+      for (let d = 0; d < dots.length; d++) {
+        const q = dots[d], n = q.n, te = t - q.D;
         let act = te < 0 ? 0 : r * Math.min(te, n) + (te < n ? 1 : 0);
-        if (p.field && T === "napalm") act = 6 * r;
+        if (q.fixed) act = 6 * r;
         // v1.67 wiki "Heat": a new proc "refreshes the duration of all currently active heat stacks on the target", ramping
         // "indefinitely (scaling up linearly)" while it stays refreshed. Heat procs land at λ = r x ph per second (napalm
         // procs included — they are heat stacks too); the chain holds through one gap with probability 1 − e^(−λ·n)
         // (Poisson gaps), so every proc since the start stays active with probability (1 − e^(−λn))^(λ·te). A broken chain
         // is counted as the old per-stack expiry (conservative: no restart of the ramp).
-        if (T === "heat" && te > n && p.ph > 0) {
+        if (q.heat && te > n) {
           const lam = r * p.ph, all = r * te + 1;
           const hold = Math.pow(1 - Math.exp(-lam * n), lam * te);
           act += (all - act) * hold;
         }
-        const v = (p.dot[T] / n) * act * f.critf;
-        if (T === "tox") toxRate += v; else if (T === "slash") slashRate += v; else shieldable += v;
+        const v = q.per * act * f.critf;
+        if (q.k === 1) toxRate += v; else if (q.k === 2) slashRate += v; else shieldable += v;
       }
       // Nightwatch Napalm Heat stacks (see perShot): each rocket's blazes tick right away and then every second for 6 s; every
       // tick adds stacks that never run out while new ones keep coming, and each stack ticks from 1 s after its proc.
@@ -474,7 +518,8 @@
       }
       // Magnetic (wiki): stripping the shields triggers an Electricity proc of 3% of max shields per Magnetic stack (max 30%)
       if (magT >= 0 && t < magT + 6) shieldable += magDps;
-      const dmgH = land((shieldable * dt + shotDmg) * f.extraM, toxRate * dt * f.extraM, slashRate * dt * f.extraM, f);
+      const shotT = tf > 0 ? nShot * p.D * f.critf * tf : 0;
+      const dmgH = land((shieldable * dt + shotDmg - shotT) * f.extraM, (toxRate * dt + shotT) * f.extraM, slashRate * dt * f.extraM, f, (shotDmg - shotT) * f.extraM, nShot * nI);
       if (!until && hp <= 0) {
         const need = 1 - Math.min(1, -hp / Math.max(1e-9, dmgH));
         // killed by a shot: at the time of the shot that crossed (whole shots); by damage over time: inside the step
@@ -483,6 +528,7 @@
       t += dt;
     }
     if (until) return dealt;
+    const lastRate = winLen ? Math.max(1e-9, winSum / (winLen * dt)) : 1;   // v1.87: rate over the last second (discrete shots leave empty steps)
     return p.tmax + hp / Math.max(1e-6, lastRate);
   }
 
@@ -626,8 +672,8 @@
     // instead of one averaged hit — averaging lets a 12x Tennokai's damage "one-shot" enemies on every swing. The truth lies
     // between the two; the app withholds the pick when they disagree.
     if (tn && o.noPool && !o._tennoOnly) {
-      const rS = evaluate1(weapon, atk, mods, Object.assign({}, o, { _noTenno: true }));
-      const rT = evaluate1(weapon, atk, mods, Object.assign({}, o, { _tennoOnly: true }));
+      const rS = evaluate1(weapon, atk, mods, Object.assign({}, o, { _noTenno: true }), riven);
+      const rT = evaluate1(weapon, atk, mods, Object.assign({}, o, { _tennoOnly: true }), riven);
       const q = tn.f / (1 + tn.f), mix = (x, y) => (1 - q) * x + q * y, perF = {};
       for (const f of o.factions) {
         const S = rS.perF[f], T = rT.perF[f];
@@ -679,7 +725,7 @@
     const perF = {};
     for (const f of o.factions) {
       // sum per-shot params across parts (same trigger)
-      const acc = { irrX: 0, irrX0: 0, irrF: 0, irrF0: 0, irrLam: 0, kf: 0, D: 0, D0: 0, Dnon: 0, pbN: 0, blast: 0, F: 0, dot: {}, napH: 0, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0, pp: 0, dotNon: {}, pvN: 0, phN: 0, pcN: 0, pkN: 0 };
+      const acc = { irrX: 0, irrX0: 0, irrF: 0, irrF0: 0, irrLam: 0, kf: 0, D: 0, D0: 0, DT: 0, nI: 0, Dnon: 0, DnonT: 0, pbN: 0, blast: 0, F: 0, dot: {}, napH: 0, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0, pp: 0, dotNon: {}, pvN: 0, phN: 0, pcN: 0, pkN: 0 };
       res.forEach((r, ri) => {
         const x = r.perF[f];
         // v1.84 (second review 2026-11-06): the time-to-kill applies the main part's crit (the swing's) to everything pooled; a
@@ -690,33 +736,35 @@
         // Secondary Irradiate (v1.99): split the spread out of D — irrX = the extra it adds now, irrF = the extra at full uptime
         if (x.irrG > 0) { const dB = x.D / x.irrM, d0 = (x.D0 != null ? x.D0 : x.D) / x.irrM; acc.irrX += (x.D - dB) * wgt; acc.irrX0 += ((x.D0 != null ? x.D0 : x.D) - d0) * wgt; acc.irrF += dB * x.irrG * wgt; acc.irrF0 += d0 * x.irrG * wgt; }
         acc.irrLam += ((r.procs && r.procs.rad) || 0) * wN;
-        acc.D += x.D * wgt; acc.D0 += (x.D0 != null ? x.D0 : x.D) * wgt; acc.Dnon += (x.Dnon || 0) * wgt; acc.pbN += (x.pbN || 0) * wN; acc.kf = Math.max(acc.kf, x.kf || 0); acc.blast += x.blast * wgt; acc.F += (x.F || 0) * wN; acc.napH += (x.napH || 0) * wgt;
+        acc.D += x.D * wgt; acc.D0 += (x.D0 != null ? x.D0 : x.D) * wgt; acc.DT += x.DT * wgt; acc.nI += x.nI * wN; acc.Dnon += (x.Dnon || 0) * wgt; acc.DnonT += (x.DnonT || 0) * wgt; acc.pbN += (x.pbN || 0) * wN; acc.kf = Math.max(acc.kf, x.kf || 0); acc.blast += x.blast * wgt; acc.F += (x.F || 0) * wN; acc.napH += (x.napH || 0) * wgt;
         for (const T in x.dot) acc.dot[T] = (acc.dot[T] || 0) + x.dot[T] * wgt;
         for (const T in x.dotNon) acc.dotNon[T] = (acc.dotNon[T] || 0) + x.dotNon[T] * wgt;
         acc.pv += x.pv * wN; acc.ph += x.ph * wN; acc.pc += x.pc * wN; acc.pk += x.pk * wN; acc.pm += (x.pm || 0) * wN; acc.pp += (x.pp || 0) * wN;
         acc.pvN += x.pvN * wN; acc.phN += x.phN * wN; acc.pcN += x.pcN * wN; acc.pkN += x.pkN * wN;
       });
       // explosion parts of a combined shot (direct hit + blast): the enemies around the target only take the blast
-      const aoe = { D: 0, blast: 0, F: 0, dot: {}, napH: 0, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0 };
+      const aoe = { D: 0, DT: 0, nI: 0, blast: 0, F: 0, dot: {}, napH: 0, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0 };
       let Kaoe = 0;
       if (res.length > 1) res.forEach((r, ri) => {
         // v2.07 Exalted Blade waves: the enemies in the wave's strip take the wave only, at r.waveAoe of the target's wave hit
         if ((parts[ri].kind !== "radial" && !parts[ri].wave) || r.K <= 1) return;
         const x = r.perF[f], sW = parts[ri].wave ? r.waveAoe || 0 : 1, wgt = weights[ri] * sW;
         Kaoe = Math.max(Kaoe, r.K);
-        aoe.D += x.D * wgt; aoe.blast += x.blast * wgt; aoe.F += (x.F || 0) * wgt; aoe.napH += (x.napH || 0) * wgt;
+        aoe.D += x.D * wgt; aoe.DT += x.DT * wgt; aoe.nI += x.nI * weights[ri]; aoe.blast += x.blast * wgt; aoe.F += (x.F || 0) * wgt; aoe.napH += (x.napH || 0) * wgt;
         for (const T in x.dot) aoe.dot[T] = (aoe.dot[T] || 0) + x.dot[T] * wgt;
         aoe.pv += x.pv * wgt; aoe.ph += x.ph * wgt; aoe.pc += x.pc * wgt; aoe.pk += x.pk * wgt; aoe.pm += (x.pm || 0) * wgt;
       });
+      aoe.tf = aoe.D > 0 ? aoe.DT / aoe.D : 0;
       if (atk.primer) {
         const pr = perShot(weapon, atk.primer, mods, o, riven, atk).perF[f];
         const k = (atk.primerRate || 0.25) / Math.max(0.05, main.rate);
         acc.pv += pr.pv * k; acc.ph += pr.ph * k; acc.pc += pr.pc * k; acc.pk += pr.pk * k;
         if (primX) { const m = 1 / Math.max(0.05, main.rate); acc.pv += (primX.viral || 0) * m; acc.ph += (primX.heat || 0) * m; acc.pc += (primX.corr || 0) * m; acc.pk += (primX.cold || 0) * m; }
       }
-      const base = { field: !!o.napField, strip: o.ext.armorStrip || 0, r: main.rate, cc: main.cc, cd: main.cd, nc: main.nc || 0, corrMax: 10 + (o.ext.corrMax || 0), punctMax: main.punctMax || 0, stCap: o.stCap || 0, dt: o.dt, tmax: o.tmax, Tdur: main.Tdur, dotN: main.dotN,
+      // o.shieldGate = false: no Corpus shield gate (its rule is from Update 27.2 and isn't repeated on the wiki's Shield page — the app checks the pick both ways)
+      const base = { gate: f === "corpus" && o.shieldGate !== false ? (1 - GATE_PASS) * (1 - Math.min(1, Math.max(o.hs || 0, o.ext.weakFrac || 0))) : 0, field: !!o.napField, strip: o.ext.armorStrip || 0, r: main.rate, cc: main.cc, cd: main.cd, nc: main.nc || 0, corrMax: 10 + (o.ext.corrMax || 0), punctMax: main.punctMax || 0, stCap: o.stCap || 0, dt: o.dt, tmax: o.tmax, Tdur: main.Tdur, dotN: main.dotN,
         ogM: main.ogM || 1, frozenM: main.frozenM || 0, coldVuln: main.coldVuln || 0 };
-      const hitP = { D: acc.D, D0: acc.D0, blast: acc.blast, F: acc.F, dot: acc.dot, napH: acc.napH, pv: acc.pv, ph: acc.ph, pc: acc.pc, pk: acc.pk, pm: acc.pm, pp: acc.pp, aoeOnly: main && parts.every((q) => q.kind === "radial") };
+      const hitP = { D: acc.D, D0: acc.D0, tf: acc.D > 0 ? acc.DT / acc.D : 0, nI: acc.nI, blast: acc.blast, F: acc.F, dot: acc.dot, napH: acc.napH, pv: acc.pv, ph: acc.ph, pc: acc.pc, pk: acc.pk, pm: acc.pm, pp: acc.pp, aoeOnly: main && parts.every((q) => q.kind === "radial") };
       const nonP = { D: acc.Dnon, blast: 0, dot: acc.dotNon, pv: acc.pvN, ph: acc.phN, pc: acc.pcN, pk: acc.pkN };
       const hasNon = acc.Dnon > 0 || acc.pbN > 0 || Object.keys(acc.dotNon).some((T) => acc.dotNon[T] > 0);
       const period = 1 / Math.max(0.05, main.rate);
@@ -773,7 +821,7 @@
           let num = 0, den = 0, numW = 0, denW = 0;
           res.forEach((r, ri) => {
             const x = r.perF[f], wgt = weights[ri];
-            const pI = Object.assign({}, base, { cc: r.cc != null ? r.cc : base.cc, cd: r.cd != null ? r.cd : base.cd, nc: r.nc != null ? r.nc : base.nc, D: x.D, D0: x.D0 != null ? x.D0 : x.D, blast: x.blast, F: x.F || 0, dot: x.dot, napH: x.napH || 0, pv: x.pv, ph: x.ph, pc: x.pc, pk: x.pk, pm: x.pm || 0, pp: x.pp || 0,
+            const pI = Object.assign({}, base, { cc: r.cc != null ? r.cc : base.cc, cd: r.cd != null ? r.cd : base.cd, nc: r.nc != null ? r.nc : base.nc, D: x.D, D0: x.D0 != null ? x.D0 : x.D, tf: x.D > 0 ? x.DT / x.D : 0, nI: x.nI, blast: x.blast, F: x.F || 0, dot: x.dot, napH: x.napH || 0, pv: x.pv, ph: x.ph, pc: x.pc, pk: x.pk, pm: x.pm || 0, pp: x.pp || 0,
               hp: tgx.hp, sh: tgx.sh * shcx, ar0: tgx.ar, og: tgx.og || 0 });
             const nlI = nlTier(pI, ttk(pI)), carry = wgt * ((x.Dnon || 0) + (x.pbN || 0) * 1e3);
             num += carry * nlI; den += carry; numW += wgt * nlI; denW += wgt;
@@ -785,7 +833,8 @@
           // Blast stacks spread by Melee Influence: fuse damage on each enemy, and the 10-stack detonations of its neighbours
           const lamN = acc.pbN * nl * main.rate;
           const detN = lamN > 0 ? (lamN / 10) * tail10(1.5 * lamN) : 0;
-          return { D: (hasNon ? nonP.D * nl : 0) + extraD + (detN > 0 ? detN * n5c * unitB * 100 / Math.max(0.05, main.rate) : 0), blast: unitB * acc.pbN * nl, dot: hasNon ? Object.fromEntries(Object.entries(nonP.dot).map(([T, v]) => [T, sc_(v)])) : {},
+          const Dn = (hasNon ? nonP.D * nl : 0) + extraD + (detN > 0 ? detN * n5c * unitB * 100 / Math.max(0.05, main.rate) : 0);
+          return { D: Dn, tf: hasNon && Dn > 0 ? acc.DnonT * nl / Dn : 0, blast: unitB * acc.pbN * nl, dot: hasNon ? Object.fromEntries(Object.entries(nonP.dot).map(([T, v]) => [T, sc_(v)])) : {},
             pv: hasNon ? sc_(nonP.pv) : 0, ph: hasNon ? sc_(nonP.ph) : 0, pc: hasNon ? sc_(nonP.pc) : 0, pk: hasNon ? sc_(nonP.pk) : 0 };
         };
         let kps, clear, Keff = main.K, ammoK = 1;
@@ -793,7 +842,7 @@
         // the first enemy (wiki, Burston Prime Incarnon radial attack)
         if (res.length > 1 && parts[0].kind === "gun" && parts.some((p) => p.kind === "radial") && main.K > 1) {
           const d0 = res[0].perF[f], w0 = weights[0];
-          const dirP = Object.assign({}, base, { D: d0.D * w0, blast: d0.blast * w0, F: (d0.F || 0) * w0, dot: Object.fromEntries(Object.entries(d0.dot).map(([T, v]) => [T, v * w0])),
+          const dirP = Object.assign({}, base, { D: d0.D * w0, tf: d0.D > 0 ? d0.DT / d0.D : 0, nI: d0.nI * w0, blast: d0.blast * w0, F: (d0.F || 0) * w0, dot: Object.fromEntries(Object.entries(d0.dot).map(([T, v]) => [T, v * w0])),
             pv: d0.pv * w0, ph: d0.ph * w0, pc: d0.pc * w0, pk: d0.pk * w0, pm: (d0.pm || 0) * w0, hp: tg.hp, sh: tg.sh * shc, ar0: tg.ar });
           Keff = 1 + (main.K - 1) * Math.min(1, Math.max(tHit, period) / Math.max(ttk(dirP), period));
         }
@@ -891,7 +940,7 @@
           }
           if (acc.kf > 0 && main.kfR) {
             const nF = Math.min(main.N - 1, (o.density || 0) * Math.PI * main.kfR * main.kfR);
-            const dealtF = ttk(Object.assign({}, base, { D: acc.kf, blast: 0, F: 0, dot: {}, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0, r: 0, cc: 0, nc: 0, hp: tg.hp, sh: tg.sh * shc, ar0: tg.ar }), o.dt);
+            const dealtF = ttk(Object.assign({}, base, { D: acc.kf, tf: 1, blast: 0, F: 0, dot: {}, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0, r: 0, cc: 0, nc: 0, hp: tg.hp, sh: tg.sh * shc, ar0: tg.ar }), o.dt);
             const fracF = Math.min(1, dealtF / Math.max(1, tg.hp));
             const k3 = Math.min(main.N, Keff * (1 + nF * fracF));
             clear = Math.min(clear, (nL / k3) * eng(tHit) + extra);
@@ -935,7 +984,7 @@
           }
         } else { clear = Math.max(period, tHit); kps = 1 / clear; }
         return { ttk: tHit, ttkHeavy: tHeavy, ttkEx: tgs.ex ? tEx : null, ttkNon: tNon, kps, clear, ammoK, target: tg, targetHeavy: tgs.heavy || null, Keff,
-          one: oneHit(pMain), oneHeavy: tgs.heavy ? oneHit(pHeavy) : oneHit(pMain) };
+          one: o._fast ? null : oneHit(pMain), oneHeavy: o._fast ? null : tgs.heavy ? oneHit(pHeavy) : oneHit(pMain) };
       };
       // the hardest enemy of the scenario at any level (crowd: the heavy mixed in; single: heavy with overguard if set; boss)
       const hardAt = (lv) => {
@@ -947,7 +996,7 @@
       const lo = solve(targets.lo[f]), hi = solve(targets.hi[f]), top = targets.top ? solve(targets.top[f]) : hi;
       // highest level where the first attack alone still kills that enemy (its own procs land after its damage)
       let oneLv = 0;
-      if (oneHit(hardAt(1))) {
+      if (!o._fast && oneHit(hardAt(1))) {   // o._fast (search): only the score is read
         let a = 1, b = 9999;
         if (oneHit(hardAt(b))) oneLv = b;
         else { while (b - a > 1) { const m = (a + b) >> 1; if (oneHit(hardAt(m))) a = m; else b = m; } oneLv = a; }
@@ -1354,6 +1403,8 @@
       const lo = spr[0] * (1 + a.spreadPct) + (o.spreadFlatBoth ? a.spreadAdd : 0), hi = spr[1] * (1 + a.spreadPct) + a.spreadAdd;
       accF = hitShare((lo + hi) / 2) / Math.max(1e-9, hitShare((spr[0] + spr[1]) / 2));
     }
+    // continuous (beam) weapons: wiki Multishot "an enemy can only receive one proc per interval, rather than an amount equal to multishot"
+    const isBeam = !!(atk.beamRamp || atk.beamAoe || (parentAtk && (parentAtk.beamRamp || (parentAtk.parts || []).some((q) => q.beamAoe))));
     const ms0 = (atk.noMs ? 1 : ((atk.pellets || 1) + finalMs) * (msLock ? 1 : Math.max(0, 1 + a.ms + (ext.msAdd || 0)))) * accF;
     const tierNow = isHeavy ? M : (isMelee ? swingTier(atk.fr) : 1);
     // Hata-Satya (wiki): "Each hit increases Critical Chance by 1.2%", "additive with similar mods", capped at +500%,
@@ -1365,13 +1416,17 @@
       const H = Math.max(0, shots) * ms0, Hc = 5 / a.hata;
       hataAdd = H <= 0 ? 0 : H <= Hc ? a.hata * H / 2 : 5 - 5 * Hc / (2 * H);
     }
-    const ccMod = (isHeavy ? 2 * a.cc : a.cc) + a.ccHeavyNoDouble + (ext.ccAdd || 0) + hataAdd;
+    // Melee Animosity (game data: "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%"; wiki: "additive to mods
+    // like True Steel", one stack per melee input, normal attacks only, used up by the heavy). v2.40: stacks = the swings made since the
+    // last heavy — between two Tennokai heavies, or o.comboHits before a plain one (0 = heavy attacks only, no stacks). Before: a fixed 1.5
+    // stacks for every heavy. Whether heavies double it like crit mods isn't stated: not doubled.
+    const animo = o.arcane === "melee_animosity" && isHeavy ? 0.42 * Math.min(10, tenno ? 1 / Math.max(1e-6, tenno.f) : o.comboHits || 0) : 0;
+    const ccMod = animo + (isHeavy ? 2 * a.cc : a.cc) + a.ccHeavyNoDouble + (ext.ccAdd || 0) + hataAdd;
     const scMul = 1 + a.sc + a.ww * Math.max(0, tierNow - 1) + (ext.scAdd || 0) + (tenno ? tenno.sc || 0 : 0) + (isHeavy ? ext.heavySc || 0 : 0);
     // High Ground / Decisive Stature: base crit chance + a share of the current status chance
     const hgAdd = sp.highground ? Math.min(sp.highground.cap, sp.highground.v * Math.max(0, (atk.sc || 0) * scMul + a.scFlat)) : 0;
     let ccBase = ((atk.cc || 0) + a.ccBase + hgAdd) * (1 + ccMod + (a.br + (isMelee ? a.glad : 0)) * Math.max(0, tierNow - 1)) + a.ccFlat + (ext.ccFlat || 0);
     ccBase = Math.max(0, ccBase);
-    if (o.arcane === "melee_animosity" && isHeavy) ccBase += (atk.cc || 0) * 0.42 * 1.5;
     const ccPreArc = ccBase;
     if (arc && arc.enervate) ccBase = enervateCC(ccBase);
     // Vigilante set: a crit has a chance to go one tier higher = same average as that much more crit chance on crits
@@ -1499,7 +1554,7 @@
           // Conjunction Voltage), so they keep growing while procs land at least every `win` s. With random gaps a run
           // lasts e^(rr*win) - 1 procs before it resets; nf = time-average stacks over a run (ramp to the cap, then held).
           const ps = arc.procStack;
-          const per = (procs[ps.type] || 0) + (atk.forced && atk.forced.includes(ps.type) ? 1 : 0);
+          const per = (procs[ps.type] || 0) + (atk.forced && atk.forced.includes(ps.type) ? (isBeam ? 1 : ms) : 0);
           const pq = o._procArc, nX = pq ? (o.scenario === "crowd" && pq.r > 0 ? Math.min(N, 1 + rho * Math.PI * pq.r * pq.r) : 1) : 0;
           const rr = per * rate * K + (pq ? (pq.d[ps.type] || 0) + (pq.x[ps.type] || 0) * nX : 0), run = Math.expm1(Math.min(50, rr * ps.win));
           const nbar = run >= ps.max ? ps.max - ps.max * ps.max / (2 * run) : run / 2;
@@ -1512,13 +1567,16 @@
       if (arc && arc.doughty) cd += 10 * Math.min(1, sc) * (share.punct || 0);   // +1.0x per 10% Puncture status chance
       const dupf = 1 + dupD * (cc < 1 ? cc : cc < 2 ? 2 - cc : 0);
       if (dupf !== 1) for (const k in procs) procs[k] *= dupf;
-      if (atk.forced) for (const f of atk.forced) procs[f] = (procs[f] || 0) + dupf;
+      // v2.40 guaranteed procs come with every projectile. Wiki "Status Effect": "Average Number of Procs Per Shot = Multishot × (Number of
+      // Forced Procs + Status Chance per Projectile)" — before, one per trigger pull whatever the pellets and multishot
+      const nForced = (isBeam ? 1 : ms) * dupf;
+      if (atk.forced) for (const f of atk.forced) procs[f] = (procs[f] || 0) + nForced;
       // v1.97 Hemorrhage / Welt (game data: "Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire
       // Rate is below 2.5)") — a forced Impact proc is an Impact status effect too (Lex Incarnon "guarantees Impact procs"); the
       // conversion above ran before the forced procs were added, so they never rolled for Slash/Magnetic
       if (atk.forced && atk.forced.includes("impact")) {
-        if (a.ib > 0) procs.slash = (procs.slash || 0) + dupf * Math.min(1, a.ib * (rate < 2.5 ? 2 : 1));
-        if (a.welt > 0) procs.mag = (procs.mag || 0) + dupf * Math.min(1, a.welt * (rate < 2.5 ? 2 : 1));
+        if (a.ib > 0) procs.slash = (procs.slash || 0) + nForced * Math.min(1, a.ib * (rate < 2.5 ? 2 : 1));
+        if (a.welt > 0) procs.mag = (procs.mag || 0) + nForced * Math.min(1, a.welt * (rate < 2.5 ? 2 : 1));
       }
       // Cyte-09 Resupply (wiki "Resupply", "Extra Hit"): every hit — each multishot instance — also lands an Extra Hit of the
       // chosen element that forces that element's status ("Main and extra hit have their own independent status procs")
@@ -1646,12 +1704,16 @@
       const gasSt = Math.min(10, (procs.gas || 0) * rate * spreadHit * 6 * dur);
       const rg = Math.min(6, 3 + 0.3 * Math.max(0, gasSt - 1));
       const ng = o.scenario === "crowd" ? Math.min(N, 1 + rho * Math.PI * rg * rg) : 1;
+      // separate damage instances one enemy takes per trigger pull: every projectile / pellet and its Extra Hits are their own
+      // (used by the Corpus shield gate); a beam merges its multishot into one tick
+      // Melee Duplicate strikes a second time (dupf = 1 + its chance); Melee Influence adds the spread of the other enemies struck
+      const nI = (isBeam ? 1 : ms) * dupf * (1 + (ext.xata ? 1 : 0) + (ext.xhit > 0 ? 1 : 0)) + u * (K - 1);
       const perF = {};
       let scoreSS = 0;
       for (const fname of o.factions) {
         const fac_ = FACTIONS[fname];
         const fac = facAll + (a.bane && a.bane[fname] ? a.bane[fname] : 0);   // Roar-type buffs + faction damage mods (additive)
-        let vuln = 0; for (const k in share) vuln += share[k] * (fac_.weak.includes(k) ? 1.5 : 1);
+        let vuln = 0; for (const k in share) vuln += share[k] * facMul(fac_, k);
         let D = directMult * total * ms * vuln * hsmC * fin * fac * M * dupf * stealthM;
         // Melee Influence spread damage (wiki): while the buff is up, "affected enemies are also dealt damage equal to that
         // element's damage from the original attack", after quantization "including effects such as Condition Overload and
@@ -1660,14 +1722,19 @@
         // twice to Melee Influence damage and three times to the status procs it causes". Dsp = what one enemy in the 20 m
         // takes from one struck enemy, before the crit factor ttk applies. P(element T procs) from the hit's status chance:
         // ⌊sc⌋ sure procs plus one more at the remainder, each picking T by its share.
+        // v2.40 the Toxin part of the hit goes past shields (wiki Toxin Damage: "It ignores enemy and player Shields, but not
+        // Overguard"; Shield: "Shields absorb every Damage but Toxin") — before, only its damage over time did
+        let DT = D * (share.tox || 0) * facMul(fac_, "tox") / Math.max(1e-9, vuln), DspT = 0;
         let Dsp = 0;
         if (influence && u > 0) {
           const n0 = Math.floor(sc + 1e-9), f0 = sc - n0;
           for (const T of SPREAD_EL) {
             const w = share[T] || 0; if (w <= 0) continue;
-            Dsp += (1 - Math.pow(1 - w, n0) * (1 - f0 * w)) * w * (fac_.weak.includes(T) ? 1.5 : 1);
+            const dq = (1 - Math.pow(1 - w, n0) * (1 - f0 * w)) * w * facMul(fac_, T);
+            Dsp += dq; if (T === "tox") DspT += dq;
           }
-          Dsp *= D / Math.max(1e-9, vuln) * fac;
+          const dk = D / Math.max(1e-9, vuln) * fac;
+          Dsp *= dk; DspT *= dk;
         }
         // the Blast statuses a hit procs spread too: each enemy within 20 m gets a Blast stack (same base damage) per swing
         // with the chance that the hit procs Blast — they fuse (30% each) and go off together at 10 stacks like any other
@@ -1687,8 +1754,9 @@
         // A Murmur enemy with electric weakness will take : Base damage of extra instance x 0.5 x 1.5 x other DoT multipliers" —
         // the forced status takes the weakness once (the x1.5 in `per` below). An earlier note here quoted the sentence as "do not
         // calculate inside …", which is not what the page says now. Napalm ticks don't trigger it.
-        if (ext.xhit > 0) D *= 1 + ext.xhit * fac * (ext.xhitElem && fac_.weak.includes(ext.xhitElem) ? 1.5 : 1) / Math.max(0.25, vuln);
-        if (Dsp > 0) D += u * (K - 1) * Dsp;      // the other enemies struck by the same swing spread to this one too
+        if (ext.xhit > 0 && ext.xhitElem === "tox") DT += D * ext.xhit * fac * facMul(fac_, "tox") / Math.max(0.25, vuln);
+        if (ext.xhit > 0) D *= 1 + ext.xhit * fac * (ext.xhitElem ? facMul(fac_, ext.xhitElem) : 1) / Math.max(0.25, vuln);
+        if (Dsp > 0) { D += u * (K - 1) * Dsp; DT += u * (K - 1) * DspT; }      // the other enemies struck by the same swing spread to this one too
         const dot = {}, dotNon = {};
         // v2.21 — status effects made by an Extra Hit (Resupply's forced one per projectile). Wiki "Extra Hit" notes: "Damage over
         // Time status effects created by an Extra Hit will use the Extra Hit Damage as Modded Base Damage in their damage
@@ -1714,7 +1782,7 @@
         for (const T of DOT_TYPES) {
           const p = procs[T] || 0; if (p <= 0) continue;
           if (!dotN[T]) continue;
-          let per = dotN[T] * hsDot * (T === "slash" ? 0.35 : 0.5) * mbd * (1 + bonus[T]) * (1 + sd + (T === "tox" ? (ext.sdTox || 0) : 0)) * (fac_.weak.includes(T) ? 1.5 : 1) * fin * fac * fac * (o.noComboStatus ? 1 : M);   // o.noComboStatus: app checks the pick without the combo multiplier on status (not on the wiki)
+          let per = dotN[T] * hsDot * (T === "slash" ? 0.35 : 0.5) * mbd * (1 + bonus[T]) * (1 + sd + (T === "tox" ? (ext.sdTox || 0) : 0)) * facMul(fac_, T) * fin * fac * fac * (o.noComboStatus ? 1 : M);   // o.noComboStatus: app checks the pick without the combo multiplier on status (not on the wiki)
           if (xata) per *= 1 + xata * fac;      // every tick is a damage instance → its own Xata hit
           if (T === "elec") per *= n3;
           if (T === "gas") per *= ng;
@@ -1729,7 +1797,7 @@
         // bonus; it can't crit (the crit factor ttk applies is taken back out).
         let napPh = 0, napH = 0, napHdisp = 0;
         if (a.napalm > 0 && kind === "radial") {
-          const tick = a.napalm * (1 + dmgb + dmgArc + platedB) * (1 + vpct), hw = fac_.weak.includes("heat") ? 1.5 : 1;
+          const tick = a.napalm * (1 + dmgb + dmgArc + platedB) * (1 + vpct), hw = facMul(fac_, "heat");
           const critF = Math.max(1, 1 + Math.min(1, cc) * (cd - 1));
           dot.napalm = tick * 6 * ms0 * fac * hw / critF;
           // wiki "Nightwatch Napalm": "Napalm ticks each have a fixed 68% chance to proc Heat status, though this Heat status uniquely
@@ -1757,7 +1825,7 @@
         const dispDotBy = {}; for (const T in dot) dispDotBy[T] = dot[T] * vm0;
         if (napHdisp > 0) dispDotBy.napalmHeat = napHdisp * vm0;
         perF[fname] = {
-          D, D0: D * first0, irrM, irrG, Dnon: Dsp * spreadNon, pbN, kf: kfTot * fac, blast, dot, dotNon, napH, F: arc && arc.flatPerProc ? arc.flatPerProc * procSum * fin * fac : 0,
+          D, D0: D * first0, DT, nI, irrM, irrG, Dnon: Dsp * spreadNon, DnonT: DspT * spreadNon, pbN, kf: kfTot * fac, blast, dot, dotNon, napH, F: arc && arc.flatPerProc ? arc.flatPerProc * procSum * fin * fac : 0,
           pv: (procs.viral || 0) * spreadHit, ph: ((procs.heat || 0) + napPh) * spreadHit, pc: (procs.corr || 0) * spreadHit, pk: (procs.cold || 0) * spreadHit, pm: (procs.mag || 0) * spreadHit,
           pp: kind === "radial" ? 0 : (procs.punct || 0) * spreadHit,
           pvN: (procs.viral || 0) * spreadNon, phN: (procs.heat || 0) * spreadNon, pcN: (procs.corr || 0) * spreadNon, pkN: (procs.cold || 0) * spreadNon,
@@ -1898,8 +1966,21 @@
     const nx = mods.filter((m) => m && m.exilus).length;
     return c.exilus ? nx < 1 : mods.length - nx < slots;
   }
+  // v2.40 speed: the hill climbs from several starts meet the same mod sets again and again — one score per set and condition
+  // (oo._memo is set by optimize for one weapon, attack, valence and arcane; every element arrangement is tried, so the order of the
+  // mods doesn't matter unless the slot order is fixed)
+  function scorer(weapon, atk, oo) {
+    const memo = oo.elemOrder && oo.elemOrder.length ? null : oo._memo;
+    if (!memo) return (mods) => evaluate(weapon, atk, mods, oo).score;
+    return (mods) => {
+      const key = mods.map((m) => m.id).sort().join(",");
+      let v = memo.get(key);
+      if (v === undefined) { v = evaluate(weapon, atk, mods, oo).score; memo.set(key, v); }
+      return v;
+    };
+  }
   function beamSearch(weapon, atk, cands, oo, slots, beamW, locked, nLocal) {
-    const ev = (mods) => evaluate(weapon, atk, mods, oo).score;
+    const ev = scorer(weapon, atk, oo);
     const capOk = (mods) => oo.noCapacity || capacityPlan(weapon, mods, oo.formaMax).fits;
     const steps = slots + (cands.some((c) => c.exilus) ? 1 : 0);
     let beam = [{ mods: locked.slice(), score: ev(locked) }];
@@ -1922,7 +2003,7 @@
   }
   // one-swap hill climb: replace any unlocked mod with any candidate while the score improves
   function localImprove(weapon, atk, cands, oo, slots, locked, b) {
-    const ev = (mods) => evaluate(weapon, atk, mods, oo).score;
+    const ev = scorer(weapon, atk, oo);
     const capOk = (mods) => oo.noCapacity || capacityPlan(weapon, mods, oo.formaMax).fits;
     let improved = true, guard = 0;
     while (improved && guard++ < 12) {
@@ -1940,42 +2021,48 @@
     return b;
   }
 
-  function optimize(weapon, atk, cands, o, cfg, progress) {
-    const slots = cfg.slots || 8, beamW = cfg.beam || 100, locked = cfg.locked || [];
+  // v2.40 the search in independent pieces, so the page can spread them over the computer's cores: ① one beam search per (valence,
+  // arcane) pair — a narrow screening one when there are more than three pairs — ② full searches for the best pairs, ③ the rest
+  // (optimize with cfg.done = the finished pieces). optimize alone runs the same pieces one after the other: same result.
+  const pieceKey = (t) => t.kind + "|" + JSON.stringify(t.val || null) + "|" + t.arcane;
+  function searchPieces(o, cfg) {
     const valOpts = cfg.valOptions && cfg.valOptions.length ? cfg.valOptions : [o.val];
     const arcOpts = cfg.arcOptions && cfg.arcOptions.length ? cfg.arcOptions : [o.arcane];
-    const mk = (val, arcane) => { const oo = Object.assign({}, o, { val, arcane }); oo.targets = o.targets || targetsFor(oo); return oo; };
-    const mkX = (val, arcane) => Object.assign(mk(val, arcane), { layoutTTK: true });   // full searches: exact element arrangement
+    const kind = valOpts.length * arcOpts.length <= 3 ? "full" : "screen", out = [];
+    for (const val of valOpts) for (const arcane of arcOpts) out.push({ kind, val, arcane });
+    return out;
+  }
+  // the best pairs of the screening (plus the best of each distinct valence among the top) that get a full search
+  function fullPieces(screen) {
+    const chosen = [], seenV = new Set();
+    for (const sc of screen.slice().sort((x, y) => y.score - x.score)) {
+      const vk = sc.val ? sc.val.type : "-";
+      if (chosen.length < 3 || (!seenV.has(vk) && chosen.length < 5)) { chosen.push({ kind: "full", val: sc.val, arcane: sc.arcane }); seenV.add(vk); }
+      if (chosen.length >= 5) break;
+    }
+    return chosen;
+  }
+  function runPiece(weapon, atk, cands, o, cfg, t) {
+    const oo = Object.assign({}, o, { val: t.val, arcane: t.arcane }, t.kind === "full" ? { layoutTTK: true } : {});   // full searches: exact element arrangement
+    oo.targets = o.targets || targetsFor(oo); oo._fast = true; oo._memo = t.memo || new Map();
+    return t.kind === "full" ? beamSearch(weapon, atk, cands, oo, cfg.slots || 8, cfg.beam || 100, cfg.locked || [], 8) : beamSearch(weapon, atk, cands, oo, cfg.slots || 8, 6, cfg.locked || [], 1);
+  }
+  function optimize(weapon, atk, cands, o, cfg, progress) {
+    const slots = cfg.slots || 8, beamW = cfg.beam || 100, locked = cfg.locked || [];
+    const arcOpts = cfg.arcOptions && cfg.arcOptions.length ? cfg.arcOptions : [o.arcane];
+    const memos = new Map(), memoOf = (tag, val, arcane) => { const k = tag + JSON.stringify(val) + "|" + arcane; if (!memos.has(k)) memos.set(k, new Map()); return memos.get(k); };
+    const mk = (val, arcane) => { const oo = Object.assign({}, o, { val, arcane }); oo.targets = o.targets || targetsFor(oo); oo._memo = memoOf("s", val, arcane); oo._fast = true; return oo; };
+    const mkX = (val, arcane) => Object.assign(mk(val, arcane), { layoutTTK: true, _memo: memoOf("x", val, arcane) });   // full searches: exact element arrangement
     const results = [];
     const push = (list, val, arcane) => { for (const b of list) results.push({ mods: b.mods, score: b.score, val, arcane }); };
-    const total = valOpts.length * arcOpts.length;
-    let done = 0;
-    const tick = () => { done++; if (progress) progress(Math.min(1, done / total)); };
-    if (total <= 3) {
-      for (const val of valOpts) for (const arcane of arcOpts) { push(beamSearch(weapon, atk, cands, mkX(val, arcane), slots, beamW, locked, 8), val, arcane); tick(); }
-    } else {
-      // phase 1: quick screen of every (valence, arcane) pair with a narrow beam
-      const screen = [];
-      for (const val of valOpts) for (const arcane of arcOpts) {
-        const r = beamSearch(weapon, atk, cands, mk(val, arcane), slots, 6, locked, 1);
-        screen.push({ val, arcane, score: r[0].score, r: r[0] });
-        push(r, val, arcane);
-        if (progress) progress(0.6 * (screen.length / total));
-      }
-      screen.sort((x, y) => y.score - x.score);
-      // phase 2: full search for the best pairs (plus the best of each distinct valence/arcane among the top)
-      const chosen = [], seenV = new Set(), seenA = new Set();
-      for (const sc of screen) {
-        const vk = sc.val ? sc.val.type : "-";
-        if (chosen.length < 3 || (!seenV.has(vk) && chosen.length < 5)) { chosen.push(sc); seenV.add(vk); seenA.add(sc.arcane); }
-        if (chosen.length >= 5) break;
-      }
-      let i = 0;
-      for (const sc of chosen) {
-        push(beamSearch(weapon, atk, cands, mkX(sc.val, sc.arcane), slots, beamW, locked, 8), sc.val, sc.arcane);
-        i++; if (progress) progress(0.6 + 0.4 * (i / chosen.length));
-      }
-    }
+    const piece = (t) => (cfg.done && cfg.done[pieceKey(t)]) || runPiece(weapon, atk, cands, o, cfg, Object.assign({ memo: memoOf(t.kind === "full" ? "x" : "s", t.val, t.arcane) }, t));
+    const first = searchPieces(o, cfg), screenOnly = first[0].kind === "screen", screen = [];
+    first.forEach((t, i) => {
+      const r = piece(t);
+      push(r, t.val, t.arcane); screen.push({ val: t.val, arcane: t.arcane, score: r[0].score });
+      if (progress) progress((screenOnly ? 0.6 : 1) * (i + 1) / first.length);
+    });
+    if (screenOnly) fullPieces(screen).forEach((t, i, all) => { push(piece(t), t.val, t.arcane); if (progress) progress(0.6 + 0.4 * (i + 1) / all.length); });
     // v1.67 dominant-mod restart: one mod that is huge on its own (Semi-Shotgun Cannonade +240%) pulls every partial
     // build of the beam toward itself, and the beam never sees the sets without it. Search once more without the best
     // set's most important mod (the one whose removal costs the most) under the same valence/arcane.
@@ -2075,5 +2162,5 @@
     return out;
   }
 
-  root.WFEngine = { clash, evaluate, optimize, defaults, targetsFor, levelsOf, conceptDist, enemyStats, FACTIONS, UNITS, PRIM, COMBO, aggregate, comboMult, comboAvg, ttk, capacityPlan };
+  root.WFEngine = { clash, evaluate, optimize, searchPieces, fullPieces, runPiece, pieceKey, defaults, targetsFor, levelsOf, conceptDist, enemyStats, FACTIONS, UNITS, PRIM, COMBO, aggregate, comboMult, comboAvg, ttk, capacityPlan };
 })(typeof self !== "undefined" ? self : globalThis);

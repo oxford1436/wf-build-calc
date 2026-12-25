@@ -78,14 +78,16 @@
     return tiers.length ? { k, tiers, max: /이하|미만/.test(v) || low } : null;
   }
 
+  // Umbra set bonus (game data modSetValues): Umbral Intensify +25% / +75% with 2 / 3 mods, Umbral Vitality and Fiber +30% / +80%
+  // (v2.40 — the +25% / +75% was used for all three)
+  const umbMul = (m, k, n) => !m.umbral || n < 2 ? 1 : k === "hp" || k === "ar" ? (n >= 3 ? 1.8 : 1.3) : (n >= 3 ? 1.75 : 1.25);
   // final ability stats for one ability slot (4 = the 4th ability, which Precision Intensify also boosts)
   function statsOf(mods, extra, slot4) {
     const s = { str: 1, dur: 1, rng: 1, eff: 1, hp: 0, sh: 0, ar: 0, energy: 0, cast: 0 };
-    const umb = mods.filter((m) => m && m.umbral).length, um = umb >= 3 ? 1.75 : umb === 2 ? 1.25 : 1;
+    const umb = mods.filter((m) => m && m.umbral).length;
     for (const m of mods) {
       if (!m || (SLOT4_ONLY[m.id] && !slot4)) continue;
-      const mult = m.umbral ? um : 1;
-      for (const k in m.stats) if (k in s) s[k] += m.stats[k] * mult;
+      for (const k in m.stats) if (k in s) s[k] += m.stats[k] * umbMul(m, k, umb);
       const c = COND[m.id]; if (c) for (const k in c) s[k] += c[k];
     }
     for (const k of STATS) s[k] += extra[k] || 0;
@@ -242,8 +244,8 @@
   // ability stats from mods alone, as the arsenal shows them (no conditional auras, no 4th-ability-only mods)
   function rawStats(mods) {
     const s = { str: 1, dur: 1, rng: 1, eff: 1 };
-    const umb = mods.filter((m) => m && m.umbral).length, um = umb >= 3 ? 1.75 : umb === 2 ? 1.25 : 1;
-    for (const m of mods) { if (!m || SLOT4_ONLY[m.id] || COND[m.id]) continue; for (const k of STATS) if (m.stats[k]) s[k] += m.stats[k] * (m.umbral ? um : 1); }
+    const umb = mods.filter((m) => m && m.umbral).length;
+    for (const m of mods) { if (!m || SLOT4_ONLY[m.id] || COND[m.id]) continue; for (const k of STATS) if (m.stats[k]) s[k] += m.stats[k] * umbMul(m, k, umb); }
     return s;
   }
   // crimson shards hide in the arsenal numbers: what is left after the mods, in steps of 10% (tauforged 15%)
@@ -477,6 +479,6 @@
         try { applyMine(card, g, P.reads, P.lead, undefined, go); } catch (e) { console.error(e); }
       }, 250);
     },
-    _run: run, _defaults: communityDefaults, _dir: dirDefault, _tiers: bpTiers, _shardGuess: shardGuess, _mineStats: mineStats, _capacity: capacity,
+    _run: run, _defaults: communityDefaults, _dir: dirDefault, _tiers: bpTiers, _shardGuess: shardGuess, _mineStats: mineStats, _capacity: capacity, _statsOf: statsOf,
   };
 })(typeof window !== "undefined" ? window : globalThis);

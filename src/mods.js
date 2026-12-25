@@ -346,7 +346,7 @@
     akimbo_slip_shot: { ko: "아킴보 슬립 샷", en: "Akimbo Slip Shot", slot: "secondary", types: ["Dual Pistols"], manual: true, eff: { ammoEff: 0.65 }, note: "슬라이딩 중 탄약 효율 (탄약·재장전 간격)" },
     melee_influence: { ko: "밀리 인플루언스", slot: "melee" },
     melee_duplicate: { ko: "밀리 듀플리케이트", slot: "melee" },
-    melee_animosity: { ko: "밀리 애니모시티", slot: "melee" },
+    melee_animosity: { ko: "밀리 애니모시티", slot: "melee", note: "휘두르기 1타마다 다음 강공 치명타 확률 +42%(최대 +420%) — 텐노카이 강공은 그 사이 휘두른 타수만큼, 강공·투척만 쓰는 운용은 0중첩" },
     // wiki Melee Exposure: "On Ability Cast: +60% Corrosive Damage Buff" for 25 s, up to 240%, stacks share one duration that
     // refreshes on each cast — max needs 4 casts and then one every 25 s, which the calculator can't know: conditional
     melee_exposure: { ko: "밀리 익스포저", en: "Melee Exposure", slot: "melee", manual: true, eff: { corrm: 2.4 }, note: "어빌리티를 쓸 때마다 부식 피해 +60% (25초, 최대 +240%) — 4번 쓰고 25초 안에 계속 다시 쓴다고 가정" },

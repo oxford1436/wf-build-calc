@@ -107,30 +107,59 @@
   function RIV_KO_ELEM(k) { return (RIV_D[k] || {}).ko || k; }
   /* ---------------- worker ---------------- */
   const src = $("#wf-src").textContent;
+  // v2.40: the search runs in pieces (engine searchPieces / fullPieces / optimize with cfg.done) on several workers — it used to be one
+  // worker, i.e. one CPU core, and a weapon with 7 valences x 9 arcanes took minutes. Same pieces, same result as one after the other.
   const workerSrc = src + "\n" + `
 self.onmessage = function (ev) {
-  const d = ev.data, E = self.WFEngine;
+  const d = ev.data, E = self.WFEngine, j = d.job;
   const byId = Object.fromEntries(self.WF_MODS.map(m => [m.id, m]));
-  if (d.riven) byId["__riven"] = { id: "__riven", eff: d.riven };
+  const riv = j.riven || d.riven;
+  if (riv) byId["__riven"] = { id: "__riven", eff: riv };
   const cands = d.cands.map(id => byId[id]);
-  const jobs = d.jobs;
-  const out = [];
-  let done = 0;
-  for (const j of jobs) {
-    if (j.riven) byId["__riven"] = { id: "__riven", eff: j.riven };
-    const locked = (j.locked || d.locked).map(id => byId[id]);
-    const opts = Object.assign({}, d.opts, j.optsPatch || {});
-    const seeds = (d.seeds || []).map(s => ({ name: s.name, arcane: s.arcane, mods: s.ids.map(id => byId[id]) })).filter(s => s.mods.every(Boolean));
-    const jw = j.weapon || d.weapon;   // v2.16: evolution probes send their own (evolved) weapon per job
-    const res = E.optimize(jw, jw.attacks[d.atk], cands, opts, { slots: 8, beam: j.beam || d.beam, locked, valOptions: j.valOptions || d.valOptions, arcOptions: j.arcOptions || d.arcOptions, seeds: j.noSeeds ? [] : seeds },
-      p => self.postMessage({ type: "progress", p: (done + p) / jobs.length }));
-    out.push({ tag: j.tag, res: res.slice(0, 40).map(r => ({ ids: r.mods.map(m => m.id), score: r.score, val: r.val, arcane: r.arcane, community: r.community || null })) });
-    done++;
-  }
-  self.postMessage({ type: "done", out });
+  const opts = Object.assign({}, d.opts, j.optsPatch || {});
+  const jw = j.weapon || d.weapon;   // v2.16: evolution probes send their own (evolved) weapon per job
+  const cfg = { slots: 8, beam: j.beam || d.beam, locked: (j.locked || d.locked).map(id => byId[id]), valOptions: j.valOptions || d.valOptions, arcOptions: j.arcOptions || d.arcOptions };
+  if (d.piece) { self.postMessage({ no: d.no, list: E.runPiece(jw, jw.attacks[d.atk], cands, opts, cfg, d.piece).map(b => ({ ids: b.mods.map(m => m.id), score: b.score })) }); return; }
+  cfg.done = {}; for (const k in d.done) cfg.done[k] = d.done[k].map(b => ({ mods: b.ids.map(id => byId[id]), score: b.score }));
+  cfg.seeds = j.noSeeds ? [] : (d.seeds || []).map(s => ({ name: s.name, arcane: s.arcane, mods: s.ids.map(id => byId[id]) })).filter(s => s.mods.every(Boolean));
+  const res = E.optimize(jw, jw.attacks[d.atk], cands, opts, cfg);
+  self.postMessage({ no: d.no, res: res.slice(0, 40).map(r => ({ ids: r.mods.map(m => m.id), score: r.score, val: r.val, arcane: r.arcane, community: r.community || null })) });
 };`;
+  const nWorkers = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 2));   // two cores stay free for the rest of the computer
+  // looks like one worker to the callers: postMessage({ jobs, … }) → onmessage { type: "progress", p } … { type: "done", out }
+  function makePool() {
+    const E = window.WFEngine, url = URL.createObjectURL(new Blob([workerSrc], { type: "text/javascript" }));
+    const free = [], all = [], queue = [], waiting = new Map(); let no = 0;
+    const pool = { onmessage: null, onerror: null, terminate() { all.forEach((w) => w.terminate()); queue.length = 0; waiting.clear(); URL.revokeObjectURL(url); } };
+    const next = () => {
+      while (queue.length) {
+        let w = free.pop();
+        if (!w) {
+          if (all.length >= nWorkers) return;
+          w = new Worker(url); all.push(w);
+          w.onmessage = (ev) => { const cb = waiting.get(ev.data.no); waiting.delete(ev.data.no); free.push(w); if (cb) cb(ev.data); next(); };
+          w.onerror = (e) => { pool.terminate(); if (worker === pool) worker = null; if (pool.onerror) pool.onerror(e); };   // one piece failed: drop the whole run, the next one starts clean
+        }
+        const t = queue.shift(); waiting.set(t.msg.no, t.cb); w.postMessage(t.msg);
+      }
+    };
+    pool.postMessage = (d) => {
+      const { jobs, seeds, ...ctx } = d, out = new Array(jobs.length); let left = jobs.length;
+      const part = jobs.map(() => 0), report = (i, p) => { part[i] = p; if (pool.onmessage) pool.onmessage({ data: { type: "progress", p: part.reduce((s, x) => s + x, 0) / jobs.length } }); };
+      const send = (msg, cb) => { queue.push({ msg: Object.assign({ no: ++no }, ctx, msg), cb }); next(); };
+      jobs.forEach((j, i) => {
+        const o = Object.assign({}, d.opts, j.optsPatch || {}), cfg = { valOptions: j.valOptions || d.valOptions, arcOptions: j.arcOptions || d.arcOptions };
+        const done = {}, first = E.searchPieces(o, cfg);
+        const runAll = (list, from, to, then) => { let n = 0; list.forEach((t) => send({ job: j, piece: t }, (r) => { done[E.pieceKey(t)] = r.list; report(i, from + (to - from) * (++n / list.length)); if (n === list.length) then(); })); };
+        const finish = () => send({ job: j, done, seeds }, (r) => { out[i] = { tag: j.tag, res: r.res }; report(i, 1); if (--left === 0 && pool.onmessage) pool.onmessage({ data: { type: "done", out } }); });
+        if (first[0].kind === "full") runAll(first, 0, 0.7, finish);
+        else runAll(first, 0, 0.45, () => runAll(E.fullPieces(first.map((t) => ({ val: t.val, arcane: t.arcane, score: done[E.pieceKey(t)][0].score }))), 0.45, 0.75, finish));
+      });
+    };
+    return pool;
+  }
   let worker = null, bgBusy = false;
-  const getWorker = () => worker || (worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: "text/javascript" }))));
+  const getWorker = () => worker || (worker = makePool());
   // a new calculation while a background phase (④ element combinations) still runs: drop that worker so its late answer
   // can't land in the new run
   const freshWorker = () => { if (bgBusy && worker) { worker.terminate(); worker = null; } bgBusy = false; return getWorker(); };
@@ -179,7 +208,9 @@ self.onmessage = function (ev) {
   const isGunAtk = (a) => a.kind === "gun" || (a.parts || []).some((p) => p.kind === "gun");
   const incAtk = (a) => /^Incarnon/i.test(a.en || "") || (a.parts || []).some((p) => /^Incarnon/i.test(p.en || ""));
   function incGunIdx(w) {
-    const i = w.attacks.findIndex((a) => incAtk(a) && isGunAtk(a));
+    // v2.40: the whole shot (direct hit + explosion) when the weapon has one — Laetum and Vectis started from the direct hit alone
+    let i = w.attacks.findIndex((a) => incAtk(a) && isGunAtk(a) && a.parts);
+    if (i < 0) i = w.attacks.findIndex((a) => incAtk(a) && isGunAtk(a));
     return i >= 0 && w.attacks.some((a) => !incAtk(a) && isGunAtk(a)) ? i : -1;
   }
   function defaultAttack(w) {
@@ -1484,6 +1515,8 @@ self.onmessage = function (ev) {
     if (atk && o.scenario === "boss" && (((atk.evoEff || {}).nc > 0) || (atk.parts || []).some((q) => (q.evoEff || {}).nc > 0))) alts.push({ o: { ncBoss: true }, why: "디바우링·디바스테이팅 어트리션(비치명타 +2000%)이 보스에게 적용되는지 확인 안 됨 — 미적용(기본) / 적용" });
     // v2.18 (independent review 2026-11-17): Blast explosions on death — whether the procs of the shot that kills count
     if (atk && w.slot !== "melee" && o.scenario === "crowd") alts.push({ o: { blastKillShot: false }, key: "blastKill", why: "한 방에 죽은 적도 그 한 발의 폭발 상태이상으로 주변을 터뜨리는지 확인 안 됨 — 터뜨림(기본) / 먼저 맞아 폭발 중첩이 있던 적만" });
+    // v2.40: the Corpus shield gate (Update 27.2) isn't repeated on the wiki's Shield page, only on others
+    if (atk && (o.factions || []).includes("corpus") && !(o.hs >= 1)) alts.push({ o: { shieldGate: false }, key: "shieldGate", why: "코퍼스 실드가 깨지는 한 타는 남은 피해의 5%만 체력에 들어감(기본, 업데이트 27.2 패치 노트) / 모두 들어감 — 위키 실드 문서에는 적혀 있지 않음" });
     // v1.88: beam-end AoE on the struck enemy too (default) / only the AoE part removed — wiki weapon pages don't say
     if (atk && (atk.parts || []).some((q) => q.beamAoe)) alts.push({ o: { noBeamAoe: true }, why: "빔 끝점 범위 피해를 빔에 맞은 적도 받는지 위키에 없음 — 받음(기본) / 안 받음" });
     // v1.95 (independent review 2026-11-07): Cedo priming — whether the glaive's statuses are already on an enemy before the primary
@@ -1726,9 +1759,9 @@ self.onmessage = function (ev) {
     h5 += `<section class="card notes"><h3>계산 가정</h3><ul>
       <li>처치 시간은 ${o.steel ? "강철의 길 " : ""}${o.level}레벨 기준 적의 체력·방어구(위키 레벨 공식)로 계산합니다. 바이러스·화염·부식·냉기 중첩은 시간에 따라 쌓입니다.</li>
       <li>잡몹 무리: 12명(중장갑 1명·오버가드가 있는 엑시무스 1명 포함)이 반경 약 11m 안에 모여 있다고 봅니다(반경 7.9m에 6명 밀도 — 폭발 반경에 들어오는 수를 정함). 적 하나(와 그 뒤에 줄지은 적)를 죽을 때까지 쏜 뒤 다음 적으로 조준을 옮기는 데 0.2초가 든다고 봅니다. 한 발이 맞히는 수는 폭발 반경과 관통력(쏜 적 뒤에 평균 2명이 줄지어 있고, 몸통 하나에 관통력 약 0.6m)으로 추정. 직격+폭발 무기는 주변 적이 폭발만 맞는다고 보고, 폭발만으로 죽는 속도만큼 같이 잡히는 것으로 계산합니다. 폭발 투사체는 관통이 적용되지 않습니다(위키 "Punch Through"). 갈바나이즈드 계열 피해 보너스와 세컨더리 이레디에이트 전파는 직격에만 적용합니다(위키). 처치 조건 효과(갈바나이즈드, 머시리스 등)는 무리마다 0부터 쌓입니다 — n번째 처치 때 min(n, 최대 중첩)이라 무리 전체 평균으로 넣습니다(머시리스 12중첩이면 12명 무리에서 약 46%, 갈바나이즈드 헬 4중첩이면 약 79%). 보스전에서는 0으로 계산합니다. 점수가 2% 안으로 붙은 세팅끼리는 중첩 유지·중첩 0·팩션별 결과가 고른 쪽을 위에 둡니다.</li>
-      <li>상태이상(위키 "Status Effect"): 바이러스 체력 피해 최대 +325%, 부식 방어구 최대 80%, 화염 방어구 50%·도트, 자성 실드 피해 최대 +325%와 실드 파괴 시 전기, 냉기 치명타 배율 +0.5(빙결 +1.0), 관통 치명타 확률 최대 +25%, 베기 출혈 도트(기본 피해 35%×6틱, 방어구·실드 무시), 전기 3m 연쇄 도트, 가스 3~6m 구름, 독·출혈의 실드 관통을 넣었습니다. 상태이상은 그 공격의 피해가 들어간 뒤에 걸려서 다음 공격부터 적용되고, 같은 발의 멀티샷끼리도 서로의 바이러스를 받지 않습니다(위키 "Viral Damage"). 도트 한 틱 = 모드 적용 기본 피해(서레이션류·아케인 포함) × 0.5(베기 0.35) × (1 + 그 원소 모드 %, 화염·독·전기만) × (1 + 상태이상 피해) × 팩션 피해 두 번 × 그 공격의 치명타 배율이고, 화염·독·베기는 1초 뒤부터 1초마다 들어갑니다(위키 "Damage/Calculation"). 방사능의 "적끼리 공격"과 충격의 자비의 일격 문턱, 관통의 적 공격력 감소처럼 처치 속도와 직접 관계없는 효과는 넣지 않습니다.</li>
+      <li>상태이상(위키 "Status Effect"): 바이러스 체력 피해 최대 +325%, 부식 방어구 최대 80%, 화염 방어구 50%·도트, 자성 실드 피해 최대 +325%와 실드 파괴 시 전기, 냉기 치명타 배율 +0.5(빙결 +1.0), 관통 치명타 확률 최대 +25%, 베기 출혈 도트(기본 피해 35%×6틱, 방어구 무시·실드는 먼저 깎음), 전기 3m 연쇄 도트, 가스 3~6m 구름, 독의 실드 관통을 넣었습니다. 확정 상태이상은 투사체마다 하나씩 걸립니다(빔 무기는 한 번). 상태이상은 그 공격의 피해가 들어간 뒤에 걸려서 다음 공격부터 적용되고, 같은 발의 멀티샷끼리도 서로의 바이러스를 받지 않습니다(위키 "Viral Damage"). 도트 한 틱 = 모드 적용 기본 피해(서레이션류·아케인 포함) × 0.5(베기 0.35) × (1 + 그 원소 모드 %, 화염·독·전기만) × (1 + 상태이상 피해) × 팩션 피해 두 번 × 그 공격의 치명타 배율이고, 화염·독·베기는 1초 뒤부터 1초마다 들어갑니다(위키 "Damage/Calculation"). 방사능의 "적끼리 공격"과 충격의 자비의 일격 문턱, 관통의 적 공격력 감소처럼 처치 속도와 직접 관계없는 효과는 넣지 않습니다.</li>
       <li>폭발 상태이상이 걸린 적이 죽으면 5m 안에 그 공격 기본 피해의 최대 300%로 터져(위키 "Blast Damage") 주변 적이 함께 깎이는 것으로 봅니다. 관통력은 모드와 무기 고유값(인카논 형태 등, 위키)을 더하고, 스풀 무기는 탄창마다 처음 몇 발이 느린 것, 펜모어 인카논 형태는 51발 점사 평균 연사(약 78%)로 계산합니다.</li>
-      <li>코퍼스 실드는 독·출혈 도트만 관통하고 나머지는 실드를 먼저 깎습니다. 자성 중첩은 실드·오버가드 피해를 최대 4.25배로 올립니다.${o.og ? " 엑시무스 오버가드(위키 레벨 공식)는 방어구·바이러스 영향 없이 먼저 깎고, 보이드는 1.5배입니다." : ""}</li>
+      <li>실드는 독 피해(직격·도트)만 관통하고 출혈을 포함한 나머지는 실드를 먼저 깎습니다. 코퍼스는 실드가 깨지는 그 한 타에서 남은 피해의 5%만 체력에 들어갑니다(헤드샷·독 제외, 업데이트 27.2). 팩션 약점은 +50%, 저항은 −50%입니다(커럽티드 방사능, 머머 바이러스). 자성 중첩은 실드·오버가드 피해를 최대 4.25배로 올립니다.${o.og ? " 엑시무스 오버가드(위키 레벨 공식)는 방어구·바이러스 영향 없이 먼저 깎고, 보이드는 1.5배입니다." : ""}</li>
       <li>무기별 숨은 특성은 위키 무기 데이터에서 가져옵니다: 확정 상태이상(예: 조리스 회수 폭발의 전기·충격), 헤드샷 배율 변경, 거리별 피해 감소(잡몹은 2~20m에 고르게, 중장갑은 15m), 폭발 가장자리 피해 감소, 최대 탄약·탄약 소모.</li>
       <li>근접 휘두르기는 공격 속도 1당 초당 1.5타로 근사합니다. 연속기는 '근접 연속기' 옵션의 시간 동안 0(기본 연속기가 있으면 그 값)부터 쌓는 평균 배율을 씁니다. 한 번에 2명(잡몹) 또는 1명을 맞히고, 타격당 스탠스 배율 평균 1.5점에 연속기 획득 확률을 곱해 쌓이며, 220점(12배)에서 멈춥니다. 텐노카이는 그 배율의 강공이 15%(디시플린즈 메리트는 4타마다) 섞이는 것으로 계산합니다. 글레이브·강공은 초기 연속기로 배율을 정합니다. 강공이 연속기를 쓰고 나면 초기 연속기는 초당 40씩 다시 차므로(위키), 강공 간격이 짧으면 덜 찬 배율로 터지고, 그 사이 맞힌 타수(연속기 획득 확률 반영)가 모자란 만큼을 메웁니다. 글레이브는 던지고 돌아오는 비행 시간(투척 속도 기준)을 주기에 넣습니다.</li>
       <li>치명타는 확률을 그대로 반영한 기대값(평균)으로 계산합니다. 운이 좋고 나쁜 편차, 반동·명중 퍼짐, 투사체 비행 시간(15m 기준 0.1초 안팎)은 넣지 않습니다.</li>
@@ -2127,7 +2160,7 @@ self.onmessage = function (ev) {
       <p class="hint">위 추천 세팅은 리벤을 한 칸에 고정하고 나머지 7칸을 다시 최적화한 결과입니다. 평가는 리벤 없이 짠 최고 세팅의 한 칸을 이 리벤으로 바꿨을 때와, 계산기가 추천하는 최고 리벤으로 바꿨을 때를 비교합니다.</p></section>`;
   }
 
-  const placeholder = () => `<div class="placeholder"><h3>준비됐습니다</h3><p>왼쪽에서 무기와 상황을 고른 뒤 <b>최적 세팅 계산</b>을 누르세요. 장착 가능한 모드 전부를 후보로 넣고(모두 보유 전제) 가장 빨리 죽이는 조합을 찾습니다. 무기 하나에 10~60초 걸립니다.</p></div>`;
+  const placeholder = () => `<div class="placeholder"><h3>준비됐습니다</h3><p>왼쪽에서 무기와 상황을 고른 뒤 <b>최적 세팅 계산</b>을 누르세요. 장착 가능한 모드 전부를 후보로 넣고(모두 보유 전제) 가장 빨리 죽이는 조합을 찾습니다. 무기 하나에 보통 10초~2분 걸립니다(PC의 여러 코어를 같이 씁니다).</p></div>`;
 
   /* ---------------- events ---------------- */
   function bind() {

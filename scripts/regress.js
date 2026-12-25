@@ -11,7 +11,8 @@ const { chromium } = require("playwright");
   const errs = [];
   p.on("pageerror", (e) => errs.push(e.message));
   // WF_HTML=<file> checks another build (e.g. the build before a fix, to see the new check fail there)
-  await p.goto("file://" + path.resolve(process.env.WF_HTML || path.resolve(__dirname, "..", "index.html")));
+  const HTML = path.resolve(process.env.WF_HTML || path.resolve(__dirname, "..", "index.html"));
+  await p.goto("file://" + HTML);
   await p.waitForFunction(() => window.WFEngine && window.WF_MODS && window.WF_APP);
 
   const results = await p.evaluate(() => {
@@ -22,6 +23,74 @@ const { chromium } = require("playwright");
     const weapon = (id) => { const w = W.find((x) => x.id === id); if (!w) throw new Error("weapon " + id); return w; };
     const baseO = () => Object.assign(E.defaults(), { targets: null });
     const ev = (w, ids, o, riv) => E.evaluate(w, w.attacks[0], ids.map((id) => id === "__riven" ? { id: "__riven", eff: riv || {} } : M(id)), o);
+
+    // v2.40 shields. Wiki Shield: "Shields absorb every Damage but Toxin"; Update 27.2: "Slash Status now does not bypass Shields and instead
+    // deals damage over time to Shields. Slash Status still bypasses Armor." and, for Corpus, "5% of the damage dealt when hitting the shield
+    // gate will target enemy Health" (weak points and Toxin excepted). All checked against numbers worked out by hand.
+    {
+      const near = (x, y) => Math.abs(x - y) < 1e-6 * Math.max(1, Math.abs(y));
+      const q = { hp: 1000, sh: 100, og: 0, ar0: 0, strip: 0, r: 0, D: 0, blast: 0, F: 0, dot: {}, napH: 0, Tdur: 6, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0, pp: 0, cc: 0, cd: 1, nc: 0, corrMax: 10, dt: 0.2, tmax: 60 };
+      const dealt = (x, T) => E.ttk(Object.assign({}, q, x), T || 0.2);
+      const slash = dealt({ ar0: 2700, dot: { slash: 600 }, dotN: { slash: 6 } }, 7.2), tox = dealt({ dot: { tox: 600 }, dotN: { tox: 6 } }, 7.2);
+      check("v2.40 출혈 도트는 실드를 먼저 깎고 방어구만 무시 (600 중 실드 100 → 체력 500), 독 도트는 실드 관통 (600)", near(slash, 500) && near(tox, 600), slash.toFixed(1) + " / " + tox.toFixed(1));
+      const one = dealt({ D: 150, gate: 0.95, nI: 1 }), ten = dealt({ D: 150, gate: 0.95, nI: 10 }), free = dealt({ D: 150 });
+      check("v2.40 코퍼스 실드 게이트: 실드 100에 150 한 타 → 체력 2.5, 15짜리 10타 → 45.25, 게이트 없으면 50", near(one, 2.5) && near(ten, 45.25) && near(free, 50), [one, ten, free].join(" / "));
+      const oc = Object.assign(baseO(), { factions: ["corpus", "grineer", "corrupted"], arcane: null }), sp = weapon("rubico_prime"), K = ["serration", "split_chamber", "vital_sense", "point_strike"];
+      const g1 = ev(sp, K, oc).perF, g0 = ev(sp, K, Object.assign({}, oc, { shieldGate: false })).perF;
+      check("v2.40 실드 게이트는 코퍼스에만 적용되고 o.shieldGate = false로 끔", g1.corpus.kps < g0.corpus.kps * 0.999 && g1.grineer.kps === g0.grineer.kps && g1.corrupted.kps === g0.corrupted.kps, (g1.corpus.kps / g0.corpus.kps).toFixed(3));
+      // Melee Duplicate's second strike is a hit of its own: one strike breaks the shields and passes 5%, the second lands in full. Crit 100%
+      // (Duplicate always strikes twice), far more damage than the Lv30 target has → dies in the first swing with Duplicate, not without it
+      const di = weapon("dual_ichor"), da = Object.assign({}, di.attacks[0], { dmg: { heat: 3000 }, sc: 0, cc: 1, cd: 2, forced: undefined });
+      const dT = (arc, g) => E.evaluate(di, da, [], Object.assign({}, E.defaults(), { targets: null, factions: ["corpus"], scenario: "single", level: 30, levelSteps: [0, 0, 0], steel: false, arcane: arc, shieldGate: g })).perF.corpus.ttk;
+      const dV = [dT(null), dT(null, false), dT("melee_duplicate")];
+      check("v2.40 밀리 듀플리케이트의 두 번째 타격은 게이트에서 별개의 한 타 (한 타로는 실드가 깨지며 생존, 두 타면 첫 휘두르기에 처치)", dV[0] > 0 && dV[1] === 0 && dV[2] === 0, dV.map((x) => x.toFixed(3)).join(" / "));
+      const alts = A.boundAlts(sp, sp.attacks[0], oc).some((x) => x.o.shieldGate === false), altsG = A.boundAlts(sp, sp.attacks[0], Object.assign({}, oc, { factions: ["grineer"] })).some((x) => x.o.shieldGate === false);
+      check("v2.40 실드 게이트를 끈 경우도 추천에서 같이 확인 (코퍼스가 있을 때만)", alts && !altsG);
+      // Toxin hits: a pure Toxin weapon kills a shielded Corpus as fast as one without shields; Heat doesn't
+      const T0 = (el, cut) => { const w0 = weapon("soma_prime"), a = Object.assign({}, w0.attacks[0], { dmg: { [el]: 300 }, sc: 0, forced: undefined }); const o = Object.assign(baseO(), { factions: ["corpus"], arcane: null, ext: { shieldCut: cut } }); return E.evaluate(w0, a, [], o).perF.corpus.ttk; };
+      const tS = T0("tox", 0), tN = T0("tox", 1), hS = T0("heat", 0), hN = T0("heat", 1);
+      check("v2.40 독 직격은 실드를 관통 — 순수 독 무기는 실드가 있든 없든 처치 시간이 같고, 화염은 실드만큼 느림", Math.abs(tS / tN - 1) < 1e-9 && hS > hN * 1.01, [tS, tN, hS, hN].map((x) => x.toFixed(2)).join(" / "));
+    }
+    // v2.40 faction resistances. Wiki Damage/Orokin: −50% Radiation; Damage/The_Murmur: −50% Viral (weaknesses +50% as before)
+    {
+      const w0 = weapon("soma_prime"), D = (el, f) => E.evaluate(w0, Object.assign({}, w0.attacks[0], { dmg: { [el]: 300 }, sc: 0 }), [], Object.assign(baseO(), { factions: [f], arcane: null })).perF[f].direct;
+      const x = [D("rad", "corrupted") / D("rad", "grineer"), D("viral", "murmur") / D("viral", "grineer"), D("rad", "murmur") / D("rad", "grineer"), D("viral", "corrupted") / D("viral", "grineer")];
+      check("v2.40 팩션 저항 −50%: 커럽티드 방사능 ×0.5, 머머 바이러스 ×0.5 (약점은 그대로 ×1.5)", [0.5, 0.5, 1.5, 1.5].every((v, i) => Math.abs(x[i] - v) < 1e-9), x.join(" / "));
+    }
+    // v2.40 guaranteed procs per projectile. Wiki Status Effect: "Average Number of Procs Per Shot = Multishot × (Number of Forced Procs +
+    // Status Chance per Projectile)"; continuous weapons get one per interval whatever the multishot (wiki Multishot)
+    {
+      const o = Object.assign(baseO(), { factions: ["grineer"], arcane: null }), sc = (w, i) => E.evaluate(w, w.attacks[i], [M("split_chamber")], o);
+      const lp = weapon("latron_prime"), li = lp.attacks.findIndex((a) => a.en === "Incarnon Form"), r = sc(lp, li), forced = r.procs.impact - r.sc * r.ms * (r.share.impact || 0);
+      check("v2.40 확정 상태이상은 투사체마다 하나 (라트론 프라임 인카논 + 멀티샷 1.9 → 확정 충격 1.9)", Math.abs(r.ms - 1.9) < 1e-6 && Math.abs(forced - 1.9) < 1e-6, forced.toFixed(3));
+      const sg = weapon("strun_prime"), si = sg.attacks.findIndex((a) => a.en === "Incarnon Form"), q = E.evaluate(sg, sg.attacks[si], [], o), fs = q.procs.impact - q.sc * q.ms * (q.share.impact || 0);
+      check("v2.40 확정 상태이상은 펠릿마다 하나 (스트런 프라임 인카논 12펠릿)", Math.abs(fs - 12) < 1e-6, fs.toFixed(3));
+      const bm = Object.assign({}, lp.attacks[li], { beamRamp: [0.3, 0.6] }), b = E.evaluate(lp, bm, [M("split_chamber")], o), fb = b.procs.impact - b.sc * b.ms * (b.share.impact || 0);
+      check("v2.40 빔 무기의 확정 상태이상은 멀티샷과 관계없이 하나", Math.abs(fb - 1) < 1e-6, fb.toFixed(3));
+    }
+    // v2.40 Melee Animosity: +42% heavy crit chance per swing since the last heavy (game data, up to 420%), additive with True Steel
+    {
+      const w = weapon("dual_ichor"), a0 = w.attacks.find((x) => x.kind === "melee"), hv = w.attacks.find((x) => x.en === "Heavy Attack"), o = Object.assign(baseO(), { factions: ["grineer"], arcane: null });
+      const cc = (atk, ids, arc, x) => E.evaluate(w, atk, ids.map(M), Object.assign({}, o, { arcane: arc }, x || {})).cc;
+      const dH = cc(hv, [], "melee_animosity") - cc(hv, [], null);
+      const merit = ["disciplines_merit"], every = M("disciplines_merit").eff.tenno.every, dT = cc(a0, merit, "melee_animosity", { _tennoOnly: true }) - cc(a0, merit, null, { _tennoOnly: true });
+      check("v2.40 밀리 애니모시티: 강공만 쓰면 0중첩, 텐노카이 강공은 그 사이 휘두른 타수만큼 +42%씩", Math.abs(dH) < 1e-9 && Math.abs(dT - hv.cc * 0.42 * Math.min(10, every)) < 1e-6, dH.toFixed(3) + " / " + dT.toFixed(3) + " (" + every + "타마다)");
+    }
+    // v2.40 the page spreads the search over several workers in pieces — same answer as the search in one go
+    {
+      const w = weapon("soma_prime"), at = w.attacks[0], o = Object.assign(baseO(), { factions: ["grineer", "corpus", "infested"] });
+      const cands = ["serration", "split_chamber", "vital_sense", "point_strike", "infected_clip", "cryo_rounds", "hellfire", "stormbringer", "bane_of_grineer", "speed_trigger"].filter((i) => A.MOD_BY_ID[i]).map(M);
+      const cfg = { slots: 4, beam: 6, locked: [], valOptions: [null, { type: "heat", pct: 0.6 }], arcOptions: ["primary_merciless", "primary_frostbite", null] };
+      const key = (r) => r && r.slice(0, 5).map((x) => x.score.toFixed(9) + x.arcane + JSON.stringify(x.val) + x.mods.map((m) => m.id).sort().join()).join("|");
+      let same = false, n = 0;
+      if (E.searchPieces) {
+        const done = {}, run = (l) => l.forEach((t) => { done[E.pieceKey(t)] = E.runPiece(w, at, cands, o, cfg, t); n++; });
+        const first = E.searchPieces(o, cfg); run(first);
+        run(E.fullPieces(first.map((t) => ({ val: t.val, arcane: t.arcane, score: done[E.pieceKey(t)][0].score }))));
+        same = key(E.optimize(w, at, cands, o, Object.assign({}, cfg, { done }))) === key(E.optimize(w, at, cands, o, cfg));
+      }
+      check("v2.40 조각으로 나눠 여러 코어에서 찾은 결과 = 한 번에 찾은 결과", same && n > 6, n + "조각");
+    }
 
     // v1.74 (wiki melee audit 2026-11-05): swings don't get the infinite body punch through of Corufell's gunblade shots etc.;
     // Destreza/Obex Evo II base damage does nothing; Hespar heavy = 3 x 560; open documented gaps are attached for the app to withhold
@@ -122,10 +191,13 @@ const { chromium } = require("playwright");
         const evI = (extra) => E.evaluate(st.weapon, st.weapon.attacks[0], BRI.concat(extra), oI).score;
         const x2 = evI([{ id: "t_dmg", ko: "t", en: "t", slots: ["melee"], eff: { dmg: 1 } }]) / evI([]);
         check("v1.84 피해가 2배면 3팩션 점수가 줄지 않음 (적을 죽이기 전 타격 수는 정수, 이전 ×0.955)", x2 >= 1, x2.toFixed(3));
+        oI.shieldGate = false;   // v2.40, see below
         const t0 = BRI.slice(1), tA = E.evaluate(st.weapon, st.weapon.attacks[0], t0.concat([{ id: "t_a", ko: "a", en: "a", slots: ["melee"], exilus: true, eff: { tenno: { on: 1, freq: 1.5 } } }]), oI).score;
         const tB = E.evaluate(st.weapon, st.weapon.attacks[0], t0.concat([{ id: "t_b", ko: "b", en: "b", slots: ["melee"], exilus: true, eff: { tenno: { on: 1, freq: 1.5, cd: 0.32 } } }]), oI).score;
         // v2.23: Tenacious Bond now adds +1.2 to melee too, which moves the whole-hit thresholds (+32% → ×1.009, +100% → ×1.10 with the
         // bond; ×1.112 without it) — the original threshold is checked without the bond, and with it the score must still rise with the bonus
+        // v2.40: scored without the Corpus shield gate — with it +32% stays on the same whole-hit step (×1.000, +60% already ×1.013); this check
+        // is about whose crit the Tennokai uses, and without the gate it gives the numbers above unchanged
         const oIn = Object.assign({}, oI, { ext: Object.assign({}, oI.ext, { cdFinalAdd: 0 }) });
         const tKn = (cd, oo) => E.evaluate(st.weapon, st.weapon.attacks[0], t0.concat([{ id: "t_k", ko: "k", en: "k", slots: ["melee"], exilus: true, eff: { tenno: cd ? { on: 1, freq: 1.5, cd } : { on: 1, freq: 1.5 } } }]), oo).score;
         const rNo = tKn(0.32, oIn) / tKn(0, oIn), rOn = tB / tA, rOn1 = tKn(1, oI) / tA;
@@ -311,7 +383,7 @@ const { chromium } = require("playwright");
       {
         const oaA = Object.assign({}, w3, { parts: w3.parts.map((q) => Object.assign({}, q, { evoEff: Object.assign({}, q.evoEff || {}, { oaDmg: 4, oaMax: 3, oaDur: 10 }) })) });
         const bl = ["Primed Heated Charge", "Frostbite", "Lethal Torrent", "Galvanized Diffusion", "Primed Target Cracker"].map(M);
-        const oB = Object.assign(baseO(), { arcane: "secondary_enervate" });
+        const oB = Object.assign(baseO(), { arcane: "secondary_enervate", shieldGate: false });   // v2.40: without the Corpus shield gate, which stops one blast from killing a shielded neighbour (this check is about the option alone)
         const k1 = E.evaluate(w, oaA, bl, oB).score, k0 = E.evaluate(w, oaA, bl, Object.assign({}, oB, { blastKillShot: false })).score;
         check("v2.18 한 방 처치의 폭발 연쇄는 옵션(o.blastKillShot) — 끄면 한 방에 다 죽이는 폭발 세팅의 무리 점수가 내려감", k0 < k1 * 0.75 && k0 > 0, `x${(k0 / k1).toFixed(2)}`);
       }
@@ -1327,7 +1399,7 @@ const { chromium } = require("playwright");
     const mk = (S) => Buffer.from(JSON.stringify(S), "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     const open = async (S) => {
       const pg = await ctx.newPage(); pg.on("pageerror", (e) => errs.push(e.message));
-      await pg.goto("file://" + path.resolve(__dirname, "..", "index.html") + "#s=" + mk(S));
+      await pg.goto("file://" + HTML + "#s=" + mk(S));
       await pg.waitForFunction((w) => window.WF_APP && window.WF_APP.st.weapon && window.WF_APP.st.weapon.id === w, S.w);
       return pg;
     };
@@ -1381,6 +1453,12 @@ const { chromium } = require("playwright");
       return { raw: a.frRaw, ra: a.rate, rb: b.rate, over: a.handOver, reload5: w.attacks[A.st.atk].reload }; }).catch((e) => ({ err: e.message }));
     await pg.close();
     results.push({ name: "v2.29 반자동 클릭 한계(semiCap 5, v2.30부터 기본 끔): 쿠바 자르 + 스피드 트리거 + 바일 = 5.43발/초 → 5에서 끊고 추천 밖으로는 안 뺌", ok: !sc5.err && Math.abs(sc5.raw - 2.17 * 2.5) < 0.01 && sc5.ra < sc5.rb && Math.abs(sc5.ra - 5 / (1 + sc5.reload5)) < 0.01 && sc5.over === false, detail: JSON.stringify(sc5) });
+    // v2.40 picking an Incarnon gun starts from its whole shot (Laetum and Vectis started from the direct hit without the explosion)
+    pg = await open({ w: "soma_prime", a: 0, f: { rivmode: "none" }, ab: [], mb: [], s: [] });
+    const da = await pg.evaluate(() => ["laetum", "vectis_prime", "lex_prime"].map((id) => { const s = document.querySelector("#wsearch"); s.value = window.WF_WEAPONS.find((x) => x.id === id).en; s.dispatchEvent(new Event("input", { bubbles: true }));
+      const b = document.querySelector(`#wlist [data-id="${id}"]`); if (b) b.click(); const A = window.WF_APP; return A.st.weapon.id === id ? A.st.weapon.attacks[A.st.atk].en : "?"; })).catch((e) => ({ err: e.message }));
+    await pg.close();
+    results.push({ name: "v2.40 인카논 총기는 직격 + 폭발을 합친 공격으로 시작 (레이텀, 벡티스 프라임)", ok: Array.isArray(da) && da[0] === "Incarnon Form+Auto Radial Attack" && da[1] === "Incarnon Form+Incarnon Form Embed AoE" && /^Incarnon Form/.test(da[2]), detail: JSON.stringify(da) });
     pg = await open({ w: "laetum", a: 1, f: { rivmode: "none" }, ab: [], mb: [], s: [] });
     const ip = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon; const o = A.readOpts(); o.targets = E.targetsFor(o); A.st.results = { o };
       const x = A.evalBuild([], null, null, o, null, null, w); return { mag: x.magS, t: x.tMag, fr: x.frRaw, atk: w.attacks[A.st.atk].en }; }).catch((e) => ({ err: e.message }));
@@ -1417,6 +1495,14 @@ const { chromium } = require("playwright");
     // v2.37 the 5-rank "/Intermediate/" copies too: Sure Footed +90% (cost 11) — wiki rank 3 "+60% Chance to Resist Knockdown" (cost 9)
     results.push({ name: "v2.37 워프레임 모드 데이터: 슈어 풋티드 +60%(수용량 9), 스틸 파이버 +100% 유지",
       ok: /60%/.test((fm("Sure Footed").text || []).join()) && fm("Sure Footed").drain === 9 && fm("Steel Fiber").stats.ar === 1, detail: JSON.stringify([fm("Sure Footed").text, fm("Sure Footed").drain, fm("Steel Fiber").stats]) });
+    // v2.40 Umbra set bonus (game data modSetValues): Vitality / Fiber +30% / +80% with 2 / 3 mods, Intensify +25% / +75%
+    {
+      const C = {}; C.window = C; C.globalThis = C; C.self = C; require("vm").createContext(C);
+      for (const f of ["data/frame_mods.js", "src/framecalc.js"]) require("vm").runInContext(require("fs").readFileSync(path.resolve(__dirname, "..", f), "utf8"), C);
+      const st = (...ids) => C.WF_FrameCalc._statsOf ? C.WF_FrameCalc._statsOf(ids.map((id) => C.WF_FRAME_MODS.find((m) => m.id === id)), {}) : {};
+      const s3 = st("umbral_intensify", "umbral_vitality", "umbral_fiber"), s2 = st("umbral_vitality", "umbral_fiber");
+      results.push({ name: "v2.40 움브랄 세트: 3개면 체력·방어력 +180%, 위력 +77% / 2개면 +130%", ok: Math.abs(s3.hp - 1.8) < 1e-9 && Math.abs(s3.ar - 1.8) < 1e-9 && Math.abs(s3.str - 1.77) < 1e-9 && Math.abs(s2.hp - 1.3) < 1e-9, detail: JSON.stringify([s3.hp, s3.ar, s3.str, s2.hp]) });
+    }
     // v2.38 wiki Exilus Adapter "Exilus Mods" box: Sure Footed goes in the Exilus slot; Fortitude does not (not listed)
     results.push({ name: "v2.38 워프레임 모드 데이터: 슈어 풋티드·프레퍼레이션은 익실러스, 포티튜드는 일반 칸",
       ok: fm("Sure Footed").ex === true && fm("Preparation").ex === true && fm("Power Drift").ex === true && fm("Fortitude").ex === false, detail: JSON.stringify(["Sure Footed", "Preparation", "Power Drift", "Fortitude"].map((x) => fm(x).ex)) });
