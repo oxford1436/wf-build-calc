@@ -928,8 +928,21 @@
           // 5 meter, 300% damage explosion, even if the enemy had no blast stacks on them before" (wiki Blast Damage, read 2026-12-25; v2.18 had
           // it as an unconfirmed reading). o.blastKillShot = false keeps the old lower bound: only procs from earlier shots count.
           const ks = o.blastKillShot === false ? 0 : 1;
-          const onDeath = 1 - Math.exp(-pbl * Math.max(ks, tHit * main.rate));
-          const nSt = Math.max(ks || 1e-9, Math.min(10, pbl * Math.min(shots - (ks ? 0 : 1), 1.5 * main.rate)));
+          // v2.45: "killing blows" = one hit. When a single trigger pull kills, the pellets landing after the lethal one strike a corpse, so only
+          // the procs of the pellets up to it are there at death: kf = the smallest share k/P of the shot that already kills (P = projectiles per
+          // pull; a beam is one tick). Before, all of them counted and Blast builds of multi-pellet one-shot weapons looked too strong (Laetum
+          // 1200% + Blast: crowd x1.40, now x1.14). o.blastPellet = false: the old reading.
+          let kf = 1;
+          if (ks && !(tHit > 1e-9) && o.blastPellet !== false) {
+            const P = Math.ceil((res[0].perF[f].nI || 1) - 1e-9);
+            for (let k = 1; k < P; k++) {
+              const u = k / P, q = Object.assign({}, pMain, { D: pMain.D * u, D0: pMain.D0 != null ? pMain.D0 * u : pMain.D0, nI: Math.max(1, (pMain.nI || 1) * u), tmax: 1e-6 });
+              if (!(ttk(q) > 1e-9)) { kf = u; break; }
+            }
+          }
+          const pblK = pbl * kf;
+          const onDeath = 1 - Math.exp(-pblK * Math.max(ks, tHit * main.rate));
+          const nSt = Math.max(ks || 1e-9, Math.min(10, pblK * Math.min(shots - (ks ? 0 : 1), 1.5 * main.rate)));
           const dealt = ttk(Object.assign({}, base, { D: unit * 10 * nSt, blast: 0, F: 0, dot: {}, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0, r: 0, hp: tg.hp, sh: tg.sh * shc, ar0: tg.ar }), o.dt);
           const n5 = Math.min(main.N - 1, (o.density || 0) * Math.PI * 25);
           Keff = Math.min(main.N, Keff * (1 + onDeath * n5 * Math.min(1, dealt / Math.max(1, tg.hp))));

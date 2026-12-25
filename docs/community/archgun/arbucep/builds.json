@@ -1,5 +1,104 @@
-{"머솔론 최강": {"w": "maus", "a": ["primary_overcharge", "cascadia_flare"], "ids": ["pdr","mc","cf","hb","at","ppm","pcr","pvc"]},
- "아르뷰셉": {"w": "arb", "a": ["primary_compression", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","pcr","hys"]},
- "아르뷰셉 머시리스": {"w": "arb", "a": ["primary_merciless", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","pcr","hys"]},
- "아르뷰셉 부식": {"w": "arb", "a": ["primary_compression", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","pvc","peb"]},
- "아르뷰셉 바이러스": {"w": "arb", "a": ["primary_compression", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","ppm","ccas"]}}
+{
+ "머솔론 최강": {
+  "w": "maus",
+  "a": [
+   "primary_overcharge",
+   "cascadia_flare"
+  ],
+  "ids": [
+   "pdr",
+   "mc",
+   "cf",
+   "hb",
+   "at",
+   "ppm",
+   "pcr",
+   "pvc"
+  ]
+ },
+ "아르뷰셉 새 1위(마크드)": {
+  "w": "arb",
+  "a": [
+   "primary_compression",
+   "secondary_enervate"
+  ],
+  "ids": [
+   "mt",
+   "pdr",
+   "at",
+   "hb",
+   "qr",
+   "pde",
+   "pcr",
+   "hys"
+  ]
+ },
+ "아르뷰셉 지금 페이지": {
+  "w": "arb",
+  "a": [
+   "primary_compression",
+   "secondary_enervate"
+  ],
+  "ids": [
+   "prb",
+   "pdr",
+   "at",
+   "hb",
+   "qr",
+   "pde",
+   "pcr",
+   "hys"
+  ]
+ },
+ "블라이트 독": {
+  "w": "arb",
+  "a": [
+   "primary_blight",
+   "secondary_enervate"
+  ],
+  "ids": [
+   "pdr",
+   "at",
+   "mc",
+   "qr",
+   "pde",
+   "pvc",
+   "prb",
+   "me"
+  ]
+ },
+ "머시리스 부식": {
+  "w": "arb",
+  "a": [
+   "primary_merciless",
+   "secondary_enervate"
+  ],
+  "ids": [
+   "pvc",
+   "pdr",
+   "at",
+   "hb",
+   "qr",
+   "pde",
+   "me",
+   "peb"
+  ]
+ },
+ "머솔론 지금": {
+  "w": "maus",
+  "a": [
+   "primary_overcharge",
+   "secondary_enervate"
+  ],
+  "ids": [
+   "pdr",
+   "mc",
+   "hb",
+   "pm",
+   "at",
+   "eb",
+   "pcr",
+   "prb"
+  ]
+ }
+}

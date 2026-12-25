@@ -387,7 +387,14 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
         const bl = ["Primed Heated Charge", "Frostbite", "Lethal Torrent", "Galvanized Diffusion", "Primed Target Cracker"].map(M);
         const oB = Object.assign(baseO(), { arcane: "secondary_enervate", shieldGate: false });   // v2.40: without the Corpus shield gate, which stops one blast from killing a shielded neighbour (this check is about the option alone)
         const k1 = E.evaluate(w, oaA, bl, oB).score, k0 = E.evaluate(w, oaA, bl, Object.assign({}, oB, { blastKillShot: false })).score;
-        check("v2.18 한 방 처치의 폭발 연쇄는 옵션(o.blastKillShot) — 끄면 한 방에 다 죽이는 폭발 세팅의 무리 점수가 내려감", k0 < k1 * 0.75 && k0 > 0, `x${(k0 / k1).toFixed(2)}`);
+        const kA = E.evaluate(w, oaA, bl, Object.assign({}, oB, { blastPellet: false })).score;
+        check("v2.18 한 방 처치의 폭발 연쇄는 옵션(o.blastKillShot) — 끄면 한 방에 다 죽이는 폭발 세팅의 무리 점수가 내려감", k0 < kA * 0.75 && k0 > 0, `x${(k0 / kA).toFixed(2)}`);
+        // v2.45: only the Blast procs of the pellets up to the lethal one go off ("killing blows that inflict at least 1 Blast proc") — between
+        // the two bounds; a single target and a build without Blast don't move
+        const single = Object.assign({}, oB, { scenario: "single" }); single.targets = E.targetsFor(single);
+        const s1 = E.evaluate(w, oaA, bl, single).score, s0 = E.evaluate(w, oaA, bl, Object.assign({}, single, { blastPellet: false })).score;
+        const nb = ["Primed Heated Charge", "Lethal Torrent", "Galvanized Diffusion", "Primed Target Cracker"].map(M), n1 = E.evaluate(w, oaA, nb, oB).score, n0 = E.evaluate(w, oaA, nb, Object.assign({}, oB, { blastPellet: false })).score;
+        check("v2.45 한 방 처치의 폭발은 적을 죽인 탄까지의 상태이상만 셈 — 전부 셀 때보다 낮고, 안 셀 때보다 높음", k1 < kA * 0.97 && k1 > k0 * 1.02 && s1 === s0 && n1 === n0, `끔 ${k0.toFixed(2)} < ${k1.toFixed(2)} < 전부 ${kA.toFixed(2)}`);
       }
       // v2.19 o.stCap: a target that takes only a few stacks of each status (wiki Acolyte: "can only receive up to 4 stacks of any
       // Status Effect") — off by default (the generic boss takes the full 10); a small cap lowers a boss score that leans on Corrosive

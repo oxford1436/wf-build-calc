@@ -8,7 +8,9 @@ globalThis.self = globalThis; globalThis.window = globalThis;
 const load = (f, fix) => { let s = fs.readFileSync(path.join(R, f), "utf8"); if (fix) s = fix(s); vm.runInThisContext(s, { filename: f }); };
 load("src/mods.js");
 // atk.msDmg: multishot multiplies the damage of the six rockets, not their number (Arbucep only; the app's engine has no such weapon)
-load("src/engine.js", (s) => { const a = "const fin = (ext.final || 1) *"; if (s.split(a).length !== 2) throw new Error("engine changed: fin"); return s.replace(a, "const fin = (atk.msDmg ? Math.max(0, 1 + a.ms + (ext.msAdd || 0)) : 1) * (ext.final || 1) *"); });
+load("src/engine.js", (s) => { const a = "const fin = (ext.final || 1) *"; if (s.split(a).length !== 2) throw new Error("engine changed: fin"); return s.replace(a, "const fin = (atk.msDmg ? Math.max(0, 1 + a.ms + (ext.msAdd || 0)) : 1) * (ext.final || 1) *")
+  // o.spill (sens.js): the rockets left after the lethal one fly on to other enemies — 1 / kf enemies a shot (the rule is not on the wiki; off by default)
+  .replace("const pblK = pbl * kf;", "const pblK = pbl * kf; if (o.spill && kf < 1) Keff = Math.min(main.N, Math.max(Keff, 1 / kf));"); });
 const E = globalThis.WFEngine, ARC = globalThis.WF_ARCANES;
 const six = (x) => Object.fromEntries(["blast", "corr", "gas", "mag", "rad", "viral"].map((k) => [k, x / 6]));
 const aB = { cc: 0.1, cd: 2.9, sc: 0.349, fr: 1.5, pellets: 6, mag: 36, reload: 2, ammoCost: 6, ptLock: true, msLock: true, msDmg: true, spread: [0, 0] };
