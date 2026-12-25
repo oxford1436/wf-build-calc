@@ -651,12 +651,13 @@ self.onmessage = function (ev) {
       </div>`;
     box.appendChild(d);
     const msg = d.querySelector(".cmsg");
+    const rivEdited = () => { rivRemember(d); upd(); };
     const showRiv = () => { d.querySelector(".crivbox").hidden = ![...d.querySelectorAll(".cm")].some((x) => x.value.trim() && resolveMod(x.value) === RIVEN_ENTRY); };
-    d.querySelectorAll(".crk, .crv").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => upd()));
+    d.querySelectorAll(".crk, .crv").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", rivEdited));
     d.querySelector(".crivcopy").addEventListener("click", () => {
       const ks = d.querySelectorAll(".crk"), vs = d.querySelectorAll(".crv");
       for (let i = 0; i < 4; i++) { ks[i].value = $("#rk" + i).value; vs[i].value = $("#rv" + i).value; }
-      upd();
+      rivEdited();
     });
     const upd = () => { const s = setMods(d); d.querySelector(".ccount").textContent = s.ids.length ? `모드 ${s.ids.filter((x) => !(MOD_BY_ID[x] && MOD_BY_ID[x].exilus)).length}개${s.arcane ? " · " + ARC[s.arcane].ko : ""}` : "비어 있음"; d.querySelector(".cname").textContent = s.name; queueCompare(); };
     d.querySelectorAll(".cm").forEach((el) => {
@@ -784,12 +785,153 @@ self.onmessage = function (ev) {
         ks[i].value = x && has(x.k) ? x.k : ""; vs[i].value = x ? x.v : "";
         ks[i].parentElement.classList.toggle("ocrq", !!x && (x.guess || !has(x.k)));
       });
+      rivRemember(d);
       const n = r.riven.stats.length;
       rivNote = n ? ` 리벤 옵션 ${n}개를 읽었습니다${r.riven.stats.some((x) => x.guess || !x.k) ? " (점선 표시된 옵션은 이름을 확인해 주세요)" : ""}.` : " 리벤 수치는 리벤 카드에 마우스를 올린 화면을 같이 올리면 읽습니다.";
     }
     d.querySelector(".crivbox").hidden = !ins.some((x) => x.value.trim() && resolveMod(x.value) === RIVEN_ENTRY);
     d.dispatchEvent(new Event("ocrfilled"));
     msg.innerHTML = `${esc(lead)}${got}칸을 채웠습니다.${unsure.length ? ` <b>점선 칸은 확인해 주세요</b>: ${esc(unsure.join(", "))}.` : ""}${empty.length ? ` 읽지 못한 칸: ${empty.join(", ")}번.` : ""}${r.orderSure || !got ? "" : " 칸 순서는 화면 위치로 추정했습니다 (원소 순서에 영향)."}${esc(rivNote)}`;
+  }
+  /* ---------------- the game's log (EE.log) → my loadout, see src/eelog.js ---------------- */
+  // riven stats aren't in the log: keep the ones typed for each weapon, on this browser only
+  const rivMem = () => { try { return JSON.parse(localStorage.getItem("wfriv") || "{}") || {}; } catch (e) { return {}; } };
+  function rivRemember(d) {
+    const ks = [...d.querySelectorAll(".crk")], vs = [...d.querySelectorAll(".crv")], v = ks.map((k, i) => [k.value, vs[i].value]);
+    if (!v.some(([k, x]) => k && x)) return;
+    const M = rivMem(); M[(st.base || st.weapon).id] = v;
+    try { localStorage.setItem("wfriv", JSON.stringify(M)); } catch (e) {}
+  }
+  const LOG_PATH = "%LOCALAPPDATA%\\Warframe\\EE.log";
+  const LOG_KIND = { primary: "주무기", secondary: "보조무기", melee: "근접" };
+  const LOG = { loads: [], at: 0, done: null };
+  const koOf = (m) => m.riven ? "리벤" : m.en ? (window.WF_KO || {})[m.en] || m.en : `이름표에 없음 (${m.tail})`;
+  const modOf = (m) => m && m.en ? MODS.find((x) => x.en === m.en) || null : null;
+  const logSlots = (item) => window.WF_EELOG.slots(item, (en) => { const x = MODS.find((y) => y.en === en); return !!x && !!x.exilus; });
+  const logWeapon = (item) => item.kind === "weapon" ? WEAPONS.find((w) => w.en === item.en) || null : null;
+  const logFrame = (item) => item.kind === "frame" ? FRAMES.find((f) => f.en === item.en) || null : null;
+  function initLog() {
+    const btn = $("#logbtn"), file = $("#logfile");
+    btn.addEventListener("click", () => { try { navigator.clipboard.writeText(LOG_PATH).catch(() => {}); } catch (e) {} file.click(); });
+    file.addEventListener("change", () => { if (file.files.length) logRead(file.files[0]); file.value = ""; });
+    // dropped anywhere on the page, on the warframe calculator too
+    const isLog = (e) => [...((e.dataTransfer && e.dataTransfer.files) || [])].find((f) => /\.(log|txt)$/i.test(f.name));
+    document.addEventListener("dragover", (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+    document.addEventListener("drop", (e) => { const f = isLog(e); if (f) { e.preventDefault(); logRead(f); } });
+    $("#loglist").addEventListener("click", (e) => { const b = e.target.closest("[data-log]"); if (b) logDo(b.dataset.log, LOG.loads[LOG.at].items[+b.dataset.i]); });
+    $("#loglist").addEventListener("change", (e) => { if (e.target.id === "logpick") { LOG.at = +e.target.value; LOG.done = null; logAuto(); } });
+  }
+  async function logRead(f) {
+    const msg = $("#logmsg");
+    msg.hidden = false; msg.textContent = "로그를 읽는 중…";
+    let text;
+    // the game keeps writing to the file: the browser refuses a file that changed after it was picked
+    try { text = await f.text(); } catch (e) { msg.textContent = "게임이 로그를 쓰는 중이라 읽지 못했습니다. 한 번 더 골라 주세요."; return; }
+    logLoad(text);
+  }
+  function logLoad(text) {
+    LOG.loads = window.WF_EELOG.parse(text, window.WF_NAMES).filter((l) => l.items.some((s) => s.kind === "other" || logWeapon(s) || logFrame(s)));
+    LOG.at = 0; LOG.done = null;
+    if (!LOG.loads.length) {
+      $("#loglist").innerHTML = "";
+      $("#logmsg").innerHTML = "이 로그에는 장착 세팅이 없습니다. 게임에서 <b>릴레이·자리만 홀·클랜 도장 같은 거점에 한 번 들어간 뒤</b> 다시 불러와 주세요. 게임을 새로 켜면 로그도 처음부터 다시 쌓입니다.";
+      return;
+    }
+    const g = !$("#guideview").hidden && LOG.loads[0].items.find(logFrame);
+    if (g) { renderLog(); logDo("calc", g); return; }
+    logAuto();
+  }
+  // the weapon being looked at if it is equipped, otherwise the primary
+  function logAuto() {
+    const items = LOG.loads[LOG.at].items, cur = (st.base || st.weapon).id, W = items.filter((s) => logWeapon(s) && s.mods.length);
+    const it = W.find((s) => logWeapon(s).id === cur) || W.find((s) => logWeapon(s).slot === "primary") || W[0];
+    if (it) logDo("set", it); else renderLog();
+  }
+  function logDo(what, item) {
+    LOG.done = item; LOG.what = what;
+    if (what === "set") logFill(item);
+    else if (what === "buff") logFrameFill(item);
+    else {
+      const id = window.WF_FrameCalc.guideId(logFrame(item).id);
+      if (!id) { renderLog(); return; }
+      window.WF_FC_PENDING = { id, mine: window.WF_FrameCalc.fromLog(item), lead: `게임 로그의 ${logFrame(item).ko} 세팅입니다. ` };
+      if (location.hash === "#frames/" + id) showView(); else location.hash = "#frames/" + id;
+    }
+    renderLog();
+  }
+  function renderLog() {
+    const L = LOG.loads[LOG.at];
+    const names = (l) => l.items.map((s) => (logFrame(s) || logWeapon(s) || {}).ko).filter(Boolean).join(" · ");
+    $("#loglist").innerHTML = (LOG.loads.length > 1 ? `<label>불러올 시점<select id="logpick">${LOG.loads.map((l, i) => `<option value="${i}"${i === LOG.at ? " selected" : ""}>${esc(`${l.clock} ${names(l)}`.trim())}</option>`).join("")}</select></label>` : "")
+      + L.items.map((s, i) => {
+        const w = logWeapon(s), f = logFrame(s);
+        if (!w && !f && s.kind !== "other") return "";
+        const n = s.mods.filter((m) => !m.stance).length, arc = s.arcanes.map(koOf).join(" · ");
+        const act = f ? `<button type="button" class="ghostbtn" data-log="buff" data-i="${i}">워프레임 버프에 넣기</button>${window.WF_FrameCalc.guideId(f.id) ? `<button type="button" class="ghostbtn" data-log="calc" data-i="${i}">워프레임 계산기로</button>` : ""}`
+          : LOG.done === s && LOG.what === "set" ? `<button type="button" class="ghostbtn" data-go="sets">채운 세팅 보기 ↓</button>`
+          : `<button type="button" class="ghostbtn" data-log="set" data-i="${i}">${w ? "이 무기로 채우기" : "지금 고른 무기에 채우기"}</button>`;
+        return `<div class="logrow${LOG.done === s ? " on" : ""}"><i>${f ? "워프레임" : w ? LOG_KIND[w.slot] || "무기" : "무기"}</i><b>${esc(f ? f.ko : w ? w.ko : `이름표에 없는 무기 (${s.path.split("/").pop()})`)}</b><small>모드 ${n}개${arc ? " · " + esc(arc) : ""}${!w && !f ? " · 새로 나온 무기나 조립 무기(킷건·자우)입니다. 무기를 먼저 고르고 눌러 주세요" : ""}</small><div class="logact">${act}</div></div>`;
+      }).join("");
+    const msg = $("#logmsg");
+    msg.hidden = false;
+    msg.innerHTML = `<b>${esc(L.clock ? L.clock + "에 " : "")}거점에 들어갈 때 기록된 세팅</b>입니다. 그 뒤에 바꾼 모드는 거점에 다시 들어가야 기록됩니다. 모드는 최대 랭크로 보고, 리벤 수치·인카논 진화·베일런스·아콘 샤드는 로그에 없어 직접 골라야 합니다.`;
+  }
+  function logFill(item) {
+    const w = logWeapon(item);
+    pendingOcr = null;
+    if (w && (st.base || st.weapon).id !== w.id) selectWeapon(w);
+    const blank = (e) => ![...e.querySelectorAll(".cm, .cx, .carc")].some((x) => x.value.trim() && x.value.trim() !== "없음");
+    const sets = $$("#sets .cset");
+    let d = sets.find((e) => e.dataset.log) || sets.find(blank);
+    if (!d) { if (sets.length < 5) { addSet(); d = $$("#sets .cset").pop(); } else d = sets[0]; }
+    d.dataset.log = "1"; d.open = true;
+    const nm = d.querySelector(".cnamein"); if (/^세팅 [A-E]$/.test(nm.value.trim())) nm.value = "내 세팅";
+    const r = logSlots(item), skip = [], xin = d.querySelector(".cx"), ain = d.querySelector(".carc");
+    const fits = (m) => { const x = modOf(m); return x && x.compat.includes(modClass(st.weapon)) && typeOk(x, st.weapon) ? x : null; };
+    const exs = [r.exilus].concat(r.mods.filter((m) => fits(m) && fits(m).exilus)).filter(Boolean);   // utility mods in a normal slot: the page keeps them in the exilus slot
+    const ex = exs.find((m) => fits(m) && fits(m).exilus);
+    skip.push(...exs.filter((m) => m !== ex));
+    d.querySelectorAll(".cm").forEach((el, i) => {
+      const m = r.mods[i], x = m && !m.riven ? fits(m) : null;
+      el.value = m ? (m.riven && !st.weapon.noRiven ? RIVEN_ENTRY.ko : x && !x.exilus ? x.ko : "") : "";
+      if (m && !el.value && !exs.includes(m)) skip.push(m);
+      el.parentElement.classList.remove("ocrq");
+      syncSlot(el, el.value ? resolveMod(el.value) : null);
+    });
+    xin.value = ex ? fits(ex).ko : ""; syncEx(xin); xin.parentElement.classList.remove("ocrq");
+    const arcs = item.arcanes.map((a) => [a, arcanesFor(st.weapon).find(([, v]) => v.en === a.en)]), arc = arcs.find(([, v]) => v);
+    ain.value = arc ? arc[1][1].ko : ""; syncArc(ain); ain.parentElement.classList.remove("ocrq");
+    skip.push(...arcs.filter((a) => a !== arc).map(([a]) => a));
+    let riv = "";
+    if (r.mods.some((m) => m.riven)) {
+      const v = rivMem()[(st.base || st.weapon).id] || [], ks = d.querySelectorAll(".crk"), vs = d.querySelectorAll(".crv");
+      for (let i = 0; i < 4; i++) { ks[i].value = v[i] ? v[i][0] : ""; vs[i].value = v[i] ? v[i][1] : ""; ks[i].parentElement.classList.remove("ocrq"); }
+      riv = v.length ? " 리벤 옵션은 이 무기에 전에 넣은 값을 넣었습니다. 바뀌었으면 고쳐 주세요." : " <b>리벤 수치는 로그에 없습니다.</b> 아래 리벤 옵션 칸에 한 번 넣으면 다음부터는 자동으로 채웁니다.";
+    }
+    d.querySelector(".crivbox").hidden = !riv;
+    d.dispatchEvent(new Event("ocrfilled"));
+    const msg = d.querySelector(".cocrmsg"), n = [...d.querySelectorAll(".cm, .cx, .carc")].filter((x) => x.value.trim() && x.value.trim() !== "없음").length;
+    msg.hidden = false;
+    msg.innerHTML = `게임 로그에서 ${n}칸을 채웠습니다.${riv}${r.mods.length < 8 ? " 빈 칸이 어느 자리인지는 로그에 없어 앞에서부터 채웠습니다." : ""}${skip.length ? ` <b>넣지 못한 것</b>: ${esc(skip.map(koOf).join(", "))} (이 무기 계산에 없는 모드입니다).` : ""}`;
+  }
+  function logFrameFill(item) {
+    const done = [], miss = [], f = logFrame(item);
+    $("#adv").open = true;
+    $("#frame").value = f.id; renderAbilities(); done.push(f.ko);
+    const r = window.WF_EELOG.slots(item, () => false, (en) => { const x = Object.values(window.WF_FRAME_MODS || {}).find((m) => m.en === en); return !!x && x.compat === "AURA"; });
+    const au = r.mark && (BUFFS.auras || []).find((a) => a.en === r.mark.en);
+    $("#aura").value = au ? au.id : ""; $("#aura").parentElement.classList.remove("ocrq");
+    if (au) done.push("오라 " + au.ko); else if (r.mark) miss.push(koOf(r.mark));
+    const arcs = item.arcanes.filter((a) => { const ok = Object.values(FRAME_ARC).some((v) => v.en === a.en); if (!ok) miss.push(koOf(a)); return ok; });
+    ["#fa0", "#fa1"].forEach((id, i) => {
+      const a = arcs[i], v = a && Object.values(FRAME_ARC).find((x) => x.en === a.en), el = $(id);
+      el.parentElement.classList.remove("ocrq"); el.value = v ? v.ko : ""; el.dispatchEvent(new Event("change")); if (v) done.push(v.ko);
+    });
+    renderFrameStats(); renderTargets();
+    $("#frame").dispatchEvent(new Event("input", { bubbles: true }));
+    const msg = $("#frameocrmsg"); msg.hidden = false;
+    msg.innerHTML = `게임 로그에서 넣은 값: ${esc(done.join(" · "))}.${miss.length ? ` 무기 계산에 효과가 없어 뺀 것: ${esc(miss.join(", "))}.` : ""} 위력·지속 같은 능력치와 아콘 샤드, 헬민스는 로그에 없습니다. 어빌리티 버프를 쓸 때만 직접 넣거나 스크린샷으로 채워 주세요.`;
+    $("#frameocr").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   // read one set in slot order (empty slots skipped); conflicts are already blocked at input, this is a safety net
   function setMods(d) {
@@ -2182,6 +2324,7 @@ self.onmessage = function (ev) {
     ["#strength", "#duration", "#range", "#efficiency", "#energy", "#armor", "#health", "#shield", "#sprint"].forEach((s) => $(s).addEventListener("input", renderFrameStats));
     $("#statincl").addEventListener("change", renderFrameStats);
     initFrameOcr();
+    initLog();
     FA_NOTE = $("#fanote").innerHTML;
     $("#falist").innerHTML = Object.values(FRAME_ARC).slice().sort((a, b) => a.ko.localeCompare(b.ko, "ko")).map((v) => `<option value="${esc(v.ko)}"></option>`).join("");
     for (const id of ["#fa0", "#fa1"]) {
@@ -2354,7 +2497,7 @@ self.onmessage = function (ev) {
   F0 = captureFields();
   // read-only handle for checking results from the browser console / test scripts
   // test/automation handle (scripts/regress.js, scripts/community_check.js): arcAuto = the arcanes the 'auto' option compares
-  window.WF_APP = { effFromStats, RIV_PLAN_W, rivPlanVal: (cls, k, form) => rivBaseOf(cls, k) * 1.2 * RIV_PLAN_W * RIV_FORM[form].pos, st, evalBuild, candidateMods, MOD_BY_ID, readOpts, parseRiven, buildModular, defaultAttack, applyEvos, boundAlts, boundCheck, renderResults, betterEvo, evoProbes, autoEvo,
+  window.WF_APP = { logLoad, effFromStats, RIV_PLAN_W, rivPlanVal: (cls, k, form) => rivBaseOf(cls, k) * 1.2 * RIV_PLAN_W * RIV_FORM[form].pos, st, evalBuild, candidateMods, MOD_BY_ID, readOpts, parseRiven, buildModular, defaultAttack, applyEvos, boundAlts, boundCheck, renderResults, betterEvo, evoProbes, autoEvo,
     arcAuto: (w) => arcanesFor(w).filter(([, x]) => !x.manual && !x.none && !x.aim).map(([k]) => k).concat([null]) };
   restoreFromHash();
 })();

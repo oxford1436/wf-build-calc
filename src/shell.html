@@ -325,6 +325,12 @@ label.ocrq>select,label.ocrq>input{outline:2px dashed var(--mid);outline-offset:
 .ghostbtn{font:inherit;font-size:13px;border:1px dashed var(--brass);background:transparent;color:var(--brass);border-radius:6px;padding:7px;cursor:pointer}
 .ghostbtn:hover{background:var(--brass-soft)}
 .ghostbtn[hidden]{display:none}
+#logbox .cocr small{flex-basis:100%}
+#loglist{display:flex;flex-direction:column;gap:6px}#loglist:empty{display:none}
+.logrow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:2px 8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:13px}
+.logrow.on{border-color:var(--brass);background:var(--brass-soft)}
+.logrow i{font-style:normal;font-size:11px;color:var(--muted)}.logrow b,.logrow small{overflow-wrap:anywhere}.logrow small{grid-column:2;color:var(--muted);font-size:11px;line-height:1.45}
+.logrow .logact{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;gap:4px}.logrow .ghostbtn{padding:4px 9px;font-size:12px}
 .cmp td{vertical-align:middle}
 .cmp tr.main td{border-bottom:0;padding-top:9px}
 .cmp tr.sub td{padding-top:0;padding-bottom:9px}
@@ -450,6 +456,13 @@ header.top p{flex-basis:100%}
 <main class="guideview" id="guideview" hidden></main>
 <div class="wrap" id="calcview">
   <div class="rail">
+    <div class="box" id="logbox">
+      <h2>내 세팅 불러오기 <small>선택 · 스크린샷 없이</small></h2>
+      <div class="cocr"><button type="button" class="cocrbtn" id="logbtn">게임 로그(EE.log)로 불러오기</button><input type="file" id="logfile" accept=".log,.txt" hidden>
+        <small>누르면 로그 위치가 복사됩니다. 열린 창에서 <b>Ctrl+V → Enter</b>만 누르면 됩니다. 파일을 화면에 끌어다 놓아도 됩니다. 로그는 이 브라우저 안에서만 읽고 어디로도 보내지 않습니다.</small>
+        <p class="cocrmsg" id="logmsg" hidden></p></div>
+      <div id="loglist"></div>
+    </div>
     <div class="box">
       <h2>무기 <small id="wcount"></small></h2>
       <div class="slot-tabs" role="tablist">

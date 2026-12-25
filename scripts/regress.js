@@ -1529,6 +1529,58 @@ const { chromium } = require("playwright");
     const r = C.WF_FrameCalc && C.WF_FrameCalc._capacity ? C.WF_FrameCalc._capacity("Xaku Prime", am("corrosive_projection"), ms) : {};
     results.push({ name: "v2.33 워프레임 용량: 움브라 포르마 없음 (자쿠 프라임 73/74, 포르마 3)", ok: r.drain === 73 && r.cap === 74 && r.forma === 3, detail: JSON.stringify(r) });
   }
+  {
+    // v2.41 the game's log (EE.log) → my loadout. Made-up log in the format seen in the game (2026-12-25): "Context objects" lists each item, then
+    // its 8 mods in REVERSE slot order, stance/aura, exilus; the arcane before or after the mods — or only after
+    // the arch-gun, which has a primary arcane of its own; augments have a "Powersuits/…" path. Entering the ship lists no loadout.
+    const U = "Upgrades/Mods/";
+    const N = {}; require("vm").runInNewContext(require("fs").existsSync(path.resolve(__dirname, "..", "data", "names.js")) ? require("fs").readFileSync(path.resolve(__dirname, "..", "data", "names.js"), "utf8") : "self.WF_NAMES={m:{},a:{},w:{},f:{}}", { self: N, globalThis: N });
+    const flat = (t) => t === "w" || t === "a" ? Object.assign({}, ...Object.values(N.WF_NAMES[t])) : N.WF_NAMES[t];
+    const P = (t, en) => { const T = flat(t); return Object.keys(T).find((k) => T[k] === en) || "?" + en; };
+    const m = (...l) => l.map((x) => P("m", x)), riv = U + "Randomized/LotusShotgunRandomModRare";
+    const AUG = "Molecular Fission";   // any augment: only the path matters here
+    const gun = [P("w", "Tenet Arca Plasmor"), "Upgrades/Skins/HolsterCustomizations/RifleUpperBack", P("a", "Primary Merciless"), ...m("Primed Ravage"), riv, ...m("Critical Deceleration", "Galvanized Savvy", "Primed Chilling Grasp", "Caustic Ruinate", "Shotgun Barrage", "Galvanized Hell", "Galvanized Acceleration")];
+    const melee = [P("w", "Praedos"), ...m("Voltaic Strike", "Galvanized Elementalist", "Berserker Fury", "Blood Rush", "Galvanized Steel", "Primed Pressure Point"), U + "Melee/BrandNewMod", ...m("Weeping Wounds", "Sovereign Outcast", "Discipline's Merit")];
+    const frame = [P("f", "Cyte-09"), ...m("Adaptation", AUG, "Transient Fortitude", "Umbral Intensify", "Natural Talent", "Narrow Minded", "Primed Flow", "Blind Rage", "Corrosive Projection", "Vigilante Pursuit"), P("a", "Arcane Fury")];
+    const rest = ["Weapons/Tenno/Archwing/Primary/SomeArchGun/SomeArchGun", U + "Archwing/Rifle/SomeArchMod", P("a", "Primary Overcharge"), P("a", "Melee Influence"), "Types/Friendly/Pets/SomePetAgent", U + "Kubrow/SomePetMod", "Types/Items/MiscItems/Circuits"];
+    const old = [P("w", "Boar Prime"), ...m("Primed Ravage", "Galvanized Hell")];
+    const block = (t, l) => `${t} Game [Info]: Server::LoadClient: Context objects:\n${t} Game [Info]: /Lotus/Levels/ClanDojo/DojoHall.level\n${l.map((x) => `${t} Game [Info]: /Lotus/${x}`).join("\r\n")}\n${t} Game [Info]: Level=/Lotus/Levels/Proc/Hub.lp\n`;
+    const log = `0.084 Sys [Diag]: Current time: Fri Dec 25 10:12:27 2026 [UTC: Fri Dec 25 01:12:27 2026]\n3.1 Sys [Info]: Logged in PlayerNameXYZ (0123456789abcdef)\n${block("100.5", old)}${block("1000.5", ["Types/Friendly/Pets/PetAvatar", ...frame, ...gun, ...melee, ...rest])}1100.2 Script [Info]: PlayerNameXYZ /Lotus/Upgrades/Mods/Chat\n${block("1200.1", ["Types/Game/LotusGameRules"])}`;
+    const pg = await ctx.newPage(); pg.on("pageerror", (e) => errs.push("log: " + e.message));
+    await pg.goto("file://" + HTML); await pg.waitForFunction(() => window.WF_APP && window.WFEngine);
+    const r = await pg.evaluate(async (text) => {
+      const $ = (s) => document.querySelector(s), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+      if (!$("#loglist") || !window.WF_EELOG) return null;
+      const drop = (t) => { const d = new DataTransfer(); d.items.add(new File([t], "EE.log")); document.body.dispatchEvent(new DragEvent("drop", { dataTransfer: d, bubbles: true, cancelable: true })); };
+      const until = async (f) => { for (let i = 0; i < 100 && !f(); i++) await wait(50); };
+      const set = () => { const d = $("#sets .cset"); return { w: window.WF_APP.st.base.id, n: d.querySelector(".cnamein").value, m: [...d.querySelectorAll(".cm")].map((x) => x.value), x: d.querySelector(".cx").value, a: d.querySelector(".carc").value, rk: d.querySelector(".crk").value, rv: d.querySelector(".crv").value, riv: !d.querySelector(".crivbox").hidden, msg: d.querySelector(".cocrmsg").innerText }; };
+      const row = (k) => [...document.querySelectorAll(".logrow")].find((x) => x.innerText.includes(k));
+      const out = {};
+      drop(text); await until(() => row("프레이도스")); await wait(50);
+      out.gun = set(); out.rows = document.querySelectorAll(".logrow").length; out.times = [...document.querySelectorAll("#logpick option")].map((x) => x.textContent.slice(0, 5));
+      out.leak = document.documentElement.innerHTML.includes("PlayerNameXYZ") || JSON.stringify(Object.values(localStorage)).includes("PlayerNameXYZ");
+      const k = $("#sets .crk"), v = $("#sets .crv"); k.value = "ms"; k.dispatchEvent(new Event("change")); v.value = "90"; v.dispatchEvent(new Event("input"));
+      row("프레이도스").querySelector("[data-log]").click(); await wait(50); out.melee = set();
+      row("플라즈모어").querySelector("[data-log]").click(); await wait(50); out.again = set();
+      row("Cyte-09").querySelector('[data-log="buff"]').click(); out.buff = [$("#frame").value, $("#aura").value, $("#fa0").value];
+      row("Cyte-09").querySelector('[data-log="calc"]').click(); await until(() => $(".fc-mine .fcmine-m")); out.calc = [location.hash, $(".fc-mine") ? [...document.querySelectorAll(".fc-mine .fcmine-m span")].map((x) => x.textContent) : []];
+      drop("1.0 Game [Info]: Server::LoadClient: Context objects:\n1.0 Game [Info]: /Lotus/Types/Game/LotusGameRules\n"); await until(() => !row("Cyte-09")); out.none = $("#logmsg").innerText;
+      return out;
+    }, log);
+    await pg.close();
+    const g = r && r.gun, e = r && r.melee, J = (x) => JSON.stringify(x);
+    results.push({ name: "v2.41 EE.log: 끌어다 놓으면 가장 최근 세팅의 주무기를 고르고, 거꾸로 적힌 모드를 1→8번 칸·익실러스·아케인에 채움",
+      ok: !!r && g.w === "tenet_arca_plasmor" && g.n === "내 세팅" && J(g.m) === J(["갈바나이즈드 헬", "샷건 배러지", "코스틱 루이네이트", "프라임드 칠링 그래스프", "갈바나이즈드 새비", "크리티컬 디셀러레이션", "리벤 모드", "프라임드 래비지"]) && g.x === "갈바나이즈드 액셀러레이션" && g.a === "프라이머리 머시리스" && g.riv && r.rows === 3 && J(r.times) === J(["10:29", "10:14"]), detail: r ? J([g, r.rows, r.times]) : "기능 없음" });
+    results.push({ name: "v2.41 EE.log: 근접은 스탠스를 빼고 그 뒤를 익실러스로, 이름표에 없는 모드는 칸을 비우고 알림",
+      ok: !!r && e.w === "praedos" && J(e.m) === J(["위핑 운즈", "", "프라임드 프레셔 포인트", "갈바나이즈드 스틸", "블러드 러쉬", "버서커 퓨리", "갈바나이즈드 엘리멘탈리스트", "볼택 스트라이크"]) && e.x === "디시플린즈 메리트" && e.a === "밀리 인플루언스" && !e.riv && /BrandNewMod/.test(e.msg), detail: r ? J(e) : "기능 없음" });
+    results.push({ name: "v2.41 EE.log: 리벤 수치는 무기별로 기억했다가 다시 채우고, 로그 속 플레이어 이름은 화면·저장소에 남지 않음",
+      ok: !!r && r.again.rk === "ms" && r.again.rv === "90" && !g.rv && !r.leak, detail: r ? J([r.again.rk, r.again.rv, r.leak]) : "기능 없음" });
+    results.push({ name: "v2.41 EE.log: 워프레임·오라·아케인을 버프 칸과 워프레임 계산기에 채움 (Cyte-09), 세팅 없는 로그는 안내",
+      ok: !!r && J(r.buff) === J(["cyte_09", "corrosive_projection", "아케인 퓨리"]) && r.calc[0] === "#frames/cyte09" && J(r.calc[1].slice(0, 4)) === J(["오라코로시브 프로젝션", "익실러스비질란티 퍼수트", "1블라인드 레이지", "2프라임드 플로우"]) && r.calc[1][8] === "7몰레큘러 피션" && /^Powersuits\//.test(P("m", AUG)) && /거점/.test(r.none), detail: r ? J([r.buff, r.calc, r.none]) : "기능 없음" });
+    const have = new Set(Object.values(N.WF_NAMES.m)), haveW = new Set(Object.values(flat("w")));
+    const cov = await p.evaluate(([M, W]) => { const a = new Set(M), b = new Set(W), w = window.WF_WEAPONS.filter((x) => !x.exalted); return [window.WF_MODS.filter((x) => a.has(x.en)).length / window.WF_MODS.length, w.filter((x) => b.has(x.en)).length / w.length]; }, [[...have], [...haveW]]);
+    results.push({ name: "v2.41 이름표(data/names.js)가 계산기 모드·무기의 95% 이상을 담음", ok: cov[0] > 0.95 && cov[1] > 0.95, detail: cov.map((x) => (x * 100).toFixed(1) + "%").join(" / ") });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) fail++; }
   if (errs.length) { console.log("PAGE ERRORS", errs); fail++; }

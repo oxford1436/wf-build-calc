@@ -29,6 +29,6 @@ for f in sorted(glob.glob(os.path.join(d, "..", "docs", "community", "builds", "
         del comm[key]
 guide_js = "window.WF_COMMUNITY = " + json.dumps(comm, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 guide_js += "window.WF_GUIDE_IDS = " + json.dumps(gids) + ";\nwindow.WF_GUIDE_META = " + json.dumps(gmeta, ensure_ascii=False) + ";\n" + rd("guide_list.js") + "\n" + (rdd("frame_mods.js") if os.path.exists(os.path.join(DATA, "frame_mods.js")) else "") + "\n" + rd("framecalc.js") + "\n" + rd("guide.js") + "\n"
-html = rd("shell.html").replace("__BUILD_DATE__", datetime.date.today().isoformat()).replace("/*__SRC__*/", src).replace("/*__SRC_EXEC__*/", src).replace("/*__APP__*/", guide_js + rd("ocr.js") + "\n" + rd("app.js"))
+html = rd("shell.html").replace("__BUILD_DATE__", datetime.date.today().isoformat()).replace("/*__SRC__*/", src).replace("/*__SRC_EXEC__*/", src).replace("/*__APP__*/", guide_js + (rdd("names.js") if os.path.exists(os.path.join(DATA, "names.js")) else "") + rd("eelog.js") + "\n" + rd("ocr.js") + "\n" + rd("app.js"))
 open(OUTF,"w",encoding="utf-8").write(html)
 print("ok", len(html))

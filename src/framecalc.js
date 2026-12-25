@@ -263,10 +263,11 @@
     return { str: null, dur: null, sure: false, dS, dD };
   }
   // the comparison numbers for my setting: arsenal values (mods + shards) + the arcanes' full-stack effect, like the recommendation
-  function mineStats(mine) {
+  function mineStats(mine, shards) {
     const arcX = {}; for (const a of mine.arcs) { const s = arcStats(ARCS.find((x) => x.en === a.id)); for (const k in s) arcX[k] = k === "effFix" ? s[k] : (arcX[k] || 0) + s[k]; }
     const mods = mine.mods.filter(Boolean).concat([mine.aura, mine.ex]).filter(Boolean).map((x) => BY_ID[x.id]).filter(Boolean);
     const raw = rawStats(mods), sA = {};
+    if (shards) for (const k in shards) raw[k] += shards[k];
     for (const k of STATS) sA[k] = (mine.stats[k] != null ? mine.stats[k] : raw[k]) + (arcX[k] || 0);
     for (const m of mods) { const c = COND[m.id]; if (c) for (const k in c) sA[k] += c[k]; }
     if (arcX.effFix) sA.eff = Math.max(sA.eff, arcX.effFix);
@@ -276,7 +277,8 @@
     return { sA, s4, arcX, mods };
   }
   function compareHtml(g, r, ui, mine) {
-    const M = mineStats(mine), { sA, s4, cfg } = r;
+    // the log has no shards or arsenal stats: give my setting the same crimson shards as the recommendation, so only the mods differ
+    const per = ui.tau ? 0.15 : 0.10, M = mineStats(mine, mine.log ? { str: r.nStr * per, dur: r.nDur * per } : null), { sA, s4, cfg } = r;
     const W = cfg.W;
     const diff = (k, a, b) => { const d = (b - a) * 100; if (Math.abs(d) < 0.05) return '<span class="gno">같음</span>'; const good = (W[k] || 0) >= 0 ? d > 0 : d < 0; return `<span class="${good ? "gok" : "gno"}">${d > 0 ? "+" : ""}${+d.toFixed(1)}%p</span>`; };
     const row = (lab, k, a, b) => `<tr><td>${lab}</td><td class="num">${pct(a)}</td><td class="num">${pct(b)}</td><td>${diff(k, a, b)}</td></tr>`;
@@ -294,12 +296,14 @@
     if (out.length || inn.length) swaps.push(`모드: ${out.length ? `<b>빼기</b> ${out.map((x) => esc(x.ko)).join(", ")}` : ""}${out.length && inn.length ? " → " : ""}${inn.length ? `<b>넣기</b> ${inn.map((m) => esc(m.ko)).join(", ")}` : ""}`);
     if (exSwap) swaps.push(`익실러스: ${esc(mine.ex ? mine.ex.ko : "없음")} → <b>${esc(r.ex ? r.ex.ko : "없음")}</b>`);
     if (auraSwap) swaps.push(`오라: ${esc(mine.aura ? mine.aura.ko : "없음")} → <b>${esc(cfg.aura ? cfg.aura.ko : "없음")}</b>`);
-    return `<h4 class="fch">내 세팅과 비교 <small>내 세팅 = 스크린샷의 아스날 값(모드·샤드 포함) + 아케인 최대 효과 · 추천 = 위 조건으로 계산한 세팅</small></h4>
+    return `<h4 class="fch">내 세팅과 비교 <small>${mine.log ? "내 세팅 = 모드 최대 랭크 + 추천과 같은 빨강 샤드 + 아케인 최대 효과 (게임 로그에는 능력치·샤드가 없음)" : "내 세팅 = 스크린샷의 아스날 값(모드·샤드 포함) + 아케인 최대 효과"} · 추천 = 위 조건으로 계산한 세팅</small></h4>
       <div class="tscroll"><table class="tbl"><thead><tr><th>능력치</th><th>내 세팅</th><th>추천</th><th>추천 − 내 세팅</th></tr></thead><tbody>
         ${STATS.map((k) => row(STAT_KO[k], k, M.sA[k], sA[k])).join("")}${has4 ? row("4번 위력", "str", M.s4.str, s4.str) : ""}
         ${bpRows ? `<tr><th colspan="4">브레이크포인트</th></tr>${bpRows}` : ""}</tbody></table></div>
       <p class="hint" style="margin:6px 0 0">${swaps.length ? "추천으로 바꾸려면 — " + swaps.join(" · ") + "." : "모드 구성이 추천과 같습니다."}${unread ? ` 읽지 못한 칸 ${unread}개는 빈 칸으로 보고 추천이 그 칸까지 채웠습니다 — 그 칸의 모드를 '고정 모드'에 적어 넣으면 정확해집니다.` : ""} 차이 색: 이 조건에서 원하는 방향이면 초록.</p>`;
   }
+  // warframe id → its page here (cyte_09 → cyte09), null if there is none
+  const guideId = (fid) => { const k = fid.replace(/_prime$/, "").replace(/_/g, ""); return (root.WF_GUIDE_IDS || []).find((x) => x.replace(/_/g, "") === k) || null; };
   async function ocrFill(card, g, files, go) {
     const btn = card.querySelector(".fc-ocrbtn"), bar = card.querySelector(".fc-ocr .cocrbar"), msg = card.querySelector(".fc-ocrmsg");
     if (!root.WF_OCR) { msg.hidden = false; msg.textContent = "글자 인식 도구가 없습니다. 페이지를 새로 고쳐 주세요."; return; }
@@ -311,8 +315,8 @@
       // another warframe's screen: open that warframe's page and fill there
       const fr = root.WF_OCR.findWeapon(reads, root.WF_FRAMES || []);
       if (fr) {
-        const bid = fr.id.replace(/_prime$/, "");
-        if (bid !== g.id && (root.WF_GUIDE_IDS || []).includes(bid)) { root.WF_FC_PENDING = { id: bid, reads, lead: `스크린샷의 워프레임 ${fr.ko}(으)로 바꿨습니다. ` }; location.hash = "#frames/" + bid; return; }
+        const bid = guideId(fr.id);
+        if (bid && bid !== g.id) { root.WF_FC_PENDING = { id: bid, reads, lead: `스크린샷의 워프레임 ${fr.ko}(으)로 바꿨습니다. ` }; location.hash = "#frames/" + bid; return; }
       }
       applyMine(card, g, reads, "", fr, go);
     } catch (e) {
@@ -332,6 +336,20 @@
     const mods = mm.slots.slice(0, 8); while (mods.length < 8) mods.push(null);
     const mine = { variant: fr ? (/_prime$/.test(fr.id) ? "prime" : "base") : null, mods, ex: mm.exilus, aura: rf.aura, arcs: rf.arcanes,
       stats: { str: S.str != null ? S.str / 100 : null, rng: S.range != null ? S.range / 100 : null, dur: S.dur != null ? S.dur / 100 : null, eff: S.eff != null ? S.eff / 100 : null } };
+    setMine(card, g, mine, lead, go);
+  }
+  // the same from the game's log (src/eelog.js): exact names, but no arsenal stats and no shards
+  function mineFromLog(item) {
+    const byEn = (en) => MODS.find((m) => m.en === en), one = (m) => { const x = m && m.en && byEn(m.en); return x ? { id: x.id, ko: x.ko, sure: true } : null; };
+    const r = root.WF_EELOG.slots(item, (en) => { const x = byEn(en); return !!x && !!x.ex; }, (en) => { const x = byEn(en); return !!x && x.compat === "AURA"; });
+    const mods = r.mods.map(one); while (mods.length < 8) mods.push(null);
+    const arcs = item.arcanes.map((a) => ARCS.find((x) => x.en === a.en)).filter(Boolean).map((a) => ({ id: a.en, ko: a.ko, sure: true }));
+    return { variant: / Prime$/.test(item.en) ? "prime" : "base", mods, ex: one(r.exilus), aura: one(r.mark), arcs, stats: {}, log: true,
+      unknown: r.mods.concat([r.exilus, r.mark]).filter((m) => m && !one(m)).map((m) => m.tail) };
+  }
+  function setMine(card, g, mine, lead, go) {
+    const q = (sel) => card.querySelector(sel), msg = q(".fc-ocrmsg"), mods = mine.mods;
+    msg.hidden = false;
     const got = mods.filter(Boolean).length + (mine.ex ? 1 : 0) + (mine.aura ? 1 : 0) + mine.arcs.length + STATS.filter((k) => mine.stats[k] != null).length;
     if (!got) { msg.textContent = "워프레임 업그레이드 화면의 글자를 찾지 못했습니다. 모드 칸과 왼쪽 능력치가 다 보이는 화면으로 다시 올려 주세요."; return; }
     // the conditions follow my setting: same aura and arcanes, my non-stat mods (augments, survival) stay fixed,
@@ -351,11 +369,11 @@
     const box = q(".fc-mine");
     box.hidden = false;
     box.innerHTML = `<div class="fcmine-h"><b>내 세팅</b>${mine.variant ? ` <small>${esc(g.name_ko)}${mine.variant === "prime" ? " 프라임" : ""}</small>` : ""}<button type="button" class="ghostbtn fc-mine-x">지우기</button></div>
-      <div class="fcmine-m">${[["오라", mine.aura], ["익실러스", mine.ex]].map(([n, x]) => `<span><i>${n}</i>${x ? esc(x.ko) : "—"}</span>`).join("")}${mods.map((x, i) => `<span${x && !x.sure ? ' class="ocrq"' : ""}><i>${i + 1}</i>${x ? esc(x.ko) : "읽지 못함"}</span>`).join("")}</div>
-      <div class="fcmine-s">아케인 <b>${mine.arcs.map((a) => esc(a.ko)).join(" · ") || "—"}</b> · ${STATS.map((k) => `${STAT_KO[k]} <b>${mine.stats[k] != null ? pct(mine.stats[k]) : "—"}</b>`).join(" · ")}
+      <div class="fcmine-m">${[["오라", mine.aura], ["익실러스", mine.ex]].map(([n, x]) => `<span><i>${n}</i>${x ? esc(x.ko) : "—"}</span>`).join("")}${mods.map((x, i) => `<span${x && !x.sure ? ' class="ocrq"' : ""}><i>${i + 1}</i>${x ? esc(x.ko) : mine.log ? "빈 칸" : "읽지 못함"}</span>`).join("")}</div>
+      <div class="fcmine-s">아케인 <b>${mine.arcs.map((a) => esc(a.ko)).join(" · ") || "—"}</b>${mine.log ? "" : " · " + STATS.map((k) => `${STAT_KO[k]} <b>${mine.stats[k] != null ? pct(mine.stats[k]) : "—"}</b>`).join(" · ")}
         ${sg ? ` · 빨강 샤드 <b>${sg.str != null ? `위력 ${sg.str} · 지속 ${sg.dur}${sg.tau ? " (타우포지드)" : ""}` : "추정 못 함"}</b>${sg.str != null && !sg.sure ? " (추정)" : ""}` : ""}</div>`;
     box.querySelector(".fc-mine-x").addEventListener("click", () => { card._mine = null; box.hidden = true; box.innerHTML = ""; msg.hidden = true; go(); });
-    msg.innerHTML = `${esc(lead)}읽은 칸 ${got}개를 '내 세팅'에 넣고, 조건(오라·아케인·고정 모드·빨강 샤드 칸 수)을 내 세팅에 맞췄습니다.${unsure.length ? ` <b>점선은 확인해 주세요</b>: ${esc(unsure.join(", "))}.` : ""}${empty.length ? ` 읽지 못한 모드 칸: ${empty.join(", ")}번 — 고정 모드에 직접 적어 넣어 주세요.` : ""} 헬민스와 빨강 외 샤드는 화면에 이름이 없어 직접 넣어 주세요.`;
+    msg.innerHTML = `${esc(lead)}읽은 칸 ${got}개를 '내 세팅'에 넣고, 조건(오라·아케인·고정 모드${mine.log ? "" : "·빨강 샤드 칸 수"})을 내 세팅에 맞췄습니다.${unsure.length ? ` <b>점선은 확인해 주세요</b>: ${esc(unsure.join(", "))}.` : ""}${empty.length ? ` 읽지 못한 모드 칸: ${empty.join(", ")}번 — 고정 모드에 직접 적어 넣어 주세요.` : ""}${mine.log && mine.unknown.length ? ` 이름표에 없는 모드(새로 나온 모드일 수 있음)는 비웠습니다: ${esc(mine.unknown.join(", "))}.` : ""}${mine.log ? " 샤드·헬민스·능력치는 게임 로그에 없습니다. 빨강 샤드 칸 수와 헬민스는 직접 골라 주세요." : " 헬민스와 빨강 외 샤드는 화면에 이름이 없어 직접 넣어 주세요."}`;
     go(true);
   }
 
@@ -405,7 +423,7 @@
           <li><b>조건 고르기</b> — 주력 어빌리티·능력치 방향·맞출 브레이크포인트, 오른쪽의 고정 모드·오라·아케인·샤드</li>
           <li><b>결과 보기</b> — 맨 아래 '추천 세팅'이 조건을 바꿀 때마다 자동으로 다시 계산됩니다 (계산 버튼은 결과로 이동)</li></ol>
         <div class="cocr fc-ocr"><button type="button" class="cocrbtn fc-ocrbtn">내 세팅 스크린샷으로 불러오기</button><input type="file" class="fc-ocrfile" accept="image/*" hidden>
-          <small>워프레임 업그레이드(아스날) 화면 — 모드 8칸·익실러스·오라·아케인 2개·위력·거리·지속시간·효율을 읽습니다. 끌어다 놓거나 Ctrl+V로 붙여 넣어도 됩니다.</small>
+          <small>워프레임 업그레이드(아스날) 화면 — 모드 8칸·익실러스·오라·아케인 2개·위력·거리·지속시간·효율을 읽습니다. 끌어다 놓거나 Ctrl+V로 붙여 넣어도 됩니다. 게임 로그(EE.log)를 이 화면에 끌어다 놓아도 채웁니다.</small>
           <div class="cocrbar" hidden><i></i></div><p class="cocrmsg fc-ocrmsg" hidden></p></div>
         <div class="fc-mine" hidden></div>
         <div class="fcgrid">
@@ -476,9 +494,10 @@
       if (P && P.id === g.id) setTimeout(() => {
         if (!card.isConnected || root.WF_FC_PENDING !== P) return;
         root.WF_FC_PENDING = null;
-        try { applyMine(card, g, P.reads, P.lead, undefined, go); } catch (e) { console.error(e); }
+        try { if (P.mine) setMine(card, g, P.mine, P.lead, go); else applyMine(card, g, P.reads, P.lead, undefined, go); } catch (e) { console.error(e); }
       }, 250);
     },
+    fromLog: mineFromLog, guideId,
     _run: run, _defaults: communityDefaults, _dir: dirDefault, _tiers: bpTiers, _shardGuess: shardGuess, _mineStats: mineStats, _capacity: capacity, _statsOf: statsOf,
   };
 })(typeof window !== "undefined" ? window : globalThis);
