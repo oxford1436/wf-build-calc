@@ -119,7 +119,7 @@
   const NUM_KEYS = ["dmg", "heavy", "ms", "cc", "ccHeavyNoDouble", "cd", "sc", "sd", "dur", "fr", "frneg", "lock", "mag", "reload", "wind",
     "ic", "hae", "ccc", "br", "ww", "co", "gco", "radius", "pt", "cdFlat", "ccFlat", "hsMult", "msLock", "hm", "ib", "welt",
     "ammoMax", "ammoEff", "ammoConv", "throwSpd", "projSpd", "volatile", "blastR", "firstShot", "evoPst", "wpcc",
-    "scFlat", "nc", "cdFew", "evoMult", "cdBase", "ccBase", "baseAdd", "napalm", "hata", "burstDmg", "burstCap", "finalBurstMs", "spreadAdd", "spreadPct", "slamDmg", "oaDmg", "oaMax", "oaDur", "punctMax"];
+    "scFlat", "nc", "cdFew", "evoMult", "cdBase", "ccBase", "baseAdd", "napalm", "hata", "burstDmg", "burstCap", "finalBurstMs", "spreadAdd", "spreadPct", "slamDmg", "oaDmg", "oaMax", "oaDur", "punctMax", "surge", "surgeMag"];
   // taum (Update 45 Sensate mods): Tau as a mod element — it doesn't pair with Heat/Cold/Electricity/Toxin (patch notes "Tau Damage
   // Expansion"), so it rides the standalone-element path; with an Impact/Puncture/Slash stat it becomes Bind/Marrow/Rend (elementLayouts)
   const EXTRA = ["radm", "magm", "gasm", "blastm", "viralm", "corrm", "heatx", "coldx", "elecx", "toxx", "voidx", "taum"];
@@ -564,6 +564,19 @@
   // does the first attack alone (its hit and its own status procs, no damage over time) kill the enemy?
   function oneHit(p) { return ttk(Object.assign({}, p, { r: 0, dot: {}, napH: 0, blast: 0, F: 0 }), p.dt) >= p.hp - 1e-6; }
 
+  // average number of tendrils over a magazine that lasts K kills. Wiki: "Direct kills with tendrils will not generate an additional
+  // tendril" — with t tendrils only one kill in 1 + t is the primary beam's, so tendril 1..4 comes at kill 1, 3, 6, 10 (all = true:
+  // every kill counts, 1, 2, 3, 4 — the other end: "Status kills will generate a tendril regardless of if they originated from the
+  // primary beam or a tendril"). The damage already on the enemies outlasts the reload, so a magazine starts anywhere between two
+  // kills (even phase): the tendril due at kill k has been up for g(K − k + 1) kills of it, g(z) = z²/2 up to 1, then z − 1/2.
+  function tendrilAvg(n, K, all) {
+    if (!isFinite(K) || K > 1e5) return n;
+    if (!(K > 0)) return 0;
+    let sum = 0;
+    for (let t = 1; t <= n; t++) { const z = K - (all ? t : t * (t + 1) / 2) + 1; if (z > 0) sum += z < 1 ? z * z / 2 : z - 0.5; }
+    return sum / K;
+  }
+
   /* ---------- evaluation ---------- */
   // Element arrangement: o.elemOrder fixes it (slot order as typed). Otherwise every possible arrangement is a
   // candidate; o.layoutTTK picks the one with the best time-to-kill score (exact), else steady-state damage (fast).
@@ -575,6 +588,32 @@
       const ex = o.ext || {}, el = Object.assign({}, ex.elem || {});
       el.toxmod = (el.toxmod || 0) + weapon.frenzy.tox;
       o = Object.assign({}, o, { _frenzyOn: true, ext: Object.assign({}, ex, { elem: el, frMult: (ex.frMult || 1) * weapon.frenzy.frMult }) });
+    }
+    // v2.42 Ocucor tendrils (convert.py TENDRIL, wiki Ocucor): each kill of the primary beam (or of a status) adds a homing tendril, up to 4;
+    // each strikes one more enemy with the full beam. "Tendrils disappear upon reloading or emptying the magazine" — no timer, so what
+    // counts is how many kills one magazine lasts. Sentient Surge gives 20% of the magazine back per kill (and +60% crit / status chance
+    // per tendril). Fixed point from a cold start (0 tendrils): pack time → kills per second → how long the magazine lasts → average
+    // tendrils over the kills of that magazine → pack time … A magazine that never runs dry keeps all 4.
+    if (atk.tendril && o._td == null) {
+      const crowd = o.scenario === "crowd", on = o.kills && o.scenario !== "boss", run = (td, quick) => evaluate(weapon, atk, mods, Object.assign({}, o, { _td: td }, quick ? { layoutTTK: false } : {}), riven);
+      if (!on) return run({ f: 0, mag: 1 });
+      if (!crowd) return run({ f: 1, mag: 1 });          // one target among others: the tendrils are up (bonus only — on the main target they are cosmetic)
+      const N = Math.max(1, Math.round(o.crowdN || 12));
+      // the steps use the quick element arrangement, only the last evaluation compares every arrangement (4x fewer evaluations, same result)
+      let td = { f: 0, mag: 1 }, r = run(td, true);
+      for (let i = 0; i < 12 && r; i++) {
+        const xs = []; for (const f of o.factions || []) { const x = r.perF && r.perF[f]; if (!x) continue; for (const y of [x, x.hi, x.top]) if (y && isFinite(y.clear) && y.clear > 0) xs.push(y.clear); }
+        if (!xs.length || !(r.tdM > 0)) break;
+        const R = N / (xs.reduce((q, v) => q + v, 0) / xs.length);                 // kills per second while firing
+        const net = r.tdFr - R * r.tdFill * r.tdM, t = net > 1e-9 ? r.tdM / net : Infinity;   // shots/s used − shots/s refilled
+        const nx = { f: tendrilAvg(atk.tendril.n, R * t, o.tendrilAll) / atk.tendril.n, mag: Math.min(1e4, t * r.tdFr / r.tdM) };
+        const same = Math.abs(nx.f - td.f) < 0.01 && Math.abs(nx.mag - td.mag) < 0.02 * td.mag;
+        td = nx; if (same || (td.f === 1 && td.mag >= 1e4)) break;      // the magazine never runs dry: more tendrils only kill faster, so it stays so
+        r = run(td, true);
+      }
+      r = run(td);
+      if (r) r.tendril = { n: td.f * atk.tendril.n, mag: td.mag };
+      return r;
     }
     // v2.12 Primary Debilitate (game data Arcanes.json: "On hitting an enemy with 10 stacks of a combined Status Effect,
     // inflicting the same Status Effect again has a 100% chance to inflict one of the base Status Effects"): only the hits
@@ -606,6 +645,14 @@
       return r;
     }
     const arcD = o.arcane ? (root.WF_ARCANES || {})[o.arcane] : null;
+    // v2.42 Secondary Encumber: its random statuses only count for as long as a target lives (before: as if every target were hit for the
+    // whole 6 s a status lasts). Pass 1 without them gives the mean time to kill over factions and levels, then two steps with it.
+    if (arcD && arcD.encumber && o._encT == null) {
+      const life = (x) => { const ts = []; for (const f of o.factions || []) { const y0 = x && x.perF && x.perF[f]; if (y0) for (const y of [y0, y0.hi, y0.top]) if (y && y.ttk != null) ts.push(Math.min(60, y.ttk)); } return ts.length ? ts.reduce((q, t) => q + t, 0) / ts.length : 0; };
+      let r = null, T = 0;
+      for (let i = 0; i < 3; i++) { r = evaluate(weapon, atk, mods, Object.assign({}, o, { _encT: T }), riven); T = life(r); }
+      return r;
+    }
     if (arcD && arcD.debilitate && o._debilU == null) {
       const r0 = evaluate(weapon, atk, mods, Object.assign({}, o, { _debilU: 0 }), riven);
       const lam = r0 && r0.debilLam || 0, win = r0 && r0.debilWin || 0, rate = r0 && r0.rate || 1;
@@ -864,6 +911,7 @@
           }
           Keff = Math.min(main.N, Keff * (1 + add));
         }
+        if (main.tendN > 0 && o.scenario === "crowd") Keff = Math.min(main.N, Keff + main.tendN);   // v2.42 Ocucor: each tendril strikes one more enemy with the full beam
         // Blast status (wiki "Blast Damage"): an enemy that dies with Blast stacks — or from a killing blow that procs Blast —
         // explodes for up to 300% of the hit's base damage in 5 m. Each kill then takes a share of its neighbours with it.
         // Wiki "Blast Damage": "Upon reaching 10 blast stacks OR when an enemy afflicted with any amount of blast stacks dies, all
@@ -893,7 +941,7 @@
           let pmf = Math.exp(-m), cdf = pmf; for (let k = 1; k < 10; k++) { pmf *= m / k; cdf += pmf; }
           const det = (lam / 10) * Math.max(0, 1 - cdf);
           const chainN = main.chain ? main.chain.n * (main.chain.p == null ? 1 : main.chain.p) : 0;
-          const sources = Math.min(main.N, main.K * (1 + chainN));
+          const sources = Math.min(main.N, main.K * (1 + chainN) + (main.tendN || 0));
           const near = Math.min(1, n5 / Math.max(1, main.N - 1));
           aoeBl = sources * det * near * unit * 10 * 10 / Math.max(0.05, main.rate);     // 10 stacks x 300% each, per shot, onto each enemy not struck
         }
@@ -1103,6 +1151,8 @@
       if (arc.eff) applyEff(a, arc.eff);
       if (arc.cond) for (const c of arc.cond) { const f = condScale(c, oo); if (f > 0) applyEff(a, c.eff, f); }
     }
+    const tdF = atk.tendril ? (o._td ? o._td.f : 0) * atk.tendril.n : 0;      // v2.42 active Ocucor tendrils (average)
+    if (tdF > 0 && a.surge > 0) { a.cc += a.surge * tdF; a.sc += a.surge * tdF; }
     if (arc && arc.energyMs) a.ms += Math.min(3.5, arc.energyMs * (o.maxEnergy || 300) / 100);
     if (arc && arc.bulwark) a.dmg += Math.min(5, Math.max(0, ((o.armor || 0) - 1000) * 0.01));
     // Melee Retaliation: +30% melee damage per 200 current shields (max 2,800 → +420%). No shield input → assume full.
@@ -1281,7 +1331,7 @@
       if (def.cdFinalAdd) cdFinalAdd += def.cdFinalAdd;
     }
 
-    let rate, M = 1, frRaw = null, magS = null, tMag = null, frHand = null;
+    let tdM = 0, tdFr = 0, rate, M = 1, frRaw = null, magS = null, tMag = null, frHand = null;
     // combo built by swinging (shared by normal swings and Tennokai heavies)
     const swingTier = (fr) => {
       if (!(o.comboWindow > 0)) return comboTier(o.meleeCombo);
@@ -1336,7 +1386,8 @@
       // spool-down while the trigger is held (Phenmor Incarnon Form: 100% → 60% over 51 shots, reset on release):
       // short bursts, so the average rate over one 51-shot burst
       if (atk.spoolDown) { const to = atk.spoolDown[1]; fr *= (1 - to) / Math.log(1 / to); }
-      const mag = Math.max(1, magShots(magCap(atk.mag || 30)));   // shots between reloads
+      let mag = Math.max(1, magShots(magCap(atk.mag || 30)));   // shots between reloads
+      if (atk.tendril && atk.mag) { tdM = mag; tdFr = fr; if (o._td) mag *= o._td.mag; }      // v2.42 Sentient Surge refills
       // v2.29 handling range (user 2026-12-13: "무기별로 적절하면서 강력한 연사 범위를 계산해서, 세팅에 적용"), two limits from the
       // user's own examples:
       //  - held trigger (automatic, beam, Incarnon Form): how quickly one magazine empties — Boar Prime (32 rounds) is right at 15–20
@@ -1582,9 +1633,17 @@
       // chosen element that forces that element's status ("Main and extra hit have their own independent status procs")
       const xhitP = ext.xhit > 0 && ext.xhitElem ? ms : 0;
       if (xhitP) procs[ext.xhitElem] = (procs[ext.xhitElem] || 0) + xhitP;
+      // v2.42 wiki Secondary Encumber (read 2026-12-25): "Encumber will only apply a max of 1 additional status effect per instant of time",
+      // "The average Encumber chance per shot can be calculated by: 1 - (1 - 24% × min(statusChance, 1)) ^ pelletCount", "Hitting multiple
+      // targets at the same time will only allow up to one proc for only one of the affected targets per instant" — explosions, beam chains
+      // (Kuva Nukor) and multibeams (Ocucor) included. Before: 24% of every status effect on every target.
+      let encP = 0;
       if (arc && arc.encumber) {
-        const tot = Object.values(procs).reduce((x, y) => x + y, 0), types = ["impact", "punct", "slash", "heat", "cold", "elec", "tox", "blast", "rad", "gas", "mag", "viral", "corr"];
-        for (const t of types) procs[t] = (procs[t] || 0) + arc.encumber * tot / types.length;
+        const types = ["impact", "punct", "slash", "heat", "cold", "elec", "tox", "blast", "rad", "gas", "mag", "viral", "corr"];
+        const ch = o.scenario === "crowd" && atk.chain ? 1 + atk.chain.n * (atk.chain.p == null ? 1 : atk.chain.p) : 1;
+        const tg = Math.max(1, o.scenario === "crowd" ? Math.min(N, K * ch + tdF) : 1), q = arc.encumber * (atk.forced && atk.forced.length ? 1 : Math.min(1, sc));
+        encP = (1 - Math.pow(1 - q, Math.max(1, ms) * tg)) / tg / types.length;
+        for (const t of types) procs[t] = (procs[t] || 0) + encP;
       }
       if (arc && arc.punctCold) procs.cold = (procs.cold || 0) + arc.punctCold * (procs.punct || 0);
       // Primary Debilitate: once a combined element sits at 10 stacks, a new proc of it adds one of its base statuses — as a
@@ -1624,6 +1683,11 @@
       const pAdd = o._procAdd || {};
       for (const k of new Set(Object.keys(procs).concat(Object.keys(pAdd)))) {
         const r = (procs[k] || 0) * rate * spreadHit + (pAdd[k] || 0); if (r <= 0) continue;
+        if (encP > 0 && !(pAdd[k] > 0)) {      // v2.42 Encumber's random statuses build up over the target's life: their mean over it
+          const win = (PROC_WIN[k] || 6) * dur, x = encP * rate * Math.min(win, o._encT || 0), ex = x > 1e-9 ? 1 - (1 - Math.exp(-x)) / x : 0;
+          ntypes += 1 - Math.exp(-Math.max(0, (procs[k] || 0) - encP) * rate * spreadHit * win) * (1 - ex);
+          continue;
+        }
         ntypes += 1 - Math.exp(-r * (PROC_WIN[k] || 6) * dur);
         if (pAdd[k] > 0) ntPrimer += 1 - Math.exp(-pAdd[k] * (PROC_WIN[k] || 6) * dur);
       }
@@ -1691,7 +1755,12 @@
         const n7 = Math.min(N - 1, rho * Math.PI * 49);
         let modEl = 0; for (const p of PRIM) modEl += Math.max(0, a.elem[p]); for (const t in a.extra) modEl += Math.max(0, a.extra[t]);
         const spreadEff = total > 0 ? Math.max(0, (total - 0.33 * modEl) / total) : 1;
-        irrG = arc.irradiate * spreadEff * n7 / Math.max(1, K);
+        // v2.42 (wiki Secondary Irradiate notes, read 2026-12-25): "Galvanized Shot does not work on the spread hit", "Cannot benefit from
+        // headshot or weakpoint multipliers, even if the original hit did" — both are taken out of the spread again (before: the spread
+        // was 180% of the whole hit, 2.3x too much with three Galvanized Shot stacks on four status types). "Spread hits require line of
+        // sight to damage enemies": o.irrLos = the share of the enemies within 7 m that are not hidden behind another one (default all).
+        const dm = 1 + dmgb + dmgArc + platedB + pst * ntypes + co;
+        irrG = arc.irradiate * spreadEff * n7 / Math.max(1, K) * (dm / (dm + (kills ? a.gco * ntypes : 0))) / hsmC * (o.irrLos == null ? 1 : o.irrLos);
         irrM = 1 + irrG * upR;
         directMult *= irrM;
       }
@@ -1843,7 +1912,7 @@
       const cD = conceptDist(shareC, procs, o);
       scoreSS -= 50 * cD;      // a layout that breaks the element concept is used only when no layout keeps it
       if (!best || scoreSS > best.scoreSS) {
-        best = { punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, magS, tMag, frHand, handOver: frHand != null && frRaw > frHand * 1.0005, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
+        best = { irrG, encP, tdM, tdFr, tdFill: a.surgeMag || 0, tendN: tdF, punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, magS, tMag, frHand, handOver: frHand != null && frRaw > frHand * 1.0005, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
           fallM, ogM: (arc && arc.ogMult ? arc.ogMult : 1) * (1 + 0.5 * (share.void || 0)), frozenM: arc && arc.frozenMult && isMelee ? arc.frozenMult : 0, coldVuln: arc && arc.coldVuln ? arc.coldVuln : 0 };
       }
     }
@@ -2162,5 +2231,5 @@
     return out;
   }
 
-  root.WFEngine = { clash, evaluate, optimize, searchPieces, fullPieces, runPiece, pieceKey, defaults, targetsFor, levelsOf, conceptDist, enemyStats, FACTIONS, UNITS, PRIM, COMBO, aggregate, comboMult, comboAvg, ttk, capacityPlan };
+  root.WFEngine = { tendrilAvg, clash, evaluate, optimize, searchPieces, fullPieces, runPiece, pieceKey, defaults, targetsFor, levelsOf, conceptDist, enemyStats, FACTIONS, UNITS, PRIM, COMBO, aggregate, comboMult, comboAvg, ttk, capacityPlan };
 })(typeof self !== "undefined" ? self : globalThis);

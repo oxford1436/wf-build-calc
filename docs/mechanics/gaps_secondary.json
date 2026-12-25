@@ -1129,9 +1129,9 @@
    "range_m": 20,
    "tendril_damage": "same base as primary beam"
   },
-  "quote": "Kills with this weapon releases an energy tendril that can home-in on enemies close to the targeting reticle, up to a maximum of 4 tendrils. | Tendrils lock on to enemies within 40 degrees of the reticle. Tendrils will stay locked on until enemies are 60 or more degrees away from the reticle. | Tendrils disappear upon reloading or emptying the magazine. | Tendril base damage is the same as the primary beam. Tendrils can score critical hits and status effects independent of the primary beam. | Tendrils homing in on the main beam's target are only cosmetic, and don't deal any additional damage or status effects. | Direct kills with tendrils will not generate an additional tendril.",
+  "quote": "Kills with this weapon releases an energy tendril that can home-in on enemies close to the targeting reticle, up to a maximum of 4 tendrils. | Tendrils lock on to enemies within 40 degrees of the reticle. Tendrils will stay locked on until enemies are 60 or more degrees away from the reticle. | Tendrils disappear upon reloading or emptying the magazine. | Tendril base damage is the same as the primary beam. Tendrils can score critical hits and status effects independent of the primary beam. | Tendrils homing in on the main beam's target are only cosmetic, and don't deal any additional damage or status effects. | Direct kills with tendrils will not generate an additional tendril. | Damage ramps up from 20% to 100% over 0.6 seconds when firing. After firing stops for 0.8 seconds, the damage decays back to 20% over 2 seconds.",
   "url": "https://wiki.warframe.com/w/Ocucor",
-  "handled": null,
+  "handled": "v2.42 engine tendril + Sentient Surge (convert.py TENDRIL), beamRamp",
   "variants": null
  },
  {

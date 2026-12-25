@@ -1,0 +1,100 @@
+{
+ "weapon": "ocucor",
+ "attack": 0,
+ "valence": null,
+ "riven": [
+  [
+   "ms",
+   148
+  ],
+  [
+   "viralm",
+   106.4
+  ],
+  [
+   "dmg",
+   235.4
+  ]
+ ],
+ "notes": "v2.42 오큐코어 전용 효과(힘줄, 센티언트 서지, 빔 예열)를 엔진에 넣은 뒤의 값. 리벤은 12-21 글의 실제 리벤(멀티샷 148 · 바이러스 106.4 · 피해 235.4 · −베기, 부정은 영향 없음)을 모든 세팅에 똑같이 끼워 모드 구성만 비교.",
+ "builds": [
+  {
+   "name": "아카라이브 12-21 (리벤 멀티·바이러스·피해, 빈 칸 → 피스톨 엘리멘탈리스트)",
+   "community": "arca",
+   "kind": "read",
+   "url": "https://arca.live/b/warframe/192910766",
+   "date": "2026-12-21",
+   "mods": [
+    "Lethal Torrent",
+    "Primed Target Cracker",
+    "Riven",
+    "Pistol Elementalist",
+    "Galvanized Diffusion",
+    "Galvanized Shot",
+    "Sentient Surge",
+    "Primed Heated Charge"
+   ],
+   "exilus": "Ruinous Extension",
+   "arcane": "secondary_enervate",
+   "rivenText": "멀티샷 148 · 바이러스 106.4 · 피해 235.4 · −베기",
+   "claims": [
+    "센티언트 서지 필수",
+    "빈 칸은 피스톨 엘리멘탈리스트가 제일 셌다"
+   ]
+  },
+  {
+   "name": "아카라이브 12-18 (치명타 피해+독 리벤, 서지 없음, 7포르마)",
+   "community": "arca",
+   "kind": "read",
+   "url": "https://arca.live/b/warframe/192630066",
+   "date": "2026-12-18",
+   "mods": [
+    "Galvanized Diffusion",
+    "Primed Target Cracker",
+    "Riven",
+    "Lethal Torrent",
+    "Galvanized Shot",
+    "Frostbite",
+    "Creeping Bullseye",
+    "Primed Heated Charge"
+   ],
+   "exilus": "Ruinous Extension",
+   "arcane": "cascadia_flare",
+   "rivenText": "치명타 피해 · 독 (수치 글에 일부만)",
+   "claims": [
+    "댓글: 센티언트 서지를 넣으라고 권함"
+   ]
+  },
+  {
+   "name": "아카라이브 12-05 (탄약 효율 리벤)",
+   "community": "arca",
+   "kind": "read",
+   "url": "https://arca.live/b/warframe/191276926",
+   "date": "2026-12-05",
+   "mods": [
+    "Sentient Surge",
+    "Magnetic Might",
+    "Riven",
+    "Galvanized Diffusion",
+    "Galvanized Shot",
+    "Hornet Strike",
+    "Frostbite",
+    "Pistol Pestilence"
+   ],
+   "exilus": null,
+   "arcane": "secondary_enervate",
+   "rivenText": "치명타 피해 103.6 · 멀티샷 146.3 · 탄약 효율 53.4",
+   "claims": [
+    "댓글: 서지가 탄창을 채우므로 탄약 효율은 아깝다"
+   ]
+  }
+ ],
+ "sources_read": [
+  "https://wiki.warframe.com/w/Ocucor",
+  "https://wiki.warframe.com/w/Sentient_Surge",
+  "https://arca.live/b/warframe/192910766",
+  "https://arca.live/b/warframe/192566074",
+  "https://arca.live/b/warframe/192630066",
+  "https://arca.live/b/warframe/191276926"
+ ]
+}

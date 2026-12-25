@@ -82,6 +82,11 @@ CHAIN = {
     #  Basmu alt fire: "Each beam can chain up to 5 nearby enemies within 7 meters", "0.5^n times the main beam's damage"
     "Basmu": {"Held": {"n": 5, "f": 0.5, "p": 1, "r": 7}},
 }
+# v2.42 Ocucor tendrils (wiki Ocucor, read 2026-12-25): "Kills with this weapon releases an energy tendril … up to a maximum of 4 tendrils",
+# "Tendril base damage is the same as the primary beam. Tendrils can score critical hits and status effects independent of the primary beam",
+# "Tendrils homing in on the main beam's target are only cosmetic", "Tendrils disappear upon reloading or emptying the magazine"; patch 27.4:
+# tendrils are affected by Multishot. Engine: "tendril" (evaluate(), Keff).
+TENDRIL = {"Ocucor": {"Normal Attack": {"n": 4}}}
 # on-kill damage fields (wiki Incarnon notes): Dual Ichor "Kills create a Toxin Damage field", "Fields do 350 Toxin damage
 # (increased to 440 by EVO2 — both EVO II perks add +90) and last for 7 seconds", "4m range". Tick interval not stated -> every: None
 KILL_FIELD = {"Dual Ichor": {"dmg": 440, "dur": 7, "r": 4, "every": None}}
@@ -293,6 +298,8 @@ def conv(w, typ):
                     at["chain"] = {k: ch_[k] for k in ("n", "f", "p", "r", "flat") if k in ch_}
                     if ch_.get("radius"): at["radius"] = ch_["radius"]
                     if ch_.get("ptNone"): at["ptLock"] = True
+                td_ = TENDRIL.get(name, {}).get(a["name"])
+                if td_: at["tendril"] = dict(td_)
                 if a["name"] in PT_NONE_ATK.get(name, ()):
                     at["ptLock"] = True
                 if at["kind"] == "radial" and a["name"] in NO_MS_RADIAL.get(name, ()):

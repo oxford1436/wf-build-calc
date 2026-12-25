@@ -1591,6 +1591,47 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     const cov = await p.evaluate(([M, W]) => { const a = new Set(M), b = new Set(W), w = window.WF_WEAPONS.filter((x) => !x.exalted); return [window.WF_MODS.filter((x) => a.has(x.en)).length / window.WF_MODS.length, w.filter((x) => b.has(x.en)).length / w.length]; }, [[...have], [...haveW]]);
     results.push({ name: "v2.41 이름표(data/names.js)가 계산기 모드·무기의 95% 이상을 담음", ok: cov[0] > 0.95 && cov[1] > 0.95, detail: cov.map((x) => (x * 100).toFixed(1) + "%").join(" / ") });
   }
+  {
+    // v2.42 Ocucor (wiki Ocucor / Sentient Surge, read 2026-12-25): up to 4 tendrils, each the full beam on one more enemy, gone when the
+    // magazine empties; Sentient Surge = +60% crit and status chance per tendril (additive with mods, max +240%) and 20% of the magazine per
+    // kill; beam ramp 20% -> 100% over 0.6 s. Checked against numbers worked out by hand. Before v2.42 none of it existed.
+    const r = await p.evaluate(() => {
+      const E = window.WFEngine, w = window.WF_WEAPONS.find((x) => x.id === "ocucor"), M = (en) => window.WF_MODS.find((x) => x.en === en), atk = w.attacks[0];
+      const base = ["Galvanized Diffusion", "Galvanized Shot", "Primed Heated Charge", "Primed Target Cracker", "Frostbite", "Pistol Pestilence", "Lethal Torrent"];
+      const ev = (l, p) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0] }, p || {}); o.targets = E.targetsFor(o); return E.evaluate(w, atk, l.map(M), o); };
+      const s1 = ev(base.concat("Sentient Surge")), s0 = ev(base.concat("Sentient Surge"), { kills: false }), n1 = ev(base), n0 = ev(base, { kills: false });
+      const boss = ev(base.concat("Sentient Surge"), { scenario: "boss" }), t = (x) => x.tendril ? x.tendril.n : 0, K = (x) => Object.values(x.perF)[0].Keff;
+      return { ramp: atk.beamRamp, t1: t(s1), K1: K(s1), cc: s1.cc, sc: s1.sc, cc0: s0.cc, K0: K(s0), tn: t(n1), Kn: K(n1), ccn: n1.cc, gain: s1.score / n1.score, off: s0.score / n0.score, bossCc: boss.cc, gaps: (w.gaps || []).length,
+        avg: E.tendrilAvg ? [E.tendrilAvg(4, 0.5), E.tendrilAvg(4, 1), E.tendrilAvg(4, 10), E.tendrilAvg(4, 10, true), E.tendrilAvg(4, Infinity)] : null };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.42 오큐코어 센티언트 서지: 힘줄 4개 유지, 치명타 확률 16% × (1 + 2.4) = 54.4%·상태이상 확률 24% × (1 + 0.6 + 0.6 + 0.8 + 2.4) = 129.6%, 한 번에 5명 (처치 없음·보스는 16%, 1명)",
+      ok: !r.err && r.t1 === 4 && Math.abs(r.K1 - 5) < 1e-6 && Math.abs(r.cc - 0.544) < 1e-6 && Math.abs(r.sc - 1.296) < 1e-6 && Math.abs(r.cc0 - 0.16) < 1e-6 && Math.abs(r.K0 - 1) < 1e-6 && Math.abs(r.bossCc - 0.16) < 1e-6, detail: JSON.stringify(r) });
+    results.push({ name: "v2.42 오큐코어: 서지가 없으면 재장전마다 힘줄이 사라져 평균 4개 미만(그래도 0은 아님), 처치가 없으면 서지는 효과 없음, 빔 예열 20% → 100% (0.6초)",
+      ok: !r.err && r.tn > 0.3 && r.tn < 3.5 && Math.abs(r.Kn - 1 - r.tn) < 1e-6 && Math.abs(r.ccn - 0.16) < 1e-6 && r.gain > 1.3 && Math.abs(r.off - 1) < 1e-9 && JSON.stringify(r.ramp) === "[0.2,0.6]" && r.gaps === 0, detail: JSON.stringify([r.tn, r.gain, r.off, r.ramp]) });
+    // Secondary Irradiate (wiki): the spread hit gets no Galvanized Shot and no headshot bonus
+    const q = await p.evaluate(() => {
+      const E = window.WFEngine, w = window.WF_WEAPONS.find((x) => x.id === "ocucor"), M = (en) => window.WF_MODS.find((x) => x.en === en);
+      const ev = (l, p) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], arcane: "secondary_irradiate", killRamp: false }, p || {}); o.targets = E.targetsFor(o); return E.evaluate(w, w.attacks[0], l.map(M), o); };
+      const a = ev(["Hornet Strike", "Primed Heated Charge"]), g = ev(["Hornet Strike", "Primed Heated Charge", "Galvanized Shot"]), h = ev(["Hornet Strike", "Primed Heated Charge"], { hs: 1 });
+      return { a: a.irrG, g: g.irrG, h: h.irrG, nt: g.ntypes, dmgb: g.dmgb };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.42 세컨더리 이레디에이트: 퍼지는 타격에는 갈바나이즈드 샷·헤드샷 보너스가 없음 (퍼짐 비율 = 전체 ÷ (1 + 0.4 × 3중첩 × 상태이상 종류 ÷ (1 + 피해 모드)))",
+      ok: !q.err && q.a > 0 && Math.abs(q.g * (1 + 1.2 * q.nt / (1 + q.dmgb)) / q.a - 1) < 1e-6 && q.h < 0.6 * q.a, detail: JSON.stringify(q) });
+    // Secondary Encumber (wiki): one extra status per instant, on one of the targets struck; it counts only while a target lives
+    const n = await p.evaluate(() => {
+      const E = window.WFEngine, w = window.WF_WEAPONS.find((x) => x.id === "ocucor"), M = (en) => window.WF_MODS.find((x) => x.en === en);
+      const l = ["Hornet Strike", "Primed Heated Charge", "Galvanized Shot", "Sentient Surge", "Galvanized Diffusion", "Frostbite", "Pistol Pestilence", "Lethal Torrent"].map(M);
+      const ev = (p) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], arcane: "secondary_encumber" }, p || {}); o.targets = E.targetsFor(o); return E.evaluate(w, w.attacks[0], l, o); };
+      const a = ev(), s = ev({ kills: false }), none = ev({ arcane: null });
+      return { p5: a.encP * 13 * 5, w5: 1 - Math.pow(1 - 0.24 * Math.min(1, a.sc), a.ms * 5), p1: s.encP * 13, w1: 1 - Math.pow(1 - 0.24 * Math.min(1, s.sc), s.ms), nt: a.ntypes, n0: none.ntypes, ttk: a.perF.grineer.ttk };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.42 세컨더리 인컴버: 한 순간에 1개, 동시에 맞은 5명 중 한 명에게만 (위키 공식 1 − (1 − 24% × 상태이상 확률)^타격 수), 금방 죽는 적에게는 상태이상 종류가 3개도 안 늘어남",
+      ok: !n.err && Math.abs(n.p5 - n.w5) < 1e-9 && Math.abs(n.p1 - n.w1) < 1e-9 && n.nt > n.n0 && n.nt - n.n0 < 3, detail: JSON.stringify(n) });
+    // by hand: g(z) = z²/2 up to 1, then z − 1/2, tendrils due at kills 1, 3, 6, 10 — 0.5 kill: 0.125/0.5; 1 kill: 0.5/1; 10 kills:
+    // (9.5 + 7.5 + 4.5 + 0.5)/10 = 2.2; every kill counting (1, 2, 3, 4): (9.5 + 8.5 + 7.5 + 6.5)/10 = 3.2
+    results.push({ name: "v2.42 오큐코어 힘줄 평균 (손 계산): 한 탄창에 0.5명 0.25개 · 1명 0.5개 · 10명 2.2개(모든 처치를 세면 3.2개) · 탄창이 안 비면 4개",
+      ok: !r.err && !!r.avg && [0.25, 0.5, 2.2, 3.2, 4].every((v, i) => Math.abs(r.avg[i] - v) < 1e-9), detail: JSON.stringify(r.avg) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
   if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }

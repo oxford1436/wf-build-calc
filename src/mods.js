@@ -506,6 +506,11 @@
   // Nightwatch Napalm (Ogris/Kuva Ogris augment, wiki): blaze of 150 Heat x 6 ticks per rocket — engine "napalm"
   for (const m of M) if (m.en === "Nightwatch Napalm") Object.assign(m, { eff: { napalm: 150 }, noCalc: false, unparsed: [], auto: false,
     note: "로켓마다 화염 장판: 고정 150 화염 × 6틱 (서레이션류·아케인·팩션·베일런스만 적용, 치명타 없음, 멀티샷마다 겹침 — 위키)" });
+  // Sentient Surge (Ocucor augment, v2.42; wiki, read 2026-12-25): "each target eliminated refills the Ocucor's magazine" by 20%, "Critical
+  // Chance and Status Chance bonus increases up to 240% each, and is Additive to other crit chance and status chance mods" (60% per active
+  // tendril), "Reloading the weapon will reset the bonuses", "Reloaded ammo is taken from the Ocucor's ammo reserves" — engine "surge"
+  for (const m of M) if (m.en === "Sentient Surge") Object.assign(m, { eff: { surge: 0.6, surgeMag: 0.2 }, noCalc: false, unparsed: [], auto: false,
+    note: "에너지 힘줄 하나마다 치명타·상태이상 확률 +60%(4개면 +240%, 다른 모드와 합연산), 처치마다 탄창 20% 재충전 — 재장전하면 힘줄이 사라짐 (위키)" });
   // capacity drain at max rank and polarity (game data); riven: 18 at rank 8, polarity treated as matching any slot
   const DR = {}; for (const e of root.WF_MODS_ALL || []) if (e.d != null && !(e.en in DR)) DR[e.en] = [e.d, e.p, e.f, e.r];
   for (const m of M) if (DR[m.en]) { m.drain = DR[m.en][0]; m.pol = DR[m.en][1]; m.maxRank = DR[m.en][2]; m.rarity = DR[m.en][3]; }

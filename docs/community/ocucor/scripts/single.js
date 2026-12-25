@@ -1,0 +1,20 @@
+const { chromium } = require("playwright"); const path = require("path");
+(async () => { const b = await chromium.launch(); const pg = await b.newPage();
+  const S = { w: "ocucor", a: 0, f: { rivmode: "none" }, ab: [], abp: {}, mb: ["tenacious_bond", "reinforced_bond"], s: [] };
+  const h = Buffer.from(JSON.stringify(S)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  await pg.goto("file://" + path.resolve(process.env.WFREPO, "index.html") + "#s=" + h); await pg.waitForFunction(() => window.WF_APP && window.WF_APP.st.weapon && window.WF_APP.st.weapon.id === "ocucor");
+  const r = await pg.evaluate(() => { const A = window.WF_APP, E = window.WFEngine, w = A.st.weapon, M = (n) => window.WF_MODS.find((m) => m.en === n); const o = A.readOpts(); o.targets = E.targetsFor(o); A.st.results = { o };
+    const F = ["R", "Sentient Surge", "Galvanized Diffusion", "Magnetic Might", "Caustic Fortuity", "Lethal Torrent", "Galvanized Shot", "Primed Heated Charge"]; const X = M("Ruinous Extension") || null;
+    const obj = F.map((n) => n === "R" ? { id: "__riven" } : M(n)); const out = { pol: w.pol, xpol: w.xpol, sig: E.capacityPlan.toString().slice(0, 700) };
+    out.plan = E.capacityPlan(w, obj, X); out.x = X && [X.ko, X.drain, X.pol, X.exilus]; out.list = obj.map((m) => m.id === "__riven" ? "리벤 18" : m.ko + " " + m.drain + " " + m.pol);
+    const eff = (l) => A.parseRiven(l.map(([k, v]) => ({ k, v, inc: true }))).eff, ids = (l) => l.map((n) => n === "R" ? "__riven" : M(n).id), sc = (l, rv, p, a) => { const oo = Object.assign({}, o, p || {}); if (p) { oo.targets = null; oo.targets = E.targetsFor(oo); } const x = A.evalBuild(ids(l), null, a || "secondary_enervate", oo, rv ? eff(rv) : null); return x.score; };
+    const rv = [["ms", 148.1], ["viralm", 111.4], ["cd", 111.4]], base = sc(F, rv); out.base = base;
+    const single = { scenario: "single", killRamp: false }, s0 = sc(F, rv, single), L18 = ["Galvanized Diffusion", "R", "Primed Target Cracker", "Lethal Torrent", "Galvanized Shot", "Frostbite", "Creeping Bullseye", "Primed Heated Charge"], r18 = [["cd", 110], ["tox", 110]];
+    const show = (n, l, r2, a) => { const oo = Object.assign({}, o, single); oo.targets = null; oo.targets = E.targetsFor(oo); const x = A.evalBuild(ids(l), null, a, oo, eff(r2)); return [n, "단일 " + (x.score / s0).toFixed(3), "무리 " + (sc(l, r2, null, a) / base).toFixed(3), "cc " + x.cc.toFixed(2), Object.keys(x.share).join("+")]; };
+    out.x18 = [show("우리", F, rv, "secondary_enervate"), show("우리 + 그 리벤", F, r18, "secondary_enervate"), show("12-18", L18, r18, "cascadia_flare"), show("12-18 에너", L18, r18, "secondary_enervate"), show("12-18 불스아이→서지", L18.map((n) => n === "Creeping Bullseye" ? "Sentient Surge" : n), r18, "cascadia_flare"), show("12-18 최강 리벤", L18, rv, "cascadia_flare"), show("우리 플레어", F, rv, "cascadia_flare")];
+    const c = A.candidateMods(w, w.attacks[0], { aim: false, cast: false, boss: true }).filter((m) => !F.includes(m.en) && !m.exilus && !/^Kinbound/.test(m.en)); const l = [];
+    const o1 = Object.assign({}, o, single); o1.targets = null; o1.targets = E.targetsFor(o1); const ev = (t, oo) => A.evalBuild(ids(t), null, "secondary_enervate", oo, eff(rv)).score;
+    for (const m of c) for (let i = 0; i < 8; i++) { if (F[i] === "R") continue; const t = F.slice(); t[i] = m.en; const ms = t.filter((x) => x !== "R").map(M); if (ms.some((p, j) => ms.some((q, k) => k > j && E.clash(p, q)))) continue; const cr = ev(t, o) / base; if (cr < 0.85) continue; l.push([M(F[i]).ko + " → " + m.ko, "무리 " + cr.toFixed(3), +(ev(t, o1) / s0).toFixed(3)]); }
+    out.sw = l.sort((p, q) => q[2] - p[2]).slice(0, 12);
+    return out; });
+  console.log(JSON.stringify(r, null, 0).replace(/("plan"|"x"|"list"|"base"|"x18"|"sw"|"noRiv"|"comm"|"low"|"kin"|"spl"|"sig")/g, "\n$1")); await b.close(); })();
