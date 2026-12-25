@@ -1054,7 +1054,7 @@
   },
   "quote": "On impact with an enemy, the shot splits into 4 fragments that seek enemies within 20 meters at a 60 degree angle behind the struck enemy. Homing fragments have the same damage, critical stats, and status chance as the main projectile, and charge the alt-fire meter when striking enemies. | Multishot will increase the number of primary fire projectiles, and each additional projectile will also produce 4 fragments on hit. This means that 2 projectiles will produce 8 fragments, etc.",
   "url": "https://wiki.warframe.com/w/Noctua",
-  "handled": null,
+  "handled": "v2.43 CHAIN Noctua (4 fragments, full damage, crowd only; every fragment assumed to find another enemy)",
   "variants": null
  },
  {
@@ -1066,7 +1066,7 @@
   "numbers": {},
   "quote": "Adding Punch Through interferes with the primary fire's fragmenting behavior. While Punch Through is above 0, the projectile will not create page fragments on striking a target, and will only spawn page fragments if a second target is struck by the same projectile.",
   "url": "https://wiki.warframe.com/w/Noctua",
-  "handled": null,
+  "handled": "v2.43 chain.noPt: any punch through mod stops the fragments; infinite body punch through only on the alt fire",
   "variants": null
  },
  {
@@ -1085,7 +1085,7 @@
   },
   "quote": "Shots have a 45% critical chance, 3x critical multiplier,  45% status chance, 1.0 fire rate, infinite Punch Through against bodies, and 1.4 meter Punch Through against surfaces. | Requires a fully filled meter beneath the reticle in order to fire. The meter takes 60 seconds to completely recharge. Hitting enemies with the primary fire or page fragments reduces recharge time by 1 second per hit. Picking up secondary or universal ammo reduces recharge time by 10 seconds. | Alt-Fire projectile is unaffected by multishot bonuses.",
   "url": "https://wiki.warframe.com/w/Noctua",
-  "handled": null,
+  "handled": "v2.43 alt fire msLock (no multishot), infinite body punch through; the 60 s meter is not modelled (one-shot attack mode)",
   "variants": null
  },
  {
@@ -1099,7 +1099,7 @@
   },
   "quote": "Noctua also gains 50% Status Chance against enemies that have been fully scanned.",
   "url": "https://wiki.warframe.com/w/Noctua",
-  "handled": null,
+  "handled": "v2.43 ATK_RULES scanSc +50% status chance (additive, enemies assumed scanned)",
   "variants": null
  },
  {

@@ -1632,6 +1632,26 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     results.push({ name: "v2.42 오큐코어 힘줄 평균 (손 계산): 한 탄창에 0.5명 0.25개 · 1명 0.5개 · 10명 2.2개(모든 처치를 세면 3.2개) · 탄창이 안 비면 4개",
       ok: !r.err && !!r.avg && [0.25, 0.5, 2.2, 3.2, 4].every((v, i) => Math.abs(r.avg[i] - v) < 1e-9), detail: JSON.stringify(r.avg) });
   }
+  {
+    // v2.43 Noctua (wiki Noctua, read 2026-12-25): 4 page fragments of the full damage on other enemies, none with any punch through; +50% status
+    // chance on scanned enemies (additive); Galvanized Shot's kill bonus on a fixed 200 base; alt fire: infinite body punch through, no multishot
+    const r = await p.evaluate(() => {
+      const E = window.WFEngine, w = window.WF_WEAPONS.find((x) => x.id === "noctua"), M = (en) => window.WF_MODS.find((x) => x.en === en);
+      const ev = (l, p, a) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], killRamp: false }, p || {}); o.targets = E.targetsFor(o); return E.evaluate(w, w.attacks[a || 0], l.map(M), o); };
+      const K = (x) => Object.values(x.perF)[0].Keff, L = ["Hornet Strike", "Galvanized Diffusion", "Primed Target Cracker"], n = ev(L), s = ev(L.concat("Seeker")), g1 = ev(["Galvanized Shot"], { exStr: 1 }), g3 = ev(["Galvanized Shot"], { exStr: 3 });
+      // the arsenal of a real Noctua (screenshot 2026-12-25, strength 268%, both Bond mods up, no kills, nothing scanned)
+      const real = ev(["Galvanized Shot", "Galvanized Diffusion", "Primed Target Cracker", "Pistol Gambit", "Lethal Torrent", "Primed Heated Charge", "Frostbite", "Pistol Pestilence"], { exStr: 2.68, scanned: false, kills: false, elemOrder: ["heat", "cold", "tox"], ext: { frAdd: 0.6, cdFinalAdd: 1.2 } });
+      const tome = window.WF_MODS.filter((m) => /Canticle|Invocation/.test(m.en));
+      return { K: K(n), Ks: K(s), single: K(ev(L, { scenario: "single" })), sc: n.sc, sc0: ev(L, { scanned: false }).sc, g1: g1.gco / g1.ntypes, g3: g3.gco / g3.ntypes, alt: ev(["Galvanized Diffusion"], {}, 1).ms, altK: K(ev([], {}, 1)), norm: ev(["Galvanized Diffusion"]).ms,
+        real: [real.cc, real.cd, real.sc, real.ms, real.frRaw], tome: tome.length, tomeW: tome.every((m) => (m.weapons || []).includes("Noctua")), lohk: ev(L.concat("Lohk Canticle")).frRaw / n.frRaw, gaps: (w.gaps || []).length };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.43 녹투아: 맞힌 적 + 파편 4개 = 5명, 관통 모드(시커)를 끼우면 파편 없음, 적 한 명에게는 1명",
+      ok: !r.err && Math.abs(r.K - 5) < 1e-6 && r.Ks < 1.5 && Math.abs(r.single - 1) < 1e-6 && r.gaps === 0, detail: JSON.stringify([r.err, r.K, r.Ks, r.single, r.gaps]) });
+    results.push({ name: "v2.43 녹투아: 스캔 완료 적 상태이상 25% × (1 + 0.5) = 37.5%, 갈바나이즈드 샷 = 상태이상 종류마다 1.2 × 200 ÷ (250 × 위력), 알트는 멀티샷 1·몸통 관통",
+      ok: !r.err && Math.abs(r.sc - 0.375) < 1e-9 && Math.abs(r.sc0 - 0.25) < 1e-9 && Math.abs(r.g1 - 0.96) < 1e-6 && Math.abs(r.g3 - 0.32) < 1e-6 && r.alt === 1 && r.norm > 2 && r.altK > 1, detail: JSON.stringify([r.sc, r.sc0, r.g1, r.g3, r.alt, r.norm, r.altK]) });
+    results.push({ name: "v2.43 녹투아 게임 화면 대조: 치명타 66% · 5.4배, 상태이상 75%, 멀티샷 2.7, 연사 3.3 / 서책 모드 8개, 로크 캔티클 연사 +30%",
+      ok: !r.err && [0.66, 5.4, 0.75, 2.7, 3.3].every((v, i) => Math.abs(r.real[i] - v) < 1e-6) && r.tome === 8 && r.tomeW && Math.abs(r.lohk - 1.3) < 1e-6, detail: JSON.stringify([r.real, r.tome, r.lohk]) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
   if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }

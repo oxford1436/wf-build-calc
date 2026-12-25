@@ -81,7 +81,16 @@ CHAIN = {
     "Tenet Glaxion": {"Normal Attack": {"n": 3, "f": 0.5, "p": 1, "r": 8}},
     #  Basmu alt fire: "Each beam can chain up to 5 nearby enemies within 7 meters", "0.5^n times the main beam's damage"
     "Basmu": {"Held": {"n": 5, "f": 0.5, "p": 1, "r": 7}},
+    #  v2.43 Noctua primary (wiki Noctua, read 2026-12-25): "On impact with an enemy, the shot splits into 4 fragments that seek enemies within
+    #  20 meters at a 60 degree angle behind the struck enemy. Homing fragments have the same damage, critical stats, and status chance as the
+    #  main projectile"; "each additional projectile will also produce 4 fragments"; "While Punch Through is above 0, the projectile will not
+    #  create page fragments on striking a target" -> "noPt". Every fragment is counted as finding another enemy (p 1, an upper reading).
+    "Noctua": {"Normal Attack": {"n": 4, "f": 1, "p": 1, "r": 20, "noPt": True}},
 }
+# v2.43 other Noctua rules (same page). scanSc: "Noctua also gains 50% Status Chance against enemies that have been fully scanned", additive with
+# status mods (assumed scanned). gcoBase: Galvanized Shot's kill bonus "acts as if" the base damage were 200 (alt fire 2,500), whatever the
+# Ability Strength. msLock: "Alt-Fire projectile is unaffected by multishot bonuses".
+ATK_RULES = {"Noctua": {"Normal Attack": {"scanSc": 0.5, "gcoBase": 200}, "Active Attack": {"scanSc": 0.5, "gcoBase": 2500, "msLock": True}}}
 # v2.42 Ocucor tendrils (wiki Ocucor, read 2026-12-25): "Kills with this weapon releases an energy tendril … up to a maximum of 4 tendrils",
 # "Tendril base damage is the same as the primary beam. Tendrils can score critical hits and status effects independent of the primary beam",
 # "Tendrils homing in on the main beam's target are only cosmetic", "Tendrils disappear upon reloading or emptying the magazine"; patch 27.4:
@@ -295,9 +304,10 @@ def conv(w, typ):
                             at["incAmmo"] = ch
                 ch_ = CHAIN.get(name, {}).get(a["name"])
                 if ch_:
-                    at["chain"] = {k: ch_[k] for k in ("n", "f", "p", "r", "flat") if k in ch_}
+                    at["chain"] = {k: ch_[k] for k in ("n", "f", "p", "r", "flat", "noPt") if k in ch_}
                     if ch_.get("radius"): at["radius"] = ch_["radius"]
                     if ch_.get("ptNone"): at["ptLock"] = True
+                at.update(ATK_RULES.get(name, {}).get(a["name"], {}))
                 td_ = TENDRIL.get(name, {}).get(a["name"])
                 if td_: at["tendril"] = dict(td_)
                 if a["name"] in PT_NONE_ATK.get(name, ()):
@@ -696,7 +706,7 @@ for pid in ("tenet_arca_plasmor", "arca_plasmor"):
 # None = every non-explosion attack, a tuple = only attacks whose name contains one of these words
 INF_BODY_PT = {"Alternox": None, "Alternox Prime": None, "Arca Plasmor": None, "Tenet Arca Plasmor": None, "Coda Bassocyst": None,
                "Corufell": None, "Corufell Prime": None, "Cyanex": None, "Exergis": None, "Felarx": None, "Ignis": None, "Ignis Wraith": None,
-               "Lanka": None, "Nataruk": ("Charged", "Perfect"), "Nepheri": None, "Noctua": None, "Phantasma": None, "Phantasma Prime": None,
+               "Lanka": None, "Nataruk": ("Charged", "Perfect"), "Nepheri": None, "Noctua": ("Active",), "Phantasma": None, "Phantasma Prime": None,
                "Purgator 1": None, "Steflos": None, "Steflos Prime": None, "Stropha": None, "Tenet Agendus": None, "Verdilac": None}
 for w in weapons:
     if w.get("en") not in INF_BODY_PT: continue

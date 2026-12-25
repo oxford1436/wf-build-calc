@@ -1151,6 +1151,8 @@
       if (arc.eff) applyEff(a, arc.eff);
       if (arc.cond) for (const c of arc.cond) { const f = condScale(c, oo); if (f > 0) applyEff(a, c.eff, f); }
     }
+    const chainA = atk.chain && !(atk.chain.noPt && a.pt > 0) ? atk.chain : null;   // v2.43 Noctua: any punch through stops the page fragments
+    if (atk.scanSc && o.scanned !== false) a.sc += atk.scanSc;                       // v2.43 Noctua: +50% status chance on scanned enemies, additive with mods
     const tdF = atk.tendril ? (o._td ? o._td.f : 0) * atk.tendril.n : 0;      // v2.42 active Ocucor tendrils (average)
     if (tdF > 0 && a.surge > 0) { a.cc += a.surge * tdF; a.sc += a.surge * tdF; }
     if (arc && arc.energyMs) a.ms += Math.min(3.5, arc.energyMs * (o.maxEnergy || 300) / 100);
@@ -1165,7 +1167,11 @@
     const ex = weapon.exalted;
     if (ex) {
       const S = o.exStr || 1;
-      if (ex.mode === "base") exS = S;
+      if (ex.mode === "base") {
+        exS = S;
+        // v2.43 Noctua (wiki): Galvanized Shot's kill bonus is worked out on a fixed base damage, not on the Ability Strength one
+        if (atk.gcoBase) a.gco *= atk.gcoBase / Math.max(1, Object.values(atk.dmg).reduce((x, y) => x + y, 0) * S);
+      }
       else if (ex.mode === "bonus") a.dmg += (ex.k || 1.5) * S;
       else if (ex.mode === "mult") a.dmg += (ex.k || 1.25) * S - 1;
       if (ex.chain) exChain = 1 + ex.chain;                  // Peacemaker: +150% once a 20-shot chain is going (sustained fire)
@@ -1444,7 +1450,7 @@
       if (a.finalBurstMs > 0) finalMs = a.finalBurstMs * (rem || Math.min(bn, m)) / m;
     }
     let dmgb = a.dmg + burstAdd + (isHeavy ? a.heavy : 0) + (ext.dmgAdd || 0) + (tenno && o.tennoAdd ? tenno.dmg || 0 : 0) + (a.firstShot && atk.mag ? a.firstShot / Math.max(1, magShots(magCap(atk.mag))) : 0);
-    const msLock = a.msLock > 0;
+    const msLock = a.msLock > 0 || !!atk.msLock;
     // atk.noMs: a radial part the wiki says multishot doesn't multiply (one blast per trigger pull)
     // accuracy-lowering mods: fewer of the shots reach the enemy (see hitShare); the flat spread goes on the max deviation (wiki
     // examples), o.spreadFlatBoth also puts it on the min (not stated on the wiki)
@@ -1640,7 +1646,7 @@
       let encP = 0;
       if (arc && arc.encumber && !o._encOff) {
         const types = ["impact", "punct", "slash", "heat", "cold", "elec", "tox", "blast", "rad", "gas", "mag", "viral", "corr"];
-        const ch = o.scenario === "crowd" && atk.chain ? 1 + atk.chain.n * (atk.chain.p == null ? 1 : atk.chain.p) : 1;
+        const ch = o.scenario === "crowd" && chainA ? 1 + chainA.n * (chainA.p == null ? 1 : chainA.p) : 1;
         const tg = Math.max(1, o.scenario === "crowd" ? Math.min(N, K * ch + tdF) : 1), q = arc.encumber * (atk.forced && atk.forced.length ? 1 : Math.min(1, sc));
         encP = (1 - Math.pow(1 - q, Math.max(1, ms) * tg)) / tg / types.length;
         for (const t of types) procs[t] = (procs[t] || 0) + encP;
@@ -1917,7 +1923,7 @@
       }
     }
     // chaining / ricocheting shots (wiki Incarnon notes via convert.py CHAIN): hits that jump on from every enemy struck
-    if (best && atk.chain && o.scenario === "crowd" && N > 1) best.chain = atk.chain;
+    if (best && chainA && o.scenario === "crowd" && N > 1) best.chain = chainA;
     if (best && atk.killField) best.kfR = atk.killField.r;
     // ammo: seconds of continuous fire from a full load, and ammo packs needed per minute
     // Incarnon Form: its own pool (charges), untouched by mods and ammo efficiency; the form ends when it runs out

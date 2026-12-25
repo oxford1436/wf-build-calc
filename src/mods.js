@@ -454,8 +454,9 @@
   }
   const CLASS_OF = { "Primary Mod": "rifle", "Shotgun Mod": "shotgun", "Secondary Mod": "pistol", "Melee Mod": "melee" };
   const COMPAT = { Rifle: {}, PRIMARY: {}, "Assault Rifle": { notTypes: ["Sniper", "Bow", "Launcher"] }, Sniper: { types: ["Sniper"] }, Bow: { types: ["Bow"] },
-    Shotgun: {}, Pistol: {}, "Pistol (No Aoe)": {}, Melee: {}, "Thrown Melee": { req: "glaive" } };
-  const SKIP_COMPAT = new Set(["Tome", "Unique", "Daggers", "Dual Daggers", "Polearms", "Thrown", "Warframe"]);
+    Shotgun: {}, Pistol: {}, "Pistol (No Aoe)": {}, Melee: {}, "Thrown Melee": { req: "glaive" },
+    Tome: { weapons: ["Grimoire", "Noctua"] } };   // v2.43 canticles / invocations: both tomes take them (wiki Tome)
+  const SKIP_COMPAT = new Set(["Unique", "Daggers", "Dual Daggers", "Polearms", "Thrown", "Warframe"]);
   root.WF_PARSE_MOD = parseModText;
   for (const e of root.WF_MODS_ALL || []) {
     const bow2 = (e.s || []).some((t) => /x2 for Bows/i.test(t));
@@ -511,6 +512,8 @@
   // tendril), "Reloading the weapon will reset the bonuses", "Reloaded ammo is taken from the Ocucor's ammo reserves" — engine "surge"
   for (const m of M) if (m.en === "Sentient Surge") Object.assign(m, { eff: { surge: 0.6, surgeMag: 0.2 }, noCalc: false, unparsed: [], auto: false,
     note: "에너지 힘줄 하나마다 치명타·상태이상 확률 +60%(4개면 +240%, 다른 모드와 합연산), 처치마다 탄창 20% 재충전 — 재장전하면 힘줄이 사라짐 (위키)" });
+  // Lohk Canticle (tome exilus, v2.43): "Killing enemies grants Allies within Affinity Range +30% Fire Rate for 15s" (game data)
+  for (const m of M) if (m.en === "Lohk Canticle") Object.assign(m, { eff: {}, cond: [{ when: "kill", eff: { fr: 0.3 } }], noCalc: false, unparsed: [], auto: false, note: "처치 시 15초 동안 연사 +30% (서책 전용 익실러스)" });
   // capacity drain at max rank and polarity (game data); riven: 18 at rank 8, polarity treated as matching any slot
   const DR = {}; for (const e of root.WF_MODS_ALL || []) if (e.d != null && !(e.en in DR)) DR[e.en] = [e.d, e.p, e.f, e.r];
   for (const m of M) if (DR[m.en]) { m.drain = DR[m.en][0]; m.pol = DR[m.en][1]; m.maxRank = DR[m.en][2]; m.rarity = DR[m.en][3]; }
