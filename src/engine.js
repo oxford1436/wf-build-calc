@@ -595,7 +595,7 @@
     // per tendril). Fixed point from a cold start (0 tendrils): pack time → kills per second → how long the magazine lasts → average
     // tendrils over the kills of that magazine → pack time … A magazine that never runs dry keeps all 4.
     if (atk.tendril && o._td == null) {
-      const crowd = o.scenario === "crowd", on = o.kills && o.scenario !== "boss", run = (td, quick) => evaluate(weapon, atk, mods, Object.assign({}, o, { _td: td }, quick ? { layoutTTK: false } : {}), riven);
+      const crowd = o.scenario === "crowd", on = o.kills && o.scenario !== "boss", run = (td, quick) => evaluate(weapon, atk, mods, Object.assign({}, o, { _td: td }, quick ? { layoutTTK: false, _encT: 0, _encOff: true } : {}), riven);
       if (!on) return run({ f: 0, mag: 1 });
       if (!crowd) return run({ f: 1, mag: 1 });          // one target among others: the tendrils are up (bonus only — on the main target they are cosmetic)
       const N = Math.max(1, Math.round(o.crowdN || 12));
@@ -646,12 +646,12 @@
     }
     const arcD = o.arcane ? (root.WF_ARCANES || {})[o.arcane] : null;
     // v2.42 Secondary Encumber: its random statuses only count for as long as a target lives (before: as if every target were hit for the
-    // whole 6 s a status lasts). Pass 1 without them gives the mean time to kill over factions and levels, then two steps with it.
+    // whole 6 s a status lasts). Pass 1 without them (_encOff, cheap: 13 more status types make a pass 4x slower) gives the mean time to
+    // kill over factions and levels, pass 2 uses it — a little too long, so the arcane is not undersold.
     if (arcD && arcD.encumber && o._encT == null) {
       const life = (x) => { const ts = []; for (const f of o.factions || []) { const y0 = x && x.perF && x.perF[f]; if (y0) for (const y of [y0, y0.hi, y0.top]) if (y && y.ttk != null) ts.push(Math.min(60, y.ttk)); } return ts.length ? ts.reduce((q, t) => q + t, 0) / ts.length : 0; };
-      let r = null, T = 0;
-      for (let i = 0; i < 3; i++) { r = evaluate(weapon, atk, mods, Object.assign({}, o, { _encT: T }), riven); T = life(r); }
-      return r;
+      const T = life(evaluate(weapon, atk, mods, Object.assign({}, o, { _encT: 0, _encOff: true, layoutTTK: false }), riven));
+      return evaluate(weapon, atk, mods, Object.assign({}, o, { _encT: T }), riven);
     }
     if (arcD && arcD.debilitate && o._debilU == null) {
       const r0 = evaluate(weapon, atk, mods, Object.assign({}, o, { _debilU: 0 }), riven);
@@ -1638,7 +1638,7 @@
       // targets at the same time will only allow up to one proc for only one of the affected targets per instant" — explosions, beam chains
       // (Kuva Nukor) and multibeams (Ocucor) included. Before: 24% of every status effect on every target.
       let encP = 0;
-      if (arc && arc.encumber) {
+      if (arc && arc.encumber && !o._encOff) {
         const types = ["impact", "punct", "slash", "heat", "cold", "elec", "tox", "blast", "rad", "gas", "mag", "viral", "corr"];
         const ch = o.scenario === "crowd" && atk.chain ? 1 + atk.chain.n * (atk.chain.p == null ? 1 : atk.chain.p) : 1;
         const tg = Math.max(1, o.scenario === "crowd" ? Math.min(N, K * ch + tdF) : 1), q = arc.encumber * (atk.forced && atk.forced.length ? 1 : Math.min(1, sc));
