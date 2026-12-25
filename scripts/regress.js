@@ -7,8 +7,7 @@ const { chromium } = require("playwright");
 const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title=regress.js::" + String(m).slice(0, 1500).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")); };
 
 (async () => {
-  // the Warframe calculator fetches data/guides/*.json; Chromium blocks that on file:// pages without this flag (the site is https)
-  const b = await chromium.launch({ args: ["--allow-file-access-from-files"] });
+  const b = await chromium.launch();
   const ctx = await b.newContext();
   const p = await ctx.newPage();
   const errs = [];
@@ -1550,7 +1549,15 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     const block = (t, l) => `${t} Game [Info]: Server::LoadClient: Context objects:\n${t} Game [Info]: /Lotus/Levels/ClanDojo/DojoHall.level\n${l.map((x) => `${t} Game [Info]: /Lotus/${x}`).join("\r\n")}\n${t} Game [Info]: Level=/Lotus/Levels/Proc/Hub.lp\n`;
     const log = `0.084 Sys [Diag]: Current time: Fri Dec 25 10:12:27 2026 [UTC: Fri Dec 25 01:12:27 2026]\n3.1 Sys [Info]: Logged in PlayerNameXYZ (0123456789abcdef)\n${block("100.5", old)}${block("1000.5", ["Types/Friendly/Pets/PetAvatar", ...frame, ...gun, ...melee, ...rest])}1100.2 Script [Info]: PlayerNameXYZ /Lotus/Upgrades/Mods/Chat\n${block("1200.1", ["Types/Game/LotusGameRules"])}`;
     const pg = await ctx.newPage(); pg.on("pageerror", (e) => errs.push("log: " + e.message));
-    await pg.goto("file://" + HTML); await pg.waitForFunction(() => window.WF_APP && window.WFEngine);
+    // served over http like the real site: the Warframe calculator fetches data/guides/<id>.json, which browsers block on file:// pages
+    const GD = path.resolve(__dirname, "..", "data", "guides"), rd = require("fs").readFileSync;
+    const srv = require("http").createServer((q, a) => {
+      const g = /^\/data\/guides\/([a-z0-9_]+\.json)$/.exec(q.url);
+      try { const body = g ? rd(path.join(GD, g[1])) : q.url === "/" ? rd(HTML) : null; a.writeHead(body ? 200 : 404, { "Content-Type": g ? "application/json" : "text/html; charset=utf-8" }); a.end(body || ""); }
+      catch (e) { a.writeHead(404); a.end(); }
+    });
+    await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
+    await pg.goto(`http://127.0.0.1:${srv.address().port}/`); await pg.waitForFunction(() => window.WF_APP && window.WFEngine);
     const r = await pg.evaluate(async (text) => {
       const $ = (s) => document.querySelector(s), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
       if (!$("#loglist") || !window.WF_EELOG) return null;
@@ -1570,7 +1577,7 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
       drop("1.0 Game [Info]: Server::LoadClient: Context objects:\n1.0 Game [Info]: /Lotus/Types/Game/LotusGameRules\n"); await until(() => !row("Cyte-09")); out.none = $("#logmsg").innerText;
       return out;
     }, log);
-    await pg.close();
+    await pg.close(); srv.close();
     const g = r && r.gun, e = r && r.melee, J = (x) => JSON.stringify(x);
     results.push({ name: "v2.41 EE.log: 끌어다 놓으면 가장 최근 세팅의 주무기를 고르고, 거꾸로 적힌 모드를 1→8번 칸·익실러스·아케인에 채움",
       ok: !!r && g.w === "tenet_arca_plasmor" && g.n === "내 세팅" && J(g.m) === J(["갈바나이즈드 헬", "샷건 배러지", "코스틱 루이네이트", "프라임드 칠링 그래스프", "갈바나이즈드 새비", "크리티컬 디셀러레이션", "리벤 모드", "프라임드 래비지"]) && g.x === "갈바나이즈드 액셀러레이션" && g.a === "프라이머리 머시리스" && g.riv && r.rows === 3 && J(r.times) === J(["10:29", "10:14"]), detail: r ? J([g, r.rows, r.times]) : "기능 없음" });
