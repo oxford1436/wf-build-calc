@@ -1655,8 +1655,6 @@ self.onmessage = function (ev) {
     // this perk.") that is not on the Laetum or Felarx pages (read 2026-11-17); an Overframe author (720828) writes it has "zero
     // effect on acolytes", the most-voted guide (315005) uses the same build on Archons. Off stays the cautious default, on is shown.
     if (atk && o.scenario === "boss" && (((atk.evoEff || {}).nc > 0) || (atk.parts || []).some((q) => (q.evoEff || {}).nc > 0))) alts.push({ o: { ncBoss: true }, why: "디바우링·디바스테이팅 어트리션(비치명타 +2000%)이 보스에게 적용되는지 확인 안 됨 — 미적용(기본) / 적용" });
-    // v2.18 (independent review 2026-11-17): Blast explosions on death — whether the procs of the shot that kills count
-    if (atk && w.slot !== "melee" && o.scenario === "crowd") alts.push({ o: { blastKillShot: false }, key: "blastKill", why: "한 방에 죽은 적도 그 한 발의 폭발 상태이상으로 주변을 터뜨리는지 확인 안 됨 — 터뜨림(기본) / 먼저 맞아 폭발 중첩이 있던 적만" });
     // v2.40: the Corpus shield gate (Update 27.2) isn't repeated on the wiki's Shield page, only on others
     if (atk && (o.factions || []).includes("corpus") && !(o.hs >= 1)) alts.push({ o: { shieldGate: false }, key: "shieldGate", why: "코퍼스 실드가 깨지는 한 타는 남은 피해의 5%만 체력에 들어감(기본, 업데이트 27.2 패치 노트) / 모두 들어감 — 위키 실드 문서에는 적혀 있지 않음" });
     // v1.88: beam-end AoE on the struck enemy too (default) / only the AoE part removed — wiki weapon pages don't say

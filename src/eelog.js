@@ -29,6 +29,9 @@
     const out = [];
     let cur = null;
     for (const p of paths) {
+      // v2.44: after the player's own objects a hub's block can go on with a squad member's (another operator, warframe, weapons) — a second
+      // warframe is never the player's (seen in a real log, 2026-12-25)
+      if (N.f[p] && out.some((x) => x.kind === "frame")) break;
       const stance = /\/MeleeTrees\//.test(p), w = find(N.w, p), a = find(N.a, p);
       if (N.f[p] || w) out.push(cur = { kind: w ? "weapon" : "frame", slot: w ? w.slot : "f", en: w ? w.en : N.f[p], path: p, mods: [], arcanes: [] });
       else if (!cur && !ITEM.test(p)) continue;

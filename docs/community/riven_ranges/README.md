@@ -9,6 +9,7 @@ cd docs/community/riven_ranges/scripts && mkdir -p ../out
 node table.js laetum:riven laetum:none laetum:slots …   # weapons.js의 이름:부분. 무기 하나에 몇 초, 여러 개로 나눠 동시에
 python boar_table.py gen <폴더>                          # 보어 프라임 전용 모의실험 → 나온 파일 실행 → rank <폴더>
 node archgun_table.js kg ; node archgun_table.js maus ; python diplos_table.py
+for i in 0 1 2 3 4 5 6; do node arbucep_table.js find $i 7 & done; wait   # 이어서 pick 0~6, table 0~3 4, norv 0~3 4 (아르뷰셉 범용)
 python collect.py                                       # out/*.json → ../tables.json
 cd ../../../.. && python scripts/build_guide.py
 ```

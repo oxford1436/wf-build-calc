@@ -638,6 +638,11 @@ header.top p{flex-basis:100%}
  * Add an entry for every change: { v, date, title, items: [...] }. */
 (function (root) {
   root.WF_CHANGELOG = [
+    { v: "2.44", date: "2026-12-25", title: "세팅 불러오기: 다른 플레이어 세팅 제외, 폭발 규칙 확인",
+      items: [
+        "내 세팅 불러오기가 거점에서 같이 기록된 다른 플레이어의 워프레임과 무기까지 내 세팅으로 보여 주던 것을 고쳤습니다. 이제 내 워프레임과 내 무기만 나옵니다.",
+        "한 방에 죽은 적도 그 한 발의 폭발 상태이상으로 주변을 터뜨린다는 것을 위키에서 확인해, 결과의 '확인 안 됨' 안내를 뺐습니다. 계산 값은 그대로입니다.",
+      ] },
     { v: "2.43", date: "2026-12-25", title: "녹투아: 책장 파편 4개와 서책 모드",
       items: [
         "녹투아 기본 사격이 적에게 맞으면 파편 4개로 갈라져 20m 안의 다른 적을 때리는 것을 계산합니다. 파편은 본체와 피해·치명타·상태이상이 같습니다(위키). 관통 모드를 끼우면 파편이 나오지 않는 규칙도 넣었습니다.",
@@ -2428,10 +2433,9 @@ header.top p{flex-basis:100%}
         if (o.scenario === "crowd" && pbl > 0 && acc.blast > 0) {
           const unit = acc.blast / pbl;
           const shots = 1 + tHit * main.rate;
-          // v2.18 (independent review 2026-11-17, Laetum): the wiki sentence covers an enemy "afflicted with" stacks when it dies; that
-          // the Blast procs of the killing shot itself also go off is this model's reading, not a quoted rule. It decides whether a
-          // weapon that kills every pack enemy in one shot gets any chain from Blast at all, so o.blastKillShot = false gives the
-          // other end: only procs put on the enemy by earlier shots count (the app shows both, boundAlts).
+          // The Blast procs of the killing shot itself go off too: "Killing blows that inflict at least 1 Blast proc will still activate the full
+          // 5 meter, 300% damage explosion, even if the enemy had no blast stacks on them before" (wiki Blast Damage, read 2026-12-25; v2.18 had
+          // it as an unconfirmed reading). o.blastKillShot = false keeps the old lower bound: only procs from earlier shots count.
           const ks = o.blastKillShot === false ? 0 : 1;
           const onDeath = 1 - Math.exp(-pbl * Math.max(ks, tHit * main.rate));
           const nSt = Math.max(ks || 1e-9, Math.min(10, pbl * Math.min(shots - (ks ? 0 : 1), 1.5 * main.rate)));
@@ -4620,6 +4624,11 @@ header.top p{flex-basis:100%}
  * Add an entry for every change: { v, date, title, items: [...] }. */
 (function (root) {
   root.WF_CHANGELOG = [
+    { v: "2.44", date: "2026-12-25", title: "세팅 불러오기: 다른 플레이어 세팅 제외, 폭발 규칙 확인",
+      items: [
+        "내 세팅 불러오기가 거점에서 같이 기록된 다른 플레이어의 워프레임과 무기까지 내 세팅으로 보여 주던 것을 고쳤습니다. 이제 내 워프레임과 내 무기만 나옵니다.",
+        "한 방에 죽은 적도 그 한 발의 폭발 상태이상으로 주변을 터뜨린다는 것을 위키에서 확인해, 결과의 '확인 안 됨' 안내를 뺐습니다. 계산 값은 그대로입니다.",
+      ] },
     { v: "2.43", date: "2026-12-25", title: "녹투아: 책장 파편 4개와 서책 모드",
       items: [
         "녹투아 기본 사격이 적에게 맞으면 파편 4개로 갈라져 20m 안의 다른 적을 때리는 것을 계산합니다. 파편은 본체와 피해·치명타·상태이상이 같습니다(위키). 관통 모드를 끼우면 파편이 나오지 않는 규칙도 넣었습니다.",
@@ -6410,10 +6419,9 @@ header.top p{flex-basis:100%}
         if (o.scenario === "crowd" && pbl > 0 && acc.blast > 0) {
           const unit = acc.blast / pbl;
           const shots = 1 + tHit * main.rate;
-          // v2.18 (independent review 2026-11-17, Laetum): the wiki sentence covers an enemy "afflicted with" stacks when it dies; that
-          // the Blast procs of the killing shot itself also go off is this model's reading, not a quoted rule. It decides whether a
-          // weapon that kills every pack enemy in one shot gets any chain from Blast at all, so o.blastKillShot = false gives the
-          // other end: only procs put on the enemy by earlier shots count (the app shows both, boundAlts).
+          // The Blast procs of the killing shot itself go off too: "Killing blows that inflict at least 1 Blast proc will still activate the full
+          // 5 meter, 300% damage explosion, even if the enemy had no blast stacks on them before" (wiki Blast Damage, read 2026-12-25; v2.18 had
+          // it as an unconfirmed reading). o.blastKillShot = false keeps the old lower bound: only procs from earlier shots count.
           const ks = o.blastKillShot === false ? 0 : 1;
           const onDeath = 1 - Math.exp(-pbl * Math.max(ks, tHit * main.rate));
           const nSt = Math.max(ks || 1e-9, Math.min(10, pbl * Math.min(shots - (ks ? 0 : 1), 1.5 * main.rate)));
@@ -9325,6 +9333,9 @@ window.WF_GUIDE_META = {"ash": {"s": "strength", "en": "Ash", "t": "방어 무�
     const out = [];
     let cur = null;
     for (const p of paths) {
+      // v2.44: after the player's own objects a hub's block can go on with a squad member's (another operator, warframe, weapons) — a second
+      // warframe is never the player's (seen in a real log, 2026-12-25)
+      if (N.f[p] && out.some((x) => x.kind === "frame")) break;
       const stance = /\/MeleeTrees\//.test(p), w = find(N.w, p), a = find(N.a, p);
       if (N.f[p] || w) out.push(cur = { kind: w ? "weapon" : "frame", slot: w ? w.slot : "f", en: w ? w.en : N.f[p], path: p, mods: [], arcanes: [] });
       else if (!cur && !ITEM.test(p)) continue;
@@ -11605,8 +11616,6 @@ self.onmessage = function (ev) {
     // this perk.") that is not on the Laetum or Felarx pages (read 2026-11-17); an Overframe author (720828) writes it has "zero
     // effect on acolytes", the most-voted guide (315005) uses the same build on Archons. Off stays the cautious default, on is shown.
     if (atk && o.scenario === "boss" && (((atk.evoEff || {}).nc > 0) || (atk.parts || []).some((q) => (q.evoEff || {}).nc > 0))) alts.push({ o: { ncBoss: true }, why: "디바우링·디바스테이팅 어트리션(비치명타 +2000%)이 보스에게 적용되는지 확인 안 됨 — 미적용(기본) / 적용" });
-    // v2.18 (independent review 2026-11-17): Blast explosions on death — whether the procs of the shot that kills count
-    if (atk && w.slot !== "melee" && o.scenario === "crowd") alts.push({ o: { blastKillShot: false }, key: "blastKill", why: "한 방에 죽은 적도 그 한 발의 폭발 상태이상으로 주변을 터뜨리는지 확인 안 됨 — 터뜨림(기본) / 먼저 맞아 폭발 중첩이 있던 적만" });
     // v2.40: the Corpus shield gate (Update 27.2) isn't repeated on the wiki's Shield page, only on others
     if (atk && (o.factions || []).includes("corpus") && !(o.hs >= 1)) alts.push({ o: { shieldGate: false }, key: "shieldGate", why: "코퍼스 실드가 깨지는 한 타는 남은 피해의 5%만 체력에 들어감(기본, 업데이트 27.2 패치 노트) / 모두 들어감 — 위키 실드 문서에는 적혀 있지 않음" });
     // v1.88: beam-end AoE on the struck enemy too (default) / only the AoE part removed — wiki weapon pages don't say

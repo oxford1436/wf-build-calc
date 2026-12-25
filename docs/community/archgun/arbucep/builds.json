@@ -1,0 +1,5 @@
+{"머솔론 최강": {"w": "maus", "a": ["primary_overcharge", "cascadia_flare"], "ids": ["pdr","mc","cf","hb","at","ppm","pcr","pvc"]},
+ "아르뷰셉": {"w": "arb", "a": ["primary_compression", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","pcr","hys"]},
+ "아르뷰셉 머시리스": {"w": "arb", "a": ["primary_merciless", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","pcr","hys"]},
+ "아르뷰셉 부식": {"w": "arb", "a": ["primary_compression", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","pvc","peb"]},
+ "아르뷰셉 바이러스": {"w": "arb", "a": ["primary_compression", "secondary_enervate"], "ids": ["prb","pdr","at","hb","qr","pde","ppm","ccas"]}}

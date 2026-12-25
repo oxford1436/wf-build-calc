@@ -45,6 +45,15 @@ for k in ("kg", "maus", "diplos"):
     d = J(k + ".json"); t = lambda x: [x["r"], None, round(x["r"])]
     T[k] = {"w": d["w"], "cls": d["cls"], "scen": ["single"], "riv": d["riv"], "low": d["low"], "mid": d["mid"], "two": [[x["t"], x["r"]] for x in d["two"]], "alts": {a["k"]: {"low": a["low"], "none": t({"r": a["none"]}), "alts": [[x["k"]] + t(x) for x in a["alts"][:6]]} for a in d["alts"]},
         "neg": [[x["k"]] + t(x) for x in d["neg"]], "slots": [[s["slot"], s.get("drop"), [[y["ko"]] + t(y) for y in s["best"][:4] if y["r"] > 5]] for s in d["slots"]], "noRiven": [[y["ko"]] + t(y) for y in d["noRiven"][:3]]}
+# Arbucep (arbucep_table.js): general use, crowd = the seven crowd scenarios, tough = one boss
+P = [J(f"arbucep.tab{i}.json") for i in range(4)]; Q = [J(f"arbucep0.tab{i}.json") for i in range(4)]
+if all(P) and all(Q):
+    H = P[0]["head"]; t = lambda x: [x["r"]] + x["per"]; sl = lambda L: [[x["slot"], None, [[y["ko"]] + t(y) for y in x["best"]]] for x in L]
+    T["arbucep"] = {"w": H["w"], "cls": "archgun", "scen": ["crowd", "single"], "riv": H["riv"], "low": H["low"], "mid": H["mid"], "two": [[x["t"], x["r"]] for x in H["two"]], "three0": H["three0"],
+        "alts": {a["k"]: {"low": a["low"], "none": t(a["none"]), "alts": [[x["k"]] + t(x) for x in a["alts"]]} for a in P[1]["alts"]},
+        "neg": [[x["k"]] + t(x) + ([x["share"]] if "share" in x else []) for x in P[2]["neg"]], "slots": sl(P[3]["slots"]), "noRiven": [[y["ko"]] + t(y) for y in P[3]["noRiven"]]}
+    T["arbucep0"] = {"w": H["w"], "cls": "archgun", "scen": ["crowd", "single"], "slots": sl(sorted((x for q in Q for x in q["slots"]), key=lambda x: x["at"])),
+        "arc": "프라이머리 컴프레션 + 세컨더리 에너베이트", "arcs": [[y["ko"]] + t(y) for y in Q[0]["arcs"]][:3]}
 T["magistar"]["col"] = "내려찍기 피해"; T["kg"]["col"] = T["maus"]["col"] = "다리·본체 피해"; T["diplos"]["col"] = "실드 깎는 속도"
 for x in T["magistar"]["neg"]:   # README 후속 17-4: full slam cycle including the status that feeds Melee Exposure
     if x[0] in ("sc", "dur"): x[1] = x[3] = {"sc": 97, "dur": 96}[x[0]]

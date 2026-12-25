@@ -924,10 +924,9 @@
         if (o.scenario === "crowd" && pbl > 0 && acc.blast > 0) {
           const unit = acc.blast / pbl;
           const shots = 1 + tHit * main.rate;
-          // v2.18 (independent review 2026-11-17, Laetum): the wiki sentence covers an enemy "afflicted with" stacks when it dies; that
-          // the Blast procs of the killing shot itself also go off is this model's reading, not a quoted rule. It decides whether a
-          // weapon that kills every pack enemy in one shot gets any chain from Blast at all, so o.blastKillShot = false gives the
-          // other end: only procs put on the enemy by earlier shots count (the app shows both, boundAlts).
+          // The Blast procs of the killing shot itself go off too: "Killing blows that inflict at least 1 Blast proc will still activate the full
+          // 5 meter, 300% damage explosion, even if the enemy had no blast stacks on them before" (wiki Blast Damage, read 2026-12-25; v2.18 had
+          // it as an unconfirmed reading). o.blastKillShot = false keeps the old lower bound: only procs from earlier shots count.
           const ks = o.blastKillShot === false ? 0 : 1;
           const onDeath = 1 - Math.exp(-pbl * Math.max(ks, tHit * main.rate));
           const nSt = Math.max(ks || 1e-9, Math.min(10, pbl * Math.min(shots - (ks ? 0 : 1), 1.5 * main.rate)));

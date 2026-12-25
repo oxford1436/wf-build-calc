@@ -1545,9 +1545,11 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     const melee = [P("w", "Praedos"), ...m("Voltaic Strike", "Galvanized Elementalist", "Berserker Fury", "Blood Rush", "Galvanized Steel", "Primed Pressure Point"), U + "Melee/BrandNewMod", ...m("Weeping Wounds", "Sovereign Outcast", "Discipline's Merit")];
     const frame = [P("f", "Cyte-09"), ...m("Adaptation", AUG, "Transient Fortitude", "Umbral Intensify", "Natural Talent", "Narrow Minded", "Primed Flow", "Blind Rage", "Corrosive Projection", "Vigilante Pursuit"), P("a", "Arcane Fury")];
     const rest = ["Weapons/Tenno/Archwing/Primary/SomeArchGun/SomeArchGun", U + "Archwing/Rifle/SomeArchMod", P("a", "Primary Overcharge"), P("a", "Melee Influence"), "Types/Friendly/Pets/SomePetAgent", U + "Kubrow/SomePetMod", "Types/Items/MiscItems/Circuits"];
+    // a real log (2026-12-25) went on with another player's operator, warframe and weapons inside the same block
+    const other = ["Types/Friendly/Pets/OtherPet", P("f", "Wisp Prime"), ...m("Stretch", "Umbral Intensify"), P("w", "Kuva Zarr"), ...m("Serration", "Galvanized Chamber")];
     const old = [P("w", "Boar Prime"), ...m("Primed Ravage", "Galvanized Hell")];
     const block = (t, l) => `${t} Game [Info]: Server::LoadClient: Context objects:\n${t} Game [Info]: /Lotus/Levels/ClanDojo/DojoHall.level\n${l.map((x) => `${t} Game [Info]: /Lotus/${x}`).join("\r\n")}\n${t} Game [Info]: Level=/Lotus/Levels/Proc/Hub.lp\n`;
-    const log = `0.084 Sys [Diag]: Current time: Fri Dec 25 10:12:27 2026 [UTC: Fri Dec 25 01:12:27 2026]\n3.1 Sys [Info]: Logged in PlayerNameXYZ (0123456789abcdef)\n${block("100.5", old)}${block("1000.5", ["Types/Friendly/Pets/PetAvatar", ...frame, ...gun, ...melee, ...rest])}1100.2 Script [Info]: PlayerNameXYZ /Lotus/Upgrades/Mods/Chat\n${block("1200.1", ["Types/Game/LotusGameRules"])}`;
+    const log = `0.084 Sys [Diag]: Current time: Fri Dec 25 10:12:27 2026 [UTC: Fri Dec 25 01:12:27 2026]\n3.1 Sys [Info]: Logged in PlayerNameXYZ (0123456789abcdef)\n${block("100.5", old)}${block("1000.5", ["Types/Friendly/Pets/PetAvatar", ...frame, ...gun, ...melee, ...rest, ...other])}1100.2 Script [Info]: PlayerNameXYZ /Lotus/Upgrades/Mods/Chat\n${block("1200.1", ["Types/Game/LotusGameRules"])}`;
     const pg = await ctx.newPage(); pg.on("pageerror", (e) => errs.push("log: " + e.message));
     // served over http like the real site: the Warframe calculator fetches data/guides/<id>.json, which browsers block on file:// pages
     const GD = path.resolve(__dirname, "..", "data", "guides"), rd = require("fs").readFileSync;
@@ -1568,6 +1570,7 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
       const out = {};
       drop(text); await until(() => row("프레이도스")); await wait(50);
       out.gun = set(); out.rows = document.querySelectorAll(".logrow").length; out.times = [...document.querySelectorAll("#logpick option")].map((x) => x.textContent.slice(0, 5));
+      out.other = ["위습", "쿠바 자르"].filter((k) => row(k));
       out.leak = document.documentElement.innerHTML.includes("PlayerNameXYZ") || JSON.stringify(Object.values(localStorage)).includes("PlayerNameXYZ");
       const k = $("#sets .crk"), v = $("#sets .crv"); k.value = "ms"; k.dispatchEvent(new Event("change")); v.value = "90"; v.dispatchEvent(new Event("input"));
       row("프레이도스").querySelector("[data-log]").click(); await wait(50); out.melee = set();
@@ -1581,6 +1584,7 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     const g = r && r.gun, e = r && r.melee, J = (x) => JSON.stringify(x);
     results.push({ name: "v2.41 EE.log: 끌어다 놓으면 가장 최근 세팅의 주무기를 고르고, 거꾸로 적힌 모드를 1→8번 칸·익실러스·아케인에 채움",
       ok: !!r && g.w === "tenet_arca_plasmor" && g.n === "내 세팅" && J(g.m) === J(["갈바나이즈드 헬", "샷건 배러지", "코스틱 루이네이트", "프라임드 칠링 그래스프", "갈바나이즈드 새비", "크리티컬 디셀러레이션", "리벤 모드", "프라임드 래비지"]) && g.x === "갈바나이즈드 액셀러레이션" && g.a === "프라이머리 머시리스" && g.riv && r.rows === 3 && J(r.times) === J(["10:29", "10:14"]), detail: r ? J([g, r.rows, r.times]) : "기능 없음" });
+    results.push({ name: "v2.44 EE.log: 같은 묶음 뒤에 이어지는 다른 플레이어의 워프레임·무기는 읽지 않음", ok: !!r && J(r.other) === "[]" && r.rows === 3, detail: r ? J([r.other, r.rows]) : "기능 없음" });
     results.push({ name: "v2.41 EE.log: 근접은 스탠스를 빼고 그 뒤를 익실러스로, 이름표에 없는 모드는 칸을 비우고 알림",
       ok: !!r && e.w === "praedos" && J(e.m) === J(["위핑 운즈", "", "프라임드 프레셔 포인트", "갈바나이즈드 스틸", "블러드 러쉬", "버서커 퓨리", "갈바나이즈드 엘리멘탈리스트", "볼택 스트라이크"]) && e.x === "디시플린즈 메리트" && e.a === "밀리 인플루언스" && !e.riv && /BrandNewMod/.test(e.msg), detail: r ? J(e) : "기능 없음" });
     results.push({ name: "v2.41 EE.log: 리벤 수치는 무기별로 기억했다가 다시 채우고, 로그 속 플레이어 이름은 화면·저장소에 남지 않음",

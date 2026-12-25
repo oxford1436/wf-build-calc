@@ -1,0 +1,35 @@
+// Arbucep, one build for every use (../../archgun/arbucep/multi.js): riven target and tables. node arbucep_table.js find <part> <parts> | pick | table <part> <parts> | norv <part> <parts>  -> out/arbucep.*.json
+const path = require("path"), fs = require("fs"), { B, X } = require("../../archgun/arbucep/final.js"), D = require("../../../../data/riven_stats.json"), OUT = path.join(__dirname, "../out");
+const { W, AM, ARC, arcane, okG, SET, score } = X, CI = D.cls.indexOf("archgun"), A = arcane(...B["아르뷰셉"][1]), IDS = B["아르뷰셉"][2].split(",");
+const MAP = { dmg: "dmg", ms: "ms", cc: "cc", cd: "cd", heat: "heat", cold: "cold", elec: "elec", tox: "tox", sc: "sc", dur: "dur", fr: "fr", reload: "reload", mag: "mag", fac_g: "fac_g", fac_c: "fac_c", fac_i: "fac_i", viralm: "viralm", corrm: "corrm", gasm: "gasm", radm: "radm", blastm: "blastm", magm: "magm", ammoeff: "ammoEff" };
+const val = (k, f, side, r) => D.stats[k].base[CI] / 100 * D.disposition * D.form[f][side] * r, P = (ks, f = "3+1", r = 1.1) => ks.map((k) => [k, val(k, f, "pos", r)]);
+const setR = (l) => { const eff = {}; for (const [k, v] of l) if (MAP[k]) eff[MAP[k]] = v; AM.riv = Object.assign({}, AM.hb, { id: "riv", ko: "리벤", en: "Riven", eff, group: null }); };
+const S = (ids, l) => { if (l) setR(l); return score(W.arb, ids, A); }, withR = (i, ids = IDS) => ids.map((x, j) => j === i ? "riv" : x), POOL = Object.keys(AM).filter((i) => i !== "qd" && i !== "riv");
+const two = (r, g) => { let c = 0, w = 0; for (const k in SET) if (!SET[k][1].boss) { c += SET[k][0] * Math.log(r.per[k] / g.per[k]); w += SET[k][0]; } return { r: +(100 * r.v / g.v).toFixed(1), per: [Math.round(100 * Math.exp(c / w)), Math.round(100 * r.per["보스 위습"] / g.per["보스 위습"])] }; };
+const POS = Object.keys(D.stats).filter((k) => MAP[k] && !D.stats[k].negOnly), splice = (k) => !!D.stats[k].need, [, , cmd, pt = 0, ps = 1] = process.argv;
+if (cmd === "find") {   // triples of the 11 best single options, riven in one of the three slots that lose least
+  const base = S(IDS).v, sl = IDS.map((x, i) => [i, S(withR(i), P(["cd", "dmg", "fr"])).v]).sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);
+  const one = POS.map((k) => [k, Math.max(...sl.map((i) => S(withR(i), P([k])).v))]).sort((a, b) => b[1] - a[1]), keep = one.slice(0, 11).map((x) => x[0]), T = [];
+  for (let a = 0; a < 11; a++) for (let b = a + 1; b < 11; b++) for (let c = b + 1; c < 11; c++) { const t = [keep[a], keep[b], keep[c]]; if (t.filter(splice).length <= 1) T.push(t); }
+  const rows = T.filter((_, i) => i % +ps === +pt).map((t) => sl.map((i) => ({ t, i, v: S(withR(i), P(t)).v / base })).sort((a, b) => b.v - a.v)[0]).sort((a, b) => b.v - a.v).slice(0, 8);
+  fs.writeFileSync(path.join(OUT, `arbucep.find${pt}.json`), JSON.stringify({ one: one.map(([k, v]) => [k, +(v / base).toFixed(3)]), sl: sl.map((i) => IDS[i]), rows })); console.log(pt, T.length, sl.map((i) => IDS[i]).join(), rows.slice(0, 4).map((x) => x.t.join("+") + "@" + IDS[x.i] + " " + x.v.toFixed(3)).join(" | "));
+}
+if (cmd === "pick") {   // the other seven mods fitted again for the best triples: node arbucep_table.js pick <n> — triple number n of all parts
+  const all = fs.readdirSync(OUT).filter((f) => /^arbucep\.find\d/.test(f)).flatMap((f) => JSON.parse(fs.readFileSync(path.join(OUT, f))).rows).sort((a, b) => b.v - a.v), x = all[+pt], base = S(IDS).v; let cur = withR(x.i), v = S(cur, P(x.t)).v;
+  for (;;) { let b = null; for (let i = 0; i < 8; i++) if (cur[i] !== "riv") for (const c of POOL) { if (cur.includes(c)) continue; const t = cur.slice(); t[i] = c; if (!okG(t)) continue; const z = S(t).v; if (z > v * 1.00001 && (!b || z > b.v)) b = { t, v: z }; } if (!b) break; cur = b.t; v = b.v; }
+  fs.writeFileSync(path.join(OUT, `arbucep.pick${pt}.json`), JSON.stringify({ t: x.t, ids: cur, v: v / base })); console.log(pt, x.t.join("+"), (v / base).toFixed(3), cur.join());
+}
+if (cmd === "table") {
+  const best = fs.readdirSync(OUT).filter((f) => /^arbucep\.pick\d/.test(f)).map((f) => JSON.parse(fs.readFileSync(path.join(OUT, f)))).sort((a, b) => b.v - a.v)[0], T = best.t, L = best.ids, g = S(L, P(T)), rel = (l, ids = L) => two(S(ids, l), g), mine = (i) => i % +ps === +pt, o = {};
+  if (mine(0)) { o.head = { key: "arbucep", w: "아르뷰셉", cls: "archgun", riv: T, mods: L.map((i) => i === "riv" ? "리벤" : AM[i].ko), gain: best.v, low: rel(P(T, "3+1", 0.9)).r, mid: rel(P(T, "3+1", 1)).r, two: T.map((k) => { const t = T.filter((x) => x !== k); return { t, r: rel(P(t, "2+1")).r }; }).sort((a, b) => b.r - a.r), three0: rel(P(T, "3+0")).r }; setR(P(T)); }
+  if (mine(1)) o.alts = T.map((k) => { const rest = T.filter((x) => x !== k), sp = rest.some(splice); return { k, low: rel(P(rest).concat(P([k], "3+1", 0.9))).r, none: rel(P(rest)), alts: POS.filter((x) => !T.includes(x) && !(sp && splice(x))).map((x) => Object.assign({ k: x }, rel(P(rest.concat([x]))))).sort((a, b) => b.r - a.r).slice(0, 6) }; });
+  if (mine(2)) o.neg = ["dmg", "ms", "cc", "cd", "fr", "sc", "dur", "reload", "mag", "fac_g", "fac_c", "fac_i"].filter((k) => !T.includes(k)).map((k) => Object.assign({ k }, rel(P(T).concat([[k, -val(k, "3+1", "neg", 1.1)]])))).concat(["impact", "punct", "slash"].map((k) => ({ k, r: 100, per: [100, 100], share: 0 })), ["x_zoom", "x_recoil"].map((k) => ({ k, r: 100, per: [100, 100] }))).sort((a, b) => b.r - a.r);
+  if (mine(3)) { setR(P(T)); o.slots = L.filter((i) => i !== "riv").map((m) => { const at = L.indexOf(m), sub = POOL.filter((c) => !L.includes(c)).map((c) => L.map((x, j) => j === at ? c : x)).filter(okG); return { slot: AM[m].ko, drop: null, best: sub.map((t) => Object.assign({ ko: AM[t[at]].ko }, two(S(t), g))).sort((a, b) => b.r - a.r).slice(0, 4) }; }); const at = L.indexOf("riv"); o.noRiven = POOL.filter((c) => !L.includes(c)).map((c) => L.map((x, j) => j === at ? c : x)).filter(okG).map((t) => Object.assign({ ko: AM[t[at]].ko }, two(S(t), g))).sort((a, b) => b.r - a.r).slice(0, 3); }
+  fs.writeFileSync(path.join(OUT, `arbucep.tab${pt}.json`), JSON.stringify(o)); console.log(JSON.stringify(o).slice(0, 2500));
+}
+if (cmd === "norv") {   // the build without a riven: best replacement of every slot, and the arcanes
+  const g = S(IDS), o = { slots: [], arcs: [] };
+  IDS.forEach((m, at) => { if (at % +ps !== +pt) return; const sub = POOL.filter((c) => !IDS.includes(c)).map((c) => IDS.map((x, j) => j === at ? c : x)).filter(okG); o.slots.push({ at, slot: AM[m].ko, drop: null, best: sub.map((t) => Object.assign({ ko: AM[t[at]].ko }, two(S(t), g))).sort((a, b) => b.r - a.r).slice(0, 4) }); });
+  if (+pt === 0) o.arcs = [["primary_overcharge", "secondary_enervate"], ["primary_merciless", "secondary_enervate"], ["primary_plated_round", "secondary_enervate"], ["primary_compression", "secondary_merciless"]].map(([p, q]) => { const a = arcane(p, q); return Object.assign({ ko: ARC[a].ko }, two(score(W.arb, IDS, a), g)); }).sort((a, b) => b.r - a.r);
+  fs.writeFileSync(path.join(OUT, `arbucep0.tab${pt}.json`), JSON.stringify(o)); console.log(JSON.stringify(o.arcs));
+}
