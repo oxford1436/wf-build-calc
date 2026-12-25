@@ -1,5 +1,5 @@
 name: Community builds check
-# Free nightly check (no AI): rebuild, run the regression tests, and re-test every community build in
+# Free nightly check (no AI): fetch the latest data, rebuild, run the regression tests, and re-test every community build in
 # docs/community/builds against the current calculator. The research runs read docs/community/report.md first.
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["docs/community/builds/**", "src/**", "scripts/community_check.js", "scripts/regress.js"]
+    paths: ["docs/community/builds/**", "src/**", "scripts/community_check.js", "scripts/regress.js", ".github/workflows/community-check.yml"]
 permissions:
   contents: write
 jobs:
@@ -19,6 +19,9 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v5
         with: { node-version: "20" }
+      # data/raw in the repo is an old copy: without this step new weapons and mods are missing from the test page
+      - name: Fetch latest data
+        run: bash scripts/fetch_data.sh data/raw
       - name: Build page
         run: bash scripts/build.sh
       - name: Install Playwright
