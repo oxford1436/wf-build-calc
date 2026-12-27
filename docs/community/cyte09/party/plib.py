@@ -9,7 +9,7 @@ V5={"sh%d"%i:"v_elec" for i in range(5)}|{"tau%d"%i:True for i in range(5)}
 def build(code,arc,fr,cl,riv=RU,ae=0):
     ks=code.split("+"); m=[cl if N[k] is None else N[k] for k in ks]
     mag=round(20*(1+sum(MAG.get(k,0) for k in ks))/(1-ae))
-    return {"n":code+"|"+arc,"mods":m,"arcane":{"M":"primary_merciless","O":"primary_overcharge","B":"primary_blight"}[arc],"rivStats":riv,"meta":{"mag":mag,"fac":(1.55 if "CL" in ks else 1)+fr.get("ro",0),"xh":.25*fr["st"],"final":fr.get("fin",1),"strip":fr.get("strip",0)}}
+    return {"n":code+"|"+arc,"mods":m,"arcane":{"M":"primary_merciless","O":"primary_overcharge","B":"primary_blight","N":""}[arc],"rivStats":riv,"meta":{"mag":mag,"fac":(1.55 if "CL" in ks else 1)+fr.get("ro",0),"xh":.25*fr["st"],"final":fr.get("fin",1),"strip":fr.get("strip",0)}}
 # Wisp ally: Haste pod at 800%, Brightbonnet hit by Arbucep (+200% strength)
 def frame(own=2.98,gp=.25,mush=2.0,pod=8.0,hel="Nourish",rise=True,energy=655,sh=V5,ex=None,strip=0,fin=None,pd=0):
     st=own+gp+mush+pd; e={"frAdd":.3*pod}; el={}
