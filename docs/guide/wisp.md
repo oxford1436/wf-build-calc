@@ -2,7 +2,7 @@
 title: 위습 프라임 (위력 극한)
 group: 워프레임
 order: 2
-date: 2026-12-27
+date: 2026-12-28
 state: 완성
 summary: 레저부아 설치 위력 904% 확인. 지속 128%·거리 145% 유지
 keywords: Wisp 레저부아 모트 버섯 브라이트보닛 아르뷰셉 벨리코스
@@ -49,6 +49,7 @@ keywords: Wisp 레저부아 모트 버섯 브라이트보닛 아르뷰셉 벨리
 아마르 헤이트리드 -> 어댑테이션 | 자주 죽을 때
 아케인 벨리코스 -> 몰트 비거 | 벨리코스가 없을 때. 다음 시전 위력 +45
 파워 드리프트 -> 코액션 드리프트 | [위력 −15 · 오라 +15%] 파워 도네이션을 낀 아군이 2명 이상일 때만 설치 위력이 같거나 높음. 아래 표
+움브랄 인텐시파이 -> 아콘 인텐시파이 | [켜진 10초 위력 +16 · 꺼지면 −14] 체력이 실제로 회복돼야 켜짐. 늘 켜진 움브랄이 나음. 참고의 설명
 파워 드리프트 -> 퓨즈드 레저부아 | 세팔론 수다 증강. 설치 위력 약 851로 모트 세 가지를 한 번에 받음
 모멘터스 본드 -> 듀플렉스 본드 | 동반자 팬저 불파파일라. 에너지 오브가 더 나옴
 ```
@@ -71,4 +72,10 @@ keywords: Wisp 레저부아 모트 버섯 브라이트보닛 아르뷰셉 벨리
 - 여러 번 맞아도 중첩되지 않고 가장 강한 것 하나만 적용됩니다.
 - 누가 버섯을 밟고 튀어 오르면 강화가 풀립니다.
 
-출처: [위키 Brightbonnet](https://wiki.warframe.com/w/Brightbonnet) · [위키 Arbucep](https://wiki.warframe.com/w/Arbucep) · [위키 Coaction Drift](https://wiki.warframe.com/w/Coaction_Drift) · [위키 Growing Power](https://wiki.warframe.com/w/Growing_Power) · [아카라이브 실측](https://arca.live/b/warframe/181253949) · 저장소 docs/community/wisp/README.md
+### 바이탈리티 모트와 아콘 인텐시파이
+- 바이탈리티 모트는 아콘 인텐시파이의 추가 위력 +30%(10초)를 켭니다. 최대 체력 증가와 초당 회복 둘 다 해당합니다.
+- 레저부아를 까는 순간이 아니라 **모트를 받아 체력이 실제로 회복될 때** 켜집니다.
+- 켜져 있는 10초 동안은 다시 회복해도 시간이 늘지 않고, 끝난 뒤 새로 회복해야 다시 켜집니다.
+- 레저부아는 깔 때의 위력으로 고정되므로, 효과를 켠 그 레저부아에는 +30%가 들어가지 않습니다. 10초 안에 다음 것을 깔아야 합니다.
+
+출처: [위키 Archon Intensify](https://wiki.warframe.com/w/Archon_Intensify) · [위키 Reservoirs](https://wiki.warframe.com/w/Reservoirs) · [위키 Brightbonnet](https://wiki.warframe.com/w/Brightbonnet) · [위키 Arbucep](https://wiki.warframe.com/w/Arbucep) · [위키 Coaction Drift](https://wiki.warframe.com/w/Coaction_Drift) · [위키 Growing Power](https://wiki.warframe.com/w/Growing_Power) · [아카라이브 실측](https://arca.live/b/warframe/181253949) · 저장소 docs/community/wisp/README.md
