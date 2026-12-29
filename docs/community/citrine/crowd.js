@@ -30,8 +30,8 @@ function sim(B,fac,lvl,seed,o={}){
    for(const k of new Set(e.st.map(s=>s.k))){let c=0,m=0;for(const s of e.st)if(s.k===k){c+=s.n;m+=s.n*s.m;}N[k]=Math.min(100,Math.floor(c/2));if(DM[k])S+=m/c;}
    for(const g of en)if(g.a&&D(g,e)<=9)for(const k in N)if(N[k]>0)put(g,k,N[k],DM[k]?S:0,0,6,1);}};
  // 젬 광선: 화염·냉기·전기·독 1,000씩
- const gem=e=>{if(!e.a||!B.gem)return;const m=1000*str*Fp;for(const k of ['heat','cold','elec','tox']){hurt(e,m,k,1);put(e,k,1,m,1,Lg);}if(B.corr)put(e,'corr',1,0,1,Lg);};
- let motes=7;const mote=e=>{if(!B.jade||motes<1)return;motes--;const m=500*str;for(const g of en)if(g.a&&D(g,e)<=4){hurt(g,m,'heat',1);put(g,'heat',n(B.jsc)+(B.vital?1:0),m,1,Lg);}};
+ const gem=e=>{if(!e.a||!B.gem)return;const m=1000*str*Fp;for(const k of ['heat','cold','elec','tox']){hurt(e,m,k,1);put(e,k,1,m,1,Lg);if(B.j4)mote(e);}if(B.corr)put(e,'corr',1,0,1,Lg);};
+ let motes=7;const mote=e=>{if(!B.jade||motes<1)return;motes--;const m=500*str*(B.jcr||1);for(const g of en)if(g.a&&D(g,e)<=4){hurt(g,m,'heat',1);put(g,'heat',n(B.jsc)+(B.vital?1:0),m,1,Lg);}};
  const W=B.w,pos={x:0,y:0};let cd=0,sp=null,next=0,tgt=null,fb=0,beam=0,gun=0,xb=0;
  const bite=(e,mul,w=0)=>{const ty=types(e),base=W.base*(1+W.dmg+W.cull*ty)*(1+(W.co||0)*ty)*mul,cr=1+(W.cc)*(W.cd-1)*1;
   let tot=0;for(const k in W.el)tot+=W.el[k];
@@ -43,17 +43,17 @@ function sim(B,fac,lvl,seed,o={}){
   if(!tgt||!tgt.a){tgt=null;let b=1e9;for(const e of en)if(e.a){const d=D(e,pos);if(d<b){b=d;tgt=e;}}}
   if(!tgt)break;
   const d=D(tgt,pos),rg=W.rng||2;if(d>rg){const s=Math.min(d-rg*.75,(B.spd||8)*dt);pos.x+=(tgt.x-pos.x)/d*s;pos.y+=(tgt.y-pos.y)/d*s;next=Math.max(next,t);}
-  else if(t>=next){next=t+(W.rng?dt:(B.gap||1));const e=tgt;for(let i=W.rng?n(W.as*dt):1;i-->0;)bite(e,1);if(beam<=0){beam=.4;gem(e);e.gm=1;mote(e);}
+  else if(t>=next){next=t+(W.rng?dt:(B.gap||1));const e=tgt;for(let i=W.rng?n(W.as*dt):1;i-->0;)bite(e,1);if(beam<=0){beam=.4;gem(e);e.gm=1;if(!B.j4)mote(e);}
    if(B.clones){const al=en.filter(x=>x.a);for(let i=0;i<B.clones&&al.length;i++)bite(al[(i+1)%al.length],1,2);}}
   if(B.spark){if(!sp&&cd<=0){sp={x:pos.x,y:pos.y,h:0,e:null,tk:0};cd=10;}
    if(sp){sp.tk-=dt;if(!sp.e||!sp.e.a||sp.at){const al=en.filter(x=>x.a&&x!==sp.e);let b=1e9,g=null;for(const e of al){const z=D(e,sp);if(z<b&&z<=30){b=z;g=e;}}g=g||(sp.e&&sp.e.a?sp.e:null);if(!g){sp=null;}else{sp.e=g;sp.at=0;sp.w=.4;sp.h++;}}
     if(sp){const z=D(sp.e,sp),s=Math.min(z,12*dt);if(z>.1){sp.x+=(sp.e.x-sp.x)/z*s;sp.y+=(sp.e.y-sp.y)/z*s;}if(z<1){sp.w-=dt;if(sp.w<=0)sp.at=1;}
-     const tag=(r)=>{for(const e of en)if(e.a&&D(e,sp)<=r){hurt(e,300*Fc,'elec',0);if(B.mani)for(const k in W.el)put(e,k,1,1,0,6);}};
+     const tag=(r)=>{for(const e of en)if(e.a&&D(e,sp)<=r){hurt(e,300*Fc,'elec',0);if(B.mani)for(const k in W.el)put(e,k,1,1,0,6);if(B.sgem&&beam<=0){beam=.4;gem(e);e.gm=1;}}};
      if(sp.tk<=0){sp.tk=.5;tag(3);}if(sp.h>=8){tag(10);sp=null;}}}}
   // 시트린 1번: 3초마다 가까운 적 최대 7명 (오브와 젬 광선)
-  if(B.fb){fb-=dt;if(fb<=0){fb=B.fb;const al=en.filter(x=>x.a).sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y)).slice(0,7);for(const e of al){hurt(e,500*str*Fp,'slash',1);gem(e);e.gm=1;mote(e);}}}
+  if(B.fb){fb-=dt;if(fb<=0){fb=B.fb;const al=en.filter(x=>x.a).sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y)).slice(0,7);for(const e of al){hurt(e,500*str*Fp,'slash',1);gem(e);e.gm=1;if(!B.j4)mote(e);}}}
   // 시트린 사격: 0.4초마다 젬 광선 1줄 + 티끌 1개 (총 자체 피해는 넣지 않음)
-  if(B.gun){gun-=dt;if(gun<=0){gun=.4;const al=en.filter(x=>x.a);if(al.length){const e=al[Math.floor(R()*al.length)];gem(e);e.gm=1;mote(e);}}}
+  if(B.gun){gun-=dt;if(gun<=0){gun=.4;const al=en.filter(x=>x.a);if(al.length){const e=al[Math.floor(R()*al.length)];gem(e);e.gm=1;if(!B.j4)mote(e);}}}
   for(const e of en){if(!e.a)continue;e.st=e.st.filter(s=>s.e>t);const h=e.st.some(s=>s.k==='heat');e.h=h;if(!h)e.own=null;
    const ds=[];for(const s of e.st)if(DM[s.k]){const F=(s.k==='heat'?e.own:s.w)!==1?Fc:Fp;ds.push([s.n*s.m*DM[s.k]*F*s.b*dt,s.k,s.k==='heat'?e.own:s.w]);}
    ds.sort(()=>R()-.5);for(const [x,k,w] of ds)if(e.a){hurt(e,x,k,w,k==='slash');if(k==='elec')for(const g of en)if(g.a&&g!==e&&D(g,e)<=3)hurt(g,x,k,w);}}

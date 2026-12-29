@@ -89,5 +89,17 @@
 - 휴라스가 버티는 양: 체력 560 ÷ (1 − 방어력 300의 감소 50%) + 실드 490 = 1,610. [Primed Pack Leader](https://wiki.warframe.com/w/Primed_Pack_Leader) 오버가드 2,200을 더해 3,810(쉘 90%면 각각 10배).
 - 가정: 2초에 한 번 물기, 초당 6m 이동, 분신 3마리 유지. 3초 · 5m로 늦춰도 세도와의 순서는 같음(레벨 300 무리 1.20 대 1.61).
 
+## 네 번째 정리 (2026-12-29, 은신 컨셉으로 되돌림)
+사용자: 휴라스를 쓰면 은신 유지가 핵심. 시트린은 무기로 공격하지 않고, 휴라스에는 생존 모드 없이 은신으로 버팀. 커뮤니티 상위 세팅(유튜브 포함)과 비교. 그 뒤 "토리드를 들고만 있어도 왜 세지냐"고 물음.
+- **되돌린 칸:** 생티 마기스타 내려찍기 · 쿠바 뉴코어 사격(은신이 풀림), 프라임드 팩 리더 → 비셔스 본드, 트랜지언트 포티튜드 → 블라인드 레이지. 새로 바꾼 칸: 어쌔신 포스처 → 프렌지드 포스처([Frenzied Posture](https://wiki.warframe.com/w/Frenzied_Posture), 용량 같음).
+- **주무기 = 스탯 스틱:** [Mecha Overdrive](https://wiki.warframe.com/w/Mecha_Overdrive) "total modded Status Chance before Multishot"의 60%, [Hunter Synergy](https://wiki.warframe.com/w/Hunter_Synergy) 치명타 30%(인카논 형태로 바꿔도 클로 치명타는 안 오름). [Torid](https://wiki.warframe.com/w/Torid) 유탄 23% + [진화 IV 엘리멘탈 밸런스](https://wiki.warframe.com/w/Torid_Incarnon_Genesis) 34% = 57%, 모드 +410%([Rifle Aptitude](https://wiki.warframe.com/w/Rifle_Aptitude) 90 · 60/60 넷 240 · [Hammer Shot](https://wiki.warframe.com/w/Hammer_Shot) 80) → 291% × 0.6 = 174% + 클로 21.5% = 196%. 서바이버즈 엣지면 138%, 커모도어즈 포춘이면 92%. [Paris Prime](https://wiki.warframe.com/w/Paris_Prime) 기본 20% + 60% = 80% → 266%. [Primary Crux](https://wiki.warframe.com/w/Primary_Crux)는 약점 명중이 조건이라 소용없음.
+- [Prismatic Gem](https://wiki.warframe.com/w/Prismatic_Gem): 상태이상 확률 +100% × 위력, 라이플 앱티튜드와 합연산, "Companions and allied NPCs do not benefit from status bonuses". 이 값이 클로로 넘어가는지 확인 안 됨 → 최종 숫자에서 뺌(넣으면 토리드 305%, 무리 3% · 바바우 20% 빠름).
+- **은신 중 공격:** [Stalk](https://wiki.warframe.com/w/Stalk) "The Huras Kubrow can continue to attack without breaking the cloak". [Overframe 가이드](https://overframe.gg/build/691111/huras-kubrow/invisible-huras-kubrow-general-use-variant/)(약 2년 전): 프렌지드 포스처가 아니면 은신 중 공격 안 함. [kusobako](https://www.youtube.com/watch?v=A9EUPNz5ZP0): 은신하면 공격 빈도가 크게 떨어져 스토크를 뺌. 물기 간격 2 → 3 · 4 · 6 · 10초면 무리 1.10 · 1.21 · 1.41 · 1.57배.
+- **엔트로픽 엑시무스** ([Eximus](https://wiki.warframe.com/w/Eximus)): 동반자가 노리지 않음, 구체가 있는 동안 어빌리티 면역, 앰프 −75%. 구체는 [Tauron Strike](https://wiki.warframe.com/w/Tauron_Strike)가 닿으면 깨짐 → 은신 컨셉에서는 지나가거나 타우론 스트라이크.
+- `final3.js` (레벨 150 · 300 평균 20명 무리 전멸 / 바바우 엑시무스 레벨 155, 초): 최종 9.08/3.50, 어쌔신 9.19/3.47, 세도 10.47/6.17, 패리스 프라임 + 헌터 시너지 9.00/2.80(처음 절반 3.12 대 3.44), 제이드 스타즈 7.48/4.61, 트랜지언트 9.52/3.66, 버닝 클로 9.14/3.24, 로어 없음 10.40/4.71, 모아 + 제이드 7.19/4.70, 하운드 + 제이드 15.30/12.02, 스니카(근접 필요) 10.86/6.10.
+- 제이드 스타즈 모델: [아카라이브 184161201](https://arca.live/b/warframe/184161201) "빔 공격은 총 4타 적용", [Vũ Thắng](https://www.youtube.com/watch?v=Fd5i06ILdk8) 화염 중첩 = 위력 × (1 + 젬 상태이상 보너스), 아콘 바이탈리티는 첫 중첩만 두 배. `crowd.js`의 `j4`(광선 한 줄에 별 4개) · `jcr`(별 치명타 평균 배율).
+- 커뮤니티: [ninjase1 휴라스](https://www.arsenyx.com/builds/W5W9QpBg87) · [클로](https://www.arsenyx.com/builds/k85GTkvQNW) · [패리스 프라임 스탯 스틱](https://www.arsenyx.com/builds/h6qmcXvkZn)(같은 컨셉, 주무기 스탯 스틱 필수), [엔도띠 범람](https://www.youtube.com/watch?v=staVdVY6O50) · [엔도띠 쿠브로](https://www.youtube.com/watch?v=MNs52TE3h_Y)(스니카 + 패리스, 프라임드 팩 리더를 근접으로 켬, 하운드는 공격이 씹힌다고 함), [MHBlacky](https://www.youtube.com/watch?v=8Js7zyUAIxU)(모아 + 제이드 스타즈, 어벤저 + 터네이셔스 본드), [Vũ Thắng](https://www.youtube.com/watch?v=Fd5i06ILdk8)(웜 + 버글라스, 모아는 레벨 캡에서 쉽게 죽어 포기), [Big Bwana](https://www.youtube.com/watch?v=a-7PKaCeKT8)(쿠브로 + 제이드).
+- 가정: 2초에 한 번 물기, 초당 6m, 분신 3마리. 모아 · 하운드 · 스니카는 영상 자막과 글에 나온 모드만 확실하고 나머지는 추정.
+
 ## 앞선 추천에서 틀린 것
 11-08 페이지는 리인포스드 본드 · 터네이셔스 본드 · 메카 리차지 · 노리쉬를 넣고 클로와 주무기를 적지 않았음. 동반자가 잡는 세팅인데 동반자 피해에 안 붙는 칸이었음.
