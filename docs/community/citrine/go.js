@@ -9,6 +9,7 @@ const M={
 function build(list){const b={dmg:0,cc:0,cd:0,sc:0,imm:0,dur:0,cull:0,as:0,el:{}};let conv=null;const p={heat:0,cold:0,elec:0,tox:0};
  for(const k of list){const m=M[k];for(const s in m){if(s==='conv')conv=m[s];else if(s in p)p[s]+=m[s];else if(s==='rad'||s==='mag'||s==='tau'||s==='corr')b.el[s]=(b.el[s]||0)+m[s];else if(s==='over'||s==='synergy')b[s]=1;else b[s]+=m[s];}}
  if(conv){b.el[conv]=p.heat+p.cold+p.elec+p.tox;}else{ if(p.cold&&p.tox){b.el.viral=p.cold+p.tox;p.cold=p.tox=0;} for(const k in p)if(p[k])b.el[k]=p[k];}
+ if(b.el.tau&&list.includes('prec')){b.el.rend=b.el.tau+1;delete b.el.tau;b.rend=1;}
  return b;}
 const now=['bite','magc','radon','frost','venom','flame','cull','over'];
 const best=['bite','prec','maul','imm','over','syn','radon','shock'];
@@ -16,7 +17,7 @@ const sw=(l,a,b)=>l.map(x=>x===a?b:x);
 const E0={...cedo0,rate:1,gem:1,clones:0},E1={...torid(STR),wrath:.75,roar:.3*STR,rate:1,gem:1,clones:0,strip:1};
 const facs=[['grineer','heavy'],['corrupted','heavy'],['corpus','heavy'],['infested','heavy'],['grineer','light'],['corpus','light']];
 const o={N:10,maxT:+(process.env.MT||900),dt:+(process.env.DT||0.05)};
-const T=(list,env,lvl=150)=>{const c=claw(build(list),env);const r=facs.map(([f,t])=>run(c,env,f,t,lvl,o));const g=k=>Math.exp(r.reduce((a,x)=>a+Math.log(Math.max(.1,x[k])),0)/r.length);return{c,first:g('first'),all:g('all'),r};};
+const T=(list,env,lvl=150)=>{const c=claw(build(list),env);const r=facs.map(([f,t])=>run(c,env,f,t,lvl,o));const g=k=>Math.exp(r.reduce((a,x)=>a+Math.log(Math.max(.1,x[k])),0)/r.length);return{c,first:g('first'),all:g('all'),rend:r.reduce((a,x)=>a+x.rend,0)/r.length,r};};
 const P=(n,x,b)=>console.log(n.padEnd(34),'CC',(x.c.cc*100).toFixed(0)+'%','CD',x.c.cd.toFixed(1),'SC',(x.c.sc*100).toFixed(0)+'%','첫 처치',x.first.toFixed(1),'10명',x.all.toFixed(1),b?('느림 ×'+(x.first/b.first).toFixed(2)+' / ×'+(x.all/b.all).toFixed(2)):'');
 if(require.main===module){
 for(const lvl of [+(process.env.LV||150)]){
