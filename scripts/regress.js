@@ -1663,6 +1663,30 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     results.push({ name: "v2.43 녹투아 게임 화면 대조: 치명타 66% · 5.4배, 상태이상 75%, 멀티샷 2.7, 연사 3.3 / 서책 모드 8개, 로크 캔티클 연사 +30%",
       ok: !r.err && [0.66, 5.4, 0.75, 2.7, 3.3].every((v, i) => Math.abs(r.real[i] - v) < 1e-6) && r.tome === 8 && r.tomeW && Math.abs(r.lohk - 1.3) < 1e-6, detail: JSON.stringify([r.real, r.tome, r.lohk]) });
   }
+  {
+    // v2.46 Bubonico / Coda Bubonico (wiki weapon pages, read 2026-12-30): Coda "uses Shotgun Mods"; Burst and Radial Attack Multishot 1
+    // (not the 7 Auto pellets); Coda Auto spools 7 shots from 30%; battery emptied → 0.1 s delay + magazine refilled at 9 rounds/s
+    const r = await p.evaluate(() => {
+      const E = window.WFEngine, W = window.WF_WEAPONS, cb = W.find((x) => x.id === "coda_bubonico"), b = W.find((x) => x.id === "bubonico");
+      const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], killRamp: false }); o.targets = E.targetsFor(o);
+      const auto = cb.attacks.find((a) => a.en === "Auto"), x = E.evaluate(cb, auto, [], o);
+      const pel = [cb, b].flatMap((w) => w.attacks.flatMap((a) => [a].concat(a.parts || [])).filter((a) => /Burst|Radial/.test(a.en)).map((a) => a.pellets));
+      const ox = Object.assign({}, o, { scenario: "single" }); ox.targets = E.targetsFor(ox);
+      const plated = (w, at) => E.evaluate(w, at, [], Object.assign({}, ox, { arcane: "primary_plated_round" })).score / E.evaluate(w, at, [], ox).score;
+      const bas = W.find((x) => x.id === "basmu"), brt = W.find((x) => x.id === "soma");
+      return { cls: cb.cls, pel, rate: x.rate, combo: cb.attacks.some((a) => a.en === "Burst+Radial Attack"),
+        pl: [plated(cb, auto), plated(bas, bas.attacks[0]), plated(brt, brt.attacks[0])], bat: [cb.batteryMag, bas.batteryMag, !!brt.batteryMag],
+        dflt: [cb, b].map((w) => w.attacks[window.WF_APP.defaultAttack(w)].en) };
+    }).catch((e) => ({ err: e.message }));
+    // by hand: 36 rounds at 5.33/s, spool Σ(1/rate − 1) shot-times for rate 0.3 → 1.0 over 7 shots, reload 0.1 + 36 / 9 = 4.1 s
+    const sx = [0, 1, 2, 3, 4, 5, 6].reduce((t, i) => t + 1 / (0.3 + 0.7 * i / 6) - 1, 0), want = 36 / ((36 + sx) / 5.33 + 4.1);
+    results.push({ name: "v2.46 코다 뷰보니코: 샷건 모드, 점사·폭발 멀티샷 1(보조 사격이라 기본 선택은 자동 사격), 자동 사격 예열 7발(30%부터) + 다 비운 배터리 0.1초 + 36발 ÷ 9 (위키)",
+      ok: !r.err && r.cls === "shotgun" && r.combo && r.pel.length >= 6 && r.pel.every((v) => v === 1) && Math.abs(r.rate - want) < 1e-6 && r.dflt.join() === "Auto,Auto",
+      detail: JSON.stringify([r.err, r.cls, r.pel, r.rate && +r.rate.toFixed(4), +want.toFixed(4), r.dflt]) });
+    results.push({ name: "v2.46 프라이머리 플레이티드 라운드는 배터리 무기(코다 뷰보니코 · 바스무)에서 효과 없음, 일반 탄창(소마)은 그대로 (위키: 비호환 BATTERY)",
+      ok: !r.err && r.pl && Math.abs(r.pl[0] - 1) < 1e-9 && Math.abs(r.pl[1] - 1) < 1e-9 && r.pl[2] > 1.05 && r.bat[0] === true && r.bat[1] === true && r.bat[2] === false,
+      detail: JSON.stringify([r.err, r.pl, r.bat]) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
   if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }

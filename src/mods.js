@@ -304,7 +304,7 @@
     primary_overcharge: { ko: "프라이머리 오버차지", en: "Primary Overcharge", slot: "primary", manual: true, energyMs: 0.35, note: "에너지 90% 이상 유지 시 최대 에너지의 35%만큼 멀티샷 (최대 350%)" },
     shotgun_vendetta: { ko: "샷건 벤데타", en: "Shotgun Vendetta", slot: "primary", shotgunOnly: true, manual: true, cond: [{ when: "kill", eff: { ms: 1.8, reload: 0.75 } }], note: "5m 이내 처치" },
     primary_crux: { ko: "프라이머리 크럭스", slot: "primary", cond: [{ when: "hs", eff: { sc: 3.0, ammoEff: 0.6 } }], note: "약점 명중 10중첩" },
-    primary_plated_round: { ko: "프라이머리 플레이티드 라운드", en: "Primary Plated Round", slot: "primary", plated: true, note: "탄창을 비우고 재장전하면 10초간 피해 증가 (탄창이 클수록 큼)" },
+    primary_plated_round: { ko: "프라이머리 플레이티드 라운드", en: "Primary Plated Round", slot: "primary", plated: true, noBattery: true, note: "탄창을 비우고 재장전하면 10초간 피해 증가 (탄창이 클수록 큼). 배터리 무기(뷰보니코 등)에는 발동 안 함" },
     primary_compression: { ko: "프라이머리 컴프레션", en: "Primary Compression", slot: "primary", aoeOnly: true, compression: true, aim: true, note: "조준 시 폭발 반경 20%로 줄이고 줄어든 1m당 피해 +100%" },
     primary_bulwark: { ko: "프라이머리 불워크", en: "Primary Bulwark", slot: "primary", manual: true, bulwark: true, note: "워프레임 방어력 1,000 초과 1당 피해 +1% (최대 +500%) — 방어력 입력값 사용" },
     fractalized_reset: { ko: "프랙탈라이즈드 리셋", en: "Fractalized Reset", slot: "primary", cond: [{ when: "cast", eff: { reload: 1.2 } }], note: "시전 후 5초간 재장전 +240% (가동률 50% 가정)" },

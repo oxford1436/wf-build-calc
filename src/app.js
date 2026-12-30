@@ -521,7 +521,7 @@ self.onmessage = function (ev) {
   const hasRadial = (w) => w.attacks.some((a) => a.kind === "radial" || a.radius || (a.parts && a.parts.some((p) => p.kind === "radial")));
   const typeOk = (d, w) => (!d.types || d.types.includes(w.type)) && (!d.notTypes || !d.notTypes.includes(w.type))
     && (!d.weapons || d.weapons.some((n) => new RegExp("(^|[\\s-])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[\\s-])", "i").test(w.en || "")));   // whole word: "Bolto" ≠ Boltor
-  function arcanesFor(w) { return Object.entries(ARC).filter(([k, v]) => v.slot === w.slot && (!v.shotgunOnly || w.cls === "shotgun") && typeOk(v, w) && (!v.aoeOnly || hasRadial(w))); }
+  function arcanesFor(w) { return Object.entries(ARC).filter(([k, v]) => v.slot === w.slot && (!v.shotgunOnly || w.cls === "shotgun") && typeOk(v, w) && (!v.aoeOnly || hasRadial(w)) && !(v.noBattery && w.batteryMag)); }   // v2.46 wiki Primary Plated Round: incompatibility tag BATTERY
   const arcLabel = (v) => v.ko + (v.none ? " (무기 피해 영향 없음)" : v.manual ? " (조건부)" : "");
   function renderArcanes() {
     $("#arc").innerHTML = `<option value="auto">자동 (전부 비교해서 추천)</option><option value="none">없음</option>` + arcanesFor(st.weapon).map(([k, v]) => `<option value="${k}">${esc(arcLabel(v))}</option>`).join("");

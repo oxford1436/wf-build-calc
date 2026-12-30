@@ -1422,12 +1422,19 @@
         if (o.tMagMin > 0 && !atk.semi) frHand = Math.max(magS / o.tMagMin, (atk.fr || 1) * (1 + (ext.frAdd || 0)) * (ext.frMult || 1));
       }
       let reload = (atk.reload || 2) * (atk.byRound ? Math.max(0.1, magCap(atk.mag || 30) / (atk.mag || 30)) : 1) / Math.max(0.1, 1 + a.reload);
+      // v2.46 regenerating battery (wiki Bubonico / Coda Bubonico: "regenerates 9 ammo per second", "If the magazine is completely
+      // emptied, the reload delay is shortened to 0.1 seconds", "This delay is affected by Reload Speed"): firing to empty, a reload is
+      // the short delay (reload speed) + the modded magazine refilled at the fixed rate
+      if (atk.battery) reload = atk.battery[0] / Math.max(0.1, 1 + a.reload) + magCap(atk.mag || 30) / atk.battery[1];
       // Cyte-09 Resupply (wiki): casting instantly reloads the held firearm → a reload costs only the cast
       if (ext.reloadCast != null) reload = Math.min(reload, ext.reloadCast);
       // spool-up (Gorgon, Soma, Cestra …: wiki "Spool" shots, starting near 60% fire rate): ~0.28 x shots of extra time per magazine
       // beam damage ramp (wiki, e.g. Amprex 30% → 100% over 0.6 s, decays after 0.8 s without firing): moving between targets
       // keeps the trigger held, so it ramps once per magazine — the linear ramp costs (1 − start) × T / 2 of full-damage time
-      const spoolT = (atk.spool && atk.mag ? 0.277 * atk.spool / fr : 0) + (atk.beamRamp && atk.mag ? (1 - atk.beamRamp[0]) * atk.beamRamp[1] / 2 : 0);
+      // v2.46 atk.spoolStart (Coda Bubonico: "starts at 30% of the listed value, and increases by 11.67% per shot" over 7 shots):
+      // the exact extra time of a linear ramp, Σ (1 / rate_i − 1) shot-times
+      const spoolX = (n, s) => { let t = 0; for (let i = 0; i < n; i++) t += 1 / (s + (1 - s) * i / Math.max(1, n - 1)) - 1; return t; };
+      const spoolT = (atk.spool && atk.mag ? (atk.spoolStart != null ? spoolX(atk.spool, atk.spoolStart) : 0.277 * atk.spool) / fr : 0) + (atk.beamRamp && atk.mag ? (1 - atk.beamRamp[0]) * atk.beamRamp[1] / 2 : 0);
       rate = atk.mag ? mag / (mag / fr + spoolT + reload) : fr;
       // v2.34 Resupply cooldown — wiki "Resupply" notes (read 2026-12-20): "Resupply has a 0.35 second cooldown between casts".
       // Reloading by casting, one magazine + one cast can never take less than 0.35 s: a 1–2 round launcher (Kuva Tonkor: magazine 1,
@@ -1570,7 +1577,8 @@
     // same assumption for Plated — the pack starts after a reload of what the last pack used (o._platedT = pack firing time from
     // evaluate()), so the bonus is the partial one: rounds used / magazine, for min(1, 10 s / pack time) of the pack
     let platedB = 0;
-    if (arc && arc.plated && atk.mag) {
+    // v2.46 wiki Primary Plated Round: "Cannot activate off of weapons with battery magazines such as Flux Rifle, Bubonico" (tag BATTERY)
+    if (arc && arc.plated && atk.mag && !weapon.batteryMag) {
       const magN = magCap(atk.mag), frM = Math.max(0.05, (atk.fr || 1) * Math.max(0.05, 1 + a.fr + a.frneg + (ext.frAdd || 0)) * (ext.frMult || 1));
       const fireT = magShots(magN) / frM, full = 0.335 * Math.sqrt(magN);
       if (o._platedT != null) { const T = Math.max(0.05, o._platedT); platedB = full * Math.min(1, T / fireT) * Math.min(1, 10 / T); }

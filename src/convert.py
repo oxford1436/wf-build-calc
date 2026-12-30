@@ -699,6 +699,39 @@ if "coda_bassocyst" in byid:
     w["attacks"] = [a for a in w["attacks"] if a["en"] == "Normal Attack"]
     w["attacks"][0]["punch"] = True
     w["attacks"][0]["name"] = "주사격 (음파, 몸통 무한 관통)"
+# v2.46 Bubonico / Coda Bubonico (wiki weapon pages and their attack data, read 2026-12-30):
+#  - Burst and its Radial Attack have Multishot 1; the export's weapon multishot 7 belongs to the Auto pellets only
+#  - Coda Bubonico "uses Shotgun Mods" (wiki Class Shotgun, Riven Family Bubonico); the export lists it as a Rifle
+#  - Coda Auto: "Requires a spool-up of 7 shots", "Fire rate starts at 30% of the listed value, and increases by 11.67% per shot"
+#  - battery: "regenerates 9 ammo per second", "If the magazine is completely emptied, the reload delay is shortened to 0.1
+#    seconds", "This delay is affected by Reload Speed" → engine atk.battery = [emptied delay, rounds per second]
+# v2.46 battery weapons (wiki ReloadStyle "Regenerate", wiki Battery): Primary Plated Round has the incompatibility tag BATTERY
+for w in weapons:
+    if (WIKI.get(w["en"]) or {}).get("ReloadStyle") == "Regenerate":
+        w["batteryMag"] = True
+for bid in ("bubonico", "coda_bubonico"):
+    w = byid.get(bid)
+    if not w:
+        continue
+    if bid == "coda_bubonico":
+        w["cls"], w["type"] = "shotgun", "Shotgun"
+        if not any(a["en"] == "Burst+Radial Attack" for a in w["attacks"]):
+            b_ = next(a for a in w["attacks"] if a["en"] == "Burst")
+            r_ = next(a for a in w["attacks"] if a["en"] == "Radial Attack")
+            b_["ptLock"] = True
+            w["attacks"].insert(1, {"name": "점사 한 발 전체 피해 (직격 + 폭발)", "en": "Burst+Radial Attack", "kind": "gun",
+                                    "desc": "한 발의 직격과 폭발 피해를 합쳐서 계산", "parts": [dict(b_), dict(r_)], "dmg": b_["dmg"],
+                                    "cc": b_["cc"], "cd": b_["cd"], "sc": b_["sc"], "fr": b_["fr"], "pellets": 1, "mag": b_["mag"],
+                                    "reload": b_["reload"], "semi": False, "ptLock": True})
+        for a in w["attacks"]:
+            if a["en"] == "Auto":
+                a["spool"], a["spoolStart"] = 7, 0.3
+    for a in w["attacks"]:
+        for q in [a] + a.get("parts", []):
+            if q["en"] in ("Burst", "Radial Attack", "Burst+Radial Attack"):
+                q["pellets"] = 1
+                q["alt"] = True    # alternate fire: the calculator opens on the primary fire (Auto), as the game does
+            q["battery"] = [0.1, 9]
 for pid in ("tenet_arca_plasmor", "arca_plasmor"):
     if pid in byid:
         byid[pid]["attacks"][0]["punch"] = True
