@@ -26,8 +26,8 @@ module.exports = {
   torid0: { from: "torid_v", evo: { 2: 0, 3: 0, 4: 1 }, mods: ["Galvanized Chamber", "Caustic Induction", "Critical Delay", "Vital Sense", "Serration", "Primed Cryo Rounds", "Hammer Shot", "Vile Acceleration"] },
   // 2026-12-30 Coda Bubonico (v2.46: shotgun mods, battery, no Plated Round), Auto fire, valence Toxin 60% (impact / cold / radiation give the same eight)
   codabub0: { w: "coda_bubonico", a: 0, weights: { crowd: 1, [KEEP]: 1, [HEAVY]: 1, boss: 1 }, f: { valtype: "tox", valpct: "60" }, val: { type: "tox", pct: 0.6 }, arcane: "primary_merciless", mods: ["Galvanized Hell", "Caustic Ruinate", "Primed Point Blank", "Critical Deceleration", "Primed Ravage", "Magnetic Strafe", "Galvanized Savvy", "Primed Chilling Grasp"] },
-  // riven: codabub0:find (v2.46) — damage + multishot + spliced ammo efficiency 1.72x, ahead of every unspliced triple; mods re-fitted
-  codabub: { w: "coda_bubonico", a: 0, weights: { crowd: 1, [KEEP]: 1, [HEAVY]: 1, boss: 1 }, f: { valtype: "tox", valpct: "60" }, val: { type: "tox", pct: 0.6 }, arcane: "primary_merciless", mods: ["Galvanized Hell", "Caustic Ruinate", "Primed Point Blank", "Critical Deceleration", "Primed Ravage", "Shotgun Barrage", "Riven", "Primed Chilling Grasp"], riv: ["dmg", "ms", "ammoeff"] },
+  // riven: codabub0:find (v2.47, Galvanized Savvy multiplies) — damage + multishot + spliced ammo efficiency 1.69x; mods re-fitted
+  codabub: { w: "coda_bubonico", a: 0, weights: { crowd: 1, [KEEP]: 1, [HEAVY]: 1, boss: 1 }, f: { valtype: "tox", valpct: "60" }, val: { type: "tox", pct: 0.6 }, arcane: "primary_merciless", mods: ["Galvanized Hell", "Caustic Ruinate", "Riven", "Critical Deceleration", "Shotgun Barrage", "Magnetic Strafe", "Galvanized Savvy", "Primed Chilling Grasp"], riv: ["dmg", "ms", "ammoeff"] },
   zarr: { from: "zarr", riv: ["ms", "cd", "cc"], now: [["cd", 1.43], ["ms", 1.021], ["cc", 1.819], ["dur", -0.845]] },
   tonkor: { from: "tonkor", cast: 0.2, riv: ["ammoeff", "cd", "ms"] },
   ogris: { from: "oh_g_elec", weights: { "crowd+{\"factions\":[\"grineer\"],\"level\":100,\"levelSteps\":[0,0,0]}": 1, "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1, "crowd+{\"factions\":[\"grineer\"],\"level\":315,\"levelSteps\":[0,0,0]}": 1, "crowd+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0],\"killRamp\":false}": 1, "boss+{\"factions\":[\"grineer\"],\"level\":165,\"levelSteps\":[0,0,0]}": 1 }, hold: ["Nightwatch Napalm"], riv: ["ms", "fr", "dmg"], now: [["fr", 0.741], ["ms", 1.096], ["dmg", 2.032]] },
@@ -39,3 +39,9 @@ module.exports = {
   xoris: { from: "xoris_now", needElem: "elec", mods: ["Killing Blow", "Galvanized Reflex", "Galvanized Steel", "Amalgam Organ Shatter", "Riven", "Volatile Quick Return", "Melee Elementalist", "Primed Pressure Point"], hold: ["Volatile Quick Return"], riv: ["cc", "windup", "elec"] },
   xoris0: { from: "xoris_now", needElem: "elec", hold: ["Volatile Quick Return"] },
 };
+// 2026-12-30 Coda Bassocyst (v2.47: Galvanized Savvy multiplies), valence Toxin 60% = best of seven (hunt.js, 6% apart; an Elemental Vice changes
+// the element freely at rank 40, wiki). Riven: damage + multishot + fire rate, no splice (hunt.js: 1.71; multishot + fire rate + spliced Corrosive 1.70)
+// Magnetic Strafe over Frail Momentum: -1.4% in the four scenarios, +4% over seven with overguard / no kill stacks (eximus from cold +32%)
+const BAS = { w: "coda_bassocyst", a: 0, weights: { crowd: 1, [KEEP]: 1, [HEAVY]: 1, boss: 1 }, f: { valtype: "tox", valpct: "60" }, val: { type: "tox", pct: 0.6 }, arcane: "primary_merciless" };
+module.exports.codabas0 = Object.assign({}, BAS, { mods: ["Galvanized Hell", "Primed Chilling Grasp", "Caustic Ruinate", "Magnetic Strafe", "Shotgun Barrage", "Primed Point Blank", "Critical Deceleration", "Galvanized Savvy"] });
+module.exports.codabas = Object.assign({}, BAS, { mods: ["Galvanized Hell", "Primed Chilling Grasp", "Caustic Ruinate", "Magnetic Strafe", "Shotgun Barrage", "Riven", "Critical Deceleration", "Galvanized Savvy"], riv: ["dmg", "ms", "fr"] });

@@ -1687,6 +1687,20 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
       ok: !r.err && r.pl && Math.abs(r.pl[0] - 1) < 1e-9 && Math.abs(r.pl[1] - 1) < 1e-9 && r.pl[2] > 1.05 && r.bat[0] === true && r.bat[1] === true && r.bat[2] === false,
       detail: JSON.stringify([r.err, r.pl, r.bat]) });
   }
+  {
+    // v2.47 wiki Condition Overload (Mechanic): Coda Bassocyst Normal Attack "Multiplying 808 808 100%" — Galvanized Savvy multiplies with
+    // Primed Point Blank; a hitscan-style shotgun (Boar) stays additive. By hand with 3 status types kept on the target:
+    const r = await p.evaluate(() => {
+      const E = window.WFEngine, M = (n) => window.WF_MODS.find((x) => x.en === n);
+      const f = (id, multi) => { const w = window.WF_WEAPONS.find((x) => x.id === id), a = w.attacks.find((q) => q.en === "Normal Attack") || w.attacks[0];
+        const ev = (l) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], killRamp: false, scenario: "single" }); o.targets = E.targetsFor(o); return E.evaluate(w, a, l.map(M), o); };
+        const g = ev(["Primed Point Blank", "Galvanized Savvy"]); return { mul: !!a.gcoMul, gco: g.gco, nt: g.ntypes }; };
+      return { b: f("coda_bassocyst"), c: f("boar"), p: f("tenet_arca_plasmor") };
+    }).catch((e) => ({ err: e.message }));
+    const per = (x) => x.gco / x.nt;   // per status type: 0.8 additive, 0.8 x (1 + 1.65) multiplying
+    results.push({ name: "v2.47 갈바나이즈드 새비: 코다 바소시스트 · 테넷 아르카 플라즈모어는 피해 모드와 곱연산(0.8 × 2.65 = 2.12), 보어는 합연산(0.8) (위키)",
+      ok: !r.err && r.b.mul && r.p.mul && !r.c.mul && Math.abs(per(r.b) - 2.12) < 1e-6 && Math.abs(per(r.p) - 2.12) < 1e-6 && Math.abs(per(r.c) - 0.8) < 1e-6, detail: JSON.stringify(r) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
   if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }

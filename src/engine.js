@@ -1751,12 +1751,15 @@
       // Galvanized Shot/Aptitude/Diffusion stacks need kills and boost direct hits only, not explosions (wiki)
       // Incarnon "+X% Direct Damage per Status Type" (no kill needed) counts the same way
       const pst = (a.evoPst || 0) + (atk.pst || 0);   // atk.pst: Cedo's innate +60% per status type (primary fire, additive)
-      const gco = kind === "radial" ? 0 : (kills ? a.gco * ntypes : 0) + pst * ntypes;
+      // v2.47 wiki "Condition Overload (Mechanic)": on some projectile attacks the bonus is "Multiplying" — it "additively stacks with only
+      // CO-like damage bonuses AND multiplicatively stacks with other damage bonuses (e.g. Serration …)": (1 + D)(1 + g) = 1 + D + g(1 + D)
+      const gcoS = atk.gcoMul ? 1 + dmgb + dmgArc + platedB : 1;
+      const gco = kind === "radial" ? 0 : ((kills ? a.gco * ntypes : 0) + pst * ntypes) * gcoS;
       const co = isMelee && !atk.noCO ? a.co * ntypes : 0;
       // v1.80: the first hit on a fresh enemy finds no statuses of its own yet (only ones other sources keep: ext.statusExtra)
       // first hit on a fresh enemy: the glaive's statuses are already on it at their long-run average (default) — o.noPrimerFirst
       // drops them (the wiki doesn't say; the app checks the pick both ways)
-      const nt0 = Math.min(14, (ext.statusExtra || 0) + (o.noPrimerFirst ? 0 : ntPrimer)), gco0 = kind === "radial" ? 0 : (kills ? a.gco * nt0 : 0) + pst * nt0, co0 = isMelee && !atk.noCO ? a.co * nt0 : 0;
+      const nt0 = Math.min(14, (ext.statusExtra || 0) + (o.noPrimerFirst ? 0 : ntPrimer)), gco0 = kind === "radial" ? 0 : ((kills ? a.gco * nt0 : 0) + pst * nt0) * gcoS, co0 = isMelee && !atk.noCO ? a.co * nt0 : 0;
       const first0 = ccTyF * (1 + dmgb + dmgArc + platedB + gco0 + co0) / Math.max(1e-9, 1 + dmgb + dmgArc + platedB + gco + co);
       const mbd = Btot * exS * (1 + dmgb + dmgArc + platedB) * fallM;
       // on-kill damage fields of the weapon itself (wiki Incarnon notes; convert.py KILL_FIELD): Dual Ichor "Fields do 350 Toxin
@@ -1786,7 +1789,7 @@
         // was 180% of the whole hit, 2.3x too much with three Galvanized Shot stacks on four status types). "Spread hits require line of
         // sight to damage enemies": o.irrLos = the share of the enemies within 7 m that are not hidden behind another one (default all).
         const dm = 1 + dmgb + dmgArc + platedB + pst * ntypes + co;
-        irrG = arc.irradiate * spreadEff * n7 / Math.max(1, K) * (dm / (dm + (kills ? a.gco * ntypes : 0))) / hsmC * (o.irrLos == null ? 1 : o.irrLos);
+        irrG = arc.irradiate * spreadEff * n7 / Math.max(1, K) * (dm / (dm + (kills ? a.gco * ntypes * gcoS : 0))) / hsmC * (o.irrLos == null ? 1 : o.irrLos);
         irrM = 1 + irrG * upR;
         directMult *= irrM;
       }

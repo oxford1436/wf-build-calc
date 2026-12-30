@@ -732,6 +732,31 @@ for bid in ("bubonico", "coda_bubonico"):
                 q["pellets"] = 1
                 q["alt"] = True    # alternate fire: the calculator opens on the primary fire (Auto), as the game does
             q["battery"] = [0.1, 9]
+# v2.47 wiki "Condition Overload (Mechanic)", tables read 2026-12-30: attacks whose Galvanized Aptitude / Savvy / Shot bonus is "Multiplying"
+# at 100% — it multiplies with the other base damage bonuses instead of adding to them (engine atk.gcoMul). Direct projectile hits
+# only; every other attack stays additive. Coda Bubonico: its own page ("Galvanized Savvy is multiplicative to base damage sources on
+# direct hits"). Archguns and modular kitguns are not covered here (docs/claude/open-issues.md).
+GCO_MUL = {
+    "Normal Attack": "Aeolak, Alternox, Alternox Prime, Arca Plasmor, Tenet Arca Plasmor, Battacor, Buzlok, Coda Bassocyst, Coda Hema, Exergis, Felarx, "
+                     "Hema, Shedu, Steflos, Steflos Prime, Seer, Zakti Prime",
+    "Alt-Fire": "Aeolak, Nunchasa, Quellor, Stahlta, Tenet Plinx, Corecracker",
+    "Auto": "Basmu, Bubonico, Coda Bubonico, Stahlta", "Burst": "Bubonico, Coda Bubonico",
+    "Quick Shot": "Cinta", "Charged Shot": "Cinta, Nataruk, Epitaph", "Perfect Shot": "Cinta, Nataruk",
+    "Incarnon Form Charged Shot": "Dread, Paris, Paris Prime",
+    "Incarnon Form": "Felarx, Latron, Latron Prime, Miter, Angstrum, Prisma Angstrum, Ballistica Prime, Kunai, Mk1-Kunai",
+    "Semi-Auto Mode": "Fulmin", "Harpoon": "Harpak", "Projectile Impact": "Javlok, Cyanex, Kuva Seer", "Spear Throw Impact": "Scourge", "Spear Throw": "Scourge Prime",
+    "Grenade Impact": "Tenet Envoy, Torid, Trumna", "Rocket Impact": "Akarius Prime", "Direct Hit": "Aegrit", "Burst Mode": "Cyanex",
+    "Uncharged Direct Hit": "Epitaph", "Primary-Fire": "Sepulcrum", "Lock-On Mode": "Sepulcrum", "Lock-on Mode": "Tenet Diplos", "Slug Impact": "Tenet Spirex",
+    "Dart Impact": "Zakti", "Homing Spore Contact": "Zymos",
+}
+for an, names in GCO_MUL.items():
+    ns = set(names.split(", "))
+    for w in weapons:
+        if w.get("en") in ns:
+            for a in w["attacks"]:
+                for q in [a] + a.get("parts", []):
+                    if q["en"] == an and q["kind"] != "radial":
+                        q["gcoMul"] = True
 for pid in ("tenet_arca_plasmor", "arca_plasmor"):
     if pid in byid:
         byid[pid]["attacks"][0]["punch"] = True
