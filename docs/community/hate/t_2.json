@@ -1,0 +1,66 @@
+[
+ {
+  "arc": "melee_influence",
+  "sn": "best1",
+  "s": 2.935,
+  "per": [
+   6.383,
+   4.017,
+   1.933,
+   1.657,
+   0.153
+  ],
+  "heavy": 1.9326,
+  "boss": 0.153,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.55 elec0.60",
+  "cc": 1.1,
+  "sc": 1.63,
+  "cd": 6.1,
+  "rate": 2.63,
+  "mods": "디시플린즈 메리트 · 프라임드 피버 스트라이크 · 노스 윈드 · 볼택 스트라이크 · 위핑 운즈 · 컨디션 오버로드 · 갈바나이즈드 스틸 · 글래디에이터 바이스 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "North Wind",
+   "Voltaic Strike",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ],
+  "sec": 10.6
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "best2",
+  "s": 2.949,
+  "per": [
+   6.378,
+   4.061,
+   1.933,
+   1.657,
+   0.155
+  ],
+  "heavy": 1.9326,
+  "boss": 0.1554,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.25 elec0.90",
+  "cc": 1.1,
+  "sc": 1.63,
+  "cd": 6.1,
+  "rate": 2.63,
+  "mods": "디시플린즈 메리트 · 프라임드 피버 스트라이크 · 비셔스 프로스트 · 쇼킹 터치 · 위핑 운즈 · 컨디션 오버로드 · 갈바나이즈드 스틸 · 글래디에이터 바이스 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "Vicious Frost",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ],
+  "sec": 6
+ }
+]

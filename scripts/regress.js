@@ -1701,6 +1701,27 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     results.push({ name: "v2.47 갈바나이즈드 새비: 코다 바소시스트 · 테넷 아르카 플라즈모어는 피해 모드와 곱연산(0.8 × 2.65 = 2.12), 보어는 합연산(0.8) (위키)",
       ok: !r.err && r.b.mul && r.p.mul && !r.c.mul && Math.abs(per(r.b) - 2.12) < 1e-6 && Math.abs(per(r.p) - 2.12) < 1e-6 && Math.abs(per(r.c) - 0.8) < 1e-6, detail: JSON.stringify(r) });
   }
+  {
+    // v2.48 wiki Hate Incarnon Genesis: blade 130 (70% Slash) + explosion 130 Heat, "not affected by the damage increase on Evolution 2 … or melee
+    // damage bonuses like Pressure Point"; "Direct hit damage is affected by Condition Overload, but not the explosions". Each part is evaluated alone.
+    const r = await p.evaluate(() => {
+      const E = window.WFEngine, A = window.WF_APP, M = (n) => window.WF_MODS.find((x) => x.en === n), w0 = window.WF_WEAPONS.find((x) => x.id === "hate"), at = w0.attacks.find((q) => q.en === "Normal Attack");
+      const tiers = (w0.evos || []).length, parts = (at.parts || []).map((q) => [q.en, Object.values(q.dmg).reduce((x, y) => x + y, 0), !!q.noMd, !!q.single, !!q.aoe, !!q.noCO]);
+      const ev = (part, l, arc, ex) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], killRamp: false, scenario: "crowd" }, ex || {}); o.targets = E.targetsFor(o);
+        const a = part == null ? at : Object.assign({}, at, { parts: undefined }, at.parts[part]); return E.evaluate(w0, a, l.map(M), o); };
+      const D = (part, l) => ev(part, l, null, { scenario: "single" }).score;
+      const pp = [0, 1, 2].map((i) => D(i, ["Primed Pressure Point"]) / D(i, []));
+      const co = [1, 2].map((i) => D(i, ["Condition Overload"]) / D(i, []));
+      const K = [0, 1].map((i) => ev(i, []).K);
+      const burn = (l) => ev(null, l.concat("Burning Hate"), null, { scenario: "boss" }).score / ev(null, l, null, { scenario: "boss" }).score;
+      return { tiers, parts, pp, co, K, burn: [burn(["Molten Impact"]), burn(["Shocking Touch", "Molten Impact"])], other: A.candidateMods ? A.candidateMods(window.WF_WEAPONS.find((x) => x.id === "praedos"), window.WF_WEAPONS.find((x) => x.id === "praedos").attacks[0], { boss: false }).some((m) => m.id === "burning_hate") : null };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.48 헤이트 인카논: 진화 4단계, 휘두르기 + 칼날(130, 적 1명) + 칼날 폭발(130 화염) — 칼날은 프레셔 포인트 안 받고 컨디션 오버로드는 직격만 (위키)",
+      ok: !r.err && r.tiers >= 3 && r.parts.length === 3 && Math.abs(r.parts[1][1] - 130) < 1e-6 && Math.abs(r.parts[2][1] - 130) < 1e-6 && r.parts[1][2] && r.parts[2][2] && r.parts[1][3] && r.parts[2][4]
+        && r.pp[0] > 1.5 && Math.abs(r.pp[1] - 1) < 1e-9 && Math.abs(r.pp[2] - 1) < 1e-9 && r.co[0] > 1.05 && Math.abs(r.co[1] - 1) < 1e-9 && r.K[0] > 1 && r.K[1] === 1, detail: JSON.stringify(r) });
+    results.push({ name: "v2.48 버닝 헤이트: 헤이트에만 나오고, 섞이지 않은 화염이 있을 때만 상태이상 피해가 늘어남 (위키)",
+      ok: !r.err && r.other === false && r.burn[0] > 1.1 && r.burn[1] < r.burn[0], detail: JSON.stringify([r.err, r.burn, r.other]) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
   if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }

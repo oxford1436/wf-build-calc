@@ -1,0 +1,170 @@
+[
+ {
+  "arc": "melee_influence",
+  "sn": "heavy",
+  "s": 2.748,
+  "per": [
+   2.748
+  ],
+  "heavy": 0.8409,
+  "boss": 0.0233,
+  "lay": "impact0.15 slash0.70 punct0.15 gas1.20 elec1.50",
+  "cc": 1.28,
+  "sc": 0.75,
+  "cd": 6.1,
+  "rate": 1.33,
+  "mods": "멘토즈 레거시 · 볼택 스트라이크 · 킬링 블로우 · 쇼킹 터치 · 갈바나이즈드 리플렉스 · 갈바나이즈드 엘리멘탈리스트 · 갈바나이즈드 스틸 · 비럴런트 스커지 · 볼캐닉 엣지",
+  "en": [
+   "Mentor's Legacy",
+   "Voltaic Strike",
+   "Killing Blow",
+   "Shocking Touch",
+   "Galvanized Reflex",
+   "Galvanized Elementalist",
+   "Galvanized Steel",
+   "Virulent Scourge",
+   "Volcanic Edge"
+  ],
+  "sec": 1.9
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "heavyE",
+  "s": 3.62,
+  "per": [
+   3.62
+  ],
+  "heavy": 0.8169,
+  "boss": 0.0213,
+  "lay": "impact0.15 slash0.70 punct0.15 elec1.50",
+  "cc": 1.28,
+  "sc": 0.93,
+  "cd": 6.1,
+  "rate": 1.33,
+  "mods": "멘토즈 레거시 · 밀리 프라워스 · 쇼킹 터치 · 갈바나이즈드 리플렉스 · 위핑 운즈 · 갈바나이즈드 스틸 · 볼택 스트라이크 · 갈바나이즈드 엘리멘탈리스트 · 킬링 블로우",
+  "en": [
+   "Mentor's Legacy",
+   "Melee Prowess",
+   "Shocking Touch",
+   "Galvanized Reflex",
+   "Weeping Wounds",
+   "Galvanized Steel",
+   "Voltaic Strike",
+   "Galvanized Elementalist",
+   "Killing Blow"
+  ],
+  "sec": 0.9
+ },
+ {
+  "arc": "melee_duplicate",
+  "sn": "heavy",
+  "s": 2.059,
+  "per": [
+   2.059
+  ],
+  "heavy": 1.1296,
+  "boss": 0.0345,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.20",
+  "cc": 1.28,
+  "sc": 0.63,
+  "cd": 8.2,
+  "rate": 1.84,
+  "mods": "멘토즈 레거시 · 볼캐닉 엣지 · 킬링 블로우 · 갈바나이즈드 리플렉스 · 갈바나이즈드 엘리멘탈리스트 · 갈바나이즈드 스틸 · 버서커 퓨리 · 아말감 오르건 섀터 · 비셔스 프로스트",
+  "en": [
+   "Mentor's Legacy",
+   "Volcanic Edge",
+   "Killing Blow",
+   "Galvanized Reflex",
+   "Galvanized Elementalist",
+   "Galvanized Steel",
+   "Berserker Fury",
+   "Amalgam Organ Shatter",
+   "Vicious Frost"
+  ],
+  "sec": 2
+ },
+ {
+  "arc": "melee_duplicate",
+  "sn": "heavyE",
+  "s": 1.84,
+  "per": [
+   1.84
+  ],
+  "heavy": 1.9675,
+  "boss": 0.0526,
+  "lay": "impact0.15 slash0.70 punct0.15 corr2.25",
+  "cc": 1.28,
+  "sc": 0.2,
+  "cd": 8.2,
+  "rate": 2.08,
+  "mods": "멘토즈 레거시 · 킬링 블로우 · 프라임드 피버 스트라이크 · 아말감 오르건 섀터 · 갈바나이즈드 리플렉스 · 버서커 퓨리 · 포커스 에너지 · 밀리 엘리멘탈리스트 · 갈바나이즈드 스틸",
+  "en": [
+   "Mentor's Legacy",
+   "Killing Blow",
+   "Primed Fever Strike",
+   "Amalgam Organ Shatter",
+   "Galvanized Reflex",
+   "Berserker Fury",
+   "Focus Energy",
+   "Melee Elementalist",
+   "Galvanized Steel"
+  ],
+  "sec": 0.5
+ },
+ {
+  "arc": "melee_animosity",
+  "sn": "heavy",
+  "s": 1.445,
+  "per": [
+   1.445
+  ],
+  "heavy": 1.0449,
+  "boss": 0.026,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.50 tox1.65",
+  "cc": 1.28,
+  "sc": 0.32,
+  "cd": 8.2,
+  "rate": 1.84,
+  "mods": "멘토즈 레거시 · 볼캐닉 엣지 · 킬링 블로우 · 갈바나이즈드 리플렉스 · 버서커 퓨리 · 갈바나이즈드 스틸 · 아말감 오르건 섀터 · 프라임드 피버 스트라이크 · 노스 윈드",
+  "en": [
+   "Mentor's Legacy",
+   "Volcanic Edge",
+   "Killing Blow",
+   "Galvanized Reflex",
+   "Berserker Fury",
+   "Galvanized Steel",
+   "Amalgam Organ Shatter",
+   "Primed Fever Strike",
+   "North Wind"
+  ],
+  "sec": 1.9
+ },
+ {
+  "arc": "melee_animosity",
+  "sn": "heavyE",
+  "s": 1.437,
+  "per": [
+   1.437
+  ],
+  "heavy": 1.6065,
+  "boss": 0.0379,
+  "lay": "impact0.15 slash0.70 punct0.15 corr2.25",
+  "cc": 1.28,
+  "sc": 0.2,
+  "cd": 8.2,
+  "rate": 1.84,
+  "mods": "멘토즈 레거시 · 킬링 블로우 · 포커스 에너지 · 갈바나이즈드 리플렉스 · 아말감 오르건 섀터 · 갈바나이즈드 스틸 · 프라임드 피버 스트라이크 · 버서커 퓨리 · 프라임드 프레셔 포인트",
+  "en": [
+   "Mentor's Legacy",
+   "Killing Blow",
+   "Focus Energy",
+   "Galvanized Reflex",
+   "Amalgam Organ Shatter",
+   "Galvanized Steel",
+   "Primed Fever Strike",
+   "Berserker Fury",
+   "Primed Pressure Point"
+  ],
+  "sec": 0.7
+ }
+]

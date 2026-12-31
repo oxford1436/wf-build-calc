@@ -4,7 +4,7 @@ import json, math, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(R, "out")
 J = lambda n: json.load(open(os.path.join(OUT, n), encoding="utf-8")) if os.path.exists(os.path.join(OUT, n)) else None
 gm = lambda xs: math.exp(sum(math.log(max(x, 0.5)) for x in xs) / len(xs)) if xs else None
-KEYS = "laetum toxocyst nukor nukor0 sporelacer sporelacer0 ocucor plasmor burston cedo glaxion sobek sobek0 torid torid0 codabub codabub0 codabas codabas0 zarr tonkor ogris magistar ichor ichor0 praedos praedos0 xoris xoris0".split()
+KEYS = "laetum toxocyst nukor nukor0 sporelacer sporelacer0 ocucor plasmor burston cedo glaxion sobek sobek0 torid torid0 codabub codabub0 codabas codabas0 zarr tonkor ogris magistar ichor ichor0 praedos praedos0 xoris xoris0 hate hate0".split()
 SHARE = {"boar": (26 / 40, 6 / 40, 8 / 40), "kg": (0.1, 0.8, 0.1), "maus": (35 / 180, 70 / 180, 0), "diplos": (11.2 / 28, 9 / 28, 7.8 / 28)}
 def cell(per, scen, kinds):
     """[crowd, tough] — a number, or [low, high] when the conditions of one column differ by more than 15%."""

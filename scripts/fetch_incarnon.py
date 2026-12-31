@@ -88,8 +88,9 @@ def main():
         if page == "Incarnon" or page in res: continue
         t = raw(page)
         if not t: continue
-        native = not page.endswith("Incarnon Genesis")
-        p = parse(t, page if native else None)
+        # the weapon of a page without variant columns: a native Incarnon weapon, or a Genesis with a single variant and no
+        # weapon name in its header row (Hate — left out until 2026-12-31)
+        p = parse(t, page.replace(" Incarnon Genesis", ""))
         if p:
             for v, tiers in p.items(): res[v] = {"page": page, "tiers": tiers}
         time.sleep(0.3)

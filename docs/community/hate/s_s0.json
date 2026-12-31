@@ -1,0 +1,86 @@
+[
+ {
+  "arc": "melee_influence",
+  "sn": "slam",
+  "s": 4.223,
+  "per": [
+   4.223
+  ],
+  "heavy": 0.6594,
+  "boss": 0.0257,
+  "lay": "blast1.00 tox2.25",
+  "cc": 2.08,
+  "sc": 0.16,
+  "cd": 6.1,
+  "rate": 0.77,
+  "mods": "멘토즈 레거시 · 사이즈믹 웨이브 · 프라임드 프레셔 포인트 · 갈바나이즈드 리플렉스 · 커럽트 차지 · 갈바나이즈드 스틸 · 비럴런트 스커지 · 프라임드 피버 스트라이크 · 블러드 러쉬",
+  "en": [
+   "Mentor's Legacy",
+   "Seismic Wave",
+   "Primed Pressure Point",
+   "Galvanized Reflex",
+   "Corrupt Charge",
+   "Galvanized Steel",
+   "Virulent Scourge",
+   "Primed Fever Strike",
+   "Blood Rush"
+  ],
+  "sec": 0.6
+ },
+ {
+  "arc": "melee_duplicate",
+  "sn": "slam",
+  "s": 6.107,
+  "per": [
+   6.107
+  ],
+  "heavy": 0.6594,
+  "boss": 0.047,
+  "lay": "blast1.00 heat0.60",
+  "cc": 1.28,
+  "sc": 0.36,
+  "cd": 8.3,
+  "rate": 0.77,
+  "mods": "멘토즈 레거시 · 사이즈믹 웨이브 · 프라임드 프레셔 포인트 · 갈바나이즈드 리플렉스 · 볼캐닉 엣지 · 커럽트 차지 · 오르건 섀터 · 위핑 운즈 · 갈바나이즈드 스틸",
+  "en": [
+   "Mentor's Legacy",
+   "Seismic Wave",
+   "Primed Pressure Point",
+   "Galvanized Reflex",
+   "Volcanic Edge",
+   "Corrupt Charge",
+   "Organ Shatter",
+   "Weeping Wounds",
+   "Galvanized Steel"
+  ],
+  "sec": 0.8
+ },
+ {
+  "arc": "melee_exposure",
+  "sn": "slam",
+  "s": 4.96,
+  "per": [
+   4.96
+  ],
+  "heavy": 0.8125,
+  "boss": 0.0253,
+  "lay": "blast1.00 tox1.65 corr2.40",
+  "cc": 2.28,
+  "sc": 0.1,
+  "cd": 6.1,
+  "rate": 0.81,
+  "mods": "멘토즈 레거시 · 사이즈믹 웨이브 · 프라임드 프레셔 포인트 · 갈바나이즈드 리플렉스 · 커럽트 차지 · 갈바나이즈드 스틸 · 글래디에이터 바이스 · 프라임드 피버 스트라이크 · 블러드 러쉬",
+  "en": [
+   "Mentor's Legacy",
+   "Seismic Wave",
+   "Primed Pressure Point",
+   "Galvanized Reflex",
+   "Corrupt Charge",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Primed Fever Strike",
+   "Blood Rush"
+  ],
+  "sec": 0.4
+ }
+]

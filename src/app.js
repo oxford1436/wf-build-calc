@@ -395,6 +395,7 @@ self.onmessage = function (ev) {
         if ((it.form === "inc" && !inc) || (it.form === "normal" && inc)) continue;   // no form = both forms
         if (it.atk && a.en !== it.atk) continue;                                       // e.g. Ronin's Rush: normal attacks only
         if (it.key === "baseDmg") {
+          if (a.noMd) continue;                                                         // v2.48 Hate Incarnon blades: "not affected by the damage increase on Evolution 2" (wiki)
           const f = dmgF != null ? dmgF : (() => { const tot = Object.values(x.dmg || {}).reduce((q, v) => q + v, 0); return tot > 0 ? (tot + it.v) / tot : 1; })(); for (const k in x.dmg) x.dmg[k] *= f;
           // v1.80: whether "+X Base Damage" raises a melee heavy/slam by the same X or by the swing's ratio (heavy = 5 x base in the
           // arsenal) isn't on the wiki — the engine's o.evoHeavyScale switches to the swing's ratio, the app checks both

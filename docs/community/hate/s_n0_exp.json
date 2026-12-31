@@ -1,0 +1,263 @@
+[
+ {
+  "arc": "melee_exposure",
+  "sn": "elec",
+  "s": 3.467,
+  "per": [
+   5.641,
+   2.13
+  ],
+  "heavy": 3.0658,
+  "boss": 0.2837,
+  "lay": "impact0.15 slash0.70 punct0.15 mag0.60 corr2.40",
+  "cc": 3.23,
+  "sc": 0.2,
+  "cd": 7.6,
+  "rate": 3.46,
+  "mods": "디시플린즈 메리트 · 퀴크닝 · 글래디에이터 바이스 · 마그네틱 러쉬 · 글래디에이터 마이트 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리 · 프라임드 프레셔 포인트",
+  "en": [
+   "Discipline's Merit",
+   "Quickening",
+   "Gladiator Vice",
+   "Magnetic Rush",
+   "Gladiator Might",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury",
+   "Primed Pressure Point"
+  ],
+  "sec": 2.1
+ },
+ {
+  "arc": "melee_exposure",
+  "sn": "viral",
+  "s": 3.467,
+  "per": [
+   5.641,
+   2.13
+  ],
+  "heavy": 3.0658,
+  "boss": 0.2837,
+  "lay": "impact0.15 slash0.70 punct0.15 mag0.60 corr2.40",
+  "cc": 3.23,
+  "sc": 0.2,
+  "cd": 7.6,
+  "rate": 3.46,
+  "mods": "디시플린즈 메리트 · 퀴크닝 · 글래디에이터 마이트 · 글래디에이터 바이스 · 마그네틱 러쉬 · 프라임드 프레셔 포인트 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Quickening",
+   "Gladiator Might",
+   "Gladiator Vice",
+   "Magnetic Rush",
+   "Primed Pressure Point",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 1.8
+ },
+ {
+  "arc": "melee_exposure",
+  "sn": "corr",
+  "s": 3.467,
+  "per": [
+   5.641,
+   2.13
+  ],
+  "heavy": 3.0658,
+  "boss": 0.2837,
+  "lay": "impact0.15 slash0.70 punct0.15 mag0.60 corr2.40",
+  "cc": 3.23,
+  "sc": 0.2,
+  "cd": 7.6,
+  "rate": 3.46,
+  "mods": "디시플린즈 메리트 · 퀴크닝 · 마그네틱 러쉬 · 프라임드 프레셔 포인트 · 글래디에이터 마이트 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Quickening",
+   "Magnetic Rush",
+   "Primed Pressure Point",
+   "Gladiator Might",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 1
+ },
+ {
+  "arc": "melee_animosity",
+  "sn": "elec",
+  "s": 2.784,
+  "per": [
+   4.694,
+   1.651
+  ],
+  "heavy": 2.5047,
+  "boss": 0.2982,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.25",
+  "cc": 2.81,
+  "sc": 0.32,
+  "cd": 6.1,
+  "rate": 3.18,
+  "mods": "드리머즈 라스 · 프라임드 피버 스트라이크 · 퀴크닝 · 비셔스 프로스트 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리 · 프라임드 프레셔 포인트",
+  "en": [
+   "Dreamer's Wrath",
+   "Primed Fever Strike",
+   "Quickening",
+   "Vicious Frost",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury",
+   "Primed Pressure Point"
+  ],
+  "sec": 2.2
+ },
+ {
+  "arc": "melee_animosity",
+  "sn": "viral",
+  "s": 3.067,
+  "per": [
+   5.911,
+   1.592
+  ],
+  "heavy": 1.6106,
+  "boss": 0.081,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.50",
+  "cc": 2.39,
+  "sc": 1.09,
+  "cd": 6.1,
+  "rate": 2.77,
+  "mods": "드리머즈 라스 · 프라임드 프레셔 포인트 · 비셔스 프로스트 · 몰튼 임팩트 · 위핑 운즈 · 퀴크닝 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "Primed Pressure Point",
+   "Vicious Frost",
+   "Molten Impact",
+   "Weeping Wounds",
+   "Quickening",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 5.1
+ },
+ {
+  "arc": "melee_animosity",
+  "sn": "corr",
+  "s": 2.784,
+  "per": [
+   4.694,
+   1.651
+  ],
+  "heavy": 2.5047,
+  "boss": 0.2982,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.25",
+  "cc": 2.81,
+  "sc": 0.32,
+  "cd": 6.1,
+  "rate": 3.18,
+  "mods": "드리머즈 라스 · 비셔스 프로스트 · 프라임드 피버 스트라이크 · 퀴크닝 · 프라임드 프레셔 포인트 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "Vicious Frost",
+   "Primed Fever Strike",
+   "Quickening",
+   "Primed Pressure Point",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 2.1
+ },
+ {
+  "arc": "none",
+  "sn": "elec",
+  "s": 2.72,
+  "per": [
+   4.43,
+   1.67
+  ],
+  "heavy": 2.3191,
+  "boss": 0.2283,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.25",
+  "cc": 2.81,
+  "sc": 0.32,
+  "cd": 6.1,
+  "rate": 3.18,
+  "mods": "디시플린즈 메리트 · 프라임드 피버 스트라이크 · 비셔스 프로스트 · 퀴크닝 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리 · 프라임드 프레셔 포인트",
+  "en": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "Vicious Frost",
+   "Quickening",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury",
+   "Primed Pressure Point"
+  ],
+  "sec": 3.6
+ },
+ {
+  "arc": "none",
+  "sn": "viral",
+  "s": 2.944,
+  "per": [
+   5.407,
+   1.603
+  ],
+  "heavy": 1.5339,
+  "boss": 0.0642,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.80",
+  "cc": 2.76,
+  "sc": 0.97,
+  "cd": 6.1,
+  "rate": 2.63,
+  "mods": "드리머즈 라스 · 노스 윈드 · 몰튼 임팩트 · 프라임드 프레셔 포인트 · 위핑 운즈 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "North Wind",
+   "Molten Impact",
+   "Primed Pressure Point",
+   "Weeping Wounds",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 2.6
+ },
+ {
+  "arc": "none",
+  "sn": "corr",
+  "s": 2.713,
+  "per": [
+   4.502,
+   1.635
+  ],
+  "heavy": 2.3191,
+  "boss": 0.2311,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.55",
+  "cc": 2.81,
+  "sc": 0.2,
+  "cd": 6.1,
+  "rate": 3.18,
+  "mods": "드리머즈 라스 · 노스 윈드 · 프라임드 피버 스트라이크 · 퀴크닝 · 프라임드 프레셔 포인트 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "North Wind",
+   "Primed Fever Strike",
+   "Quickening",
+   "Primed Pressure Point",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 2.5
+ }
+]

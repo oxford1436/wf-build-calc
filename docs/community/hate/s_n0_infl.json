@@ -1,0 +1,118 @@
+[
+ {
+  "arc": "melee_influence",
+  "sn": "elec",
+  "s": 4.282,
+  "per": [
+   5.724,
+   3.204
+  ],
+  "heavy": 1.4376,
+  "boss": 0.0797,
+  "lay": "impact0.15 slash0.70 punct0.15 elec1.50",
+  "cc": 2.39,
+  "sc": 1.09,
+  "cd": 6.1,
+  "rate": 2.77,
+  "mods": "드리머즈 라스 · 쇼킹 터치 · 볼택 스트라이크 · 위핑 운즈 · 퀴크닝 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리 · 컨디션 오버로드",
+  "en": [
+   "Dreamer's Wrath",
+   "Shocking Touch",
+   "Voltaic Strike",
+   "Weeping Wounds",
+   "Quickening",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury",
+   "Condition Overload"
+  ],
+  "sec": 5.1
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "blastelec",
+  "s": 4.53,
+  "per": [
+   5.743,
+   3.572
+  ],
+  "heavy": 1.6161,
+  "boss": 0.1712,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.55 elec0.60",
+  "cc": 2.32,
+  "sc": 1.09,
+  "cd": 3.7,
+  "rate": 2.63,
+  "mods": "드리머즈 라스 · 프라임드 피버 스트라이크 · 노스 윈드 · 볼택 스트라이크 · 위핑 운즈 · 컨디션 오버로드 · 글래디에이터 바이스 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "Primed Fever Strike",
+   "North Wind",
+   "Voltaic Strike",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Gladiator Vice",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 4.2
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "gaselec",
+  "s": 4.53,
+  "per": [
+   5.743,
+   3.572
+  ],
+  "heavy": 1.6161,
+  "boss": 0.1712,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.55 elec0.60",
+  "cc": 2.32,
+  "sc": 1.09,
+  "cd": 3.7,
+  "rate": 2.63,
+  "mods": "드리머즈 라스 · 노스 윈드 · 프라임드 피버 스트라이크 · 볼택 스트라이크 · 위핑 운즈 · 컨디션 오버로드 · 글래디에이터 바이스 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "North Wind",
+   "Primed Fever Strike",
+   "Voltaic Strike",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Gladiator Vice",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 5.2
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "viralelec",
+  "s": 4.53,
+  "per": [
+   5.743,
+   3.572
+  ],
+  "heavy": 1.6161,
+  "boss": 0.1712,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.55 elec0.60",
+  "cc": 2.32,
+  "sc": 1.09,
+  "cd": 3.7,
+  "rate": 2.63,
+  "mods": "드리머즈 라스 · 노스 윈드 · 프라임드 피버 스트라이크 · 볼택 스트라이크 · 위핑 운즈 · 컨디션 오버로드 · 글래디에이터 바이스 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "North Wind",
+   "Primed Fever Strike",
+   "Voltaic Strike",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Gladiator Vice",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 4.2
+ }
+]

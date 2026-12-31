@@ -1043,6 +1043,27 @@ def evo_line(line):
         if re.search(rx, line):
             return {"key": None, "ko": ko + " (피해 무관)"}
     return {"key": None, "cond": True, "ko": line}
+# v2.48 melee Incarnon Forms whose normal swings also throw a projectile (wiki Hate Incarnon Genesis): "Forward and Neutral Combos in
+# Incarnon Form will launch 1 spectral blade towards the crosshair that explode 0.4 seconds after impact, dealing Heat damage in a 3 meter
+# radius", "All hits are affected by the stance multiplier of the attack that launched the blade", "Direct hit damage is affected by
+# Condition Overload, but not the explosions", "Damage is not affected by the damage increase on Evolution 2, Incarnon form's innate +100%
+# melee damage, or melee damage bonuses like Pressure Point". Numbers: wiki Hate attack data ("Spectral Blade" 130 at 70% Slash, "Spectral
+# Blade Explosion" 130 Heat, 100% -> 70% at 3 m, crit 30% / 2.5x, status 20%). The form is counted as on (180 s), like every melee form here,
+# so the swing becomes three parts: swing, blade (one enemy), explosion (noMd: no melee damage bonus; single: one target; aoe: splash).
+MELEE_BLADES = {"Hate": {"hit": {"impact": 19.5, "slash": 91.0, "punct": 19.5}, "boom": {"heat": 130.0}, "radius": 3, "rfo": 0.3}}
+def add_blades(W):
+    B = MELEE_BLADES.get(W.get("en"))
+    a0 = next((x for x in W.get("attacks", []) if x.get("en") == "Normal Attack"), None)
+    if not B or a0 is None or a0.get("parts"): return
+    sw = dict(a0)
+    base = {k: a0[k] for k in ("kind", "cc", "cd", "sc", "fr") if k in a0}
+    hit = dict(base, name=a0["name"] + " 칼날", en="Normal Attack Blade", dmg=dict(B["hit"]), noMd=True, single=True, desc="인카논 칼날이 맞은 부분만")
+    boom = dict(base, name=a0["name"] + " 칼날 폭발", en="Normal Attack Blade Explosion", dmg=dict(B["boom"]), noMd=True, noCO=True, aoe=True, fsLock=True,
+                radius=B["radius"], rfo=B["rfo"], desc="인카논 칼날 폭발 부분만")
+    a0["parts"] = [sw, hit, boom]
+    a0["desc"] = (a0.get("desc") or "") + " · 인카논 형태에서 날아가는 칼날과 폭발 포함"
+    W["gaps"] = [g for g in W.get("gaps") or [] if g.get("type") != "secondary-projectile"]
+    if not W["gaps"]: W.pop("gaps", None)
 EVOS = {}
 try:
     EVOS = json.load(open(A + "incarnon_evos.json", encoding="utf-8"))
@@ -1112,6 +1133,7 @@ for W in weapons:
                 for it in pk["items"]:
                     if it.get("key") == "baseDmg": it.pop("key"); it["ko"] = it["ko"] + " — 게임에서 적용 안 됨(위키)"; it["cond"] = True
     W["evos"] = tiers
+    add_blades(W)
     # Incarnon forms whose wiki notes say Punch Through does nothing (Torid "Punch Through mods have no effect on the behavior
     # of the beam", Kunai "Punch Through is ignored in Incarnon Form", Latron "does not affect the incarnon projectile",
     # Vectis "Punch Through is locked to 0 in Incarnon Form") — punch-through mods must not add targets there (v1.68)

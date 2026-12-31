@@ -1,0 +1,118 @@
+[
+ {
+  "arc": "melee_duplicate",
+  "sn": "viral",
+  "s": 3.031,
+  "per": [
+   4.994,
+   1.84
+  ],
+  "heavy": 1.5661,
+  "boss": 0.0793,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.80",
+  "cc": 1.23,
+  "sc": 0.99,
+  "cd": 6.1,
+  "rate": 3.18,
+  "mods": "디시플린즈 메리트 · 노스 윈드 · 몰튼 임팩트 · 프라임드 프레셔 포인트 · 위핑 운즈 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 퀴크닝 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "North Wind",
+   "Molten Impact",
+   "Primed Pressure Point",
+   "Weeping Wounds",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Quickening",
+   "Berserker Fury"
+  ],
+  "sec": 3.4
+ },
+ {
+  "arc": "melee_duplicate",
+  "sn": "heat",
+  "s": 3.031,
+  "per": [
+   4.994,
+   1.84
+  ],
+  "heavy": 1.5661,
+  "boss": 0.0793,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.80",
+  "cc": 1.23,
+  "sc": 0.99,
+  "cd": 6.1,
+  "rate": 3.18,
+  "mods": "디시플린즈 메리트 · 노스 윈드 · 몰튼 임팩트 · 프라임드 프레셔 포인트 · 위핑 운즈 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 퀴크닝 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "North Wind",
+   "Molten Impact",
+   "Primed Pressure Point",
+   "Weeping Wounds",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Quickening",
+   "Berserker Fury"
+  ],
+  "sec": 3.2
+ },
+ {
+  "arc": "melee_duplicate",
+  "sn": "corr",
+  "s": 3.034,
+  "per": [
+   4.106,
+   2.241
+  ],
+  "heavy": 2.5123,
+  "boss": 0.2955,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.25 mag0.60",
+  "cc": 1.24,
+  "sc": 0.32,
+  "cd": 6.1,
+  "rate": 3.46,
+  "mods": "디시플린즈 메리트 · 비셔스 프로스트 · 프라임드 피버 스트라이크 · 퀴크닝 · 컨디션 오버로드 · 글래디에이터 바이스 · 갈바나이즈드 스틸 · 마그네틱 러쉬 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Vicious Frost",
+   "Primed Fever Strike",
+   "Quickening",
+   "Condition Overload",
+   "Gladiator Vice",
+   "Galvanized Steel",
+   "Magnetic Rush",
+   "Berserker Fury"
+  ],
+  "sec": 2.9
+ },
+ {
+  "arc": "melee_duplicate",
+  "sn": "blastelec",
+  "s": 3.031,
+  "per": [
+   4.994,
+   1.84
+  ],
+  "heavy": 1.5661,
+  "boss": 0.0793,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.80",
+  "cc": 1.23,
+  "sc": 0.99,
+  "cd": 6.1,
+  "rate": 3.18,
+  "mods": "디시플린즈 메리트 · 몰튼 임팩트 · 노스 윈드 · 퀴크닝 · 위핑 운즈 · 프라임드 프레셔 포인트 · 갈바나이즈드 스틸 · 글래디에이터 바이스 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Molten Impact",
+   "North Wind",
+   "Quickening",
+   "Weeping Wounds",
+   "Primed Pressure Point",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ],
+  "sec": 3.6
+ }
+]

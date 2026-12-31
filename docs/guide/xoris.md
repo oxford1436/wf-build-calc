@@ -1,7 +1,7 @@
 ---
 title: 조리스
 group: 근접
-order: 4
+order: 5
 date: 2026-12-25
 state: 완성
 summary: 투척 강공 + 밀리 인플루언스. 쓰시던 세팅 그대로

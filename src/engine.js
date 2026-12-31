@@ -119,7 +119,7 @@
   const NUM_KEYS = ["dmg", "heavy", "ms", "cc", "ccHeavyNoDouble", "cd", "sc", "sd", "dur", "fr", "frneg", "lock", "mag", "reload", "wind",
     "ic", "hae", "ccc", "br", "ww", "co", "gco", "radius", "pt", "cdFlat", "ccFlat", "hsMult", "msLock", "hm", "ib", "welt",
     "ammoMax", "ammoEff", "ammoConv", "throwSpd", "projSpd", "volatile", "blastR", "firstShot", "evoPst", "wpcc",
-    "scFlat", "nc", "cdFew", "evoMult", "cdBase", "ccBase", "baseAdd", "napalm", "hata", "burstDmg", "burstCap", "finalBurstMs", "spreadAdd", "spreadPct", "slamDmg", "oaDmg", "oaMax", "oaDur", "punctMax", "surge", "surgeMag"];
+    "scFlat", "nc", "cdFew", "evoMult", "cdBase", "ccBase", "baseAdd", "napalm", "hata", "burstDmg", "burstCap", "finalBurstMs", "spreadAdd", "spreadPct", "slamDmg", "oaDmg", "oaMax", "oaDur", "punctMax", "surge", "surgeMag", "sdv"];
   // taum (Update 45 Sensate mods): Tau as a mod element — it doesn't pair with Heat/Cold/Electricity/Toxin (patch notes "Tau Damage
   // Expansion"), so it rides the standalone-element path; with an Impact/Puncture/Slash stat it becomes Bind/Marrow/Rend (elementLayouts)
   const EXTRA = ["radm", "magm", "gasm", "blastm", "viralm", "corrm", "heatx", "coldx", "elecx", "toxx", "voidx", "taum"];
@@ -473,6 +473,13 @@
       land(d0 * (1 - tf), d0 * tf, 0, f0, d0 * (1 - tf), nI);
       if (!until && hp <= 0) return 0;
     }
+    // v2.48 Burning Hate (wiki): "Heat afflicted enemies that are damaged by the Hate will become more vulnerable to Status Damage … persists
+    // even after the Heat status proc expires"; "It does not enhance status effects already on the enemy beforehand, nor any procs inflicted on
+    // the same swing that the vulnerability is applied"; "multiplicative with Melee Elementalist and Faction Damage Bonus". Swing j puts Heat on,
+    // swing j + 1 makes the enemy vulnerable, swing j + 2 is the first whose procs take it: the procs of swing k carry it with
+    // P(k) = 1 − e^(−ph(k − 2)), k ≥ 3 (ph = pure Heat procs per swing). vSum = Σ P up to swing x, so a window of swings averages it.
+    const vOn = p.sdv > 0 && p.ph > 0, eV = vOn ? Math.exp(-p.ph) : 0;
+    const vSum = (x) => { const m = x - 2; return m <= 0 ? 0 : m - eV * (1 - Math.pow(eV, m)) / (1 - eV); };
     const dots = [];
     for (const T in p.dot) {
       // procs whose ticks are running now: applied between t − delay − span and t − delay (span = number of 1 s ticks)
@@ -487,7 +494,7 @@
       // the step it lands, not smeared over the time before it (smearing put a 2-shot kill's second shot at 0.02 s instead of
       // 1/r = 0.2 s, and made the blast alone look like it kills a bystander within one fire interval)
       const kA = Math.floor(t * r + 1e-9), kB = Math.floor((t + dt) * r + 1e-9), nShot = Math.max(0, kB - kA);
-      const shotDmg = nShot * (p.D * f.critf + (t >= 1.5 ? p.blast * f.critf : 0) + (p.F || 0));
+      const shotDmg = nShot * (p.D * f.critf + (t >= 1.5 ? p.blast * f.critf * (vOn && shots > 2 ? 1 + p.sdv * (1 - Math.exp(-p.ph * (shots - 2))) : 1) : 0) + (p.F || 0));
       let shieldable = 0;
       let toxRate = 0, slashRate = 0;
       for (let d = 0; d < dots.length; d++) {
@@ -504,7 +511,8 @@
           const hold = Math.pow(1 - Math.exp(-lam * n), lam * te);
           act += (all - act) * hold;
         }
-        const v = q.per * act * f.critf;
+        let v = q.per * act * f.critf;
+        if (vOn && act > 0) { const x = 1 + r * te; v *= 1 + p.sdv * Math.min(1, Math.max(0, vSum(x) - vSum(x - act)) / act); }
         if (q.k === 1) toxRate += v; else if (q.k === 2) slashRate += v; else shieldable += v;
       }
       // Nightwatch Napalm Heat stacks (see perShot): each rocket's blazes tick right away and then every second for 6 s; every
@@ -764,7 +772,19 @@
       oP = Object.assign({}, o, { _procAdd: add, _procArc: { d: addD, x: addX, r: atk.primerAoe.radius || 0 } });
       primX = addX;
     }
-    const res = parts.map((p) => perShot(weapon, p, mods, oP, riven, atk));
+    let res = parts.map((p) => perShot(weapon, p, mods, oP, riven, atk));
+    // v2.48 a melee swing that also throws blades (Hate Incarnon): the three hits are one attack on the same enemies, so each hit's
+    // Electricity procs can start the same Melee Influence buff (wiki Melee Influence: "Melee projectiles that deal Electricity damage … can
+    // trigger Melee Influence", naming Hate Incarnon Genesis) and each hit's statuses count for the others' Condition Overload. Before, every
+    // part saw only its own. Second pass with the pooled trigger rate and the other parts' status procs.
+    if (atk.parts && parts.some((p) => p.noMd) && res.every(Boolean)) {
+      const pe = res.map((r, i) => { const q = 1 - Math.pow(0.8, (r.procs && r.procs.elec) || 0); return weights[i] * r.rate * (1 - Math.pow(1 - q, r.K)); });
+      const lam = pe.reduce((x, y) => x + y, 0), inflU = 18 * lam / (1 + 18 * lam);
+      res = parts.map((p, i) => {
+        const oth = {}; res.forEach((r, j) => { if (j === i || (p.kind === "tennokai") !== (parts[j].kind === "tennokai")) return; const hitS = 1 + inflU * (r.K - 1); for (const k in r.procs) oth[k] = (oth[k] || 0) + r.procs[k] * r.rate * hitS; });
+        return perShot(weapon, p, mods, Object.assign({}, oP, { _inflU: inflU, _procPool: oth }), riven, atk);
+      });
+    }
     const main = res[0];
     const kx = mods.find((m) => m && m.killExplode) ? mods.find((m) => m && m.killExplode).killExplode : null;
     const targets = o.targets || targetsFor(o);
@@ -794,7 +814,7 @@
       let Kaoe = 0;
       if (res.length > 1) res.forEach((r, ri) => {
         // v2.07 Exalted Blade waves: the enemies in the wave's strip take the wave only, at r.waveAoe of the target's wave hit
-        if ((parts[ri].kind !== "radial" && !parts[ri].wave) || r.K <= 1) return;
+        if ((parts[ri].kind !== "radial" && !parts[ri].wave && !parts[ri].aoe) || r.K <= 1) return;
         const x = r.perF[f], sW = parts[ri].wave ? r.waveAoe || 0 : 1, wgt = weights[ri] * sW;
         Kaoe = Math.max(Kaoe, r.K);
         aoe.D += x.D * wgt; aoe.DT += x.DT * wgt; aoe.nI += x.nI * weights[ri]; aoe.blast += x.blast * wgt; aoe.F += (x.F || 0) * wgt; aoe.napH += (x.napH || 0) * wgt;
@@ -810,7 +830,7 @@
       }
       // o.shieldGate = false: no Corpus shield gate (its rule is from Update 27.2 and isn't repeated on the wiki's Shield page — the app checks the pick both ways)
       const base = { gate: f === "corpus" && o.shieldGate !== false ? (1 - GATE_PASS) * (1 - Math.min(1, Math.max(o.hs || 0, o.ext.weakFrac || 0))) : 0, field: !!o.napField, strip: o.ext.armorStrip || 0, r: main.rate, cc: main.cc, cd: main.cd, nc: main.nc || 0, corrMax: 10 + (o.ext.corrMax || 0), punctMax: main.punctMax || 0, stCap: o.stCap || 0, dt: o.dt, tmax: o.tmax, Tdur: main.Tdur, dotN: main.dotN,
-        ogM: main.ogM || 1, frozenM: main.frozenM || 0, coldVuln: main.coldVuln || 0 };
+        ogM: main.ogM || 1, frozenM: main.frozenM || 0, coldVuln: main.coldVuln || 0, sdv: main.sdv || 0 };
       const hitP = { D: acc.D, D0: acc.D0, tf: acc.D > 0 ? acc.DT / acc.D : 0, nI: acc.nI, blast: acc.blast, F: acc.F, dot: acc.dot, napH: acc.napH, pv: acc.pv, ph: acc.ph, pc: acc.pc, pk: acc.pk, pm: acc.pm, pp: acc.pp, aoeOnly: main && parts.every((q) => q.kind === "radial") };
       const nonP = { D: acc.Dnon, blast: 0, dot: acc.dotNon, pv: acc.pvN, ph: acc.phN, pc: acc.pcN, pk: acc.pkN };
       const hasNon = acc.Dnon > 0 || acc.pbN > 0 || Object.keys(acc.dotNon).some((T) => acc.dotNon[T] > 0);
@@ -1292,7 +1312,8 @@
       N = o.crowdN;
       const lineMu = o.lineMean != null ? o.lineMean : (rho > 0 ? rho * BODY_W * 8 * Math.sqrt(N / (Math.PI * rho)) / (3 * Math.PI) : 0);
       const key = (parentAtk || atk).name;
-      if (o.hits && o.hits[key]) K = o.hits[key];
+      if (o.hits && o.hits[key] && !(atk.single || atk.aoe)) K = o.hits[key];
+      else if (atk.single) K = 1;   // v2.48 a melee projectile (Hate Incarnon blade) sticks in the first enemy it meets
       // v2.07 Exalted Blade energy waves (wiki Exalted Blade, docs/mechanics/gaps_melee.json): "Normal, slide, and aerial attacks
       // will emit a 3 meter-wide energy wave in the direction of aim. Energy waves have the same base damage as the attacks that
       // release them"; "The energy waves and Exalted Blade itself are considered separate entities and will both deal damage
@@ -1468,7 +1489,7 @@
       if (a.burstDmg > 0) { const cap = Math.max(1, a.burstCap || 1); let s = 0; for (let k = 0; k < nb; k++) s += bn * Math.min(k, cap); s += rem * Math.min(nb, cap); burstAdd = a.burstDmg * s / m; }
       if (a.finalBurstMs > 0) finalMs = a.finalBurstMs * (rem || Math.min(bn, m)) / m;
     }
-    let dmgb = a.dmg + burstAdd + (isHeavy ? a.heavy : 0) + (ext.dmgAdd || 0) + (tenno && o.tennoAdd ? tenno.dmg || 0 : 0) + (a.firstShot && atk.mag ? a.firstShot / Math.max(1, magShots(magCap(atk.mag))) : 0);
+    let dmgb = (atk.noMd ? 0 : a.dmg) + burstAdd + (isHeavy ? a.heavy : 0) + (ext.dmgAdd || 0) + (tenno && o.tennoAdd ? tenno.dmg || 0 : 0) + (a.firstShot && atk.mag ? a.firstShot / Math.max(1, magShots(magCap(atk.mag))) : 0);
     const msLock = a.msLock > 0 || !!atk.msLock;
     // atk.noMs: a radial part the wiki says multishot doesn't multiply (one blast per trigger pull)
     // accuracy-lowering mods: fewer of the shots reach the enemy (see hitShare); the flat spread goes on the max deviation (wiki
@@ -1700,15 +1721,15 @@
         const ph = 1 - Math.pow(0.8, pe);
         const pdet = 1 - Math.pow(1 - ph, K);
         const lam = rate * pdet;
-        u = 18 * lam / (1 + 18 * lam);
+        u = o._inflU != null ? o._inflU : 18 * lam / (1 + 18 * lam);
       }
       const spreadHit = 1 + u * (K - 1);
       const spreadNon = u * K;
       // steady-state status-type count for CO/galvanized (uses spread-inclusive rates)
       let ntypes = 0, ntPrimer = 0;
-      const pAdd = o._procAdd || {};
-      for (const k of new Set(Object.keys(procs).concat(Object.keys(pAdd)))) {
-        const r = (procs[k] || 0) * rate * spreadHit + (pAdd[k] || 0); if (r <= 0) continue;
+      const pAdd = o._procAdd || {}, pPool = o._procPool || {};
+      for (const k of new Set(Object.keys(procs).concat(Object.keys(pAdd), Object.keys(pPool)))) {
+        const r = (procs[k] || 0) * rate * spreadHit + (pAdd[k] || 0) + (pPool[k] || 0); if (r <= 0) continue;
         if (encP > 0 && !(pAdd[k] > 0)) {      // v2.42 Encumber's random statuses build up over the target's life: their mean over it
           const win = (PROC_WIN[k] || 6) * dur, x = encP * rate * Math.min(win, o._encT || 0), ex = x > 1e-9 ? 1 - (1 - Math.exp(-x)) / x : 0;
           ntypes += 1 - Math.exp(-Math.max(0, (procs[k] || 0) - encP) * rate * spreadHit * win) * (1 - ex);
@@ -1941,7 +1962,7 @@
       const cD = conceptDist(shareC, procs, o);
       scoreSS -= 50 * cD;      // a layout that breaks the element concept is used only when no layout keeps it
       if (!best || scoreSS > best.scoreSS) {
-        best = { irrG, encP, tdM, tdFr, tdFill: a.surgeMag || 0, tendN: tdF, punctMax: a.punctMax || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, magS, tMag, frHand, handOver: frHand != null && frRaw > frHand * 1.0005, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
+        best = { irrG, encP, tdM, tdFr, tdFill: a.surgeMag || 0, tendN: tdF, punctMax: a.punctMax || 0, sdv: a.sdv || 0, tauLam: procs.tau || 0, debilLam: debil ? debil.lam : 0, debilWin: debil ? debil.win : 0, conceptOk: cD === 0, conceptD: cD, nLayouts: allLayouts.length, scoreSS, exS, exChain, sniperM, evoM, vigil: a.vigil, glad: a.glad, perF, layout: L, share, procs, waveAoe, cc, cd, critf: 1 + cc * (cd - 1) + (a.nc ? Math.max(0, 1 - cc) * a.nc : 0), sc, ms, rate, frRaw, magS, tMag, frHand, handOver: frHand != null && frRaw > frHand * 1.0005, accF, M, tierNow, K, N, u, ntypes, gco, co, nc: a.nc || 0, dmgb: dmgb + dmgArc + platedB, sd, dur, total, Btot, mbd, Tdur, dotN, fArc, hsFrac, hsM,
           fallM, ogM: (arc && arc.ogMult ? arc.ogMult : 1) * (1 + 0.5 * (share.void || 0)), frozenM: arc && arc.frozenMult && isMelee ? arc.frozenMult : 0, coldVuln: arc && arc.coldVuln ? arc.coldVuln : 0 };
       }
     }

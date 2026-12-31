@@ -1,0 +1,34 @@
+[
+ {
+  "arc": "melee_influence",
+  "sn": "best1",
+  "s": 2.614,
+  "per": [
+   5.395,
+   3.786,
+   1.774,
+   1.643,
+   0.113
+  ],
+  "heavy": 1.7742,
+  "boss": 0.113,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.55 elec0.60",
+  "cc": 2.34,
+  "sc": 1.07,
+  "cd": 6.1,
+  "rate": 2.22,
+  "mods": "디시플린즈 메리트 · 프라임드 피버 스트라이크 · 노스 윈드 · 볼택 스트라이크 · 위핑 운즈 · 컨디션 오버로드 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "North Wind",
+   "Voltaic Strike",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 12.6
+ }
+]
