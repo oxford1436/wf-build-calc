@@ -21,6 +21,11 @@
 - 아카라이브 154610623(2025-11-22): 22개를 먹고 나갔더니 사라짐. 댓글: 목표를 끝내 디크리를 받을 때 저장된다. 178965237(2026-08-04): 같은 일. 75059990(2023-04-28): 마지막 디크리 기준으로 저장.
 - Shacknews(2026-08-03) https://www.shacknews.com/article/150224/how-to-get-maw-fang-in-warframe — Moirai Crossing과 Fair Shores 사이 고정 자리, 같은 자리 반복 가능, 디크리는 첫 번째만.
 
+## 지도와 그림 (`make_map.js`)
+- `map.png` · `spot.png`: 발판 15곳과 이동 지점은 위키 Map:Duviri 표식 좌표. ① (1875, 2682) Lunaro Court 앞 = Tips & Builds 영상(0:33)의 미니맵과 맞음. ② (1532, 1387) = Shacknews 지도 사진의 위치와 맞음.
+- 발전기 탑(Reconnect the Generator Tower, 위키의 Reconnect the Power Lines): 같은 영상 1:09~1:14 미니맵으로 맞춘 대략 (1802, 2605). 매번 그 자리에 나오는지는 미확인.
+- `pad.webp`: 직접 그린 그림. 위키 Maw_fang_2.png, Shacknews 사진, 영상 0:36을 보고 맞춤. 남의 사진은 저장소에 넣지 않고 링크만 함.
+
 ## 못 읽은 것 · 미확인
 - Destructoid · Prima Games(403), 레딧(글을 못 찾음).
 - 부스터 + 풍요로운 수확의 12개는 곱셈으로 낸 값. 지명의 한국어 표기 미확인.

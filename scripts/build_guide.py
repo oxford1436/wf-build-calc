@@ -338,6 +338,9 @@ def md(text):
         elif ln.startswith("## "):
             t = ln[3:].strip()
             out.append(f'</section><section data-s="{esc(t)}"><h3>{inline(t)}</h3>'); i += 1
+        elif m := re.match(r"!\[([^\]]+)\]\(([^)\s]+)\)$", ln):
+            assert (ROOT / m[2]).exists(), f"그림 없음: {m[2]}"
+            out.append(f'<figure class="pic"><a href="{m[2]}" target="_blank" rel="noopener"><img src="{m[2]}" alt="{esc(m[1])}" loading="lazy"></a><figcaption>{inline(m[1])}</figcaption></figure>'); i += 1
         elif ln.startswith("### "):
             out.append(f"<h4>{inline(ln[4:])}</h4>"); i += 1
         elif ln.startswith("|"):
