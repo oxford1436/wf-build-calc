@@ -355,7 +355,7 @@
     melee_careen: { ko: "밀리 커린", en: "Melee Careen", slot: "melee", frozenMult: 2.5, note: "빙결(냉기 10중첩) 적에게 근접 피해 2.5배" },
     melee_crescendo: { ko: "밀리 크레센도", en: "Melee Crescendo", slot: "melee", manual: true, eff: { ic: 60 }, note: "피니셔 처치마다 초기 연속기 +6 (10회 = +60 가정)" },
     melee_assimilation: { ko: "밀리 어시밀레이션", en: "Melee Assimilation", slot: "melee", manual: true, eff: { heavy: 1.5 }, note: "실드를 깬 뒤 강공 피해 +150% (코퍼스 상대)" },
-    melee_afflictions: { ko: "밀리 어플릭션즈", en: "Melee Afflictions", slot: "melee", none: true, note: "넘어뜨린 적에게 상태이상 중첩 추가 — 수치화 어려워 제외" },
+    melee_afflictions: { ko: "밀리 어플릭션즈", en: "Melee Afflictions", slot: "melee", manual: true, knock: true, note: "넘어뜨리거나 띄운 적에게 걸린 상태이상마다 6중첩 추가 (띄우기는 12, 위키). 제자리 콤보만 반복한다고 가정, 오버가드와 보스에는 효과 없음. 큰낫(리핑 스파이럴)만 계산" },
     melee_fortification: { ko: "밀리 포티피케이션", en: "Melee Fortification", slot: "melee", none: true, note: "방어력" },
     // Melee Scourge (wiki): "On Melee Hit: 15% chance to apply 7 random Status Effects as long as Combo Count is less than 5x" (exactly 5x still works)
     melee_scourge: { ko: "밀리 스커지", en: "Melee Scourge", slot: "melee", none: true, note: "연속기 5배 이하일 때만 15% 확률로 무작위 상태이상 7개 — 연속기를 쌓는 세팅에서는 꺼져 수치화에서 제외" },

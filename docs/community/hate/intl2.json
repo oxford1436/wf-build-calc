@@ -1,0 +1,162 @@
+[
+ {
+  "n": "1위",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "Vicious Frost",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ]
+ },
+ {
+  "n": "어플A",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_afflictions",
+  "mods": [
+   "Dreamer's Wrath",
+   "Molten Impact",
+   "Vicious Frost",
+   "Blood Rush",
+   "Primed Pressure Point",
+   "Quickening",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ]
+ },
+ {
+  "n": "어플A·치명10",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 0
+  },
+  "arc": "melee_afflictions",
+  "mods": [
+   "Dreamer's Wrath",
+   "Molten Impact",
+   "Vicious Frost",
+   "Blood Rush",
+   "Primed Pressure Point",
+   "Quickening",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ]
+ },
+ {
+  "n": "어플C",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_afflictions",
+  "mods": [
+   "Discipline's Merit",
+   "North Wind",
+   "Molten Impact",
+   "Gladiator Vice",
+   "Quickening",
+   "Primed Pressure Point",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ]
+ },
+ {
+  "n": "Joey+DM",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 2
+  },
+  "arc": "melee_afflictions",
+  "mods": [
+   "Discipline's Merit",
+   "Condition Overload",
+   "Galvanized Elementalist",
+   "Blood Rush",
+   "Weeping Wounds",
+   "Primed Fever Strike",
+   "Primed Reach",
+   "Galvanized Steel",
+   "Berserker Fury"
+  ]
+ },
+ {
+  "n": "Qwin",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Truth's Flame",
+   "Galvanized Steel",
+   "Galvanized Elementalist",
+   "Condition Overload",
+   "Primed Reach",
+   "Blood Rush",
+   "Voltaic Strike",
+   "Berserker Fury",
+   "Burning Hate"
+  ]
+ },
+ {
+  "n": "Kaylee",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Discipline's Merit",
+   "Condition Overload",
+   "Galvanized Elementalist",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury",
+   "Weeping Wounds",
+   "Voltaic Strike",
+   "Burning Hate"
+  ]
+ },
+ {
+  "n": "1위+트루스",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Truth's Flame",
+   "Primed Fever Strike",
+   "Vicious Frost",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ]
+ }
+]

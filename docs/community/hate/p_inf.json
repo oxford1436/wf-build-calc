@@ -1,0 +1,89 @@
+[
+ {
+  "arc": "melee_influence",
+  "sn": "praedos0",
+  "s": 3.695,
+  "per": [
+   4.534,
+   3.01
+  ],
+  "heavy": 0.7996,
+  "boss": 0.0911,
+  "lay": "impact0.10 slash0.80 punct0.10 elec1.50",
+  "cc": 1.24,
+  "sc": 1.33,
+  "cd": 5.1,
+  "rate": 3.88,
+  "mods": "디시플린즈 메리트 · 위핑 운즈 · 쇼킹 터치 · 프라임드 프레셔 포인트 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리 · 갈바나이즈드 엘리멘탈리스트 · 볼택 스트라이크",
+  "en": [
+   "Discipline's Merit",
+   "Weeping Wounds",
+   "Shocking Touch",
+   "Primed Pressure Point",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury",
+   "Galvanized Elementalist",
+   "Voltaic Strike"
+  ],
+  "sec": 1.3
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "best2",
+  "s": 4.149,
+  "per": [
+   5.233,
+   3.29
+  ],
+  "heavy": 1.3377,
+  "boss": 0.1208,
+  "lay": "impact0.10 slash0.80 punct0.10 viral2.55 elec0.90",
+  "cc": 1.24,
+  "sc": 1.02,
+  "cd": 5.1,
+  "rate": 3.88,
+  "mods": "디시플린즈 메리트 · 프라임드 피버 스트라이크 · 노스 윈드 · 쇼킹 터치 · 위핑 운즈 · 컨디션 오버로드 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "North Wind",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 5.1
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "blastelec",
+  "s": 4.149,
+  "per": [
+   5.233,
+   3.29
+  ],
+  "heavy": 1.3377,
+  "boss": 0.1208,
+  "lay": "impact0.10 slash0.80 punct0.10 viral2.55 elec0.90",
+  "cc": 1.24,
+  "sc": 1.02,
+  "cd": 5.1,
+  "rate": 3.88,
+  "mods": "디시플린즈 메리트 · 프라임드 피버 스트라이크 · 노스 윈드 · 쇼킹 터치 · 위핑 운즈 · 컨디션 오버로드 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "North Wind",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 5.3
+ }
+]

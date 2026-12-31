@@ -390,6 +390,8 @@
     // out, so negative status duration (riven) and long fights kept full stacks. p.Tdur = 6 s x status duration.
     const dS = (p.Tdur != null ? p.Tdur : 6) / 6;
     const L6 = Math.max(1, r * 6 * dS), L8 = Math.max(1, r * 8 * dS), L10 = Math.max(1, r * 10 * dS);
+    const AF = p.aff && !(p.og > 0) ? p.aff : null;
+    if (AF) { const up = (q) => q > 0 ? q + AF.e * (1 - Math.exp(-q)) : q; p = Object.assign({}, p, { pv: up(p.pv), pc: up(p.pc), pk: up(p.pk), pm: up(p.pm), pp: up(p.pp), blast: p.blast + (AF.bD || 0) }); }
     const F = { nm: 0, magM: 1, extraM: 1, vm: 1, ar: 1, critf: 1 };
     // nothing in the state moves after this many shots: every status that matters here is at its cap or its window is full, and the
     // heat strip is at its 50% and certain (e^−25)
@@ -478,8 +480,10 @@
     // the same swing that the vulnerability is applied"; "multiplicative with Melee Elementalist and Faction Damage Bonus". Swing j puts Heat on,
     // swing j + 1 makes the enemy vulnerable, swing j + 2 is the first whose procs take it: the procs of swing k carry it with
     // P(k) = 1 − e^(−ph(k − 2)), k ≥ 3 (ph = pure Heat procs per swing). vSum = Σ P up to swing x, so a window of swings averages it.
-    const vOn = p.sdv > 0 && p.ph > 0, eV = vOn ? Math.exp(-p.ph) : 0;
-    const vSum = (x) => { const m = x - 2; return m <= 0 ? 0 : m - eV * (1 - Math.pow(eV, m)) / (1 - eV); };
+    // v2.49 p.vNow (enemies that only take the Melee Influence spread): "Heat status that has been spread through Melee Influence applies the status
+    // damage vulnerability, both to the spread status procs and any future status procs" (wiki Burning Hate) — no wait, k ≥ 1.
+    const vOn = p.sdv > 0 && p.ph > 0, eV = vOn ? Math.exp(-p.ph) : 0, vLag = p.vNow ? 0 : 2;
+    const vSum = (x) => { const m = x - vLag; return m <= 0 ? 0 : m - eV * (1 - Math.pow(eV, m)) / (1 - eV); };
     const dots = [];
     for (const T in p.dot) {
       // procs whose ticks are running now: applied between t − delay − span and t − delay (span = number of 1 s ticks)
@@ -487,6 +491,23 @@
       if (!(n > 0) || !p.dot[T]) continue;
       dots.push({ D: DOT_DELAY[T] || 0, n, per: p.dot[T] / n, k: T === "tox" ? 1 : T === "slash" ? 2 : 0, fixed: p.field && T === "napalm", heat: T === "heat" && p.ph > 0 });
     }
+    // v2.49 Melee Afflictions: hit x adds e stacks of every damaging status the enemy has (present with P = 1 − e^(−n·x)), each worth the
+    // affliction tick; they run out one by one (Heat stays while it is refreshed), Gas keeps its 10 strongest. AF.grow: the added stacks
+    // count in the next average ("These bonuses exponentially scale", wiki) — off by default (lower bound).
+    const afL = [], afS = {}, afTy = AF ? Object.keys(AF.n) : [], afAvg = AF ? Object.assign({}, AF.m) : null;
+    const afHit = (x, at) => {
+      let sum = 0; for (const T of afTy) sum += (1 - Math.exp(-AF.n[T] * x)) * afAvg[T];
+      const V = vOn && x >= 3 ? 1 + p.sdv * (1 - Math.exp(-p.ph * (x - 2))) : 1;
+      for (const T of afTy) {
+        const c = AF.e * (1 - Math.exp(-AF.n[T] * x)), n = p.dotN && p.dotN[T] != null ? p.dotN[T] : Td, D = DOT_DELAY[T] || 0;
+        const st = afS[T] || (afS[T] = { c: 0, d: 0, k: T === "tox" ? 1 : T === "slash" ? 2 : 0 });
+        const tick = sum * AF.fac * AF.k[T] * AF.fac * AF.g * V;
+        afL.push({ s: st, on: at + D, off: T === "heat" && r * AF.n[T] * n > 3 ? Infinity : at + D + n, c, d: c * tick, live: 0, gas: T === "gas" });
+        if (AF.grow) { const nat = AF.n[T] * Math.min(x, r * n), ad = st.ad || 0, sm = (st.sm || 0) + c * sum * AF.fac * AF.g; st.ad = ad + c; st.sm = sm; afAvg[T] = (nat * AF.m[T] + sm) / (nat + st.ad); }
+      }
+    };
+    let afN = 0;
+    if (AF) { afHit(1, 0); afN = 1; }
     for (let i = 0; i <= stepsMax; i++) {
       const shots = 1 + r * t;
       const f = stacks(shots);
@@ -494,7 +515,7 @@
       // the step it lands, not smeared over the time before it (smearing put a 2-shot kill's second shot at 0.02 s instead of
       // 1/r = 0.2 s, and made the blast alone look like it kills a bystander within one fire interval)
       const kA = Math.floor(t * r + 1e-9), kB = Math.floor((t + dt) * r + 1e-9), nShot = Math.max(0, kB - kA);
-      const shotDmg = nShot * (p.D * f.critf + (t >= 1.5 ? p.blast * f.critf * (vOn && shots > 2 ? 1 + p.sdv * (1 - Math.exp(-p.ph * (shots - 2))) : 1) : 0) + (p.F || 0));
+      const shotDmg = nShot * (p.D * f.critf + (t >= 1.5 ? p.blast * f.critf * (vOn && shots > vLag ? 1 + p.sdv * (1 - Math.exp(-p.ph * (shots - vLag))) : 1) : 0) + (p.F || 0));
       let shieldable = 0;
       let toxRate = 0, slashRate = 0;
       for (let d = 0; d < dots.length; d++) {
@@ -514,6 +535,18 @@
         let v = q.per * act * f.critf;
         if (vOn && act > 0) { const x = 1 + r * te; v *= 1 + p.sdv * Math.min(1, Math.max(0, vSum(x) - vSum(x - act)) / act); }
         if (q.k === 1) toxRate += v; else if (q.k === 2) slashRate += v; else shieldable += v;
+      }
+      if (AF) {
+        for (const q of afL) {
+          if (q.live === 0 && t >= q.on - 1e-9) { q.live = 1; q.s.c += q.c; q.s.d += q.d; }
+          else if (q.live === 1 && t >= q.off - 1e-9) { q.live = 2; q.s.c -= q.c; q.s.d -= q.d; }
+        }
+        for (const T in afS) {
+          const q = afS[T]; if (!(q.c > 1e-9)) continue;
+          const v = q.d * (T === "gas" && q.c > 10 ? 10 / q.c : 1) * f.critf;
+          if (q.k === 1) toxRate += v; else if (q.k === 2) slashRate += v; else shieldable += v;
+        }
+        for (let j = 0; j < nShot && afN < 400; j++) { afN++; afHit(afN, (kA + j + 1) / r); }
       }
       // Nightwatch Napalm Heat stacks (see perShot): each rocket's blazes tick right away and then every second for 6 s; every
       // tick adds stacks that never run out while new ones keep coming, and each stack ticks from 1 s after its proc.
@@ -832,6 +865,29 @@
       const base = { gate: f === "corpus" && o.shieldGate !== false ? (1 - GATE_PASS) * (1 - Math.min(1, Math.max(o.hs || 0, o.ext.weakFrac || 0))) : 0, field: !!o.napField, strip: o.ext.armorStrip || 0, r: main.rate, cc: main.cc, cd: main.cd, nc: main.nc || 0, corrMax: 10 + (o.ext.corrMax || 0), punctMax: main.punctMax || 0, stCap: o.stCap || 0, dt: o.dt, tmax: o.tmax, Tdur: main.Tdur, dotN: main.dotN,
         ogM: main.ogM || 1, frozenM: main.frozenM || 0, coldVuln: main.coldVuln || 0, sdv: main.sdv || 0 };
       const hitP = { D: acc.D, D0: acc.D0, tf: acc.D > 0 ? acc.DT / acc.D : 0, nI: acc.nI, blast: acc.blast, F: acc.F, dot: acc.dot, napH: acc.napH, pv: acc.pv, ph: acc.ph, pc: acc.pc, pk: acc.pk, pm: acc.pm, pp: acc.pp, aoeOnly: main && parts.every((q) => q.kind === "radial") };
+      // v2.49 Melee Afflictions (wiki): "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee
+      // attacks"; bug list: "Lifted procs add 12 stacks instead of 6" (o.afflBug = false: 6). atk.knock = [Lifted, Knockdown / Ragdoll] per hit
+      // (wiki Module:Stances). Each added stack: "Affliction Damage Hit = (sum of the average Modded Base Damage of each damaging status) ×
+      // (1 + Faction)", tick = that × the type's multiplier × (1 + Faction) × (1 + Status Damage) × (1 + element, Toxin and Electricity only).
+      // Bosses can't be knocked down; overguard blocks it (ttk).
+      if (o.arcane === "melee_afflictions" && o.scenario !== "boss") {
+        const af = { e: 0, n: {}, m: {}, k: {}, g: 1, fac: 1, grow: !!o.afflGrow };
+        res.forEach((r, ri) => {
+          const x = r.perF[f].aff, kn = parts[ri].knock, w = weights[ri], cr = parts[ri].kind === "tennokai" && r.critf > 0 && main.critf > 0 ? r.critf / main.critf : 1;
+          if (kn) af.e += w * (kn[0] * (o.afflBug === false ? 6 : 12) + kn[1] * 6);
+          if (!x) return; af.g = x.g; af.fac = x.fac;
+          for (const T in x.n) { af.n[T] = (af.n[T] || 0) + w * x.n[T]; af.m[T] = (af.m[T] || 0) + w * cr * x.m[T]; if (af.k[T] == null) af.k[T] = x.k[T]; }
+        });
+        for (const T in af.n) af.m[T] /= af.n[T];
+        if (af.e > 0) {
+          const pb = (main.procs && main.procs.blast) || 0;
+          if (pb > 0) {      // Blast stacks are added too: 0.3 × Affliction Damage × (1 + Faction) × (1 + Status Damage) each
+            let sum = 0; for (const T in af.n) sum += (1 - Math.exp(-2 * af.n[T])) * af.m[T];
+            af.b = af.e * (1 - Math.exp(-pb)); af.bD = af.b * 0.3 * sum * af.fac * af.fac * af.g;
+          }
+          hitP.aff = af;
+        }
+      }
       const nonP = { D: acc.Dnon, blast: 0, dot: acc.dotNon, pv: acc.pvN, ph: acc.phN, pc: acc.pcN, pk: acc.pkN };
       const hasNon = acc.Dnon > 0 || acc.pbN > 0 || Object.keys(acc.dotNon).some((T) => acc.dotNon[T] > 0);
       const period = 1 / Math.max(0.05, main.rate);
@@ -901,7 +957,7 @@
           const lamN = acc.pbN * nl * main.rate;
           const detN = lamN > 0 ? (lamN / 10) * tail10(1.5 * lamN) : 0;
           const Dn = (hasNon ? nonP.D * nl : 0) + extraD + (detN > 0 ? detN * n5c * unitB * 100 / Math.max(0.05, main.rate) : 0);
-          return { D: Dn, tf: hasNon && Dn > 0 ? acc.DnonT * nl / Dn : 0, blast: unitB * acc.pbN * nl, dot: hasNon ? Object.fromEntries(Object.entries(nonP.dot).map(([T, v]) => [T, sc_(v)])) : {},
+          return { vNow: 1, D: Dn, tf: hasNon && Dn > 0 ? acc.DnonT * nl / Dn : 0, blast: unitB * acc.pbN * nl, dot: hasNon ? Object.fromEntries(Object.entries(nonP.dot).map(([T, v]) => [T, sc_(v)])) : {},
             pv: hasNon ? sc_(nonP.pv) : 0, ph: hasNon ? sc_(nonP.ph) : 0, pc: hasNon ? sc_(nonP.pc) : 0, pk: hasNon ? sc_(nonP.pk) : 0 };
         };
         let kps, clear, Keff = main.K, ammoK = 1;
@@ -939,10 +995,10 @@
         // single target damage) in a single damage instance. The detonating enemy only receives the single target damage";
         // "The 5m AoE damage has no falloff"; crit multipliers apply ("summing up the total damage from each individual blast
         // stack"). Stacks alive at death = procs of the last 1.5 s fuse, at most 10. Faction damage twice: in the per-proc unit.
-        const pbl = (main.procs && main.procs.blast) || 0;
+        const pbl = ((main.procs && main.procs.blast) || 0) + (hitP.aff && hitP.aff.b || 0);
         let aoeBl = 0;
         if (o.scenario === "crowd" && pbl > 0 && acc.blast > 0) {
-          const unit = acc.blast / pbl;
+          const unit = (acc.blast + (hitP.aff && hitP.aff.bD || 0)) / pbl;
           const shots = 1 + tHit * main.rate;
           // The Blast procs of the killing shot itself go off too: "Killing blows that inflict at least 1 Blast proc will still activate the full
           // 5 meter, 300% damage explosion, even if the enemy had no blast stacks on them before" (wiki Blast Damage, read 2026-12-25; v2.18 had
@@ -1667,7 +1723,7 @@
       if (dupf !== 1) for (const k in procs) procs[k] *= dupf;
       // v2.40 guaranteed procs come with every projectile. Wiki "Status Effect": "Average Number of Procs Per Shot = Multishot × (Number of
       // Forced Procs + Status Chance per Projectile)" — before, one per trigger pull whatever the pellets and multishot
-      const nForced = (isBeam ? 1 : ms) * dupf;
+      const nForced = (isBeam ? 1 : ms) * dupf * (atk.forcedP != null ? atk.forcedP : 1);   // forcedP (v2.49): share of the heavy attack's damage that carries the forced status
       if (atk.forced) for (const f of atk.forced) procs[f] = (procs[f] || 0) + nForced;
       // v1.97 Hemorrhage / Welt (game data: "Impact Status Effects have 35% chance to apply a Slash Status Effect (x2 when Fire
       // Rate is below 2.5)") — a forced Impact proc is an Impact status effect too (Lex Incarnon "guarantees Impact procs"); the
@@ -1939,6 +1995,17 @@
         // v2.21: a forced Blast proc of an Extra Hit takes the Extra Hit's damage as its Modded Base Damage too (before: counted as a full ordinary proc)
         const blastP = (procs.blast || 0) - (xhitP && ext.xhitElem === "blast" && !o.xhitOld ? xhitP * (1 - xBase) : 0);
         const blast = blastP * 0.3 * mbd * (1 + sd) * fin * fac * fac * (o.noComboStatus ? 1 : M) * (xata ? 1 + xata * fac : 1);
+        // v2.49 Melee Afflictions: per DoT type the procs of this hit, their summed Modded Base Damage (wiki: base × damage × faction once ×
+        // status damage × other multipliers) and what one tick makes of it (see affOf)
+        let aff = null;
+        if (o.arcane === "melee_afflictions" && isMelee) {
+          aff = { n: {}, m: {}, k: {}, g: 1 + sd, fac };
+          for (const T of DOT_TYPES) {
+            const p = procs[T] || 0; if (p <= 0 || !dotN[T] || T === "napalm") continue;
+            aff.n[T] = p; aff.m[T] = p * hsDot * mbd * (1 + sd) * fin * fac * M;
+            aff.k[T] = (T === "slash" ? 0.35 : 0.5) * (T === "tox" || T === "elec" ? 1 + bonus[T] : 1) * facMul(fac_, T) * (T === "elec" ? n3 : T === "gas" ? ng : 1);
+          }
+        }
         const vm0 = 4.25, dsum = Object.values(dot).reduce((s, x) => s + x, 0) + napHdisp;
         const dispDirect = D * vm0, dispDot = dsum * vm0, dispBlast = blast * vm0;
         const dispDotBy = {}; for (const T in dot) dispDotBy[T] = dot[T] * vm0;
@@ -1947,6 +2014,7 @@
           D, D0: D * first0, DT, nI, irrM, irrG, Dnon: Dsp * spreadNon, DnonT: DspT * spreadNon, pbN, kf: kfTot * fac, blast, dot, dotNon, napH, F: arc && arc.flatPerProc ? arc.flatPerProc * procSum * fin * fac : 0,
           pv: (procs.viral || 0) * spreadHit, ph: ((procs.heat || 0) + napPh) * spreadHit, pc: (procs.corr || 0) * spreadHit, pk: (procs.cold || 0) * spreadHit, pm: (procs.mag || 0) * spreadHit,
           pp: kind === "radial" ? 0 : (procs.punct || 0) * spreadHit,
+          aff,
           pvN: (procs.viral || 0) * spreadNon, phN: (procs.heat || 0) * spreadNon, pcN: (procs.corr || 0) * spreadNon, pkN: (procs.cold || 0) * spreadNon,
           dispDirect, dispDot, dispBlast, dispDotBy,
         };

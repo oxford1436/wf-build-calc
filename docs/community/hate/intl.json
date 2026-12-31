@@ -1,0 +1,160 @@
+[
+ {
+  "n": "지금1위",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "Vicious Frost",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ]
+ },
+ {
+  "n": "1위+어플",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_afflictions",
+  "mods": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "Vicious Frost",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ]
+ },
+ {
+  "n": "중국 인플(JM)",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Discipline's Merit",
+   "Primed Pressure Point",
+   "Primed Reach",
+   "Galvanized Steel",
+   "Shocking Touch",
+   "Blood Rush",
+   "Weeping Wounds",
+   "Galvanized Elementalist",
+   "Primed Fury"
+  ]
+ },
+ {
+  "n": "중국 어플",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 2
+  },
+  "arc": "melee_afflictions",
+  "mods": [
+   "Primed Reach",
+   "Blood Rush",
+   "Galvanized Steel",
+   "Condition Overload",
+   "Galvanized Elementalist",
+   "Berserker Fury",
+   "Weeping Wounds",
+   "Burning Hate"
+  ]
+ },
+ {
+  "n": "중국 어플+DM",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 2
+  },
+  "arc": "melee_afflictions",
+  "mods": [
+   "Discipline's Merit",
+   "Primed Reach",
+   "Blood Rush",
+   "Galvanized Steel",
+   "Condition Overload",
+   "Galvanized Elementalist",
+   "Berserker Fury",
+   "Weeping Wounds",
+   "Burning Hate"
+  ]
+ },
+ {
+  "n": "중국 전기+DM",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 2
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Discipline's Merit",
+   "Primed Reach",
+   "Blood Rush",
+   "Galvanized Steel",
+   "Condition Overload",
+   "Weeping Wounds",
+   "Berserker Fury",
+   "Galvanized Elementalist",
+   "Shocking Touch"
+  ]
+ },
+ {
+  "n": "미국 Ben",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Galvanized Reflex",
+   "Galvanized Elementalist",
+   "Condition Overload",
+   "Weeping Wounds",
+   "Virulent Scourge",
+   "Vicious Frost",
+   "Voltaic Strike",
+   "Magnetic Rush"
+  ]
+ },
+ {
+  "n": "미국 Ben+DM",
+  "evo": {
+   "2": 0,
+   "3": 0,
+   "4": 1
+  },
+  "arc": "melee_influence",
+  "mods": [
+   "Discipline's Merit",
+   "Galvanized Reflex",
+   "Galvanized Elementalist",
+   "Condition Overload",
+   "Weeping Wounds",
+   "Virulent Scourge",
+   "Vicious Frost",
+   "Voltaic Strike",
+   "Magnetic Rush"
+  ]
+ }
+]

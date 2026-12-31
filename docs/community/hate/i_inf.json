@@ -1,0 +1,98 @@
+[
+ {
+  "arc": "melee_influence",
+  "sn": "best2",
+  "s": 3.02,
+  "per": [
+   6.632,
+   4.03,
+   1.951,
+   1.534,
+   0.193
+  ],
+  "heavy": 1.9509,
+  "boss": 0.1934,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.25 elec0.90",
+  "cc": 0.92,
+  "sc": 2.18,
+  "cd": 6.1,
+  "rate": 2.63,
+  "mods": "디시플린즈 메리트 · 프라임드 피버 스트라이크 · 비셔스 프로스트 · 쇼킹 터치 · 위핑 운즈 · 컨디션 오버로드 · 갈바나이즈드 스틸 · 글래디에이터 바이스 · 버서커 퓨리",
+  "en": [
+   "Discipline's Merit",
+   "Primed Fever Strike",
+   "Vicious Frost",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Galvanized Steel",
+   "Gladiator Vice",
+   "Berserker Fury"
+  ],
+  "sec": 6
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "blastelec",
+  "s": 2.969,
+  "per": [
+   6.446,
+   4.203,
+   1.738,
+   1.316,
+   0.219
+  ],
+  "heavy": 1.7385,
+  "boss": 0.2189,
+  "lay": "impact0.15 slash0.70 punct0.15 viral2.55 elec0.90 mag0.60",
+  "cc": 1.44,
+  "sc": 1.92,
+  "cd": 3.7,
+  "rate": 2.49,
+  "mods": "드리머즈 라스 · 프라임드 피버 스트라이크 · 노스 윈드 · 쇼킹 터치 · 위핑 운즈 · 컨디션 오버로드 · 마그네틱 러쉬 · 블러드 러쉬 · 버서커 퓨리",
+  "en": [
+   "Dreamer's Wrath",
+   "Primed Fever Strike",
+   "North Wind",
+   "Shocking Touch",
+   "Weeping Wounds",
+   "Condition Overload",
+   "Magnetic Rush",
+   "Blood Rush",
+   "Berserker Fury"
+  ],
+  "sec": 8.3
+ },
+ {
+  "arc": "melee_influence",
+  "sn": "elec",
+  "s": 2.587,
+  "per": [
+   5.965,
+   3.585,
+   1.519,
+   1.141,
+   0.163
+  ],
+  "heavy": 1.5186,
+  "boss": 0.1629,
+  "lay": "impact0.15 slash0.70 punct0.15 elec0.90",
+  "cc": 2.07,
+  "sc": 2.32,
+  "cd": 6.1,
+  "rate": 2.63,
+  "mods": "드리머즈 라스 · 쇼킹 터치 · 글래디에이터 바이스 · 위핑 운즈 · 갈바나이즈드 엘리멘탈리스트 · 갈바나이즈드 스틸 · 블러드 러쉬 · 버서커 퓨리 · 프라임드 프레셔 포인트",
+  "en": [
+   "Dreamer's Wrath",
+   "Shocking Touch",
+   "Gladiator Vice",
+   "Weeping Wounds",
+   "Galvanized Elementalist",
+   "Galvanized Steel",
+   "Blood Rush",
+   "Berserker Fury",
+   "Primed Pressure Point"
+  ],
+  "sec": 4.5
+ }
+]

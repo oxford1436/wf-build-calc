@@ -1,0 +1,1801 @@
+{
+ "weapons": [
+  {
+   "w": "corufell_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "voltaic_strike",
+     "melee_elementalist",
+     "shocking_touch",
+     "berserker_fury",
+     "killing_blow",
+     "melee_prowess",
+     "drifting_contact",
+     "quickening"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "voltaic_strike",
+      "melee_elementalist",
+      "shocking_touch",
+      "corrupt_charge",
+      "killing_blow",
+      "melee_prowess",
+      "amalgam_organ_shatter",
+      "focus_energy"
+     ],
+     "mods": [
+      "볼택 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "쇼킹 터치",
+      "커럽트 차지",
+      "킬링 블로우",
+      "밀리 프라워스",
+      "아말감 오르건 섀터",
+      "포커스 에너지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 1.723093927251575,
+     "per": {
+      "crowd": 6.071845722316093,
+      "single+{\"tier\":\"heavy\"}": 1.768863040513533,
+      "boss": 0.5215731767333067
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 15.2,
+      "rate": 1.88
+     },
+     "objStart": 0.5354380027396448,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 6,
+   "errs": []
+  },
+  {
+   "w": "stropha",
+   "a": 1,
+   "start": {
+    "ids": [
+     "berserker_fury",
+     "vicious_frost",
+     "amalgam_organ_shatter",
+     "voltaic_strike",
+     "melee_prowess",
+     "quickening",
+     "melee_elementalist",
+     "volcanic_edge"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "virulent_scourge",
+      "north_wind",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "killing_blow",
+      "primed_fury",
+      "quickening",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비럴런트 스커지",
+      "노스 윈드",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 4.155927181604876,
+     "per": {
+      "crowd": 5.34859793730483,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 2.8950078288511243
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 14.64,
+      "rate": 4.12
+     },
+     "objStart": 3.504555861597911,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 4,
+   "errs": []
+  },
+  {
+   "w": "quassus_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "voltaic_strike",
+     "melee_elementalist",
+     "amalgam_organ_shatter",
+     "quickening",
+     "melee_prowess"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 3,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "primed_fury",
+      "corrupt_charge",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 3.908299241703866,
+     "per": {
+      "crowd": 5.214916265567676,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.5904446973431368
+     },
+     "stat": {
+      "cc": 6.61,
+      "cd": 15.2,
+      "rate": 3.69
+     },
+     "objStart": 3.2758666085228945,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 7,
+   "errs": []
+  },
+  {
+   "w": "gram_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "amalgam_organ_shatter",
+     "berserker_fury",
+     "killing_blow",
+     "melee_prowess",
+     "melee_elementalist",
+     "north_wind"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "volcanic_edge",
+      "north_wind",
+      "amalgam_organ_shatter",
+      "primed_fury",
+      "killing_blow",
+      "virulent_scourge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "노스 윈드",
+      "아말감 오르건 섀터",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "비럴런트 스커지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_animosity",
+     "obj": 2.9408536531127276,
+     "per": {
+      "crowd": 4.253415681767977,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 1.9098476201166388
+     },
+     "stat": {
+      "cc": 6.58,
+      "cd": 15.76,
+      "rate": 2.33
+     },
+     "objStart": 2.5881209030206147,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 3,
+   "errs": []
+  },
+  {
+   "w": "furax_wraith",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "weeping_wounds",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "galvanized_elementalist"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 2
+    },
+    "atk": 0
+   },
+   "sec0": 2,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "masters_edge",
+      "molten_impact",
+      "virulent_scourge",
+      "primed_fury",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "몰튼 임팩트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 6.075118120838311,
+     "per": {
+      "crowd": 21.738301555695273,
+      "single+{\"tier\":\"heavy\"}": 4.9409784406179575,
+      "boss": 4.049036659691219
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.4,
+      "rate": 5.75
+     },
+     "objStart": 5.348559164909443,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 5,
+   "errs": []
+  },
+  {
+   "w": "okina_prime",
+   "a": 0,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "masters_edge",
+     "weeping_wounds",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "voltaic_strike"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "molten_impact",
+      "primed_pressure_point",
+      "primed_fury",
+      "masters_edge",
+      "weeping_wounds",
+      "quickening",
+      "gladiator_vice",
+      "north_wind",
+      "virulent_scourge"
+     ],
+     "mods": [
+      "몰튼 임팩트",
+      "프라임드 프레셔 포인트",
+      "프라임드 퓨리",
+      "마스터즈 엣지",
+      "위핑 운즈",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "노스 윈드",
+      "비럴런트 스커지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.926722631554214,
+     "per": {
+      "crowd": 21.333399268691235,
+      "single+{\"tier\":\"heavy\"}": 5.001725331458924,
+      "boss": 3.513686695812706
+     },
+     "stat": {
+      "cc": 6.87,
+      "cd": 14.58,
+      "rate": 5
+     },
+     "objStart": 5.1511594691925735,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 4,
+   "errs": []
+  },
+  {
+   "w": "harmony",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "voltaic_strike",
+     "melee_elementalist",
+     "berserker_fury",
+     "melee_prowess",
+     "quickening",
+     "killing_blow"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "corrupt_charge",
+      "melee_elementalist",
+      "primed_fury",
+      "killing_blow"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "커럽트 차지",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "킬링 블로우"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.1227648386378783,
+     "per": {
+      "crowd": 4.297348623498449,
+      "single+{\"tier\":\"heavy\"}": 2.482831532972597,
+      "boss": 2.12839239207863
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 16.02,
+      "rate": 2.48
+     },
+     "objStart": 2.7610140245444246,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 5,
+   "errs": []
+  },
+  {
+   "w": "vitrica_prime",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "volcanic_edge",
+     "weeping_wounds",
+     "vicious_frost",
+     "magnetic_rush"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": null,
+    "atk": 0
+   },
+   "sec0": 59,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "primed_pressure_point",
+      "molten_impact",
+      "weeping_wounds",
+      "vicious_frost",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "프라임드 프레셔 포인트",
+      "몰튼 임팩트",
+      "위핑 운즈",
+      "비셔스 프로스트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_duplicate",
+     "obj": 5.40894008156719,
+     "per": {
+      "crowd": 16.614694735409135,
+      "single+{\"tier\":\"heavy\"}": 3.8107821358788434,
+      "boss": 3.528306813646371
+     },
+     "stat": {
+      "cc": 6.72,
+      "cd": 15.45,
+      "rate": 3.81
+     },
+     "objStart": 5.23058359358663,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 61,
+   "errs": []
+  },
+  {
+   "w": "dex_nikana",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "berserker_fury",
+     "voltaic_strike",
+     "killing_blow",
+     "amalgam_organ_shatter",
+     "quickening",
+     "melee_elementalist"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "voltaic_strike",
+      "volcanic_edge",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "primed_fever_strike",
+      "melee_elementalist",
+      "condition_overload"
+     ],
+     "mods": [
+      "볼택 스트라이크",
+      "볼캐닉 엣지",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "프라임드 피버 스트라이크",
+      "밀리 엘리멘탈리스트",
+      "컨디션 오버로드"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.9710302594582463,
+     "per": {
+      "crowd": 6.47718988387413,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.2206431297110543
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 15.76,
+      "rate": 3.69
+     },
+     "objStart": 3.667891133822268,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 8,
+   "errs": []
+  },
+  {
+   "w": "ceramic_dagger",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "voltaic_strike",
+     "berserker_fury",
+     "galvanized_reflex",
+     "weeping_wounds",
+     "killing_blow",
+     "quickening"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 1
+    },
+    "atk": 1
+   },
+   "sec0": 3,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "virulent_scourge",
+      "primed_fury",
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "quickening"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "퀴크닝"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.050284466575838,
+     "per": {
+      "crowd": 7.58459273071371,
+      "single+{\"tier\":\"heavy\"}": 4.121037316614645,
+      "boss": 1.8368656016832083
+     },
+     "stat": {
+      "cc": 6.36,
+      "cd": 12.81,
+      "rate": 4.12
+     },
+     "objStart": 2.84011954052349,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 5,
+   "errs": []
+  },
+  {
+   "w": "praedos",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "north_wind",
+     "volcanic_edge",
+     "weeping_wounds",
+     "berserker_fury",
+     "quickening",
+     "vicious_frost",
+     "voltaic_strike",
+     "gladiator_vice"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "masters_edge",
+      "condition_overload",
+      "primed_fever_strike",
+      "weeping_wounds",
+      "berserker_fury",
+      "quickening",
+      "north_wind",
+      "voltaic_strike",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "컨디션 오버로드",
+      "프라임드 피버 스트라이크",
+      "위핑 운즈",
+      "버서커 퓨리",
+      "퀴크닝",
+      "노스 윈드",
+      "볼택 스트라이크",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_influence",
+     "obj": 6.322340206110353,
+     "per": {
+      "crowd": 21.52164902952391,
+      "single+{\"tier\":\"heavy\"}": 6.1424988662805315,
+      "boss": 4.21247013122552
+     },
+     "stat": {
+      "cc": 6.46,
+      "cd": 10.7,
+      "rate": 5.99
+     },
+     "objStart": 5.771043564973004,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 4,
+   "errs": []
+  },
+  {
+   "w": "okina_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "vicious_frost",
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "volcanic_edge",
+     "killing_blow",
+     "quickening",
+     "voltaic_strike",
+     "north_wind"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "corrupt_charge",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "volcanic_edge",
+      "killing_blow",
+      "melee_elementalist",
+      "virulent_scourge",
+      "vicious_frost"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "볼캐닉 엣지",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "비럴런트 스커지",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.824537159738544,
+     "per": {
+      "crowd": 6.194140335698075,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.005687251146695
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 17.01,
+      "rate": 3.69
+     },
+     "objStart": 3.396390665336065,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 4,
+   "errs": []
+  },
+  {
+   "w": "pennant",
+   "a": 1,
+   "start": {
+    "ids": [
+     "killing_blow",
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "melee_elementalist",
+     "quickening",
+     "volcanic_edge",
+     "melee_prowess",
+     "vicious_frost"
+    ],
+    "arcane": "melee_doughty",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 2,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "killing_blow",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "virulent_scourge",
+      "volcanic_edge",
+      "melee_elementalist",
+      "vicious_frost"
+     ],
+     "mods": [
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "볼캐닉 엣지",
+      "밀리 엘리멘탈리스트",
+      "비셔스 프로스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.2481693013761266,
+     "per": {
+      "crowd": 3.842574819883882,
+      "single+{\"tier\":\"heavy\"}": 3.088148939997963,
+      "boss": 2.1694089791200004
+     },
+     "stat": {
+      "cc": 6.58,
+      "cd": 15.34,
+      "rate": 3.09
+     },
+     "objStart": 2.747931732323903,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 5,
+   "errs": []
+  },
+  {
+   "w": "dual_ichor",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "molten_impact",
+     "weeping_wounds",
+     "vicious_frost",
+     "volcanic_edge",
+     "magnetic_rush"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 0
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "virulent_scourge",
+      "weeping_wounds",
+      "north_wind",
+      "molten_impact",
+      "magnetic_rush"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "비럴런트 스커지",
+      "위핑 운즈",
+      "노스 윈드",
+      "몰튼 임팩트",
+      "마그네틱 러쉬"
+     ],
+     "arcane": "melee_duplicate",
+     "obj": 6.37083851498542,
+     "per": {
+      "crowd": 24.219353606862885,
+      "single+{\"tier\":\"heavy\"}": 5.426994195629993,
+      "boss": 4.447317209360064
+     },
+     "stat": {
+      "cc": 6.77,
+      "cd": 15.45,
+      "rate": 5.43
+     },
+     "objStart": 5.988857426355585,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 6,
+   "errs": []
+  },
+  {
+   "w": "vitrica",
+   "a": 1,
+   "start": {
+    "ids": [
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "north_wind",
+     "volcanic_edge",
+     "vicious_frost",
+     "killing_blow",
+     "melee_prowess",
+     "melee_elementalist"
+    ],
+    "arcane": "melee_doughty",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "corrupt_charge",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "volcanic_edge",
+      "vicious_frost",
+      "killing_blow",
+      "primed_fury",
+      "melee_elementalist"
+     ],
+     "mods": [
+      "커럽트 차지",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 2.982202173977635,
+     "per": {
+      "crowd": 3.923573472869411,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 2.1578049775571295
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 15.07,
+      "rate": 2.33
+     },
+     "objStart": 2.5979206690106933,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 3,
+   "errs": []
+  },
+  {
+   "w": "hate",
+   "a": 0,
+   "start": {
+    "ids": [
+     "conditions_perfection",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "shocking_touch",
+     "condition_overload",
+     "magnetic_rush",
+     "weeping_wounds",
+     "voltaic_strike"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "atk": 0
+   },
+   "sec0": 161,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "conditions_perfection",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "caustic_span",
+      "condition_overload",
+      "magnetic_rush",
+      "weeping_wounds",
+      "shocking_touch"
+     ],
+     "mods": [
+      "컨디션즈 퍼펙션",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "코스틱 스팬",
+      "컨디션 오버로드",
+      "마그네틱 러쉬",
+      "위핑 운즈",
+      "쇼킹 터치"
+     ],
+     "arcane": "melee_influence",
+     "obj": 5.844990816285163,
+     "per": {
+      "crowd": 21.202802517736753,
+      "single+{\"tier\":\"heavy\"}": 4.195182743777282,
+      "boss": 3.884213615887397
+     },
+     "stat": {
+      "cc": 6.86,
+      "cd": 13.07,
+      "rate": 4.2
+     },
+     "objStart": 5.621300135231288,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 164,
+   "errs": []
+  },
+  {
+   "w": "nami_solo",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "magnetic_rush",
+     "north_wind",
+     "volcanic_edge",
+     "weeping_wounds",
+     "vicious_frost"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 0,
+     "4": 2
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "gladiator_vice",
+      "virulent_scourge",
+      "magnetic_rush",
+      "molten_impact",
+      "weeping_wounds",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "글래디에이터 바이스",
+      "비럴런트 스커지",
+      "마그네틱 러쉬",
+      "몰튼 임팩트",
+      "위핑 운즈",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.888861015826812,
+     "per": {
+      "crowd": 21.046858426285095,
+      "single+{\"tier\":\"heavy\"}": 4.57495584747829,
+      "boss": 3.7490881948862596
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 11.07,
+      "rate": 4.57
+     },
+     "objStart": 5.448200599850337,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 4,
+   "errs": []
+  },
+  {
+   "w": "vitrica_prime",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "amalgam_organ_shatter",
+     "berserker_fury",
+     "killing_blow",
+     "melee_prowess",
+     "melee_elementalist",
+     "quickening"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 52,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "volcanic_edge",
+      "vicious_frost",
+      "amalgam_organ_shatter",
+      "virulent_scourge",
+      "killing_blow",
+      "primed_fury",
+      "melee_elementalist",
+      "north_wind"
+     ],
+     "mods": [
+      "볼캐닉 엣지",
+      "비셔스 프로스트",
+      "아말감 오르건 섀터",
+      "비럴런트 스커지",
+      "킬링 블로우",
+      "프라임드 퓨리",
+      "밀리 엘리멘탈리스트",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 3.160425111440671,
+     "per": {
+      "crowd": 4.68903017908541,
+      "single+{\"tier\":\"heavy\"}": 2.3305582806408727,
+      "boss": 2.1578049775571295
+     },
+     "stat": {
+      "cc": 6.49,
+      "cd": 18.81,
+      "rate": 2.33
+     },
+     "objStart": 2.794625986564901,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 56,
+   "errs": []
+  },
+  {
+   "w": "syam",
+   "a": 1,
+   "start": {
+    "ids": [
+     "volcanic_edge",
+     "vicious_frost",
+     "voltaic_strike",
+     "berserker_fury",
+     "melee_elementalist",
+     "amalgam_organ_shatter",
+     "quickening",
+     "melee_prowess"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 2,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "vicious_frost",
+      "corrupt_charge",
+      "virulent_scourge",
+      "primed_fury",
+      "killing_blow",
+      "amalgam_organ_shatter",
+      "melee_elementalist",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "커럽트 차지",
+      "비럴런트 스커지",
+      "프라임드 퓨리",
+      "킬링 블로우",
+      "아말감 오르건 섀터",
+      "밀리 엘리멘탈리스트",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 4.1690843720982524,
+     "per": {
+      "crowd": 6.266962633884635,
+      "single+{\"tier\":\"heavy\"}": 3.6874923646110034,
+      "boss": 2.7978350234273877
+     },
+     "stat": {
+      "cc": 6.48,
+      "cd": 13.76,
+      "rate": 3.69
+     },
+     "objStart": 3.596955455649871,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 5,
+   "errs": []
+  },
+  {
+   "w": "tenet_agendus",
+   "a": 1,
+   "start": {
+    "ids": [
+     "vicious_frost",
+     "melee_prowess",
+     "berserker_fury",
+     "amalgam_organ_shatter",
+     "killing_blow",
+     "melee_elementalist",
+     "quickening",
+     "volcanic_edge"
+    ],
+    "arcane": "melee_influence",
+    "val": {
+     "type": "heat",
+     "pct": 0.6
+    },
+    "evo": null,
+    "atk": 1
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "vicious_frost",
+      "voltaic_strike",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "killing_blow",
+      "melee_elementalist",
+      "quickening",
+      "volcanic_edge"
+     ],
+     "mods": [
+      "비셔스 프로스트",
+      "볼택 스트라이크",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "퀴크닝",
+      "볼캐닉 엣지"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.19274547620229,
+     "per": {
+      "crowd": 7.336717183725515,
+      "single+{\"tier\":\"heavy\"}": 2.6259453068718748,
+      "boss": 1.2641665302664051
+     },
+     "stat": {
+      "cc": 6.5,
+      "cd": 12.4,
+      "rate": 2.63
+     },
+     "objStart": 2.7688790432183983,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 3,
+   "errs": []
+  },
+  {
+   "w": "xoris",
+   "a": 0,
+   "start": {
+    "ids": [
+     "volatile_quick_return",
+     "whirlwind",
+     "killing_blow",
+     "amalgam_organ_shatter",
+     "melee_elementalist",
+     "primed_pressure_point",
+     "blood_rush",
+     "weeping_wounds",
+     "sacrificial_steel"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": null,
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "volatile_quick_return",
+      "whirlwind",
+      "primed_fever_strike",
+      "killing_blow",
+      "melee_elementalist",
+      "amalgam_organ_shatter",
+      "corrupt_charge",
+      "primed_pressure_point",
+      "sacrificial_steel"
+     ],
+     "mods": [
+      "볼래틸 퀵 리턴",
+      "훨윈드",
+      "프라임드 피버 스트라이크",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "아말감 오르건 섀터",
+      "커럽트 차지",
+      "프라임드 프레셔 포인트",
+      "새크리피셜 스틸"
+     ],
+     "arcane": "melee_influence",
+     "obj": 2.872310846987794,
+     "per": {
+      "crowd": 14.140161247452822,
+      "single+{\"tier\":\"heavy\"}": 1.118116855821774,
+      "boss": 1.118116855821774
+     },
+     "stat": {
+      "cc": 7.45,
+      "cd": 14.64,
+      "rate": 1.18
+     },
+     "objStart": 2.4044347595940168,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 2,
+   "errs": []
+  },
+  {
+   "w": "innodem",
+   "a": 0,
+   "start": {
+    "ids": [
+     "masters_edge",
+     "berserker_fury",
+     "quickening",
+     "gladiator_vice",
+     "north_wind",
+     "volcanic_edge",
+     "weeping_wounds",
+     "molten_impact",
+     "vicious_frost"
+    ],
+    "arcane": "melee_duplicate",
+    "val": null,
+    "evo": {
+     "2": 1,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "atk": 0
+   },
+   "sec0": 1,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "masters_edge",
+      "primed_fury",
+      "quickening",
+      "primed_fever_strike",
+      "gladiator_vice",
+      "condition_overload",
+      "weeping_wounds",
+      "molten_impact",
+      "north_wind"
+     ],
+     "mods": [
+      "마스터즈 엣지",
+      "프라임드 퓨리",
+      "퀴크닝",
+      "프라임드 피버 스트라이크",
+      "글래디에이터 바이스",
+      "컨디션 오버로드",
+      "위핑 운즈",
+      "몰튼 임팩트",
+      "노스 윈드"
+     ],
+     "arcane": "melee_doughty",
+     "obj": 5.116947994924349,
+     "per": {
+      "crowd": 12.552751991785248,
+      "single+{\"tier\":\"heavy\"}": 3.9373991415579512,
+      "boss": 3.3753117221914084
+     },
+     "stat": {
+      "cc": 6.7,
+      "cd": 11.6,
+      "rate": 3.94
+     },
+     "objStart": 4.230690671353825,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 4,
+   "errs": []
+  },
+  {
+   "w": "hate",
+   "a": 1,
+   "start": {
+    "ids": [
+     "voltaic_strike",
+     "melee_elementalist",
+     "berserker_fury",
+     "melee_prowess",
+     "amalgam_organ_shatter",
+     "quickening",
+     "gladiator_vice",
+     "jugulus_barbs"
+    ],
+    "arcane": "melee_influence",
+    "val": null,
+    "evo": {
+     "2": 0,
+     "3": 1,
+     "4": 1
+    },
+    "atk": 1
+   },
+   "sec0": 85,
+   "v": [
+    {
+     "n": "최종: 로어 · 퓨리+스트라이크 · 코로시브 · 위력 313",
+     "ids": [
+      "shocking_touch",
+      "killing_blow",
+      "melee_elementalist",
+      "primed_fury",
+      "amalgam_organ_shatter",
+      "gladiator_vice",
+      "quickening",
+      "melee_prowess"
+     ],
+     "mods": [
+      "쇼킹 터치",
+      "킬링 블로우",
+      "밀리 엘리멘탈리스트",
+      "프라임드 퓨리",
+      "아말감 오르건 섀터",
+      "글래디에이터 바이스",
+      "퀴크닝",
+      "밀리 프라워스"
+     ],
+     "arcane": "melee_influence",
+     "obj": 3.3710066745778007,
+     "per": {
+      "crowd": 6.254961229436288,
+      "single+{\"tier\":\"heavy\"}": 3.0071721439987877,
+      "boss": 1.5474858455625984
+     },
+     "stat": {
+      "cc": 6.56,
+      "cd": 15.2,
+      "rate": 3.01
+     },
+     "objStart": 2.9820615529065377,
+     "frame": {
+      "str": 3.13,
+      "ccFlat": 6.26,
+      "faction": 0.939,
+      "final": 1,
+      "cdAdd": 3.75,
+      "frameArcs": [
+       "arcane_fury",
+       "arcane_strike"
+      ],
+      "wind": 1,
+      "hae": 0.75
+     },
+     "rel": 1
+    }
+   ],
+   "sec": 87,
+   "errs": []
+  }
+ ]
+}

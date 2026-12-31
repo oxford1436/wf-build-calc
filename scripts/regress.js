@@ -1722,6 +1722,25 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     results.push({ name: "v2.48 버닝 헤이트: 헤이트에만 나오고, 섞이지 않은 화염이 있을 때만 상태이상 피해가 늘어남 (위키)",
       ok: !r.err && r.other === false && r.burn[0] > 1.1 && r.burn[1] < r.burn[0], detail: JSON.stringify([r.err, r.burn, r.other]) });
   }
+  {
+    // v2.49 wiki Module:Stances/data: Scythe / Tonfa / Nikana heavies force Bleed on every hit, Dual Swords none, Dagger on half. Wiki Melee Afflictions:
+    // "Affliction Damage Hit" formula — hand count: hits at 0..9 s, 6 stacks each, Slash base 100, faction 1.5, status damage 1.8: a tick is
+    // 100·1.5·0.35·1.5·1.8 = 141.75, six ticks from 1 s after the hit, 33,169.5 by 10 s; Slash + Toxin 60,840. Overguard blocks it, bosses too.
+    const r = await p.evaluate(() => {
+      const E = window.WFEngine, W = window.WF_WEAPONS, H = (id) => { const a = W.find((x) => x.id === id).attacks.find((q) => q.en === "Heavy Attack"); return (a.forced || []).includes("slash") ? (a.forcedP == null ? 1 : a.forcedP) : 0; };
+      const B = { hp: 1e12, sh: 0, ar0: 0, og: 0, r: 1, D: 0, blast: 0, F: 0, dot: {}, pv: 0, ph: 0, pc: 0, pk: 0, pm: 0, pp: 0, cc: 0, cd: 1, corrMax: 10, dt: 0.02, tmax: 60, Tdur: 6, dotN: { slash: 6, tox: 6 }, sdv: 0 };
+      const a1 = { e: 6, n: { slash: 50 }, m: { slash: 100 }, k: { slash: 0.35 }, g: 1.8, fac: 1.5 }, a2 = { e: 6, n: { slash: 50, tox: 50 }, m: { slash: 100, tox: 100 }, k: { slash: 0.35, tox: 0.95 }, g: 1, fac: 1 };
+      const T = (af, ex) => E.ttk(Object.assign({}, B, { aff: af }, ex || {}), 10);
+      const full = ["Primed Fever Strike", "Vicious Frost", "Shocking Touch", "Weeping Wounds", "Condition Overload", "Galvanized Steel", "Gladiator Vice", "Berserker Fury"].map((n) => window.WF_MODS.find((x) => x.en === n));
+      const w = W.find((x) => x.id === "hate"), ev = (arc, sc, ww) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], scenario: sc, tier: "heavy", arcane: arc }); o.targets = E.targetsFor(o); return E.evaluate(ww || w, (ww || w).attacks[0], full, o).score; };   // a full build: without mods the Corpus heavy out-regenerates the hits and the ratio means nothing
+      const burn = (now) => E.ttk(Object.assign({}, B, { sdv: 1.2, ph: 50, vNow: now, dot: { slash: 6 * 35 } }), 3.01);
+      return { h: ["hate", "praedos", "nikana_prime", "dual_ichor", "okina_prime"].map(H), one: T(a1), two: T(a2), og: T(a1, { og: 1e9 }), hate: ev("melee_afflictions", "single") / ev(null, "single"), boss: ev("melee_afflictions", "boss") / ev(null, "boss"), other: ev("melee_afflictions", "single", W.find((x) => x.id === "praedos")) / ev(null, "single", W.find((x) => x.id === "praedos")), burn: [burn(1) > burn(0), burn(1), burn(0)] };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.49 강공 확정 베기: 큰낫 · 통파 · 니카나 · 듀얼 대거는 매번, 듀얼 소드는 없음 (위키 스탠스 자료)", ok: !r.err && r.h.join() === "1,1,1,0,1", detail: JSON.stringify([r.err, r.h]) });
+    results.push({ name: "v2.49 밀리 어플릭션즈: 손계산 33,169.5 · 60,840과 일치, 오버가드 · 보스 · 자료 없는 무기에는 효과 없음, 헤이트 중장갑은 빨라짐 (위키 공식)",
+      ok: !r.err && Math.abs(r.one - 33169.5) < 1 && Math.abs(r.two - 60840) < 1 && r.og === 0 && r.hate > 1.05 && r.hate < 2 && Math.abs(r.boss - 1) < 1e-9 && Math.abs(r.other - 1) < 1e-9, detail: JSON.stringify(r) });
+    results.push({ name: "v2.49 버닝 헤이트: 인플루언스로 번진 화염은 같이 번진 상태이상부터 적용 (위키)", ok: !r.err && r.burn[0], detail: JSON.stringify(r.burn) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
   if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }

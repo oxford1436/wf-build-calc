@@ -790,12 +790,37 @@ ARSENAL_HEAVY = {"Dual Ichor": 610}
 # heavy attacks with a guaranteed status (wiki weapon notes, docs/mechanics/gaps_melee.json):
 # - Tatsu Prime: "Heavy attacks with this weapon have a guaranteed Slash proc." (wiki Tatsu Prime, 2026-11-08 batch 13)
 #   The heavy attack is built from the normal attack's damage split, so the wiki attack's ForcedProcs never reached it.
-HEAVY_FORCED = {"Tatsu Prime": ["slash"]}
-for w in weapons:
-    if w.get("en") in HEAVY_FORCED:
+# v2.49: the note is the weapon class's rule — wiki Module:Stances/data gives every class's two heavy attacks with their hits and forced
+# procs (read 2026-12-31). HEAVY_BLEED = share of the heavy's damage whose hits force Bleed, averaged over the two heavies (Scythe
+# "Fading Hope": 600% Bleed + Knockdown twice = 1; Dagger 250% Bleed + 250% = 0.5). Classes not listed force no Bleed (Dual Swords, Polearm,
+# Hammer, Heavy Blade, Sword, Fist, Sparring, Staff, Nunchaku, Sword and Shield). A Tennokai heavy is the same attack.
+HEAVY_BLEED = {"Claws": 1, "Dual Daggers": 1, "Nikana": 1, "Rapier": 1, "Scythe": 1, "Tonfa": 1, "Two-Handed Nikana": 1, "Warfan": 1, "Whip": 1,
+               "Dagger": 0.5, "Dual Nikanas": 0.25, "Assault Saw": 0.25, "Heavy Scythe": 0.167, "Machete": 0.125}
+# Melee Afflictions triggers per hit [Lifted, Knockdown / Ragdoll]: Reaping Spiral's neutral combo "Eternal Nocturne" (400% Lifted, 200%, 300%,
+# 200% Bleed, 500% Knockdown = 5 hits); its forward combo has none. Heavy attack: Knockdown; heavy slam: Lifted (wiki Melee).
+KNOCK = {"Scythe": {"melee": [0.2, 0.2], "heavy": [0, 1], "slam": [1, 0]}}
+def heavy_stance(ws, cls_of):
+    miss = []
+    for w in ws:
+        if w.get("slot") != "melee":
+            continue
+        c = cls_of(w.get("en"))
+        if not c:
+            miss.append(w.get("en")); continue
         for a in w["attacks"]:
-            if a.get("en") == "Heavy Attack":
-                a["forced"] = sorted(set((a.get("forced") or []) + HEAVY_FORCED[w["en"]]))
+            k = KNOCK.get(c, {}).get("slam" if a.get("slam") else a.get("kind"))
+            if k:
+                a["knock"] = k
+                if a.get("parts"):
+                    a["parts"][0]["knock"] = k
+            if a.get("en") == "Heavy Attack" and a.get("kind") == "heavy" and HEAVY_BLEED.get(c):
+                a["forced"] = sorted(set((a.get("forced") or []) + ["slash"]))
+                if HEAVY_BLEED[c] < 1:
+                    a["forcedP"] = HEAVY_BLEED[c]
+    return miss
+MISS_CLS = heavy_stance(weapons, lambda n: (WIKI.get(n) or {}).get("Class"))
+if MISS_CLS:
+    print("melee weapons without a wiki class (no heavy-attack procs):", ", ".join(map(str, MISS_CLS)))
 # Galariak Prime (wiki, docs/mechanics/gaps_melee.json, cat "all"): "Gains a flat +10% Critical Chance bonus per unique Status
 # Effect type on the target hit." — every attack; engine adds 0.1 x status types (Blast not counted) after mods (v2.05)
 CC_PER_TYPE = {"Galariak Prime": 0.1}

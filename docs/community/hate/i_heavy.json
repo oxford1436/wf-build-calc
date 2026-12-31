@@ -1,0 +1,58 @@
+[
+ {
+  "arc": "melee_afflictions",
+  "sn": "heavy",
+  "s": 2.648,
+  "per": [
+   2.648
+  ],
+  "heavy": 1.257,
+  "boss": 0.0628,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.20 elec0.60",
+  "cc": 1.28,
+  "sc": 0.63,
+  "cd": 8.2,
+  "rate": 1.52,
+  "mods": "멘토즈 레거시 · 볼캐닉 엣지 · 킬링 블로우 · 갈바나이즈드 리플렉스 · 갈바나이즈드 엘리멘탈리스트 · 갈바나이즈드 스틸 · 비셔스 프로스트 · 포커스 에너지 · 아말감 오르건 섀터",
+  "en": [
+   "Mentor's Legacy",
+   "Volcanic Edge",
+   "Killing Blow",
+   "Galvanized Reflex",
+   "Galvanized Elementalist",
+   "Galvanized Steel",
+   "Vicious Frost",
+   "Focus Energy",
+   "Amalgam Organ Shatter"
+  ],
+  "sec": 3.7
+ },
+ {
+  "arc": "melee_duplicate",
+  "sn": "heavy",
+  "s": 2.06,
+  "per": [
+   2.06
+  ],
+  "heavy": 1.3093,
+  "boss": 0.11,
+  "lay": "impact0.15 slash0.70 punct0.15 blast1.20",
+  "cc": 1.28,
+  "sc": 0.44,
+  "cd": 8.2,
+  "rate": 1.97,
+  "mods": "멘토즈 레거시 · 볼캐닉 엣지 · 킬링 블로우 · 갈바나이즈드 리플렉스 · 밀리 엘리멘탈리스트 · 갈바나이즈드 스틸 · 퀴크닝 · 아말감 오르건 섀터 · 비셔스 프로스트",
+  "en": [
+   "Mentor's Legacy",
+   "Volcanic Edge",
+   "Killing Blow",
+   "Galvanized Reflex",
+   "Melee Elementalist",
+   "Galvanized Steel",
+   "Quickening",
+   "Amalgam Organ Shatter",
+   "Vicious Frost"
+  ],
+  "sec": 1.6
+ }
+]

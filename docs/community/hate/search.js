@@ -13,13 +13,15 @@ const STARTS = {
   corr: ["Master's Edge", "Shocking Touch", "Primed Fever Strike", "Primed Pressure Point", "Gladiator Might", "Gladiator Vice", "Galvanized Steel", "Blood Rush", "Berserker Fury"],
   best1: ["Dreamer's Wrath", "Primed Fever Strike", "North Wind", "Shocking Touch", "Weeping Wounds", "Condition Overload", "Magnetic Rush", "Blood Rush", "Berserker Fury"],
   best2: ["Discipline's Merit", "Primed Fever Strike", "Vicious Frost", "Shocking Touch", "Weeping Wounds", "Condition Overload", "Galvanized Steel", "Gladiator Vice", "Berserker Fury"],
+  praedos0: ["Discipline's Merit", "Weeping Wounds", "Shocking Touch", "Primed Pressure Point", "Galvanized Steel", "Blood Rush", "Berserker Fury", "Galvanized Elementalist", "Voltaic Strike"],
   heavy: ["Mentor's Legacy", "Primed Pressure Point", "Killing Blow", "Galvanized Reflex", "Corrupt Charge", "Galvanized Steel", "Organ Shatter", "Primed Fever Strike", "Vicious Frost"],
   heavyE: ["Mentor's Legacy", "Primed Pressure Point", "Shocking Touch", "Galvanized Reflex", "Corrupt Charge", "Galvanized Steel", "Voltaic Strike", "Galvanized Elementalist", "Blood Rush"],
   slam: ["Mentor's Legacy", "Seismic Wave", "Primed Pressure Point", "Galvanized Reflex", "Corrupt Charge", "Galvanized Steel", "Organ Shatter", "Primed Fever Strike", "Blood Rush"] };
 (async () => { const b = await p.chromium.launch(); const pg = await b.newPage(); const errs = []; pg.on("pageerror", (e) => errs.push(e.message));
-  const S = { w: "hate", a: +AT, evo: { 2: 0, 3: +AT ? 1 : 0, 4: +E4 }, f: { rivmode: "none" }, mb: ["tenacious_bond", "reinforced_bond"], s: [] };
+  const WP = process.env.W || "hate", EV = process.env.EVO ? JSON.parse(process.env.EVO) : { 2: 0, 3: +AT ? 1 : 0, 4: +E4 };   // W=praedos EVO={"2":1,"3":2,"4":1,"5":1}: the same search for another melee
+  const S = { w: WP, a: +AT, evo: EV, f: { rivmode: "none" }, mb: ["tenacious_bond", "reinforced_bond"], s: [] };
   const h = Buffer.from(JSON.stringify(S)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  await pg.goto("file://" + repo + "/index.html#s=" + h); await pg.waitForFunction(() => window.WF_APP && window.WF_APP.st.weapon && (window.WF_APP.st.base || window.WF_APP.st.weapon).id === "hate", null, { timeout: 60000 }); await pg.waitForTimeout(700);
+  await pg.goto("file://" + repo + "/index.html#s=" + h); await pg.waitForFunction(() => window.WF_APP && window.WF_APP.st.weapon && (window.WF_APP.st.base || window.WF_APP.st.weapon).id === JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3).replace(/-/g,"+").replace(/_/g,"/"))))).w, null, { timeout: 60000 }); await pg.waitForTimeout(700);
   const res = [];
   for (const arc of ARCS.split(",")) for (const sn of ST) { const r = await pg.evaluate(({ arc, sn, start, tough }) => {
     const t0 = performance.now(), A = window.WF_APP, E = window.WFEngine, w = A.st.weapon, atk = w.attacks[A.st.atk], MODS = window.WF_MODS, B = A.MOD_BY_ID;
