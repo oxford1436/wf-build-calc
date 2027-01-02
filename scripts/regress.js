@@ -65,8 +65,9 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
       const o = Object.assign(baseO(), { factions: ["grineer"], arcane: null }), sc = (w, i) => E.evaluate(w, w.attacks[i], [M("split_chamber")], o);
       const lp = weapon("latron_prime"), li = lp.attacks.findIndex((a) => a.en === "Incarnon Form"), r = sc(lp, li), forced = r.procs.impact - r.sc * r.ms * (r.share.impact || 0);
       check("v2.40 확정 상태이상은 투사체마다 하나 (라트론 프라임 인카논 + 멀티샷 1.9 → 확정 충격 1.9)", Math.abs(r.ms - 1.9) < 1e-6 && Math.abs(forced - 1.9) < 1e-6, forced.toFixed(3));
-      const sg = weapon("strun_prime"), si = sg.attacks.findIndex((a) => a.en === "Incarnon Form"), q = E.evaluate(sg, sg.attacks[si], [], o), fs = q.procs.impact - q.sc * q.ms * (q.share.impact || 0);
-      check("v2.40 확정 상태이상은 펠릿마다 하나 (스트런 프라임 인카논 12펠릿)", Math.abs(fs - 12) < 1e-6, fs.toFixed(3));
+      // v2.50: this check used to expect 12 from Strun Prime's Incarnon Form itself — that was the bug (one projectile, wiki Multishot 1); 12 pellets are set by hand
+      const sg = weapon("strun_prime"), sa = sg.attacks.find((a) => a.en === "Incarnon Form"), fp = (n) => { const q = E.evaluate(sg, Object.assign({}, sa, { pellets: n }), [], o); return q.procs.impact - q.sc * q.ms * (q.share.impact || 0); }, fs = fp(12), f1 = fp(sa.pellets);
+      check("v2.40 확정 상태이상은 펠릿마다 하나 (12펠릿이면 12, 스트런 프라임 인카논 형태는 1)", Math.abs(fs - 12) < 1e-6 && Math.abs(f1 - 1) < 1e-6, fs.toFixed(3) + " / " + f1.toFixed(3));
       const bm = Object.assign({}, lp.attacks[li], { beamRamp: [0.3, 0.6] }), b = E.evaluate(lp, bm, [M("split_chamber")], o), fb = b.procs.impact - b.sc * b.ms * (b.share.impact || 0);
       check("v2.40 빔 무기의 확정 상태이상은 멀티샷과 관계없이 하나", Math.abs(fb - 1) < 1e-6, fb.toFixed(3));
     }
@@ -1740,6 +1741,31 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     results.push({ name: "v2.49 밀리 어플릭션즈: 손계산 33,169.5 · 60,840과 일치, 오버가드 · 보스 · 자료 없는 무기에는 효과 없음, 헤이트 중장갑은 빨라짐 (위키 공식)",
       ok: !r.err && Math.abs(r.one - 33169.5) < 1 && Math.abs(r.two - 60840) < 1 && r.og === 0 && r.hate > 1.05 && r.hate < 2 && Math.abs(r.boss - 1) < 1e-9 && Math.abs(r.other - 1) < 1e-9, detail: JSON.stringify(r) });
     results.push({ name: "v2.49 버닝 헤이트: 인플루언스로 번진 화염은 같이 번진 상태이상부터 적용 (위키)", ok: !r.err && r.burn[0], detail: JSON.stringify(r.burn) });
+  }
+  {
+    // v2.50 projectiles per shot belong to the attack (wiki attack data Multishot), not to the weapon: the export's weapon multishot was copied to every
+    // attack (v2.46 had fixed only Bubonico). Status evolutions are a total shared by the projectiles (Strun Prime +11.3% × 12 = +136% for its one-projectile form).
+    // The two printed numbers are one bonus seen from each form — the form used to get both (147.3%).
+    const r = await p.evaluate(() => {
+      const A = window.WF_APP, W = window.WF_WEAPONS, w = (id) => W.find((x) => x.id === id), at = (id, en) => w(id).attacks.find((a) => a.en === en);
+      const want = [["strun", "Incarnon Form", 1], ["strun_wraith", "Incarnon Form", 1], ["strun_prime", "Incarnon Form", 1], ["strun_prime", "Incarnon Form AoE", 1], ["boar_prime", "Incarnon Form", 1], ["ballistica_prime", "Incarnon Form", 1],
+        ["felarx", "Incarnon Form", 1], ["soma_prime", "Incarnon Form", 8], ["boltor_prime", "Incarnon Form", 3], ["vasto_prime", "Incarnon Form", 6], ["lato_prime", "Incarnon Form", 2], ["kunai", "Incarnon Form", 2],
+        ["strun_prime", "Normal Attack", 12], ["boar_prime", "Normal Attack", 8], ["felarx", "Normal Attack", 4], ["corinth_prime", "Air Burst Explosion", 1], ["corinth_prime", "Buckshot", 6], ["kuva_hek", "Alt-Fire", 28], ["kuva_hek", "Normal Attack", 7],
+        ["kohm", "Fully Spooled", 12], ["kohm", "Single Pellet", 1], ["euphona_prime", "Buckshot", 10], ["kuva_zarr", "Barrage Mode", 10], ["fusilai", "Semi-Auto Mode", 3], ["phantasma_prime", "Plasma Bomb Explosion", 1], ["phantasma_prime", "Cluster Bombs Explosion", 5], ["tenet_quanta", "Cube Explosion", 1], ["artemis_bow_prime", "Concentrated Arrow Charged Headshot Explosion", 1]];
+      const bad = want.filter(([id, en, n]) => (at(id, en) || {}).pellets !== n).map(([id, en, n]) => [id, en, (at(id, en) || {}).pellets, n]);
+      // a combined shot counts what its trigger part fires; cluster bombs are separate parts there, one each
+      const comb = [["strun_prime", 1], ["corinth_prime", 1]].filter(([id, n]) => { const c = w(id).attacks.find((a) => a.parts && !a.primer); return !c || c.pellets !== n || c.parts.some((q) => q.pellets !== n); }).map((x) => x[0]);
+      const clu = ["kuva_bramma", "kuva_zarr", "zarr"].filter((id) => w(id).attacks[0].parts.some((q) => q.pellets !== 1));
+      const hek = w("kuva_hek").attacks.find((a) => a.primer).primer.pellets;
+      const sc = (id, perk, form) => { for (const t of w(id).evos) for (const k of t.perks) if (k.name === perk) return k.items.filter((i) => /^(baseSC|scFlat)$/.test(i.key) && (!i.form || i.form === form)).reduce((x, i) => x + i.v, 0); };
+      const ev = [sc("strun_prime", "Elemental Balance", "normal"), sc("strun_prime", "Elemental Balance", "inc"), sc("vasto_prime", "Survivor's Edge", "normal"), sc("vasto_prime", "Survivor's Edge", "inc"), sc("kunai", "Survivor's Edge", "inc"), sc("boltor_prime", "Elemental Balance", "inc"), sc("felarx", "Brutal Edge", "normal"), sc("felarx", "Brutal Edge", "inc"), sc("boar_prime", "Elemental Balance", "inc"), sc("ballistica", "Elemental Balance", "inc")];
+      const def = ["kohm", "kuva_kohm", "kohmak", "twin_kohmak"].filter((id) => w(id).attacks[A.defaultAttack(w(id))].en !== "Fully Spooled");
+      return { bad, comb, clu, hek, ev, def };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.50 한 번에 나가는 발사 수는 공격마다 따로: 스트런 · 보어 · 펠락스 인카논 1발, 소마 8발, 쿠바 헥 보조 28발, 콤은 완전 가속이 기본 (위키 공격 자료)",
+      ok: !r.err && !r.bad.length && !r.comb.length && !r.clu.length && r.hek === 28 && !r.def.length, detail: JSON.stringify([r.err, r.bad, r.comb, r.clu, r.hek, r.def]) });
+    results.push({ name: "v2.50 진화의 상태이상 보너스는 한 발의 탄들이 나눠 가짐: 스트런 프라임 11.3% / 136%, 바스토 10% / 1.67%, 펠락스 2.5% / 10% (위키)",
+      ok: !r.err && [0.113, 1.36, 0.1, 0.0167, 0.06, 0.06, 0.025, 0.1, 0.96, 0.2].every((v, i) => Math.abs(r.ev[i] - v) < 1e-6), detail: JSON.stringify([r.err, r.ev]) });
   }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }

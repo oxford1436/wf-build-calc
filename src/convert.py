@@ -201,6 +201,20 @@ def wiki_attack(wk, name):
     atks = (wk or {}).get("Attacks") or []
     return next((x for x in atks if x.get("AttackName") == name), atks[0] if atks else {})
 
+# v2.50 projectiles per shot belong to the attack, not to the weapon. The game export has one multishot per weapon (the normal shot's), and it
+# was copied to every attack: Strun Prime's Incarnon Form got 12 (wiki 1), Felarx 4 (1), Soma 1 (8), Kuva Hek's alt-fire 7 (28)… The wiki attack
+# data has Multishot per attack. MS_FROM: an explosion listed with Multishot 1 (or missing) whose shot has more or fewer — one explosion per projectile.
+_CONC = {"Concentrated Arrow Charged Headshot Explosion": "Concentrated Arrow Charged Shot"}
+MS_FROM = {"Artemis Bow": _CONC, "Artemis Bow Prime": _CONC, "Kulstar": {"Cluster Bomb Explosion": "Cluster Bombs"},
+           "Phantasma": {"Cluster Bombs Explosion": "Cluster Bombs Impact"}, "Phantasma Prime": {"Cluster Bombs Explosion": "Cluster Bombs Impact"}}
+def attack_ms(name, atk, weapon_ms):
+    """Projectiles per shot of one attack: wiki attack data, else the weapon's multishot."""
+    src = MS_FROM.get(name, {}).get(atk, atk)
+    wa = wiki_attack(WIKI.get(name), src)
+    ms = wa.get("Multishot") if wa.get("AttackName") == src else None
+    if not ms: return weapon_ms
+    return int(ms) if float(ms).is_integer() else float(ms)
+
 TMAP = {"impact": "impact", "puncture": "punct", "slash": "slash", "heat": "heat", "cold": "cold", "electricity": "elec",
         "toxin": "tox", "blast": "blast", "radiation": "rad", "gas": "gas", "magnetic": "mag", "viral": "viral",
         "corrosive": "corr", "void": "void", "tau": "tau", "true": "true"}
@@ -267,7 +281,7 @@ def conv(w, typ):
                 at = {"name": "기본 사격" if a["name"] == "Normal Attack" else ko_attack(a["name"]), "en": a["name"], "kind": "radial" if a.get("shot_type") == "AoE" else "gun",
                       "dmg": d, "cc": (a.get("crit_chance") or 0) / 100, "cd": a.get("crit_mult") or 1.5,
                       "sc": (a.get("status_chance") or 0) / 100, "fr": a.get("speed") or w.get("fireRate") or 1,
-                      "pellets": pellets, "mag": w.get("magazineSize") or 0, "reload": w.get("reloadTime") or 0, "_shot": a.get("shot_type")}
+                      "pellets": attack_ms(name, a["name"], pellets), "mag": w.get("magazineSize") or 0, "reload": w.get("reloadTime") or 0, "_shot": a.get("shot_type")}
                 if semi:
                     at["semi"] = True
                 fo = a.get("falloff") or {}
@@ -371,7 +385,7 @@ def conv(w, typ):
                 y, z = mains[0], alts[0]
                 combos.append({"name": f"{y['name']} + 보조 사격으로 상태이상 묻히기 (프라이밍)", "en": y["en"] + "+primer", "kind": "gun",
                                "parts": [y], "primer": z, "primerRate": 0.25, "dmg": y["dmg"], "cc": y["cc"], "cd": y["cd"], "sc": y["sc"], "fr": y["fr"],
-                               "pellets": pellets, "mag": y["mag"], "reload": y["reload"], "semi": y.get("semi", False),
+                               "pellets": y["pellets"], "mag": y["mag"], "reload": y["reload"], "semi": y.get("semi", False),
                                "desc": "보조 사격을 4초마다 한 번 섞어 상태이상을 묻힌 뒤 기본 사격으로 마무리하는 운용 (세도류)"})
                 if cedo_aoe is not None:
                     combos[-1]["primerAoe"] = cedo_aoe
@@ -389,6 +403,12 @@ def conv(w, typ):
             if re.match(r"Charged", w1) and (WIKI.get(name) or {}).get("Class") != "Bow":
                 for y in base:
                     if y["en"] == w1 and y["kind"] == "gun":
+                        y["wikiMain"] = True
+            # v2.50: Kohm family — the wiki lists the unspooled shot ("Single Pellet", Multishot 1) first and shows "Fully Spooled" as the weapon's
+            # attack (_TooltipAttackDisplay 2): the spooled shot is the default, as the magazine is fired that way (spool-up time: engine atk.spool)
+            if any(y["en"] == "Single Pellet" for y in base):
+                for y in base:
+                    if y["en"] == "Fully Spooled":
                         y["wikiMain"] = True
             groups, order, extra, keep = {}, [], set(), set()
             for x in base:
@@ -423,7 +443,7 @@ def conv(w, typ):
                 for cn in CLUSTER[name][1]:
                     cx = next((y for y in base if y["en"] == cn), None)
                     if cx is not None:
-                        groups[CLUSTER[name][0]].extend([dict(cx, cluster=True)] * ms_of.get(cn, 1))
+                        groups[CLUSTER[name][0]].extend([dict(cx, cluster=True, pellets=1)] * ms_of.get(cn, 1))   # one part per bomb
             late = []
             first_gun = next((y["en"] for y in base if y["kind"] == "gun"), None)
             for grp in order:
@@ -437,7 +457,7 @@ def conv(w, typ):
                 cname = "기본 사격 전체 피해 (직격 + 폭발)" if y["en"] == "Normal Attack" else (y["name"].replace(" 직격", "").replace("직격", "").strip() or y["name"]) + " 한 발 전체 피해 (직격 + 폭발)"
                 cb = {"name": cname, "en": "+".join(dict.fromkeys(q["en"] for q in grp)), "kind": "gun", "desc": "한 발의 직격과 폭발 피해를 합쳐서 계산",
                       "parts": list(grp), "dmg": y["dmg"], "cc": y["cc"], "cd": y["cd"], "sc": y["sc"], "fr": y["fr"],
-                      "pellets": pellets, "mag": y["mag"], "reload": y["reload"], "semi": y.get("semi", False), "ptLock": bool(y.get("ptLock"))}
+                      "pellets": y["pellets"], "mag": y["mag"], "reload": y["reload"], "semi": y.get("semi", False), "ptLock": bool(y.get("ptLock"))}
                 if any(q.get("beamAoe") for q in grp):
                     cb["name"] = (y["name"] if y["en"] != "Normal Attack" else "기본 사격") + " 전체 피해 (빔 + 끝점 범위)"
                     cb["desc"] = "빔 직격과 빔 끝점의 범위 피해(멀티샷 미적용, 위키)를 합쳐서 계산"
@@ -1106,6 +1126,28 @@ def evo_form(line, notes):
         word = subj.group(1).strip() if subj else ""
         if not word or word in ("the", "bonus", "this", "it", "effect") or word.split()[-1] in line.lower(): return kind
     return "both"
+def form_status(W, items, notes):
+    """v2.50 status chance evolutions when the two forms fire a different number of projectiles. The bonus is a total shared by the shot's
+    projectiles: Strun Prime "+11.3%" (12 pellets) / "+136% for Incarnon Form" (1), Boar Prime +12% (8) / +96% (1), Ballistica Prime +18% (4) /
+    +72% (1); Vasto "Status Chance increase for Incarnon Form is divided by the innate multishot" (6), Kunai "+6% Status Chance per projectile" (2).
+    Perks that list the form's own number keep both numbers, one per form. Felarx: the printed number is the total ("divided by the base multishot of 4")."""
+    def one(f): return next((a for a in W["attacks"] if a["kind"] == "gun" and bool(a.get("inc")) == f and not a.get("parts")), None)
+    if any(it.get("key") in ("baseSC", "scFlat") and it.get("form") == "inc" for it in items):
+        # the two printed numbers are the same bonus seen from each form (11.3% × 12 pellets = 136%), not a sum: the plain line is the normal form's
+        return [dict(it, form="normal") if it.get("key") in ("baseSC", "scFlat") and it.get("form") in (None, "both") else it for it in items]
+    n, i = one(False), one(True)
+    if not n or not i or n["pellets"] == i["pellets"]: return items
+    total = any(re.search(r"divided by the base multishot of \d+", x, re.I) for x in notes)
+    out = []
+    for it in items:
+        if it.get("key") not in ("baseSC", "scFlat") or it.get("form") not in (None, "both"):
+            out.append(it); continue
+        tot = it["v"] if total else it["v"] * n["pellets"]
+        for f, a in (("normal", n), ("inc", i)):
+            v = round(tot / a["pellets"], 4)
+            ko = re.sub(r"[+]\d+(?:\.\d+)?%", "+" + format(round(v * 100, 2), "g") + "%", it["ko"], count=1)
+            out.append(dict(it, v=v, form=f, ko=ko + (f" (탄 하나, {a['pellets']}발로 나눔)" if a["pellets"] > 1 else "")))
+    return out
 for W in weapons:
     E = EVOS.get(W.get("en"))
     if not E: continue
@@ -1144,6 +1186,7 @@ for W in weapons:
             for it, l in zip(items, lines):
                 if l.rstrip().endswith(":"): cond_on = True; it["key"] = None; it["cond"] = True; continue
                 if cond_on and it.get("key"): it["key"] = None; it["cond"] = True
+            items = form_status(W, items, notes)
             for it in items:
                 if it.get("form") == "both": del it["form"]
                 if not it.get("key"): it.pop("key", None)
