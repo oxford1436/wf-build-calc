@@ -1767,6 +1767,16 @@ const note = (m) => { if (process.env.GITHUB_ACTIONS) console.log("::error title
     results.push({ name: "v2.50 진화의 상태이상 보너스는 한 발의 탄들이 나눠 가짐: 스트런 프라임 11.3% / 136%, 바스토 10% / 1.67%, 펠락스 2.5% / 10% (위키)",
       ok: !r.err && [0.113, 1.36, 0.1, 0.0167, 0.06, 0.06, 0.025, 0.1, 0.96, 0.2].every((v, i) => Math.abs(r.ev[i] - v) < 1e-6), detail: JSON.stringify([r.err, r.ev]) });
   }
+  {
+    // v2.51 Tenet Detron falloff: the arsenal shows 18.2 - 30.8 m with Lethal Momentum (+40% projectile speed) = 13 - 22 m, not the wiki's 26 - 52 m.
+    const r = await p.evaluate(() => {
+      const E = window.WFEngine, w = window.WF_WEAPONS.find((x) => x.id === "tenet_detron"), m = window.WF_WEAPONS.find((x) => x.id === "mara_detron");
+      const dps = (d) => { const o = Object.assign(E.defaults(), { targets: null, level: 60, levelSteps: [0, 0, 0], scenario: "boss", tier: "heavy", dist: d }); o.targets = E.targetsFor(o); return E.evaluate(w, w.attacks[0], [], o).score; };
+      return { fo: w.attacks.map((a) => a.fo.slice(0, 2).join("-")), mult: w.attacks.map((a) => a.fo.slice(0, 2).map((x) => +(x * 1.4).toFixed(1)).join("-")), mara: m.attacks[0].fo.slice(0, 2).join("-"), far: dps(22) / dps(13), edge: dps(40) / dps(22) };
+    }).catch((e) => ({ err: e.message }));
+    results.push({ name: "v2.51 테넷 데트론 피해 감소 거리 13~22m: 리썰 모멘텀을 끼면 무기고 표시 18.2~30.8m와 같고, 22m부터는 더 줄지 않음 (게임 화면)",
+      ok: !r.err && r.fo.every((x) => x === "13-22") && r.mult.every((x) => x === "18.2-30.8") && r.mara === "16-30" && r.far < 0.95 && Math.abs(r.edge - 1) < 1e-9, detail: JSON.stringify(r) });
+  }
   let fail = 0;
   for (const r of results) { console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  (" + r.detail + ")" : "")); if (!r.ok) { fail++; note(r.name + "  (" + (r.detail || "") + ")"); } }
   if (errs.length) { console.log("PAGE ERRORS", errs); note("PAGE ERRORS " + errs.join(" | ")); fail++; }

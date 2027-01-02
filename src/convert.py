@@ -711,6 +711,12 @@ if not WIKI:
         for a in (byid.get(gid) or {}).get("attacks", []):
             if a["kind"] == "glaive" and "Recall" in a["en"]:
                 a["forced"] = ["impact", el]
+# v2.51 Tenet Detron damage falloff: the arsenal (screenshot 2027-01-02, Lethal Momentum equipped, +40% projectile speed) shows 18.2 m - 30.8 m,
+# i.e. 13 m - 22 m without it, the same as the Detron. The wiki attack data says 26 - 52 m. The size of the reduction is still the wiki's.
+# The burst shares the projectile (same wiki falloff as the normal attack), so it gets the same distances.
+for a in (byid.get("tenet_detron") or {}).get("attacks", []):
+    if (a.get("fo") or [])[:2] == [26, 52]:
+        a["fo"] = [13, 22, a["fo"][2]]
 if "vadarya_prime" in byid and not byid["vadarya_prime"].get("zoom"):
     byid["vadarya_prime"]["zoom"] = {"cd": 0.5}
 if "coda_bassocyst" in byid:
